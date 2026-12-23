@@ -947,7 +947,7 @@ export interface DeleteObjectRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** The key (name) of the object to delete. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
+  /** The key (name) of the object to delete. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: DeleteObjectRequestJurisdiction | (string & {}) | undefined;
@@ -1470,7 +1470,7 @@ export interface GetObjectRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** The key (name) of the object to retrieve. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
+  /** The key (name) of the object to retrieve. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: GetObjectRequestJurisdiction | (string & {}) | undefined;
@@ -1982,7 +1982,7 @@ export interface PutObjectRequest {
   cfR2StorageClass?: StorageClass | (string & {}) | undefined;
   /** The object content -- sent verbatim as the request body. */
   body?: RawBody | undefined;
-  /** The key (name) to assign to the object. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
+  /** The key (name) to assign to the object. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: PutObjectRequestJurisdiction | (string & {}) | undefined;

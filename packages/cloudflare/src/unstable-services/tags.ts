@@ -190,7 +190,7 @@ export interface GetTagsForAccountRequest {
   workerId?: string | undefined;
 }
 export type TaggedResourceObjectAccessApplicationType = "access_application";
-/** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+/** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
 export type ResourceTaggingTags = { [key: string]: string | undefined };
 /** Response for access_application resources */
 export interface TaggedResourceObjectAccessApplication {
@@ -201,7 +201,7 @@ export interface TaggedResourceObjectAccessApplication {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -218,7 +218,7 @@ export interface TaggedResourceObjectAccessApplicationPolicy {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -235,7 +235,7 @@ export interface TaggedResourceObjectAccessGroup {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -250,7 +250,7 @@ export interface TaggedResourceObjectAccessServiceToken {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -265,7 +265,7 @@ export interface TaggedResourceObjectAccount {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -280,7 +280,7 @@ export interface TaggedResourceObjectAccountRuleset {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -295,7 +295,7 @@ export interface TaggedResourceObjectAiGateway {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -310,7 +310,7 @@ export interface TaggedResourceObjectAiSearchInstance {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -325,7 +325,7 @@ export interface TaggedResourceObjectAiSearchNamespace {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -340,7 +340,7 @@ export interface TaggedResourceObjectAlertingPolicy {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -355,7 +355,7 @@ export interface TaggedResourceObjectAlertingWebhook {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -370,7 +370,7 @@ export interface TaggedResourceObjectApiGatewayOperation {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -387,7 +387,7 @@ export interface TaggedResourceObjectAppLibraryApplication {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -402,7 +402,7 @@ export interface TaggedResourceObjectCloudflaredTunnel {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -417,7 +417,7 @@ export interface TaggedResourceObjectCustomCertificate {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -434,7 +434,7 @@ export interface TaggedResourceObjectCustomHostname {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -451,7 +451,7 @@ export interface TaggedResourceObjectCwsDeployment {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -466,7 +466,7 @@ export interface TaggedResourceObjectCwsPolicy {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -481,7 +481,7 @@ export interface TaggedResourceObjectCwsPolicySet {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -496,7 +496,7 @@ export interface TaggedResourceObjectCwsWorkload {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -511,7 +511,7 @@ export interface TaggedResourceObjectD1Database {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -526,7 +526,7 @@ export interface TaggedResourceObjectDevice {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -541,7 +541,7 @@ export interface TaggedResourceObjectDnsRecord {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -558,7 +558,7 @@ export interface TaggedResourceObjectDurableObjectNamespace {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -573,7 +573,7 @@ export interface TaggedResourceObjectGatewayList {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -588,7 +588,7 @@ export interface TaggedResourceObjectGatewayRule {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -603,7 +603,7 @@ export interface TaggedResourceObjectHealthcheck {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -620,7 +620,7 @@ export interface TaggedResourceObjectImage {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -635,7 +635,7 @@ export interface TaggedResourceObjectInfrastructureTarget {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -650,7 +650,7 @@ export interface TaggedResourceObjectKvNamespace {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -665,7 +665,7 @@ export interface TaggedResourceObjectLoadBalancer {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -682,7 +682,7 @@ export interface TaggedResourceObjectLoadBalancerMonitor {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -697,7 +697,7 @@ export interface TaggedResourceObjectLoadBalancerPool {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -712,7 +712,7 @@ export interface TaggedResourceObjectManagedClientCertificate {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -737,7 +737,7 @@ export interface TaggedResourceObjectNamespaceWorker {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -752,7 +752,7 @@ export interface TaggedResourceObjectPagesProject {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -767,7 +767,7 @@ export interface TaggedResourceObjectQueue {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -782,7 +782,7 @@ export interface TaggedResourceObjectR2Bucket {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -797,7 +797,7 @@ export interface TaggedResourceObjectResourceShare {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -812,7 +812,7 @@ export interface TaggedResourceObjectStreamLiveInput {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -827,7 +827,7 @@ export interface TaggedResourceObjectStreamVideo {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -842,7 +842,7 @@ export interface TaggedResourceObjectVectorizeIndex {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -857,7 +857,7 @@ export interface TaggedResourceObjectWorker {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -872,7 +872,7 @@ export interface TaggedResourceObjectWorkerRoute {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -889,7 +889,7 @@ export interface TaggedResourceObjectWorkerVersion {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -906,7 +906,7 @@ export interface TaggedResourceObjectZone {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -923,7 +923,7 @@ export interface TaggedResourceObjectZoneRuleset {
   id: string;
   /** Human-readable name of the resource. */
   name: string;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags: ResourceTaggingTags;
   /** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version. */
   tagsUpdatedAt?: string | null | undefined;
@@ -1092,6 +1092,36 @@ export interface ListResourcesResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export type ListSuggestionsRequestKind = "key" | "value";
+export interface ListSuggestionsRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Selects key suggestions, or value suggestions scoped to the exact selected key. */
+  kind: ListSuggestionsRequestKind | (string & {});
+  /** Required for kind=value: the exact, case-sensitive original tag key whose values are suggested. Send key= to select the historic empty tag key. Must not be supplied for kind=key. */
+  key?: string | undefined;
+  /** The query text to match. At least two Unicode code points, counted as decoded code points. Case variants of matched text are preserved and returned in full. */
+  q: string;
+  /** Number of suggestions per page. The page size is bound to the traversal cursor. */
+  perPage?: number | undefined;
+  /** The result_info.cursor from the previous page. Send it with the same kind, key, q and per_page. */
+  cursor?: string | undefined;
+}
+/** Whether text is a tag key, or a value of the selected key. */
+export type TagSuggestionType = "key" | "value";
+export interface TagSuggestion {
+  /** The full original tag key or value string. */
+  text: string;
+  /** Whether text is a tag key, or a value of the selected key. */
+  type: TagSuggestionType;
+}
+/** Distinct suggestions in match-quality order. */
+export type ListSuggestionsResponseResult = Array<TagSuggestion>;
+export interface ListSuggestionsResponse {
+  result: ListSuggestionsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListValuesRequest {
   /** Identifier. */
   accountId: string;
@@ -1155,7 +1185,7 @@ export interface UpdateTagsForAccountRequest {
   resourceType?: UpdateTagsForAccountRequestResourceType | (string & {}) | undefined;
   /** Worker ID is required only for worker_version resources */
   workerId?: string | undefined;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags?: ResourceTaggingTags | undefined;
   /** ETag value for optimistic concurrency control. When provided, the server will verify the current resource ETag matches before applying the write. Returns 412 Precondition Failed if the resource has been modified since the ETag was obtained. Omit this header for unconditional writes. */
   ifMatch?: string | undefined;
@@ -1181,7 +1211,7 @@ export interface UpdateTagsForZoneRequest {
   resourceId?: string | undefined;
   /** Enum for base zone-level resource types (those with no extra required fields). */
   resourceType?: UpdateTagsForZoneRequestResourceType | (string & {}) | undefined;
-  /** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags. */
+  /** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags. */
   tags?: ResourceTaggingTags | undefined;
   /** Access application ID is required only for access_application_policy resources */
   accessApplicationId?: string | undefined;
@@ -1214,8 +1244,8 @@ export const deleteTagsForAccount: API.OperationMethod<
   DeleteTagsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteTagsForAccountRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteTagsForAccountResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteTagsForAccountRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteTagsForAccountResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1232,8 +1262,8 @@ export const deleteTagsForZone: API.OperationMethod<
   DeleteTagsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteTagsForZoneRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteTagsForZoneResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteTagsForZoneRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteTagsForZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1252,8 +1282,8 @@ export const getSummary: API.PaginatedOperationMethod<
   TagKeySummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<GetSummaryRequest>,
-    output: __S(59, __c7, 3) as any as S.Schema<GetSummaryResponse>,
+    input: __S(64, __c8, 0) as any as S.Schema<GetSummaryRequest>,
+    output: __S(67, __c8, 3) as any as S.Schema<GetSummaryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1278,8 +1308,8 @@ export const getTagsForAccount: API.OperationMethod<
   GetTagsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetTagsForAccountRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<GetTagsForAccountResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetTagsForAccountRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<GetTagsForAccountResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1296,8 +1326,8 @@ export const getTagsForZone: API.OperationMethod<
   GetTagsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetTagsForZoneRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<GetTagsForZoneResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetTagsForZoneRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<GetTagsForZoneResponse>,
   errors: [ZoneTagResourceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1316,8 +1346,8 @@ export const listKeys: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListKeysRequest>,
-    output: __S(112, __c14, 0) as any as S.Schema<ListKeysResponse>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListKeysRequest>,
+    output: __S(120, __c15, 0) as any as S.Schema<ListKeysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1344,8 +1374,8 @@ export const listResources: API.PaginatedOperationMethod<
   TaggedResourceObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(121, __c15, 1) as any as S.Schema<ListResourcesRequest>,
-    output: __S(123, __c15, 3) as any as S.Schema<ListResourcesResponse>,
+    input: __S(129, __c16, 1) as any as S.Schema<ListResourcesRequest>,
+    output: __S(131, __c16, 3) as any as S.Schema<ListResourcesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1362,6 +1392,35 @@ export const listResources: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListSuggestionsError = CloudflareOpError;
+/** Get tag suggestions Returns account-wide autocomplete suggestions from committed tags: distinct tag keys (kind=key), or the distinct values of one exact, case-sensitive original tag key (kind=value&key=...). The query must contain at least two Unicode code points. Matching uses versioned Unicode simple folding without normalization; %, _, backslash and punctuation are literal characters, not operators. Results preserve full original strings and are ordered by match quality (exact, word-start, then other substring) with original-byte ties. The suggestions are backed by the asynchronously maintained tag catalogue and are eventually consistent with committed tags; no cross-page snapshot is promised. */
+export const listSuggestions: API.PaginatedOperationMethod<
+  ListSuggestionsRequest,
+  ListSuggestionsResponse,
+  ListSuggestionsError,
+  CloudflareOpContext,
+  TagSuggestion
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(8, __c1, 0) as any as S.Schema<ListSuggestionsRequest>,
+    output: __S(11, __c1, 3) as any as S.Schema<ListSuggestionsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSuggestions",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListValuesError = CloudflareOpError;
 /** List tag values Lists all distinct values for a given tag key, optionally filtered by resource type. */
 export const listValues: API.PaginatedOperationMethod<
@@ -1372,8 +1431,8 @@ export const listValues: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListValuesRequest>,
-    output: __S(112, __c14, 0) as any as S.Schema<ListValuesResponse>,
+    input: __S(16, __c2, 0) as any as S.Schema<ListValuesRequest>,
+    output: __S(120, __c15, 0) as any as S.Schema<ListValuesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1398,8 +1457,8 @@ export const updateTagsForAccount: API.OperationMethod<
   UpdateTagsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateTagsForAccountRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<UpdateTagsForAccountResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateTagsForAccountRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<UpdateTagsForAccountResponse>,
   errors: [Forbidden, TagPreconditionFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1420,8 +1479,8 @@ export const updateTagsForZone: API.OperationMethod<
   UpdateTagsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<UpdateTagsForZoneRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<UpdateTagsForZoneResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<UpdateTagsForZoneRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<UpdateTagsForZoneResponse>,
   errors: [ZoneTagResourceNotFound, Forbidden, TagPreconditionFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1467,6 +1526,41 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          kind: S.String.pipe(T.Query()),
+          key: S.optional(S.String.pipe(T.Query())),
+          q: S.String.pipe(T.Query()),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/tags/suggestions", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSuggestionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TagSuggestion" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(10, __c1, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSuggestionsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           tagKey: S.String.pipe(T.Label("tag_key")),
           type: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -1482,7 +1576,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ListValuesRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1491,7 +1585,7 @@ function __c2(j: number): any {
           resourceId: S.optional(S.String.pipe(T.Body("resource_id"))),
           resourceType: S.optional(S.String.pipe(T.Body("resource_type"))),
           workerId: S.optional(S.String.pipe(T.Body("worker_id"))),
-          tags: S.optional(__S(88, __c11, 0)),
+          tags: S.optional(__S(96, __c12, 0)),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/tags", code: 200 }))
@@ -1499,7 +1593,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateTagsForAccountRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1507,7 +1601,7 @@ function __c3(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           resourceId: S.optional(S.String.pipe(T.Body("resource_id"))),
           resourceType: S.optional(S.String.pipe(T.Body("resource_type"))),
-          tags: S.optional(__S(88, __c11, 0)),
+          tags: S.optional(__S(96, __c12, 0)),
           accessApplicationId: S.optional(S.String.pipe(T.Body("access_application_id"))),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         })
@@ -1516,7 +1610,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateTagsForZoneRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1532,7 +1626,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteTagsForAccountRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -1540,7 +1634,7 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1556,7 +1650,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteTagsForZoneRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1571,27 +1665,27 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          values: __S(64, __c8, 0),
+          values: __S(72, __c9, 0),
         }),
       ).annotate({ identifier: "TagKeySummary" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(58, __c7, 2).pipe(T.EnvelopePayload()),
+          result: __S(66, __c8, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSummaryResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1606,15 +1700,15 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetTagsForAccountRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(95, __c11, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(103, __c12, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTagsForAccountResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -1625,7 +1719,7 @@ function __c11(j: number): any {
           etag: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
         }),
       ).annotate({ identifier: "TaggedResourceObjectAccessApplication" });
@@ -1637,7 +1731,7 @@ function __c11(j: number): any {
           etag: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
           zoneId: S.String.pipe(T.Body("zone_id")),
         }),
@@ -1649,7 +1743,7 @@ function __c11(j: number): any {
           etag: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
           zoneId: S.String.pipe(T.Body("zone_id")),
         }),
@@ -1665,12 +1759,12 @@ function __c11(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          navigation: S.optional(S.NullOr(__S(92, __c11, 4))),
+          navigation: S.optional(S.NullOr(__S(100, __c12, 4))),
           type: S.String,
           etag: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
         }),
       ).annotate({ identifier: "TaggedResourceObjectNamespaceWorker" });
@@ -1681,64 +1775,64 @@ function __c11(j: number): any {
           etag: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
           tagsUpdatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("tags_updated_at"))),
           workerId: S.String.pipe(T.Body("worker_id")),
         }),
       ).annotate({ identifier: "TaggedResourceObjectWorkerVersion" });
     case 7:
       return S.Union([
-        __S(89, __c11, 1),
-        __S(90, __c11, 2),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(91, __c11, 3),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(93, __c11, 5),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(89, __c11, 1),
-        __S(91, __c11, 3),
-        __S(94, __c11, 6),
-        __S(91, __c11, 3),
-        __S(91, __c11, 3),
+        __S(97, __c12, 1),
+        __S(98, __c12, 2),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(99, __c12, 3),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(101, __c12, 5),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(97, __c12, 1),
+        __S(99, __c12, 3),
+        __S(102, __c12, 6),
+        __S(99, __c12, 3),
+        __S(99, __c12, 3),
       ]);
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1753,7 +1847,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetTagsForZoneRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1766,18 +1860,18 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListKeysRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(64, __c8, 0).pipe(T.EnvelopePayload()),
+          result: __S(72, __c9, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListKeysResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1786,22 +1880,22 @@ function __c15(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           includeNavigation: S.optional(S.Boolean.pipe(T.Query("include_navigation"))),
-          type: S.optional(__S(120, __c15, 0).pipe(T.Query())),
+          type: S.optional(__S(128, __c16, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          id: S.optional(__S(72, __c9, 0).pipe(T.Query())),
           caseInsensitive: S.optional(S.Boolean.pipe(T.Query("case_insensitive"))),
-          tag: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          tag: S.optional(__S(72, __c9, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/tags/resources", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourcesRequest" });
     case 2:
-      return S.Array(__S(95, __c11, 7));
+      return S.Array(__S(103, __c12, 7));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(122, __c15, 2).pipe(T.EnvelopePayload()),
+          result: __S(130, __c16, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListResourcesResponse" });

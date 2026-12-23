@@ -50329,7 +50329,7 @@ export const getEmailRoutingSummary: API.OperationMethod<
 }));
 
 export type GetEmailRoutingSummaryArcError = CloudflareOpError;
-/** Get email ARC validation summary Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation. */
+/** Get email routing ARC validation summary Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation. */
 export const getEmailRoutingSummaryArc: API.OperationMethod<
   GetEmailRoutingSummaryArcRequest,
   GetEmailRoutingSummaryArcResponse,
@@ -50347,7 +50347,7 @@ export const getEmailRoutingSummaryArc: API.OperationMethod<
 }));
 
 export type GetEmailRoutingSummaryDkimError = CloudflareOpError;
-/** Get email DKIM validation summary Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation. */
+/** Get email routing DKIM validation summary Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation. */
 export const getEmailRoutingSummaryDkim: API.OperationMethod<
   GetEmailRoutingSummaryDkimRequest,
   GetEmailRoutingSummaryDkimResponse,
@@ -50365,7 +50365,7 @@ export const getEmailRoutingSummaryDkim: API.OperationMethod<
 }));
 
 export type GetEmailRoutingSummaryDmarcError = CloudflareOpError;
-/** Get email DMARC validation summary Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation. */
+/** Get email routing DMARC validation summary Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation. */
 export const getEmailRoutingSummaryDmarc: API.OperationMethod<
   GetEmailRoutingSummaryDmarcRequest,
   GetEmailRoutingSummaryDmarcResponse,
@@ -50419,7 +50419,7 @@ export const getEmailRoutingSummaryIpVersion: API.OperationMethod<
 }));
 
 export type GetEmailRoutingSummarySpfError = CloudflareOpError;
-/** Get email SPF validation summary Retrieves the distribution of emails by SPF (Sender Policy Framework) validation. */
+/** Get email routing SPF validation summary Retrieves the distribution of emails by SPF (Sender Policy Framework) validation. */
 export const getEmailRoutingSummarySpf: API.OperationMethod<
   GetEmailRoutingSummarySpfRequest,
   GetEmailRoutingSummarySpfResponse,
@@ -50437,7 +50437,7 @@ export const getEmailRoutingSummarySpf: API.OperationMethod<
 }));
 
 export type GetEmailRoutingTimeseriesGroupArcError = CloudflareOpError;
-/** Get email ARC validation time series Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time. */
+/** Get email routing ARC validation time series Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time. */
 export const getEmailRoutingTimeseriesGroupArc: API.OperationMethod<
   GetEmailRoutingTimeseriesGroupArcRequest,
   GetEmailRoutingTimeseriesGroupArcResponse,
@@ -50455,7 +50455,7 @@ export const getEmailRoutingTimeseriesGroupArc: API.OperationMethod<
 }));
 
 export type GetEmailRoutingTimeseriesGroupDkimError = CloudflareOpError;
-/** Get email DKIM validation time series Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time. */
+/** Get email routing DKIM validation time series Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time. */
 export const getEmailRoutingTimeseriesGroupDkim: API.OperationMethod<
   GetEmailRoutingTimeseriesGroupDkimRequest,
   GetEmailRoutingTimeseriesGroupDkimResponse,
@@ -50473,7 +50473,7 @@ export const getEmailRoutingTimeseriesGroupDkim: API.OperationMethod<
 }));
 
 export type GetEmailRoutingTimeseriesGroupDmarcError = CloudflareOpError;
-/** Get email DMARC validation time series Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time. */
+/** Get email routing DMARC validation time series Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time. */
 export const getEmailRoutingTimeseriesGroupDmarc: API.OperationMethod<
   GetEmailRoutingTimeseriesGroupDmarcRequest,
   GetEmailRoutingTimeseriesGroupDmarcResponse,
@@ -50545,7 +50545,7 @@ export const getEmailRoutingTimeseriesGroups: API.OperationMethod<
 }));
 
 export type GetEmailRoutingTimeseriesGroupSpfError = CloudflareOpError;
-/** Get email SPF validation time series Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time. */
+/** Get email routing SPF validation time series Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time. */
 export const getEmailRoutingTimeseriesGroupSpf: API.OperationMethod<
   GetEmailRoutingTimeseriesGroupSpfRequest,
   GetEmailRoutingTimeseriesGroupSpfResponse,
@@ -50581,7 +50581,7 @@ export const getEmailSecuritySummary: API.OperationMethod<
 }));
 
 export type GetEmailSecuritySummaryArcError = CloudflareOpError;
-/** Get email ARC validation summary Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation. */
+/** Get email security ARC validation summary Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation. */
 export const getEmailSecuritySummaryArc: API.OperationMethod<
   GetEmailSecuritySummaryArcRequest,
   GetEmailSecuritySummaryArcResponse,
@@ -50599,7 +50599,7 @@ export const getEmailSecuritySummaryArc: API.OperationMethod<
 }));
 
 export type GetEmailSecuritySummaryDkimError = CloudflareOpError;
-/** Get email DKIM validation summary Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation. */
+/** Get email security DKIM validation summary Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation. */
 export const getEmailSecuritySummaryDkim: API.OperationMethod<
   GetEmailSecuritySummaryDkimRequest,
   GetEmailSecuritySummaryDkimResponse,
@@ -50617,7 +50617,7 @@ export const getEmailSecuritySummaryDkim: API.OperationMethod<
 }));
 
 export type GetEmailSecuritySummaryDmarcError = CloudflareOpError;
-/** Get email DMARC validation summary Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation. */
+/** Get email security DMARC validation summary Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation. */
 export const getEmailSecuritySummaryDmarc: API.OperationMethod<
   GetEmailSecuritySummaryDmarcRequest,
   GetEmailSecuritySummaryDmarcResponse,
@@ -50671,7 +50671,7 @@ export const getEmailSecuritySummarySpam: API.OperationMethod<
 }));
 
 export type GetEmailSecuritySummarySpfError = CloudflareOpError;
-/** Get email SPF validation summary Retrieves the distribution of emails by SPF (Sender Policy Framework) validation. */
+/** Get email security SPF validation summary Retrieves the distribution of emails by SPF (Sender Policy Framework) validation. */
 export const getEmailSecuritySummarySpf: API.OperationMethod<
   GetEmailSecuritySummarySpfRequest,
   GetEmailSecuritySummarySpfResponse,
@@ -50743,7 +50743,7 @@ export const getEmailSecuritySummaryTlsVersion: API.OperationMethod<
 }));
 
 export type GetEmailSecurityTimeseriesGroupArcError = CloudflareOpError;
-/** Get email ARC validation time series Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time. */
+/** Get email security ARC validation time series Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time. */
 export const getEmailSecurityTimeseriesGroupArc: API.OperationMethod<
   GetEmailSecurityTimeseriesGroupArcRequest,
   GetEmailSecurityTimeseriesGroupArcResponse,
@@ -50761,7 +50761,7 @@ export const getEmailSecurityTimeseriesGroupArc: API.OperationMethod<
 }));
 
 export type GetEmailSecurityTimeseriesGroupDkimError = CloudflareOpError;
-/** Get email DKIM validation time series Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time. */
+/** Get email security DKIM validation time series Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time. */
 export const getEmailSecurityTimeseriesGroupDkim: API.OperationMethod<
   GetEmailSecurityTimeseriesGroupDkimRequest,
   GetEmailSecurityTimeseriesGroupDkimResponse,
@@ -50779,7 +50779,7 @@ export const getEmailSecurityTimeseriesGroupDkim: API.OperationMethod<
 }));
 
 export type GetEmailSecurityTimeseriesGroupDmarcError = CloudflareOpError;
-/** Get email DMARC validation time series Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time. */
+/** Get email security DMARC validation time series Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time. */
 export const getEmailSecurityTimeseriesGroupDmarc: API.OperationMethod<
   GetEmailSecurityTimeseriesGroupDmarcRequest,
   GetEmailSecurityTimeseriesGroupDmarcResponse,
@@ -50851,7 +50851,7 @@ export const getEmailSecurityTimeseriesGroupSpam: API.OperationMethod<
 }));
 
 export type GetEmailSecurityTimeseriesGroupSpfError = CloudflareOpError;
-/** Get email SPF validation time series Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time. */
+/** Get email security SPF validation time series Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time. */
 export const getEmailSecurityTimeseriesGroupSpf: API.OperationMethod<
   GetEmailSecurityTimeseriesGroupSpfRequest,
   GetEmailSecurityTimeseriesGroupSpfResponse,

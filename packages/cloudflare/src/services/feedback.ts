@@ -218,8 +218,6 @@ export type SendFeedbackRequestSentiment = "positive" | "neutral" | "negative";
 /** What kind of feedback this is. */
 export type SendFeedbackRequestType = "bug" | "friction" | "feature" | "docs" | "praise" | "other";
 export interface SendFeedbackRequest {
-  /** Identifies the client. Must start with `cf-cli/<version>` or `cloudflare-mcp`. */
-  userAgent: string;
   /** What happened instead. */
   actual?: string | undefined;
   /** A report from a coding agent, sent with `cf feedback --input-json` or the MCP server. */
@@ -301,7 +299,7 @@ export const diagnoseFeedback: API.OperationMethod<
 }));
 
 export type SendFeedbackError = CloudflareOpError;
-/** Send feedback Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`. */
+/** Send feedback Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`. Only the cf CLI and the Cloudflare MCP server can send feedback (`User-Agent` starting with `cf-cli/<version>` or `cloudflare-mcp`); other clients receive 400 `missing_client_header`. */
 export const sendFeedback: API.OperationMethod<
   SendFeedbackRequest,
   SendFeedbackResponse,
@@ -442,7 +440,6 @@ function __c1(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          userAgent: S.String.pipe(T.Header("User-Agent")),
           actual: S.optional(S.String),
           agent: S.optional(__S(38, __c1, 6)),
           attempted: S.optional(S.String),

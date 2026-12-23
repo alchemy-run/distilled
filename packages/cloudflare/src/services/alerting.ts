@@ -326,9 +326,21 @@ export interface CreateDestinationPagerdutyResponse {
   /** token in form of UUID */
   id?: Redacted.Redacted<string> | null | undefined;
 }
+export interface WebhookHeaderCreateRequest {
+  /** HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list. These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true. */
+  name: string;
+  /** Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body. */
+  secret?: boolean | undefined;
+  /** Header value. Printable ASCII or tab, at most 4 KiB, non-empty, with no leading or trailing whitespace. */
+  value: Redacted.Redacted<string>;
+}
+/** Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery. */
+export type WebhookHeadersCreateRequest = Array<WebhookHeaderCreateRequest>;
 export interface CreateDestinationWebhookRequest {
   /** The account id */
   accountId: string;
+  /** Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery. */
+  headers?: WebhookHeadersCreateRequest | undefined;
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
   /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
@@ -800,6 +812,16 @@ export interface GetDestinationWebhookRequest {
   /** The unique identifier of a webhook */
   webhookId: string;
 }
+export interface WebhookHeaderResponse {
+  /** HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list. These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true. */
+  name: string;
+  /** Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body. */
+  secret: boolean;
+  /** Header value. Omitted for secret headers. */
+  value?: Redacted.Redacted<string> | null | undefined;
+}
+/** Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`. */
+export type WebhookHeadersResponse = Array<WebhookHeaderResponse>;
 /** Type of webhook endpoint. */
 export type ComponentsSchemasType =
   | "datadog"
@@ -813,6 +835,8 @@ export type ComponentsSchemasType =
 export interface GetDestinationWebhookResponse {
   /** Timestamp of when the webhook destination was created. */
   createdAt?: string | null | undefined;
+  /** Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`. */
+  headers?: WebhookHeadersResponse | null | undefined;
   /** The unique identifier of a webhook */
   id?: string | null | undefined;
   /** Timestamp of the last time an attempt to dispatch a notification to this webhook failed. */
@@ -928,6 +952,8 @@ export interface ListDestinationWebhooksRequest {
 export interface AaaWebhooksOutput {
   /** Timestamp of when the webhook destination was created. */
   createdAt?: string | null | undefined;
+  /** Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`. */
+  headers?: WebhookHeadersResponse | null | undefined;
   /** The unique identifier of a webhook */
   id?: string | null | undefined;
   /** Timestamp of the last time an attempt to dispatch a notification to this webhook failed. */
@@ -1074,11 +1100,23 @@ export interface UnsubscribePolicyEmailResponse {
   /** The unique identifier of a notification policy */
   id?: string | null | undefined;
 }
+export interface WebhookHeaderUpdateRequest {
+  /** HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list. These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true. */
+  name: string;
+  /** Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body. */
+  secret?: boolean | undefined;
+  /** Header value. Required unless the header is secret, where omitting it keeps the stored value for the header with the same name. */
+  value?: Redacted.Redacted<string> | undefined;
+}
+/** Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery. */
+export type WebhookHeadersUpdateRequest = Array<WebhookHeaderUpdateRequest>;
 export interface UpdateDestinationWebhookRequest {
   /** The account id */
   accountId: string;
   /** The unique identifier of a webhook */
   webhookId: string;
+  /** Custom HTTP headers for a `generic` webhook. Omit to keep the current headers. A list replaces them. An empty list removes them all. A secret header sent without `value` keeps its stored value. */
+  headers?: WebhookHeadersUpdateRequest | undefined;
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
 }
@@ -1156,7 +1194,7 @@ export const createDestinationWebhook: API.OperationMethod<
   CreateDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateDestinationWebhookRequest>,
+  input: __S(10, __c1, 2) as any as S.Schema<CreateDestinationWebhookRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CreateDestinationWebhookResponse>,
   errors: [InvalidRoute, WebhookTestFailed],
   serviceErrors: CloudflareServiceErrors,
@@ -1357,8 +1395,8 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetPolicyRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetPolicyResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetPolicyResponse>,
   errors: [InvalidRoute, PolicyNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1375,8 +1413,8 @@ export const getPolicyEmailDetails: API.OperationMethod<
   GetPolicyEmailDetailsError,
   CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetPolicyEmailDetailsRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<GetPolicyEmailDetailsResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetPolicyEmailDetailsRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetPolicyEmailDetailsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflarePublicProtocol,
@@ -1393,8 +1431,8 @@ export const getSilence: API.OperationMethod<
   GetSilenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetSilenceRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<GetSilenceResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetSilenceRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<GetSilenceResponse>,
   errors: [InvalidRoute, SilenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1411,7 +1449,7 @@ export const linkDestinationPagerduty: API.OperationMethod<
   LinkDestinationPagerdutyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<LinkDestinationPagerdutyRequest>,
+  input: __S(152, __c19, 0) as any as S.Schema<LinkDestinationPagerdutyRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<LinkDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
@@ -1429,8 +1467,8 @@ export const listAvailableAlerts: API.OperationMethod<
   ListAvailableAlertsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListAvailableAlertsRequest>,
-  output: __S(157, __c19, 5) as any as S.Schema<ListAvailableAlertsResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<ListAvailableAlertsRequest>,
+  output: __S(165, __c20, 5) as any as S.Schema<ListAvailableAlertsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1449,8 +1487,8 @@ export const listDestinationWebhooks: API.PaginatedOperationMethod<
   AaaWebhooksOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListDestinationWebhooksRequest>,
-    output: __S(163, __c20, 3) as any as S.Schema<ListDestinationWebhooksResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<ListDestinationWebhooksRequest>,
+    output: __S(171, __c21, 3) as any as S.Schema<ListDestinationWebhooksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1472,8 +1510,8 @@ export const listHistory: API.PaginatedOperationMethod<
   AaaHistory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(168, __c21, 0) as any as S.Schema<ListHistoryRequest>,
-    output: __S(171, __c21, 3) as any as S.Schema<ListHistoryResponse>,
+    input: __S(176, __c22, 0) as any as S.Schema<ListHistoryRequest>,
+    output: __S(179, __c22, 3) as any as S.Schema<ListHistoryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1501,8 +1539,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   AaaPolicies
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c22, 0) as any as S.Schema<ListPoliciesRequest>,
-    output: __S(179, __c22, 3) as any as S.Schema<ListPoliciesResponse>,
+    input: __S(184, __c23, 0) as any as S.Schema<ListPoliciesRequest>,
+    output: __S(187, __c23, 3) as any as S.Schema<ListPoliciesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1524,8 +1562,8 @@ export const listSilences: API.PaginatedOperationMethod<
   AaaSilence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(184, __c23, 0) as any as S.Schema<ListSilencesRequest>,
-    output: __S(194, __c24, 2) as any as S.Schema<ListSilencesResponse>,
+    input: __S(192, __c24, 0) as any as S.Schema<ListSilencesRequest>,
+    output: __S(202, __c25, 2) as any as S.Schema<ListSilencesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1545,7 +1583,7 @@ export const testPolicy: API.OperationMethod<
   TestPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<TestPolicyRequest>,
+  input: __S(208, __c26, 0) as any as S.Schema<TestPolicyRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1563,8 +1601,8 @@ export const unsubscribePolicyEmail: API.OperationMethod<
   UnsubscribePolicyEmailError,
   CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UnsubscribePolicyEmailRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<UnsubscribePolicyEmailResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<UnsubscribePolicyEmailRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<UnsubscribePolicyEmailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflarePublicProtocol,
@@ -1578,14 +1616,14 @@ export type UpdateDestinationWebhookError =
   | InvalidWebhookId
   | WebhookTestFailed
   | CloudflareOpError;
-/** Update a webhook Update a webhook destination. Only `name` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one. */
+/** Update a webhook Update a webhook destination. Only `name` and `headers` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one. */
 export const updateDestinationWebhook: API.OperationMethod<
   UpdateDestinationWebhookRequest,
   UpdateDestinationWebhookResponse,
   UpdateDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<UpdateDestinationWebhookRequest>,
+  input: __S(226, __c28, 2) as any as S.Schema<UpdateDestinationWebhookRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<UpdateDestinationWebhookResponse>,
   errors: [InvalidRoute, InvalidWebhookId, WebhookTestFailed],
   serviceErrors: CloudflareServiceErrors,
@@ -1610,7 +1648,7 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdatePolicyRequest>,
+  input: __S(232, __c29, 0) as any as S.Schema<UpdatePolicyRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<UpdatePolicyResponse>,
   errors: [
     InvalidRoute,
@@ -1637,8 +1675,8 @@ export const updateSilence: API.PaginatedOperationMethod<
   AaaSilence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(234, __c29, 2) as any as S.Schema<UpdateSilenceRequest>,
-    output: __S(194, __c24, 2) as any as S.Schema<UpdateSilenceResponse>,
+    input: __S(242, __c30, 2) as any as S.Schema<UpdateSilenceRequest>,
+    output: __S(202, __c25, 2) as any as S.Schema<UpdateSilenceResponse>,
     errors: [SilenceNotFound, InvalidSilence],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1680,7 +1718,18 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          secret: S.optional(S.Boolean),
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "WebhookHeaderCreateRequest" });
+    case 1:
+      return S.Array(__S(8, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          headers: S.optional(__S(9, __c1, 1)),
           name: S.String,
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           url: S.String,
@@ -2077,6 +2126,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          headers: S.optional(S.NullOr(__S(121, __c15, 1))),
           id: S.optional(S.NullOr(S.String)),
           lastFailure: S.optional(S.NullOr(S.String).pipe(T.Body("last_failure"))),
           lastSuccess: S.optional(S.NullOr(S.String).pipe(T.Body("last_success"))),
@@ -2088,6 +2138,20 @@ function __c14(j: number): any {
   }
 }
 function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secret: S.Boolean,
+          value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "WebhookHeaderResponse" });
+    case 1:
+      return S.Array(__S(120, __c15, 0));
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2121,7 +2185,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetPolicyResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2152,7 +2216,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetPolicyEmailDetailsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2182,7 +2246,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetSilenceResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2201,7 +2265,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "LinkDestinationPagerdutyRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2224,21 +2288,21 @@ function __c19(j: number): any {
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String).pipe(T.Body("display_name"))),
-          filterOptions: S.optional(S.NullOr(__S(153, __c19, 1)).pipe(T.Body("filter_options"))),
+          filterOptions: S.optional(S.NullOr(__S(161, __c20, 1)).pipe(T.Body("filter_options"))),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlertTypes" });
     case 3:
-      return S.Array(__S(154, __c19, 2));
+      return S.Array(__S(162, __c20, 2));
     case 4:
-      return S.Record(S.String, __S(155, __c19, 3));
+      return S.Record(S.String, __S(163, __c20, 3));
     case 5:
       return S.suspend(() =>
-        __S(156, __c19, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(164, __c20, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAvailableAlertsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2258,6 +2322,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          headers: S.optional(S.NullOr(__S(121, __c15, 1))),
           id: S.optional(S.NullOr(S.String)),
           lastFailure: S.optional(S.NullOr(S.String).pipe(T.Body("last_failure"))),
           lastSuccess: S.optional(S.NullOr(S.String).pipe(T.Body("last_success"))),
@@ -2267,17 +2332,17 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "AaaWebhooksOutput" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(162, __c20, 2).pipe(T.EnvelopePayload()),
+          result: __S(170, __c21, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDestinationWebhooksResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2308,17 +2373,17 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "AaaHistory" });
     case 2:
-      return S.Array(__S(169, __c21, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(170, __c21, 2).pipe(T.EnvelopePayload()),
+          result: __S(178, __c22, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHistoryResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2350,17 +2415,17 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "AaaPolicies" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(185, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(178, __c22, 2).pipe(T.EnvelopePayload()),
+          result: __S(186, __c23, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2378,7 +2443,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListSilencesRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2392,17 +2457,17 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "AaaSilence" });
     case 1:
-      return S.Array(__S(192, __c24, 0));
+      return S.Array(__S(200, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(193, __c24, 1).pipe(T.EnvelopePayload()),
+          result: __S(201, __c25, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSilencesResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2425,7 +2490,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "TestPolicyRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2454,13 +2519,24 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UnsubscribePolicyEmailResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          secret: S.optional(S.Boolean),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "WebhookHeaderUpdateRequest" });
+    case 1:
+      return S.Array(__S(224, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           webhookId: S.String.pipe(T.Label("webhook_id")),
+          headers: S.optional(__S(225, __c28, 1)),
           name: S.String,
         })
           .pipe(
@@ -2474,7 +2550,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateDestinationWebhookRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2500,7 +2576,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2511,12 +2587,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "SilenceUpdateRequest" });
     case 1:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(233, __c29, 1).pipe(T.HttpBody()),
+          body: __S(241, __c30, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({

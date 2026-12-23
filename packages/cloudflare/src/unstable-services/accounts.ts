@@ -784,20 +784,6 @@ export interface ApplicationListItem {
 /** Returns the list of applications. */
 export type AlexandriaApplications = Array<ApplicationListItem>;
 export type LookupApplicationResponse = AlexandriaApplications;
-/** Tags as key-value pairs. An empty value makes a key-only tag. */
-export type ApplicationTags = { [key: string]: string | undefined };
-export interface UpdateApplicationTagRequest {
-  /** Account ID. */
-  accountId: string;
-  /** Application ID. */
-  id: number;
-  /** Tags as key-value pairs. An empty value makes a key-only tag. */
-  tags: ApplicationTags;
-}
-export interface UpdateApplicationTagResponse {
-  /** Tags as key-value pairs. An empty value makes a key-only tag. */
-  tags: ApplicationTags;
-}
 export type LookupApplicationError = CloudflareOpError;
 /** Look up applications in a rule sentence Find complete application names mentioned in a rule sentence, ignoring case. Lookup does not correct misspellings. Matches are ranked by relevance. This endpoint takes the rule sentence in the request body, so the text stays out of URLs and request logs. Use it instead of the `lookup` query parameter on the list endpoint when the text may contain sensitive content. `fields`, `limit`, and `filter` work the same way as on the list endpoint and are passed as query parameters. Results are not paged: `offset`, `cursor`, `order_by`, `search`, and `lookup` query parameters return `400`. Unknown request body properties also return `400`. Invalid UTF-8 or a NUL character (U+0000) in any query parameter name or value returns `400`, and so does a query string that does not parse, such as an unencoded `;` or a `%` not followed by two hex digits. The authenticated principal must have access to the account identified by `account_id`. */
 export const lookupApplication: API.OperationMethod<
@@ -814,24 +800,6 @@ export const lookupApplication: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupApplication",
-}));
-
-export type UpdateApplicationTagError = CloudflareOpError;
-/** Set application tags Replace the account's tags on an application. The request holds the full tag set: keys that are left out are removed, and an empty `tags` object removes every tag. An empty value makes a key-only tag. Any application available to the account can be tagged, including global applications. Tags belong to the account, so other accounts do not see them. Tagging an application needs the same permission as editing it. Tag-based rules match tags exactly, by key and value, and are case-sensitive. When two requests for the same application overlap, the one that finishes last decides the tags, and the other may fail. */
-export const updateApplicationTag: API.OperationMethod<
-  UpdateApplicationTagRequest,
-  UpdateApplicationTagResponse,
-  UpdateApplicationTagError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c1, 1) as any as S.Schema<UpdateApplicationTagRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<UpdateApplicationTagResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateApplicationTag",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -895,34 +863,6 @@ function __c0(j: number): any {
       return S.suspend(() =>
         __S(4, __c0, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "LookupApplicationResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          id: S.Number.pipe(T.Label()),
-          tags: __S(8, __c1, 0),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/resource-library/applications/{id}/tags",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateApplicationTagRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          tags: __S(8, __c1, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateApplicationTagResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

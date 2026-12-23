@@ -257,7 +257,7 @@ export interface GetSqlAccountIntrospectionRequest {
   accountId: string;
   /** Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise. */
   includeColumns?: boolean | undefined;
-  /** Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`. */
+  /** Deprecated. Use `include_attributes` instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. */
   includeCustomAttributes?: boolean | undefined;
   /** Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated. */
   includeAttributes?: boolean | undefined;
@@ -289,7 +289,7 @@ export interface IntrospectionColumn {
 /** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
 export type IntrospectionDatasetColumns = Array<IntrospectionColumn>;
 export type CustomAttribute = AnalyticsSqlAttribute;
-/** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
+/** Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes. */
 export type IntrospectionDatasetCustomAttributes = Array<AnalyticsSqlAttribute>;
 /** Whether the dataset is enabled for the whole account or for a single zone. */
 export type DatasetAvailabilityScope = "account" | "zone";
@@ -337,7 +337,7 @@ export interface IntrospectionDataset {
   category: string;
   /** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
   columns?: IntrospectionDatasetColumns | null | undefined;
-  /** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
+  /** Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes. */
   customAttributes?: IntrospectionDatasetCustomAttributes | null | undefined;
   /** Human-readable description of the dataset. */
   description: string;
@@ -364,7 +364,7 @@ export type PostSqlAccountRequestParams =
   | PostSqlAccountRequestParamsList
   | PostSqlAccountRequestParamsMap;
 export interface SqlQueryAccountScope {
-  /** Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string. */
+  /** Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account. */
   accountTag: string;
 }
 export interface SqlQueryZoneScope {
@@ -524,7 +524,7 @@ export const getSqlAccount: API.OperationMethod<
 }));
 
 export type GetSqlAccountIntrospectionError = CloudflareOpError;
-/** List available analytics datasets Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint. */
+/** List available analytics datasets Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint. */
 export const getSqlAccountIntrospection: API.OperationMethod<
   GetSqlAccountIntrospectionRequest,
   GetSqlAccountIntrospectionResponse,
@@ -542,7 +542,7 @@ export const getSqlAccountIntrospection: API.OperationMethod<
 }));
 
 export type PostSqlAccountError = CloudflareOpError;
-/** Query analytics datasets Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint. */
+/** Query analytics datasets Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint. */
 export const postSqlAccount: API.OperationMethod<
   PostSqlAccountRequest,
   PostSqlAccountResponse,

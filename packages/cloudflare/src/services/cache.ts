@@ -810,6 +810,31 @@ export interface PurgeCacheResponse {
   id: string;
 }
 /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
+export type PurgeCacheDeleteRequestTags = Array<string>;
+/** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
+export type PurgeCacheDeleteRequestHosts = Array<string>;
+/** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
+export type PurgeCacheDeleteRequestPrefixes = Array<string>;
+/** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
+export type PurgeCacheDeleteRequestFiles = Array<string>;
+export interface PurgeCacheDeleteRequest {
+  /** The zone ID. */
+  zoneId: string;
+  /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
+  tags?: PurgeCacheDeleteRequestTags | undefined;
+  /** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
+  hosts?: PurgeCacheDeleteRequestHosts | undefined;
+  /** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
+  prefixes?: PurgeCacheDeleteRequestPrefixes | undefined;
+  /** Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/). */
+  purgeEverything?: boolean | undefined;
+  /** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
+  files?: PurgeCacheDeleteRequestFiles | undefined;
+}
+export interface PurgeCacheDeleteResponse {
+  id: string;
+}
+/** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
 export type PurgeCacheEnvironmentRequestTags = Array<string>;
 /** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
 export type PurgeCacheEnvironmentRequestHosts = Array<string>;
@@ -834,6 +859,33 @@ export interface PurgeCacheEnvironmentRequest {
   files?: PurgeCacheEnvironmentRequestFiles | undefined;
 }
 export interface PurgeCacheEnvironmentResponse {
+  id: string;
+}
+/** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
+export type PurgeCacheEnvironmentDeleteRequestTags = Array<string>;
+/** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
+export type PurgeCacheEnvironmentDeleteRequestHosts = Array<string>;
+/** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
+export type PurgeCacheEnvironmentDeleteRequestPrefixes = Array<string>;
+/** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
+export type PurgeCacheEnvironmentDeleteRequestFiles = Array<string>;
+export interface PurgeCacheEnvironmentDeleteRequest {
+  /** The zone ID. */
+  zoneId: string;
+  /** The environment ID, from Version Management. */
+  environmentId: string;
+  /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
+  tags?: PurgeCacheEnvironmentDeleteRequestTags | undefined;
+  /** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
+  hosts?: PurgeCacheEnvironmentDeleteRequestHosts | undefined;
+  /** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
+  prefixes?: PurgeCacheEnvironmentDeleteRequestPrefixes | undefined;
+  /** Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/). */
+  purgeEverything?: boolean | undefined;
+  /** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
+  files?: PurgeCacheEnvironmentDeleteRequestFiles | undefined;
+}
+export interface PurgeCacheEnvironmentDeleteResponse {
   id: string;
 }
 /** Cloud vendor hosting the origin. Must be one of the supported vendors. */
@@ -870,8 +922,8 @@ export const bulkDeleteOriginCloudRegions: API.OperationMethod<
   BulkDeleteOriginCloudRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsRequest>,
-  output: __S(154, __c38, 2) as any as S.Schema<BulkDeleteOriginCloudRegionsResponse>,
+  input: __S(152, __c38, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsRequest>,
+  output: __S(162, __c40, 2) as any as S.Schema<BulkDeleteOriginCloudRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -888,8 +940,8 @@ export const bulkDeleteOriginCloudRegionsV1: API.OperationMethod<
   BulkDeleteOriginCloudRegionsV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsV1Request>,
-  output: __S(163, __c40, 3) as any as S.Schema<BulkDeleteOriginCloudRegionsV1Response>,
+  input: __S(164, __c41, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsV1Request>,
+  output: __S(171, __c42, 3) as any as S.Schema<BulkDeleteOriginCloudRegionsV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -906,8 +958,8 @@ export const bulkEditOriginCloudRegionsV1: API.OperationMethod<
   BulkEditOriginCloudRegionsV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(166, __c41, 2) as any as S.Schema<BulkEditOriginCloudRegionsV1Request>,
-  output: __S(163, __c40, 3) as any as S.Schema<BulkEditOriginCloudRegionsV1Response>,
+  input: __S(174, __c43, 2) as any as S.Schema<BulkEditOriginCloudRegionsV1Request>,
+  output: __S(171, __c42, 3) as any as S.Schema<BulkEditOriginCloudRegionsV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -924,8 +976,8 @@ export const bulkReplaceOriginCloudRegions: API.OperationMethod<
   BulkReplaceOriginCloudRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(170, __c42, 2) as any as S.Schema<BulkReplaceOriginCloudRegionsRequest>,
-  output: __S(154, __c38, 2) as any as S.Schema<BulkReplaceOriginCloudRegionsResponse>,
+  input: __S(178, __c44, 2) as any as S.Schema<BulkReplaceOriginCloudRegionsRequest>,
+  output: __S(162, __c40, 2) as any as S.Schema<BulkReplaceOriginCloudRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -942,8 +994,8 @@ export const clearSettingsReserve: API.OperationMethod<
   ClearSettingsReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<ClearSettingsReserveRequest>,
-  output: __S(176, __c44, 0) as any as S.Schema<ClearSettingsReserveResponse>,
+  input: __S(180, __c45, 0) as any as S.Schema<ClearSettingsReserveRequest>,
+  output: __S(184, __c46, 0) as any as S.Schema<ClearSettingsReserveResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1259,7 +1311,7 @@ export const getSettingsReserveStatus: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c24, 0) as any as S.Schema<GetSettingsReserveStatusRequest>,
-  output: __S(176, __c44, 0) as any as S.Schema<GetSettingsReserveStatusResponse>,
+  output: __S(184, __c46, 0) as any as S.Schema<GetSettingsReserveStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1423,6 +1475,24 @@ export const purgeCache: API.OperationMethod<
   span: "PurgeCache",
 }));
 
+export type PurgeCacheDeleteError = CloudflareOpError;
+/** Purge Cached Content (DELETE, deprecated) Deprecated. Use `POST /zones/{zone_id}/purge_cache` instead. This is the same operation as `POST /zones/{zone_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it. */
+export const purgeCacheDelete: API.OperationMethod<
+  PurgeCacheDeleteRequest,
+  PurgeCacheDeleteResponse,
+  PurgeCacheDeleteError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(136, __c34, 0) as any as S.Schema<PurgeCacheDeleteRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<PurgeCacheDeleteResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PurgeCacheDelete",
+}));
+
 export type PurgeCacheEnvironmentError = CloudflareOpError;
 /** Purge Cached Content by Environment Deletes cached content for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/purge_cache`: the next request for purged content is a cache `MISS`, and the request body takes the same fields. Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To keep content cached and have Cloudflare revalidate it instead, use `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`. Purging by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits). */
 export const purgeCacheEnvironment: API.OperationMethod<
@@ -1431,7 +1501,7 @@ export const purgeCacheEnvironment: API.OperationMethod<
   PurgeCacheEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<PurgeCacheEnvironmentRequest>,
+  input: __S(140, __c35, 0) as any as S.Schema<PurgeCacheEnvironmentRequest>,
   output: __S(112, __c28, 0) as any as S.Schema<PurgeCacheEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1439,6 +1509,24 @@ export const purgeCacheEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PurgeCacheEnvironment",
+}));
+
+export type PurgeCacheEnvironmentDeleteError = CloudflareOpError;
+/** Purge Cached Content by Environment (DELETE, deprecated) Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead. This is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it. */
+export const purgeCacheEnvironmentDelete: API.OperationMethod<
+  PurgeCacheEnvironmentDeleteRequest,
+  PurgeCacheEnvironmentDeleteResponse,
+  PurgeCacheEnvironmentDeleteError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c36, 0) as any as S.Schema<PurgeCacheEnvironmentDeleteRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<PurgeCacheEnvironmentDeleteResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PurgeCacheEnvironmentDelete",
 }));
 
 export type UpdateOriginCloudRegionError = Forbidden | CloudflareOpError;
@@ -1449,7 +1537,7 @@ export const updateOriginCloudRegion: API.OperationMethod<
   UpdateOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<UpdateOriginCloudRegionRequest>,
+  input: __S(148, __c37, 0) as any as S.Schema<UpdateOriginCloudRegionRequest>,
   output: __S(72, __c18, 0) as any as S.Schema<UpdateOriginCloudRegionResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -1737,17 +1825,17 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          avif: S.optional(S.NullOr(__S(148, __c37, 0))),
-          bmp: S.optional(S.NullOr(__S(148, __c37, 0))),
-          gif: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jp2: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jpeg: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jpg: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jpg2: S.optional(S.NullOr(__S(148, __c37, 0))),
-          png: S.optional(S.NullOr(__S(148, __c37, 0))),
-          tif: S.optional(S.NullOr(__S(148, __c37, 0))),
-          tiff: S.optional(S.NullOr(__S(148, __c37, 0))),
-          webp: S.optional(S.NullOr(__S(148, __c37, 0))),
+          avif: S.optional(S.NullOr(__S(156, __c39, 0))),
+          bmp: S.optional(S.NullOr(__S(156, __c39, 0))),
+          gif: S.optional(S.NullOr(__S(156, __c39, 0))),
+          jp2: S.optional(S.NullOr(__S(156, __c39, 0))),
+          jpeg: S.optional(S.NullOr(__S(156, __c39, 0))),
+          jpg: S.optional(S.NullOr(__S(156, __c39, 0))),
+          jpg2: S.optional(S.NullOr(__S(156, __c39, 0))),
+          png: S.optional(S.NullOr(__S(156, __c39, 0))),
+          tif: S.optional(S.NullOr(__S(156, __c39, 0))),
+          tiff: S.optional(S.NullOr(__S(156, __c39, 0))),
+          webp: S.optional(S.NullOr(__S(156, __c39, 0))),
         }),
       ).annotate({ identifier: "VariantsValue" });
     case 1:
@@ -1817,7 +1905,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          upperTierColos: __S(148, __c37, 0).pipe(T.Body("upper_tier_colos")),
+          upperTierColos: __S(156, __c39, 0).pipe(T.Body("upper_tier_colos")),
         }),
       ).annotate({ identifier: "SupportedCloudRegion" });
     case 1:
@@ -1932,11 +2020,11 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(156, __c39, 0)),
+          hosts: S.optional(__S(156, __c39, 0)),
+          prefixes: S.optional(__S(156, __c39, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(156, __c39, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/invalidate_cache", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1960,11 +2048,11 @@ function __c29(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           environmentId: S.String.pipe(T.Label("environment_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(156, __c39, 0)),
+          hosts: S.optional(__S(156, __c39, 0)),
+          prefixes: S.optional(__S(156, __c39, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(156, __c39, 0)),
         })
           .pipe(
             T.Http({
@@ -2051,11 +2139,11 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(156, __c39, 0)),
+          hosts: S.optional(__S(156, __c39, 0)),
+          prefixes: S.optional(__S(156, __c39, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(156, __c39, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/purge_cache", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2068,12 +2156,29 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          environmentId: S.String.pipe(T.Label("environment_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(156, __c39, 0)),
+          hosts: S.optional(__S(156, __c39, 0)),
+          prefixes: S.optional(__S(156, __c39, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(156, __c39, 0)),
+        })
+          .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/purge_cache", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PurgeCacheDeleteRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          environmentId: S.String.pipe(T.Label("environment_id")),
+          tags: S.optional(__S(156, __c39, 0)),
+          hosts: S.optional(__S(156, __c39, 0)),
+          prefixes: S.optional(__S(156, __c39, 0)),
+          purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
+          files: S.optional(__S(156, __c39, 0)),
         })
           .pipe(
             T.Http({
@@ -2086,7 +2191,31 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PurgeCacheEnvironmentRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          environmentId: S.String.pipe(T.Label("environment_id")),
+          tags: S.optional(__S(156, __c39, 0)),
+          hosts: S.optional(__S(156, __c39, 0)),
+          prefixes: S.optional(__S(156, __c39, 0)),
+          purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
+          files: S.optional(__S(156, __c39, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/environments/{environment_id}/purge_cache",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PurgeCacheEnvironmentDeleteRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2108,13 +2237,13 @@ function __c35(j: number): any {
       ).annotate({ identifier: "UpdateOriginCloudRegionRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(148, __c37, 0).pipe(T.HttpBody()),
+          body: __S(156, __c39, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2127,13 +2256,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2145,23 +2274,23 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "OriginCloudRegionV2BatchItemResult" });
     case 1:
-      return S.Array(__S(152, __c38, 0));
+      return S.Array(__S(160, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failed: __S(153, __c38, 1),
-          succeeded: __S(153, __c38, 1),
+          failed: __S(161, __c40, 1),
+          succeeded: __S(161, __c40, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(148, __c37, 0).pipe(T.HttpBody()),
+          body: __S(156, __c39, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2174,7 +2303,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsV1Request" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2186,12 +2315,12 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "OriginCloudRegionBatchItemResult" });
     case 1:
-      return S.Array(__S(160, __c40, 0));
+      return S.Array(__S(168, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failed: __S(161, __c40, 1),
-          succeeded: __S(161, __c40, 1),
+          failed: __S(169, __c42, 1),
+          succeeded: __S(169, __c42, 1),
         }),
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsV1ResponseValue" });
     case 3:
@@ -2200,12 +2329,12 @@ function __c40(j: number): any {
           editable: S.Boolean,
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(162, __c40, 2),
+          value: __S(170, __c42, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsV1Response" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2216,12 +2345,12 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "OriginCloudRegionRequest" });
     case 1:
-      return S.Array(__S(164, __c41, 0));
+      return S.Array(__S(172, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(165, __c41, 1).pipe(T.HttpBody()),
+          body: __S(173, __c43, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2234,7 +2363,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "BulkEditOriginCloudRegionsV1Request" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2245,12 +2374,12 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "OriginCloudRegionV2Request" });
     case 1:
-      return S.Array(__S(168, __c42, 0));
+      return S.Array(__S(176, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(169, __c42, 1).pipe(T.HttpBody()),
+          body: __S(177, __c44, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2263,7 +2392,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "BulkReplaceOriginCloudRegionsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2281,7 +2410,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ClearSettingsReserveRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
