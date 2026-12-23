@@ -1,0 +1,33 @@
+{
+  "description": "SESv2: Errors operations return that the model does not list.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sesv2#SendEmail/errors/-",
+      "value": {
+        "target": "com.amazonaws.sesv2#SendingRateExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sesv2#SendEmail/errors/-",
+      "value": {
+        "target": "com.amazonaws.sesv2#DailyQuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sesv2#SendBulkEmail/errors/-",
+      "value": {
+        "target": "com.amazonaws.sesv2#SendingRateExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sesv2#SendBulkEmail/errors/-",
+      "value": {
+        "target": "com.amazonaws.sesv2#DailyQuotaExceeded"
+      }
+    }
+  ]
+}
