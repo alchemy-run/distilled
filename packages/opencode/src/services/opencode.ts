@@ -1450,7 +1450,6 @@ export interface ConfigInfoEncodedExperimental {
   opencode_api?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
-  litellm_gateways?: boolean | undefined;
   portkey?: boolean | undefined;
   bifrost?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
