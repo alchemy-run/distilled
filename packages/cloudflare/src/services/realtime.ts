@@ -484,6 +484,24 @@ export interface CreateSfuAppResponse {
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
+export interface CreateSfuAppLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name?: string | undefined;
+}
+export interface CreateSfuAppLegacyResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** Bearer token */
+  secret: Redacted.Redacted<string>;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
 export interface SipWebhookSettings {
   /** HTTPS endpoint for signed call events. At most 16,384 bytes, without credentials or a fragment. */
   url: string;
@@ -544,6 +562,24 @@ export interface CreateTurnKeyResponse {
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
+export interface CreateTurnKeyLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A short description of a TURN key, not shown to end users. */
+  name?: string | undefined;
+}
+export interface CreateTurnKeyLegacyResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a TURN key, not shown to end users. */
+  name: string;
+  /** Bearer token */
+  secret: Redacted.Redacted<string>;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
 export interface DeleteSfuAppRequest {
   /** The account identifier tag. */
   accountId: string;
@@ -551,6 +587,22 @@ export interface DeleteSfuAppRequest {
   appId: string;
 }
 export interface DeleteSfuAppResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
+export interface DeleteSfuAppLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  appId: string;
+}
+export interface DeleteSfuAppLegacyResponse {
   /** The date and time the item was created. */
   created: string;
   /** The date and time the item was last modified. */
@@ -583,6 +635,22 @@ export interface DeleteTurnKeyResponse {
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
+export interface DeleteTurnKeyLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  keyId: string;
+}
+export interface DeleteTurnKeyLegacyResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
 export interface GetSfuAppRequest {
   /** The account identifier tag. */
   accountId: string;
@@ -590,6 +658,22 @@ export interface GetSfuAppRequest {
   appId: string;
 }
 export interface GetSfuAppResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
+export interface GetSfuAppLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  appId: string;
+}
+export interface GetSfuAppLegacyResponse {
   /** The date and time the item was created. */
   created: string;
   /** The date and time the item was last modified. */
@@ -677,7 +761,23 @@ export interface GetTurnKeyResponse {
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
-export interface ListSfuAppsRequest {
+export interface GetTurnKeyLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  keyId: string;
+}
+export interface GetTurnKeyLegacyResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
+export interface ListSfuAppLegacyRequest {
   /** The account identifier tag. */
   accountId: string;
 }
@@ -690,6 +790,12 @@ export interface CallsApp {
   name: string;
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
+}
+export type ListSfuAppLegacyResponseResult = Array<CallsApp>;
+export type ListSfuAppLegacyResponse = ListSfuAppLegacyResponseResult;
+export interface ListSfuAppsRequest {
+  /** The account identifier tag. */
+  accountId: string;
 }
 export type ListSfuAppsResponseResult = Array<CallsApp>;
 export interface ListSfuAppsResponse {
@@ -737,11 +843,17 @@ export interface ListSipConfigsResponse {
   /** Opaque cursor for the next page. Omitted on the last page. */
   nextCursor?: string | null | undefined;
 }
-export interface ListTurnKeysRequest {
+export interface ListTurnKeyLegacyRequest {
   /** The account identifier tag. */
   accountId: string;
 }
 export type TurnKeyObject = CallsApp;
+export type ListTurnKeyLegacyResponseResult = Array<CallsApp>;
+export type ListTurnKeyLegacyResponse = ListTurnKeyLegacyResponseResult;
+export interface ListTurnKeysRequest {
+  /** The account identifier tag. */
+  accountId: string;
+}
 export type ListTurnKeysResponseResult = Array<CallsApp>;
 export interface ListTurnKeysResponse {
   result: ListTurnKeysResponseResult;
@@ -808,6 +920,18 @@ export interface RotateRelayTokenResponse {
   /** New token value (shown once). Treat as sensitive. */
   token: Redacted.Redacted<string>;
   type: RelaysTokensRotateResponseType;
+}
+export interface RotateSfuAppSecretRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  appId: string;
+}
+export interface RotateSfuAppSecretResponse {
+  /** A Cloudflare-generated unique identifier for a item. */
+  id: string;
+  /** Bearer token */
+  secret: Redacted.Redacted<string>;
 }
 export interface RotateSipConfigCredentialsRequest {
   /** Realtime SFU App ID. The call authenticates with the matching App Secret. */
@@ -886,6 +1010,24 @@ export interface UpdateSfuAppRequest {
   name?: string | undefined;
 }
 export interface UpdateSfuAppResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
+export interface UpdateSfuAppLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  appId: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name?: string | undefined;
+}
+export interface UpdateSfuAppLegacyResponse {
   /** The date and time the item was created. */
   created: string;
   /** The date and time the item was last modified. */
@@ -982,6 +1124,24 @@ export interface UpdateTurnKeyResponse {
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
+export interface UpdateTurnKeyLegacyRequest {
+  /** The account identifier tag. */
+  accountId: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  keyId: string;
+  /** A short description of a TURN key, not shown to end users. */
+  name?: string | undefined;
+}
+export interface UpdateTurnKeyLegacyResponse {
+  /** The date and time the item was created. */
+  created: string;
+  /** The date and time the item was last modified. */
+  modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
+  name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
+  uid: string;
+}
 export type AcceptSipCallError =
   | SipInvalidParams
   | SipUnauthorized
@@ -1050,6 +1210,24 @@ export const createSfuApp: API.OperationMethod<
   span: "CreateSfuApp",
 }));
 
+export type CreateSfuAppLegacyError = CloudflareOpError;
+/** Create an SFU app (deprecated endpoint) Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const createSfuAppLegacy: API.OperationMethod<
+  CreateSfuAppLegacyRequest,
+  CreateSfuAppLegacyResponse,
+  CreateSfuAppLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<CreateSfuAppLegacyRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateSfuAppLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSfuAppLegacy",
+}));
+
 export type CreateSipConfigError =
   | SipInvalidParams
   | SipUnauthorized
@@ -1066,8 +1244,8 @@ export const createSipConfig: API.OperationMethod<
   CreateSipConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<CreateSipConfigRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateSipConfigResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<CreateSipConfigRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<CreateSipConfigResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1092,7 +1270,7 @@ export const createTurnKey: API.OperationMethod<
   CreateTurnKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<CreateTurnKeyRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<CreateTurnKeyRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<CreateTurnKeyResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -1100,6 +1278,24 @@ export const createTurnKey: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTurnKey",
+}));
+
+export type CreateTurnKeyLegacyError = CloudflareOpError;
+/** Create a TURN key (deprecated endpoint) Creates a new Realtime TURN key. Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const createTurnKeyLegacy: API.OperationMethod<
+  CreateTurnKeyLegacyRequest,
+  CreateTurnKeyLegacyResponse,
+  CreateTurnKeyLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(44, __c11, 0) as any as S.Schema<CreateTurnKeyLegacyRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateTurnKeyLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateTurnKeyLegacy",
 }));
 
 export type DeleteSfuAppError = CallsAppNotFound | Forbidden | CloudflareOpError;
@@ -1110,14 +1306,32 @@ export const deleteSfuApp: API.OperationMethod<
   DeleteSfuAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteSfuAppRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<DeleteSfuAppResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<DeleteSfuAppRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteSfuAppResponse>,
   errors: [CallsAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteSfuApp",
+}));
+
+export type DeleteSfuAppLegacyError = CloudflareOpError;
+/** Delete an SFU app (deprecated endpoint) Deletes a Realtime SFU app. Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const deleteSfuAppLegacy: API.OperationMethod<
+  DeleteSfuAppLegacyRequest,
+  DeleteSfuAppLegacyResponse,
+  DeleteSfuAppLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c14, 0) as any as S.Schema<DeleteSfuAppLegacyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteSfuAppLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSfuAppLegacy",
 }));
 
 export type DeleteSipConfigError =
@@ -1135,8 +1349,8 @@ export const deleteSipConfig: API.OperationMethod<
   DeleteSipConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<DeleteSipConfigRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<DeleteSipConfigResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<DeleteSipConfigRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<DeleteSipConfigResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1160,14 +1374,32 @@ export const deleteTurnKey: API.OperationMethod<
   DeleteTurnKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<DeleteTurnKeyRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<DeleteTurnKeyResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<DeleteTurnKeyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteTurnKeyResponse>,
   errors: [TurnKeyNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTurnKey",
+}));
+
+export type DeleteTurnKeyLegacyError = CloudflareOpError;
+/** Delete TURN key (deprecated endpoint) Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const deleteTurnKeyLegacy: API.OperationMethod<
+  DeleteTurnKeyLegacyRequest,
+  DeleteTurnKeyLegacyResponse,
+  DeleteTurnKeyLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c18, 0) as any as S.Schema<DeleteTurnKeyLegacyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteTurnKeyLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTurnKeyLegacy",
 }));
 
 export type GetSfuAppError = CallsAppNotFound | Forbidden | CloudflareOpError;
@@ -1178,14 +1410,32 @@ export const getSfuApp: API.OperationMethod<
   GetSfuAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetSfuAppRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<GetSfuAppResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<GetSfuAppRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<GetSfuAppResponse>,
   errors: [CallsAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSfuApp",
+}));
+
+export type GetSfuAppLegacyError = CloudflareOpError;
+/** Retrieve SFU app details (deprecated endpoint) Fetches details for a single Realtime SFU app. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const getSfuAppLegacy: API.OperationMethod<
+  GetSfuAppLegacyRequest,
+  GetSfuAppLegacyResponse,
+  GetSfuAppLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c20, 0) as any as S.Schema<GetSfuAppLegacyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<GetSfuAppLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSfuAppLegacy",
 }));
 
 export type GetSipCallError =
@@ -1202,7 +1452,7 @@ export const getSipCall: API.OperationMethod<
   GetSipCallError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetSipCallRequest>,
+  input: __S(84, __c21, 0) as any as S.Schema<GetSipCallRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<GetSipCallResponse>,
   errors: [SipInvalidParams, SipUnauthorized, SipNotFound, SipBackendError, SipOutcomeUnknown],
   serviceErrors: CloudflareServiceErrors,
@@ -1227,8 +1477,8 @@ export const getSipConfig: API.OperationMethod<
   GetSipConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetSipConfigRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<GetSipConfigResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<GetSipConfigRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<GetSipConfigResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1252,14 +1502,50 @@ export const getTurnKey: API.OperationMethod<
   GetTurnKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetTurnKeyRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<GetTurnKeyResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<GetTurnKeyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<GetTurnKeyResponse>,
   errors: [TurnKeyNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTurnKey",
+}));
+
+export type GetTurnKeyLegacyError = CloudflareOpError;
+/** Retrieve TURN key details (deprecated endpoint) Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const getTurnKeyLegacy: API.OperationMethod<
+  GetTurnKeyLegacyRequest,
+  GetTurnKeyLegacyResponse,
+  GetTurnKeyLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(100, __c25, 0) as any as S.Schema<GetTurnKeyLegacyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<GetTurnKeyLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTurnKeyLegacy",
+}));
+
+export type ListSfuAppLegacyError = CloudflareOpError;
+/** List apps (deprecated endpoint) Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const listSfuAppLegacy: API.OperationMethod<
+  ListSfuAppLegacyRequest,
+  ListSfuAppLegacyResponse,
+  ListSfuAppLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c26, 0) as any as S.Schema<ListSfuAppLegacyRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ListSfuAppLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSfuAppLegacy",
 }));
 
 export type ListSfuAppsError = CloudflareOpError;
@@ -1272,8 +1558,8 @@ export const listSfuApps: API.PaginatedOperationMethod<
   CallsApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c20, 0) as any as S.Schema<ListSfuAppsRequest>,
-    output: __S(86, __c21, 2) as any as S.Schema<ListSfuAppsResponse>,
+    input: __S(116, __c29, 0) as any as S.Schema<ListSfuAppsRequest>,
+    output: __S(120, __c30, 0) as any as S.Schema<ListSfuAppsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1300,8 +1586,8 @@ export const listSipConfigs: API.OperationMethod<
   ListSipConfigsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<ListSipConfigsRequest>,
-  output: __S(91, __c22, 3) as any as S.Schema<ListSipConfigsResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<ListSipConfigsRequest>,
+  output: __S(127, __c31, 3) as any as S.Schema<ListSipConfigsResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1317,6 +1603,24 @@ export const listSipConfigs: API.OperationMethod<
   span: "ListSipConfigs",
 }));
 
+export type ListTurnKeyLegacyError = CloudflareOpError;
+/** List TURN keys (deprecated endpoint) Lists all TURN keys in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const listTurnKeyLegacy: API.OperationMethod<
+  ListTurnKeyLegacyRequest,
+  ListTurnKeyLegacyResponse,
+  ListTurnKeyLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c32, 0) as any as S.Schema<ListTurnKeyLegacyRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ListTurnKeyLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListTurnKeyLegacy",
+}));
+
 export type ListTurnKeysError = CloudflareOpError;
 /** List TURN keys Lists all TURN keys in the Cloudflare account. */
 export const listTurnKeys: API.PaginatedOperationMethod<
@@ -1327,8 +1631,8 @@ export const listTurnKeys: API.PaginatedOperationMethod<
   CallsApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(92, __c23, 0) as any as S.Schema<ListTurnKeysRequest>,
-    output: __S(86, __c21, 2) as any as S.Schema<ListTurnKeysResponse>,
+    input: __S(132, __c33, 0) as any as S.Schema<ListTurnKeysRequest>,
+    output: __S(120, __c30, 0) as any as S.Schema<ListTurnKeysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1355,7 +1659,7 @@ export const rejectSipCall: API.OperationMethod<
   RejectSipCallError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<RejectSipCallRequest>,
+  input: __S(136, __c34, 0) as any as S.Schema<RejectSipCallRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<RejectSipCallResponse>,
   errors: [
     SipInvalidParams,
@@ -1387,8 +1691,8 @@ export const revokeSipConfigPreviousCredentials: API.OperationMethod<
   RevokeSipConfigPreviousCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<RevokeSipConfigPreviousCredentialsRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<RevokeSipConfigPreviousCredentialsResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<RevokeSipConfigPreviousCredentialsRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<RevokeSipConfigPreviousCredentialsResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1412,14 +1716,32 @@ export const rotateRelayToken: API.OperationMethod<
   RotateRelayTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<RotateRelayTokenRequest>,
-  output: __S(105, __c26, 1) as any as S.Schema<RotateRelayTokenResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<RotateRelayTokenRequest>,
+  output: __S(145, __c36, 1) as any as S.Schema<RotateRelayTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RotateRelayToken",
+}));
+
+export type RotateSfuAppSecretError = CloudflareOpError;
+/** Rotate an SFU app secret Issues a new secret without changing the app ID. Store the returned secret securely; it cannot be retrieved later. The previous secret remains valid for up to seven days. Rotating again replaces that previous secret, so do not automatically retry this request. */
+export const rotateSfuAppSecret: API.OperationMethod<
+  RotateSfuAppSecretRequest,
+  RotateSfuAppSecretResponse,
+  RotateSfuAppSecretError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(148, __c37, 0) as any as S.Schema<RotateSfuAppSecretRequest>,
+  output: __S(149, __c37, 1) as any as S.Schema<RotateSfuAppSecretResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RotateSfuAppSecret",
 }));
 
 export type RotateSipConfigCredentialsError =
@@ -1437,8 +1759,8 @@ export const rotateSipConfigCredentials: API.OperationMethod<
   RotateSipConfigCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<RotateSipConfigCredentialsRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<RotateSipConfigCredentialsResponse>,
+  input: __S(152, __c38, 0) as any as S.Schema<RotateSipConfigCredentialsRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<RotateSipConfigCredentialsResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1469,7 +1791,7 @@ export const terminateSipCall: API.OperationMethod<
   TerminateSipCallError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<TerminateSipCallRequest>,
+  input: __S(156, __c39, 0) as any as S.Schema<TerminateSipCallRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<TerminateSipCallResponse>,
   errors: [
     SipInvalidParams,
@@ -1494,14 +1816,32 @@ export const updateSfuApp: API.OperationMethod<
   UpdateSfuAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<UpdateSfuAppRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<UpdateSfuAppResponse>,
+  input: __S(160, __c40, 0) as any as S.Schema<UpdateSfuAppRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<UpdateSfuAppResponse>,
   errors: [CallsAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSfuApp",
+}));
+
+export type UpdateSfuAppLegacyError = CloudflareOpError;
+/** Update SFU app details (deprecated endpoint) Updates details for a single Realtime SFU app. Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const updateSfuAppLegacy: API.OperationMethod<
+  UpdateSfuAppLegacyRequest,
+  UpdateSfuAppLegacyResponse,
+  UpdateSfuAppLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(164, __c41, 0) as any as S.Schema<UpdateSfuAppLegacyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<UpdateSfuAppLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSfuAppLegacy",
 }));
 
 export type UpdateSipCallMixError =
@@ -1520,7 +1860,7 @@ export const updateSipCallMix: API.OperationMethod<
   UpdateSipCallMixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<UpdateSipCallMixRequest>,
+  input: __S(168, __c42, 0) as any as S.Schema<UpdateSipCallMixRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<UpdateSipCallMixResponse>,
   errors: [
     SipInvalidParams,
@@ -1553,8 +1893,8 @@ export const updateSipConfig: API.OperationMethod<
   UpdateSipConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<UpdateSipConfigRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<UpdateSipConfigResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<UpdateSipConfigRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<UpdateSipConfigResponse>,
   errors: [
     SipInvalidParams,
     SipUnauthorized,
@@ -1578,14 +1918,32 @@ export const updateTurnKey: API.OperationMethod<
   UpdateTurnKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<UpdateTurnKeyRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<UpdateTurnKeyResponse>,
+  input: __S(176, __c44, 0) as any as S.Schema<UpdateTurnKeyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<UpdateTurnKeyResponse>,
   errors: [TurnKeyNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTurnKey",
+}));
+
+export type UpdateTurnKeyLegacyError = CloudflareOpError;
+/** Update TURN key details (deprecated endpoint) Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15. */
+export const updateTurnKeyLegacy: API.OperationMethod<
+  UpdateTurnKeyLegacyRequest,
+  UpdateTurnKeyLegacyResponse,
+  UpdateTurnKeyLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(180, __c45, 0) as any as S.Schema<UpdateTurnKeyLegacyRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<UpdateTurnKeyLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTurnKeyLegacy",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1692,7 +2050,9 @@ function __c3(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.optional(S.String),
         })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/calls/apps", code: 200 }))
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/realtime/sfu_apps", code: 200 }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSfuAppRequest" });
   }
@@ -1716,9 +2076,22 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          name: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/calls/apps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSfuAppLegacyRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           appId: S.String.pipe(T.Label()),
           name: S.String,
-          webhook: __S(32, __c8, 0),
+          webhook: __S(36, __c9, 0),
         })
           .pipe(T.Http({ method: "POST", uri: "/apps/{appId}/sip/configs", code: 201 }))
           .pipe(T.Host("https://rtc.live.cloudflare.com/v1"))
@@ -1726,7 +2099,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateSipConfigRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1737,7 +2110,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "SipConfigWebhook" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1751,13 +2124,13 @@ function __c7(j: number): any {
           username: S.String,
           sipUri: S.String,
           previousSecretExpiresAtMs: S.optional(S.NullOr(S.Number)),
-          webhook: __S(24, __c6, 0),
+          webhook: __S(28, __c7, 0),
           password: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSipConfigResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1768,7 +2141,22 @@ function __c8(j: number): any {
       ).annotate({ identifier: "SipWebhookSettings" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/realtime/turn_keys", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTurnKeyRequest" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1780,10 +2168,42 @@ function __c9(j: number): any {
             T.Http({ method: "POST", uri: "/accounts/{account_id}/calls/turn_keys", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTurnKeyRequest" });
+      ).annotate({ identifier: "CreateTurnKeyLegacyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSfuAppRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.String,
+          modified: S.String,
+          name: S.String,
+          uid: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSfuAppResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1799,23 +2219,10 @@ function __c10(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSfuAppRequest" });
+      ).annotate({ identifier: "DeleteSfuAppLegacyRequest" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          created: S.String,
-          modified: S.String,
-          name: S.String,
-          uid: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSfuAppResponse" });
-  }
-}
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1831,7 +2238,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteSipConfigRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -1839,7 +2246,26 @@ function __c13(j: number): any {
       });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          keyId: S.String.pipe(T.Label("key_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/realtime/turn_keys/{key_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTurnKeyRequest" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1855,10 +2281,29 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTurnKeyRequest" });
+      ).annotate({ identifier: "DeleteTurnKeyLegacyRequest" });
   }
 }
-function __c15(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSfuAppRequest" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1870,10 +2315,10 @@ function __c15(j: number): any {
             T.Http({ method: "GET", uri: "/accounts/{account_id}/calls/apps/{app_id}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSfuAppRequest" });
+      ).annotate({ identifier: "GetSfuAppLegacyRequest" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1887,7 +2332,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetSipCallRequest" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1903,7 +2348,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetSipConfigRequest" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1917,12 +2362,31 @@ function __c18(j: number): any {
           username: S.String,
           sipUri: S.String,
           previousSecretExpiresAtMs: S.optional(S.NullOr(S.Number)),
-          webhook: __S(24, __c6, 0),
+          webhook: __S(28, __c7, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSipConfigResponse" });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          keyId: S.String.pipe(T.Label("key_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/realtime/turn_keys/{key_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTurnKeyRequest" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1938,10 +2402,10 @@ function __c19(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTurnKeyRequest" });
+      ).annotate({ identifier: "GetTurnKeyLegacyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1950,10 +2414,10 @@ function __c20(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/calls/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSfuAppsRequest" });
+      ).annotate({ identifier: "ListSfuAppLegacyRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1965,17 +2429,43 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "CallsApp" });
     case 1:
-      return S.Array(__S(84, __c21, 0));
-    case 2:
+      return S.Array(__S(108, __c27, 0));
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(109, __c27, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSfuAppLegacyResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(85, __c21, 1).pipe(T.EnvelopePayload()),
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/realtime/sfu_apps", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSfuAppsRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(109, __c27, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSfuAppsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2000,15 +2490,15 @@ function __c22(j: number): any {
           username: S.String,
           sipUri: S.String,
           previousSecretExpiresAtMs: S.optional(S.NullOr(S.Number)),
-          webhook: __S(24, __c6, 0),
+          webhook: __S(28, __c7, 0),
         }),
       ).annotate({ identifier: "SipConfig" });
     case 2:
-      return S.Array(__S(89, __c22, 1));
+      return S.Array(__S(125, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          configs: __S(90, __c22, 2),
+          configs: __S(126, __c31, 2),
           configCount: S.Number,
           maxConfigsPerApp: S.optional(S.NullOr(S.Number)),
           nextCursor: S.optional(S.NullOr(S.String)),
@@ -2016,7 +2506,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListSipConfigsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2025,10 +2515,24 @@ function __c23(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/calls/turn_keys", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListTurnKeyLegacyRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/realtime/turn_keys", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTurnKeysRequest" });
   }
 }
-function __c24(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2046,7 +2550,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RejectSipCallRequest" });
   }
 }
-function __c25(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2066,7 +2570,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "RevokeSipConfigPreviousCredentialsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2093,7 +2597,33 @@ function __c26(j: number): any {
       ).annotate({ identifier: "RotateRelayTokenResponse" });
   }
 }
-function __c27(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RotateSfuAppSecretRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          secret: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RotateSfuAppSecretResponse" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2114,7 +2644,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "RotateSipConfigCredentialsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2135,7 +2665,27 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TerminateSipCallRequest" });
   }
 }
-function __c29(j: number): any {
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSfuAppRequest" });
+  }
+}
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2148,10 +2698,10 @@ function __c29(j: number): any {
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/calls/apps/{app_id}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateSfuAppRequest" });
+      ).annotate({ identifier: "UpdateSfuAppLegacyRequest" });
   }
 }
-function __c30(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2167,7 +2717,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateSipCallMixRequest" });
   }
 }
-function __c31(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2175,7 +2725,7 @@ function __c31(j: number): any {
           appId: S.String.pipe(T.Label()),
           sipConfigId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          webhook: S.optional(__S(32, __c8, 0)),
+          webhook: S.optional(__S(36, __c9, 0)),
         })
           .pipe(
             T.Http({ method: "PATCH", uri: "/apps/{appId}/sip/configs/{sipConfigId}", code: 200 }),
@@ -2185,7 +2735,27 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateSipConfigRequest" });
   }
 }
-function __c32(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          keyId: S.String.pipe(T.Label("key_id")),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/realtime/turn_keys/{key_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateTurnKeyRequest" });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2202,7 +2772,7 @@ function __c32(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTurnKeyRequest" });
+      ).annotate({ identifier: "UpdateTurnKeyLegacyRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

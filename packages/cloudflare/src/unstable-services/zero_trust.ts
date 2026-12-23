@@ -883,6 +883,8 @@ export type CreateAccessApplicationForAccountRequestType =
   | "proxy_endpoint";
 /** The single user population associated with this application. */
 export type CreateAccessApplicationForAccountRequestUserPopulations = Array<string>;
+/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+export type CreateAccessApplicationForAccountRequestAssertionAlg = "RS256" | "ML-DSA-44";
 /** Allowed HTTP request headers. */
 export type AllowedHeaders = Array<string>;
 export type AllowedMethod =
@@ -1636,6 +1638,8 @@ export interface CreateAccessApplicationForAccountRequest {
   allowIframe?: boolean | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: CreateAccessApplicationForAccountRequestAssertionAlg | (string & {}) | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | undefined;
   corsHeaders?: CorsHeaders | undefined;
@@ -1766,6 +1770,8 @@ export interface AppResponseEndUserApplication {
   /** The single user population associated with this application. */
   userPopulations: AppResponseEndUserApplicationUserPopulations;
 }
+/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+export type AssertionAlg = "RS256" | "ML-DSA-44";
 /** Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. */
 export type OauthConfigurationDeviceAuthorization = EndUserOauthConfigurationDeviceAuthorization;
 /** The URIs that are allowed as redirect URIs for dynamically registered clients. HTTP and HTTPS paths may end in `/*` to match all sub-paths. Custom-scheme URIs must be explicitly configured and match exactly. */
@@ -1865,6 +1871,8 @@ export interface AppResponseSelfHostedApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   corsHeaders?: CorsHeaders | null | undefined;
@@ -1950,6 +1958,8 @@ export interface AppResponseSaaSApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom pages that will be displayed when applicable for this application */
@@ -2004,6 +2014,8 @@ export interface AppResponseBrowserSSHApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   corsHeaders?: CorsHeaders | null | undefined;
@@ -2092,6 +2104,8 @@ export interface AppResponseBrowserVNCApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   corsHeaders?: CorsHeaders | null | undefined;
@@ -2174,6 +2188,8 @@ export interface AppResponseAppLauncherApplication {
   updatedAt?: string | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. */
@@ -2214,6 +2230,8 @@ export interface AppResponseDeviceEnrollmentPermissionsApplication {
   updatedAt?: string | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. */
@@ -2242,6 +2260,8 @@ export interface AppResponseBrowserIsolationPermissionsApplication {
   updatedAt?: string | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. */
@@ -2270,6 +2290,8 @@ export interface AppResponseGatewayIdentityProxyEndpointApplication {
   updatedAt?: string | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. */
@@ -2315,6 +2337,8 @@ export interface AppResponseBookmarkApplication {
   updatedAt?: string | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** The URL or domain of the bookmark. */
   domain?: string | null | undefined;
   /** The image URL for the logo shown in the App Launcher dashboard. */
@@ -2357,10 +2381,23 @@ export type AppResponseInfrastructureApplicationType =
   | "mcp_portal"
   | "proxy_endpoint";
 export type AppResponseInfrastructureApplicationTargetCriteria = Array<TargetCriteriaInfraApp>;
+/** Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP. */
+export interface SshCapabilities {
+  /** Allows remote command execution, including rsync and legacy scp. */
+  exec?: boolean | null | undefined;
+  /** Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings. */
+  localPortForwarding?: boolean | null | undefined;
+  /** Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`. */
+  sftp?: boolean | null | undefined;
+  /** Allows an interactive shell. */
+  shell?: boolean | null | undefined;
+}
 /** The SSH-specific rules that define how users may connect to the targets secured by your application. */
 export interface ConnectionRulesSsh {
   /** Enables using Identity Provider email alias as SSH username. */
   allowEmailAlias?: boolean | null | undefined;
+  /** Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP. */
+  capabilities?: SshCapabilities | null | undefined;
   /** Contains the Unix usernames that may be used when connecting over SSH. */
   usernames: AccessUsernames;
 }
@@ -2399,6 +2436,8 @@ export interface AppResponseInfrastructureApplication {
   /** UUID. */
   id?: string | null | undefined;
   updatedAt?: string | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** Configures multi-factor authentication (MFA) settings for infrastructure applications. */
   mfaConfig?: InfraMfaConfig | null | undefined;
   /** The name of the application. */
@@ -2461,6 +2500,8 @@ export interface AppResponseBrowserRDPApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   corsHeaders?: CorsHeaders | null | undefined;
@@ -2545,6 +2586,8 @@ export interface AppResponseMCPServerApplication {
   allowAuthenticateViaWarp?: boolean | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom error message shown to a user when they are denied access to the application. */
@@ -2608,6 +2651,8 @@ export interface AppResponseMCPServerPortalApplication {
   allowAuthenticateViaWarp?: boolean | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The custom error message shown to a user when they are denied access to the application. */
@@ -2695,6 +2740,8 @@ export interface AccessScimConfig {
   /** The base URI for the application's SCIM-compatible API. */
   remoteUri: string;
 }
+/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+export type CreateAccessApplicationForZoneRequestAssertionAlg = "RS256" | "ML-DSA-44";
 /** Optional identifier indicating the authentication protocol used for the saas app. Required for OIDC. Default if unset is "saml" */
 export type SamlSaasAppAuthType2 = "saml" | "oidc";
 /** A globally unique name for an identity or service provider. */
@@ -2829,6 +2876,8 @@ export interface CreateAccessApplicationForZoneRequest {
   allowedIdps?: AllowedIdps | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: CreateAccessApplicationForZoneRequestAssertionAlg | (string & {}) | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | undefined;
   corsHeaders?: CorsHeaders | undefined;
@@ -2879,6 +2928,8 @@ export interface AccessAppsSelfHostedApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   corsHeaders?: CorsHeaders | null | undefined;
@@ -2927,6 +2978,8 @@ export interface AccessAppsSaaSApplication {
   allowedIdps?: AllowedIdps | null | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The image URL for the logo shown in the App Launcher dashboard. */
@@ -2965,6 +3018,8 @@ export interface AccessAppLauncherApplication {
   updatedAt?: string | null | undefined;
   /** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
   allowedIdps?: AllowedIdps | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | null | undefined;
   /** The domain and path that Access will secure. */
@@ -2988,6 +3043,8 @@ export interface AccessAppsBookmarkApplication {
   scimConfig?: AccessScimConfig | null | undefined;
   updatedAt?: string | null | undefined;
   appLauncherVisible?: boolean | null | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: AssertionAlg | null | undefined;
   /** The URL or domain of the bookmark. */
   domain: string;
   /** The image URL for the logo shown in the App Launcher dashboard. */
@@ -3007,6 +3064,8 @@ export type AccessApps =
   | AccessAppLauncherApplication
   | AccessAppsBookmarkApplication;
 export type CreateAccessApplicationForZoneResponse = AccessApps;
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AzureADConfigScopes = Array<string>;
 /** Custom claims */
 export type AzureADConfigClaims = Array<string>;
 /** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. */
@@ -3017,6 +3076,8 @@ export interface AzureADConfig {
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
   clientSecret?: Redacted.Redacted<string> | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AzureADConfigScopes | undefined;
   /** Custom claims */
   claims?: AzureADConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3030,6 +3091,8 @@ export interface AzureADConfig {
   /** Should Cloudflare try to load groups from your account */
   supportGroups?: boolean | undefined;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessCentrifyConfigScopes = Array<string>;
 /** Custom claims */
 export type AccessCentrifyConfigClaims = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
@@ -3038,6 +3101,8 @@ export interface AccessCentrifyConfig {
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
   clientSecret?: Redacted.Redacted<string> | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessCentrifyConfigScopes | undefined;
   /** Custom claims */
   claims?: AccessCentrifyConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3089,7 +3154,7 @@ export interface GoogleAppsConfig {
 }
 /** Custom claims */
 export type AccessOidcConfigClaims = Array<string>;
-/** OAuth scopes */
+/** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
 export type AccessOidcConfigScopes = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AccessOidcConfig {
@@ -3107,9 +3172,11 @@ export interface AccessOidcConfig {
   certsUrl?: string | undefined;
   /** Enable Proof Key for Code Exchange (PKCE) */
   pkceEnabled?: boolean | undefined;
-  /** OAuth scopes */
+  /** Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret. */
+  publicClient?: boolean | undefined;
+  /** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
   scopes?: AccessOidcConfigScopes | undefined;
-  /** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
+  /** The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
   tokenUrl?: string | undefined;
 }
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
@@ -3121,6 +3188,8 @@ export interface AccessDuoConfig {
   /** The issuer URL from the Duo Generic OIDC Relying Party metadata. */
   issuerUrl?: string | undefined;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessOktaConfigScopes = Array<string>;
 /** Custom claims */
 export type AccessOktaConfigClaims = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
@@ -3129,6 +3198,8 @@ export interface AccessOktaConfig {
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
   clientSecret?: Redacted.Redacted<string> | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessOktaConfigScopes | undefined;
   /** Custom claims */
   claims?: AccessOktaConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3138,6 +3209,8 @@ export interface AccessOktaConfig {
   /** Your okta account url */
   oktaAccount?: string | undefined;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessOneloginConfigScopes = Array<string>;
 /** Custom claims */
 export type AccessOneloginConfigClaims = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
@@ -3146,6 +3219,8 @@ export interface AccessOneloginConfig {
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
   clientSecret?: Redacted.Redacted<string> | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessOneloginConfigScopes | undefined;
   /** Custom claims */
   claims?: AccessOneloginConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3153,6 +3228,8 @@ export interface AccessOneloginConfig {
   /** Your OneLogin account url */
   oneloginAccount?: string | undefined;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessPingoneConfigScopes = Array<string>;
 /** Custom claims */
 export type AccessPingoneConfigClaims = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
@@ -3161,6 +3238,8 @@ export interface AccessPingoneConfig {
   clientId?: string | undefined;
   /** Your OAuth Client Secret */
   clientSecret?: Redacted.Redacted<string> | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessPingoneConfigScopes | undefined;
   /** Custom claims */
   claims?: AccessPingoneConfigClaims | undefined;
   /** The claim name for email in the id_token response. */
@@ -3290,12 +3369,16 @@ export interface CreateAccessIdentityProviderForZoneRequest {
   /** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to `/identity_providers/{id}/saml_certificate`. */
   samlCertificateSetId?: string | undefined;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AzureADOutputConfigScopes = Array<string>;
 /** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. */
 export type AzureADOutputConfigPrompt = "login" | "select_account" | "none";
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AzureADOutputConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AzureADOutputConfigScopes | null | undefined;
   /** Should Cloudflare try to load authentication contexts from your account */
   conditionalAccessEnabled?: boolean | null | undefined;
   /** Your Azure directory uuid */
@@ -3352,10 +3435,14 @@ export interface AzureADOutput {
   /** The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
   type: AzureADOutputType;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessCentrifyOutputConfigScopes = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AccessCentrifyOutputConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessCentrifyOutputConfigScopes | null | undefined;
   /** Your centrify account url */
   centrifyAccount?: string | null | undefined;
   /** Your centrify app id */
@@ -3677,7 +3764,7 @@ export interface AccessLinkedinOutput {
 }
 /** List of custom claims that will be pulled from your id_token and added to your signed Access JWT token. */
 export type AccessOidcOutputConfigClaims = Array<string>;
-/** OAuth scopes */
+/** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
 export type AccessOidcOutputConfigScopes = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AccessOidcOutputConfig {
@@ -3689,9 +3776,13 @@ export interface AccessOidcOutputConfig {
   certsUrl?: string | null | undefined;
   /** List of custom claims that will be pulled from your id_token and added to your signed Access JWT token. */
   claims?: AccessOidcOutputConfigClaims | null | undefined;
-  /** OAuth scopes */
+  /** Enable Proof Key for Code Exchange (PKCE) */
+  pkceEnabled?: boolean | null | undefined;
+  /** Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret. */
+  publicClient?: boolean | null | undefined;
+  /** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
   scopes?: AccessOidcOutputConfigScopes | null | undefined;
-  /** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
+  /** The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
   tokenUrl?: string | null | undefined;
 }
 /** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. */
@@ -3797,10 +3888,14 @@ export interface AccessDuo2 {
   /** The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
   type: AccessDuoType2;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessOktaOutputConfigScopes = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AccessOktaOutputConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessOktaOutputConfigScopes | null | undefined;
   /** Your okta account url */
   oktaAccount?: string | null | undefined;
 }
@@ -3851,10 +3946,14 @@ export interface AccessOktaOutput {
   /** The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
   type: AccessOktaOutputType;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessOneloginOutputConfigScopes = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AccessOneloginOutputConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessOneloginOutputConfigScopes | null | undefined;
   /** Your OneLogin account url */
   oneloginAccount?: string | null | undefined;
 }
@@ -3908,10 +4007,14 @@ export interface AccessOneloginOutput {
   /** The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
   type: AccessOneloginOutputType;
 }
+/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+export type AccessPingoneOutputConfigScopes = Array<string>;
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
 export interface AccessPingoneOutputConfig {
   /** Your OAuth Client ID */
   clientId?: string | null | undefined;
+  /** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+  scopes?: AccessPingoneOutputConfigScopes | null | undefined;
   /** Your PingOne environment identifier */
   pingEnvId?: string | null | undefined;
 }
@@ -4267,6 +4370,8 @@ export interface CreateCasbIntegrationResponse {
   authMethod: CreateCasbIntegrationResponseAuthMethod | null;
   /** Authorization link for the integration. */
   authorizationLink: CreateCasbIntegrationResponseAuthorizationLink | null;
+  /** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+  canRemediate: boolean;
   /** Vendor-specific integration configuration. */
   config: IntegrationConfig;
   /** When the integration was created. */
@@ -5040,6 +5145,8 @@ export interface GetCasbIntegrationResponse {
   authMethod: GetCasbIntegrationResponseAuthMethod | null;
   /** Authorization link for the integration. */
   authorizationLink: GetCasbIntegrationResponseAuthorizationLink | null;
+  /** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+  canRemediate: boolean;
   /** Vendor-specific integration configuration. */
   config: IntegrationConfig;
   /** When the integration was created. */
@@ -5064,6 +5171,61 @@ export interface GetCasbIntegrationResponse {
   updated: string;
   /** Use cases enabled for the integration. */
   useCases: GetCasbIntegrationResponseUseCases;
+}
+export interface GetCasbIntegrationOauthAppRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** Integration ID. */
+  id: string;
+  /** Vendor app ID. */
+  appId: string;
+}
+/** API the permission applies to. Null when the vendor has no resource concept. */
+export interface OAuthPermissionResource {
+  /** Vendor identifier of the API the permission applies to. */
+  id?: string | null | undefined;
+  /** Name of the API, such as Microsoft Graph. */
+  name?: string | null | undefined;
+}
+export interface OAuthPermission {
+  /** Whether an admin granted the permission to all users. */
+  appliesToAllUsers: boolean;
+  /** Readable description of the permission. */
+  description: string | null;
+  /** Original vendor scope or permission identifier. */
+  id: string;
+  /** Short permission name. */
+  name: string;
+  /** API the permission applies to. Null when the vendor has no resource concept. */
+  resource: OAuthPermissionResource | null;
+  /** Permission type. Currently always delegated. */
+  type: string;
+  /** Number of users holding the permission. Null when it is granted to all users. */
+  userCount: number | null;
+}
+/** Permissions granted to the app. */
+export type GetCasbIntegrationOauthAppResponsePermissions = Array<OAuthPermission>;
+export interface GetCasbIntegrationOauthAppResponse {
+  /** Whether any permission was granted to all users by an admin. */
+  appliesToAllUsers: boolean;
+  /** OAuth client ID, when the vendor provides it. */
+  clientId: string | null;
+  /** When the app was created, when available. */
+  createdAt: string | null;
+  /** Whether the app is enabled, when available. */
+  enabled: boolean | null;
+  /** Vendor identifier of the app. */
+  id: string;
+  /** App display name. */
+  name: string;
+  /** Number of distinct permissions granted to the app. */
+  permissionCount: number;
+  /** Permissions granted to the app. */
+  permissions: GetCasbIntegrationOauthAppResponsePermissions;
+  /** Verified publisher name, when available. */
+  publisher: string | null;
+  /** Number of users who authorized the app themselves. */
+  userCount: number;
 }
 export interface GetCwsBasicAuthCredentialsRequest {
   /** Cloudflare account ID (32-character hexadecimal string) */
@@ -5100,55 +5262,13 @@ export interface GetCwsCategoryVersionRequest {
   /** Immutable application version identifier. */
   versionTag: string;
 }
-export type CategoryBundleFormat = "v1";
-export type BundleGroupMemberIds = Array<string>;
-export type BundleGroupMetadata = { [key: string]: JSONValue | undefined };
-export interface BundleScope {
-  id: string;
-  kind: string;
-}
-export interface BundleGroup {
-  description?: string | null | undefined;
-  id: string;
-  kind: string;
-  legacyId?: number | null | undefined;
-  memberIds: BundleGroupMemberIds;
-  metadata?: BundleGroupMetadata | null | undefined;
-  name: string;
-  scope: BundleScope;
-}
-export type CategoryBundleGroups = Array<BundleGroup>;
-export type BundleCategoryChildren = Array<BundleCategory>;
-export type BundleDefinitionMetadata = { [key: string]: JSONValue | undefined };
-export type BundleDefinitionSpec = { [key: string]: JSONValue | undefined };
-export interface BundleDefinition {
-  id: string;
-  metadata?: BundleDefinitionMetadata | null | undefined;
-  name?: string | null | undefined;
-  spec: BundleDefinitionSpec;
-}
-export type BundleCategoryDefinitions = Array<BundleDefinition>;
-export type BundleCategoryMetadata = { [key: string]: JSONValue | undefined };
-export interface BundleCategory {
-  children?: BundleCategoryChildren | null | undefined;
-  definitions: BundleCategoryDefinitions;
-  description?: string | null | undefined;
-  id: string;
-  key: string;
-  kind: string;
-  legacyId?: number | null | undefined;
-  metadata?: BundleCategoryMetadata | null | undefined;
-  name: string;
-}
-export interface CategoryBundle {
-  format: CategoryBundleFormat;
-  groups?: CategoryBundleGroups | null | undefined;
-  root: BundleCategory;
-}
+/** Immutable category bundle. */
+export type GetCwsCategoryVersionResponseBundle = { [key: string]: unknown | undefined };
 export type GetCwsCategoryVersionResponseBundleFormat = "v1";
 export type GetCwsCategoryVersionResponseMetadata = { [key: string]: JSONValue | undefined };
 export interface GetCwsCategoryVersionResponse {
-  bundle: CategoryBundle;
+  /** Immutable category bundle. */
+  bundle: GetCwsCategoryVersionResponseBundle;
   bundleFormat: GetCwsCategoryVersionResponseBundleFormat;
   bundleHash: string;
   categoryCount: number;
@@ -5165,10 +5285,13 @@ export interface GetCwsCategoryVersionLatestRequest {
   /** Previously received bundle ETag. A match returns 304 without a response body. */
   ifNoneMatch?: string | undefined;
 }
+/** Immutable category bundle. */
+export type GetCwsCategoryVersionLatestResponseBundle = { [key: string]: unknown | undefined };
 export type GetCwsCategoryVersionLatestResponseBundleFormat = "v1";
 export type GetCwsCategoryVersionLatestResponseMetadata = { [key: string]: JSONValue | undefined };
 export interface GetCwsCategoryVersionLatestResponse {
-  bundle: CategoryBundle;
+  /** Immutable category bundle. */
+  bundle: GetCwsCategoryVersionLatestResponseBundle;
   bundleFormat: GetCwsCategoryVersionLatestResponseBundleFormat;
   bundleHash: string;
   categoryCount: number;
@@ -5820,6 +5943,94 @@ export interface ListCasbApplicationSetupFlowsResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface ListCasbIntegrationOauthAppGlobalGrantsRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** Integration ID. */
+  id: string;
+  /** Vendor app ID. */
+  appId: string;
+}
+/** API the permission applies to. Null when the vendor has no resource concept. */
+export type OAuthUserPermissionResource = OAuthPermissionResource;
+export interface OAuthUserPermission {
+  /** Original vendor scope or permission identifier. */
+  id: string;
+  /** Short permission name. */
+  name: string;
+  /** API the permission applies to. Null when the vendor has no resource concept. */
+  resource: OAuthPermissionResource | null;
+}
+/** Permissions the grant gives the app. */
+export type OAuthUserGrantPermissions = Array<OAuthUserPermission>;
+export interface OAuthUserGrant {
+  /** Asset identifier of the grant, if known. */
+  assetId: string | null;
+  /** Asset type of the grant, such as GoogleWorkspaceThirdPartyApp. Null when asset_id is null. */
+  assetType: string | null;
+  /** Vendor identifier of the grant. Null when the vendor has no grant object, as with Google Workspace. */
+  id: string | null;
+  /** Permissions the grant gives the app. */
+  permissions: OAuthUserGrantPermissions;
+}
+/** List of items. */
+export type ListCasbIntegrationOauthAppGlobalGrantsResponseResult = Array<OAuthUserGrant>;
+export type ListCasbIntegrationOauthAppGlobalGrantsResponse =
+  ListCasbIntegrationOauthAppGlobalGrantsResponseResult;
+export interface ListCasbIntegrationOauthAppUsersRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** Integration ID. */
+  id: string;
+  /** Vendor app ID. */
+  appId: string;
+  /** Page number. */
+  page?: number | undefined;
+  /** Number of results per page (max 100). */
+  pageSize?: number | undefined;
+  /** Only return users holding this permission, on any resource unless resource is set. */
+  permission?: string | undefined;
+  /** Only return users holding a permission on this resource, given as a resource ID. */
+  resource?: string | undefined;
+  /** Case-insensitive prefix search on the user email. */
+  search?: string | undefined;
+}
+/** The user's grants of the app. A Microsoft user has one grant per resource. */
+export type OAuthAppUserGrants = Array<OAuthUserGrant>;
+export interface OAuthUser {
+  /** Asset identifier of the user, if known. */
+  assetId: string | null;
+  /** Asset type of the user, such as GoogleWorkspaceUser. Null when asset_id is null. */
+  assetType: string | null;
+  /** User email address. */
+  email: string | null;
+  /** Vendor identifier of the user. */
+  id: string;
+  /** User display name. */
+  name: string | null;
+}
+/** Expects ``asset_types`` in the context: the asset types of the integration's vendor. */
+export interface OAuthAppUser {
+  /** How the user's grant was given. Currently always user. */
+  consentType: string;
+  /** When the user first granted access. */
+  grantedAt: string | null;
+  /** The user's grants of the app. A Microsoft user has one grant per resource. */
+  grants: OAuthAppUserGrants;
+  /** When the user's grant was last used. */
+  lastUsedAt: string | null;
+  /** Number of times the user's grant was used. */
+  useCount: number | null;
+  /** The user who authorized the app. */
+  user: OAuthUser;
+}
+/** List of items. */
+export type ListCasbIntegrationOauthAppUsersResponseResult = Array<OAuthAppUser>;
+export interface ListCasbIntegrationOauthAppUsersResponse {
+  result: ListCasbIntegrationOauthAppUsersResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export type ListCasbIntegrationsRequestDirection = "asc" | "desc";
 export type ListCasbIntegrationsRequestOrder = "application" | "created" | "name" | "status";
 export type ListCasbIntegrationsRequestStatus =
@@ -5862,6 +6073,8 @@ export interface IntegrationV2ListItem {
   application: IntegrationV2ListItemApplication;
   /** The integration's authentication method. */
   authMethod: IntegrationV2ListItemAuthMethod | null;
+  /** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+  canRemediate: boolean;
   /** Vendor-specific integration configuration. */
   config: IntegrationConfig;
   /** When the integration was created. */
@@ -5883,6 +6096,68 @@ export interface IntegrationV2ListItem {
 export type ListCasbIntegrationsResponseResult = Array<IntegrationV2ListItem>;
 export interface ListCasbIntegrationsResponse {
   result: ListCasbIntegrationsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListCasbOauthAppsRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** Only return apps of this integration. */
+  integration?: string | undefined;
+  /** Page number. */
+  page?: number | undefined;
+  /** Number of results per page (max 100). */
+  pageSize?: number | undefined;
+  /** Case-insensitive prefix search on the app name or the integration name. */
+  search?: string | undefined;
+}
+export interface OAuthAppIntegration {
+  /** Application of the integration. */
+  application: string;
+  /** Whether the integration has auto remediation enabled, so a user can remediate the app manually. */
+  canRemediate: boolean;
+  /** Integration ID. */
+  id: string;
+  /** Name of the integration. */
+  name: string;
+}
+export interface OAuthPermissionType {
+  /** Original vendor scope or permission identifier. */
+  id: string;
+  /** Short permission name. */
+  name: string;
+}
+/** Distinct permissions granted to the app, sorted by name. */
+export type OAuthAppListItemPermissionTypes = Array<OAuthPermissionType>;
+/** Expects ``integrations`` in the context: the app integrations by ID. */
+export interface OAuthAppListItem {
+  /** Whether any permission was granted to all users by an admin. */
+  appliesToAllUsers: boolean;
+  /** OAuth client ID, when the vendor provides it. */
+  clientId: string | null;
+  /** When the app was created, when available. */
+  createdAt: string | null;
+  /** Whether the app is enabled, when available. */
+  enabled: boolean | null;
+  /** Vendor identifier of the app. */
+  id: string;
+  /** Integration the app is authorized in. */
+  integration: OAuthAppIntegration;
+  /** App display name. */
+  name: string;
+  /** Number of distinct permissions granted to the app. */
+  permissionCount: number;
+  /** Distinct permissions granted to the app, sorted by name. */
+  permissionTypes: OAuthAppListItemPermissionTypes;
+  /** Verified publisher name, when available. */
+  publisher: string | null;
+  /** Number of users who authorized the app themselves. */
+  userCount: number;
+}
+/** List of items. */
+export type ListCasbOauthAppsResponseResult = Array<OAuthAppListItem>;
+export interface ListCasbOauthAppsResponse {
+  result: ListCasbOauthAppsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -6647,6 +6922,8 @@ export interface PauseCasbIntegrationResponse {
   authMethod: PauseCasbIntegrationResponseAuthMethod | null;
   /** Authorization link for the integration. */
   authorizationLink: PauseCasbIntegrationResponseAuthorizationLink | null;
+  /** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+  canRemediate: boolean;
   /** Vendor-specific integration configuration. */
   config: IntegrationConfig;
   /** When the integration was created. */
@@ -6704,6 +6981,8 @@ export interface ResumeCasbIntegrationResponse {
   authMethod: ResumeCasbIntegrationResponseAuthMethod | null;
   /** Authorization link for the integration. */
   authorizationLink: ResumeCasbIntegrationResponseAuthorizationLink | null;
+  /** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+  canRemediate: boolean;
   /** Vendor-specific integration configuration. */
   config: IntegrationConfig;
   /** When the integration was created. */
@@ -6748,6 +7027,8 @@ export type UpdateAccessApplicationForAccountRequestType =
   | "proxy_endpoint";
 /** The single user population associated with this application. */
 export type UpdateAccessApplicationForAccountRequestUserPopulations = Array<string>;
+/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+export type UpdateAccessApplicationForAccountRequestAssertionAlg = "RS256" | "ML-DSA-44";
 /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
 export type UpdateAccessApplicationForAccountRequestPolicies = Array<AccessApplicationPolicy>;
 export type UpdateAccessApplicationForAccountRequestTargetCriteria = Array<TargetCriteriaInfraApp>;
@@ -6777,6 +7058,8 @@ export interface UpdateAccessApplicationForAccountRequest {
   allowIframe?: boolean | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: UpdateAccessApplicationForAccountRequestAssertionAlg | (string & {}) | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | undefined;
   corsHeaders?: CorsHeaders | undefined;
@@ -6836,6 +7119,8 @@ export interface UpdateAccessApplicationForAccountRequest {
   targetCriteria?: UpdateAccessApplicationForAccountRequestTargetCriteria | undefined;
 }
 export type UpdateAccessApplicationForAccountResponse = AppResponse;
+/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+export type UpdateAccessApplicationForZoneRequestAssertionAlg = "RS256" | "ML-DSA-44";
 export type UpdateAccessApplicationForZoneRequestSaasApp = AccessSamlSaasApp | AccessOidcSaasApp;
 export interface UpdateAccessApplicationForZoneRequest {
   /** Identifier. */
@@ -6853,6 +7138,8 @@ export interface UpdateAccessApplicationForZoneRequest {
   allowedIdps?: AllowedIdps | undefined;
   /** Displays the application in the App Launcher. */
   appLauncherVisible?: boolean | undefined;
+  /** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+  assertionAlg?: UpdateAccessApplicationForZoneRequestAssertionAlg | (string & {}) | undefined;
   /** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
   autoRedirectToIdentity?: boolean | undefined;
   corsHeaders?: CorsHeaders | undefined;
@@ -7017,6 +7304,8 @@ export interface UpdateCasbIntegrationResponse {
   authMethod: UpdateCasbIntegrationResponseAuthMethod | null;
   /** Authorization link for the integration. */
   authorizationLink: UpdateCasbIntegrationResponseAuthorizationLink | null;
+  /** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+  canRemediate: boolean;
   /** Vendor-specific integration configuration. */
   config: IntegrationConfig;
   /** When the integration was created. */
@@ -7490,8 +7779,8 @@ export const bulkApplyCwsTenantStructureNodes: API.OperationMethod<
   BulkApplyCwsTenantStructureNodesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2053, __c64, 5) as any as S.Schema<BulkApplyCwsTenantStructureNodesRequest>,
-  output: __S(2054, __c64, 6) as any as S.Schema<BulkApplyCwsTenantStructureNodesResponse>,
+  input: __S(2213, __c69, 5) as any as S.Schema<BulkApplyCwsTenantStructureNodesRequest>,
+  output: __S(2214, __c69, 6) as any as S.Schema<BulkApplyCwsTenantStructureNodesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7511,8 +7800,8 @@ export const createAccessApplicationForAccount: API.OperationMethod<
   CreateAccessApplicationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<CreateAccessApplicationForAccountRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<CreateAccessApplicationForAccountResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<CreateAccessApplicationForAccountRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<CreateAccessApplicationForAccountResponse>,
   errors: [AccessReferenceNotFound, AccessDestinationConflict],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7529,8 +7818,8 @@ export const createAccessApplicationForZone: API.OperationMethod<
   CreateAccessApplicationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<CreateAccessApplicationForZoneRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<CreateAccessApplicationForZoneResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<CreateAccessApplicationForZoneRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<CreateAccessApplicationForZoneResponse>,
   errors: [AccessReferenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7547,8 +7836,8 @@ export const createAccessIdentityProviderForZone: API.OperationMethod<
   CreateAccessIdentityProviderForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<CreateAccessIdentityProviderForZoneRequest>,
-  output: __S(3692, __c115, 12) as any as S.Schema<CreateAccessIdentityProviderForZoneResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<CreateAccessIdentityProviderForZoneRequest>,
+  output: __S(3884, __c121, 12) as any as S.Schema<CreateAccessIdentityProviderForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7565,8 +7854,8 @@ export const createCasbIntegration: API.OperationMethod<
   CreateCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<CreateCasbIntegrationRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<CreateCasbIntegrationResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<CreateCasbIntegrationRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<CreateCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7601,8 +7890,8 @@ export const createCwsBasicAuthCredentialsSecret: API.OperationMethod<
   CreateCwsBasicAuthCredentialsSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<CreateCwsBasicAuthCredentialsSecretRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<CreateCwsBasicAuthCredentialsSecretResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateCwsBasicAuthCredentialsSecretRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<CreateCwsBasicAuthCredentialsSecretResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7619,8 +7908,8 @@ export const createCwsDeployment: API.OperationMethod<
   CreateCwsDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateCwsDeploymentRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<CreateCwsDeploymentResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateCwsDeploymentRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateCwsDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7637,8 +7926,8 @@ export const createCwsDomainAcl: API.OperationMethod<
   CreateCwsDomainAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<CreateCwsDomainAclRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<CreateCwsDomainAclResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateCwsDomainAclRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CreateCwsDomainAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7655,8 +7944,8 @@ export const createCwsPolicy: API.OperationMethod<
   CreateCwsPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateCwsPolicyRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<CreateCwsPolicyResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateCwsPolicyRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateCwsPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7673,8 +7962,8 @@ export const createCwsPolicySet: API.OperationMethod<
   CreateCwsPolicySetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateCwsPolicySetRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateCwsPolicySetResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateCwsPolicySetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreateCwsPolicySetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7691,8 +7980,8 @@ export const createCwsRegoMetadata: API.OperationMethod<
   CreateCwsRegoMetadataError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateCwsRegoMetadataRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<CreateCwsRegoMetadataResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<CreateCwsRegoMetadataRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateCwsRegoMetadataResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7709,8 +7998,8 @@ export const createCwsRegoModule: API.OperationMethod<
   CreateCwsRegoModuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateCwsRegoModuleRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<CreateCwsRegoModuleResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateCwsRegoModuleRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<CreateCwsRegoModuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7727,8 +8016,8 @@ export const createCwsTenantStructure: API.OperationMethod<
   CreateCwsTenantStructureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreateCwsTenantStructureRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<CreateCwsTenantStructureResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateCwsTenantStructureRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<CreateCwsTenantStructureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7745,8 +8034,8 @@ export const createCwsTenantStructureNode: API.OperationMethod<
   CreateCwsTenantStructureNodeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreateCwsTenantStructureNodeRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<CreateCwsTenantStructureNodeResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<CreateCwsTenantStructureNodeRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<CreateCwsTenantStructureNodeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7763,8 +8052,8 @@ export const createCwsWorkload: API.OperationMethod<
   CreateCwsWorkloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<CreateCwsWorkloadRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<CreateCwsWorkloadResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<CreateCwsWorkloadRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<CreateCwsWorkloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7781,8 +8070,8 @@ export const createDeviceDeploymentGroup: API.OperationMethod<
   CreateDeviceDeploymentGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<CreateDeviceDeploymentGroupRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<CreateDeviceDeploymentGroupResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<CreateDeviceDeploymentGroupRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<CreateDeviceDeploymentGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7799,8 +8088,8 @@ export const createDexNotification: API.OperationMethod<
   CreateDexNotificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CreateDexNotificationRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<CreateDexNotificationResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<CreateDexNotificationRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<CreateDexNotificationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7817,8 +8106,8 @@ export const createIdentityProviderFederationGrant: API.OperationMethod<
   CreateIdentityProviderFederationGrantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<CreateIdentityProviderFederationGrantRequest>,
-  output: __S(1088, __c34, 0) as any as S.Schema<CreateIdentityProviderFederationGrantResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<CreateIdentityProviderFederationGrantRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<CreateIdentityProviderFederationGrantResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7835,8 +8124,8 @@ export const deleteCasbIntegration: API.OperationMethod<
   DeleteCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteCasbIntegrationRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<DeleteCasbIntegrationResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteCasbIntegrationRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<DeleteCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7853,8 +8142,8 @@ export const deleteCwsBasicAuthCredentials: API.OperationMethod<
   DeleteCwsBasicAuthCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7871,8 +8160,8 @@ export const deleteCwsBasicAuthCredentialsSecret: API.OperationMethod<
   DeleteCwsBasicAuthCredentialsSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsSecretRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsSecretResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsSecretRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsBasicAuthCredentialsSecretResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7889,8 +8178,8 @@ export const deleteCwsDeployment: API.OperationMethod<
   DeleteCwsDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteCwsDeploymentRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsDeploymentResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteCwsDeploymentRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7907,8 +8196,8 @@ export const deleteCwsDomainAcl: API.OperationMethod<
   DeleteCwsDomainAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteCwsDomainAclRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsDomainAclResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DeleteCwsDomainAclRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsDomainAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7925,8 +8214,8 @@ export const deleteCwsPolicy: API.OperationMethod<
   DeleteCwsPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsPolicyRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsPolicyResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteCwsPolicyRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7943,8 +8232,8 @@ export const deleteCwsPolicySet: API.OperationMethod<
   DeleteCwsPolicySetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DeleteCwsPolicySetRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsPolicySetResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteCwsPolicySetRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsPolicySetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7961,8 +8250,8 @@ export const deleteCwsRegoMetadata: API.OperationMethod<
   DeleteCwsRegoMetadataError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DeleteCwsRegoMetadataRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsRegoMetadataResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteCwsRegoMetadataRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsRegoMetadataResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7979,8 +8268,8 @@ export const deleteCwsRegoModule: API.OperationMethod<
   DeleteCwsRegoModuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DeleteCwsRegoModuleRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsRegoModuleResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<DeleteCwsRegoModuleRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsRegoModuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7997,8 +8286,8 @@ export const deleteCwsTenantStructure: API.OperationMethod<
   DeleteCwsTenantStructureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<DeleteCwsTenantStructureRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsTenantStructureResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DeleteCwsTenantStructureRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsTenantStructureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8015,8 +8304,8 @@ export const deleteCwsTenantStructureNode: API.OperationMethod<
   DeleteCwsTenantStructureNodeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<DeleteCwsTenantStructureNodeRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsTenantStructureNodeResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DeleteCwsTenantStructureNodeRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsTenantStructureNodeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8033,8 +8322,8 @@ export const deleteCwsWorkload: API.OperationMethod<
   DeleteCwsWorkloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<DeleteCwsWorkloadRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteCwsWorkloadResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteCwsWorkloadRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<DeleteCwsWorkloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8051,8 +8340,8 @@ export const deleteDeviceDeploymentGroup: API.OperationMethod<
   DeleteDeviceDeploymentGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<DeleteDeviceDeploymentGroupRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<DeleteDeviceDeploymentGroupResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DeleteDeviceDeploymentGroupRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<DeleteDeviceDeploymentGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8072,8 +8361,8 @@ export const getAccessApplicationForAccount: API.OperationMethod<
   GetAccessApplicationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetAccessApplicationForAccountRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<GetAccessApplicationForAccountResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetAccessApplicationForAccountRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<GetAccessApplicationForAccountResponse>,
   errors: [Forbidden, AccessApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8090,8 +8379,8 @@ export const getAccessApplicationForZone: API.OperationMethod<
   GetAccessApplicationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetAccessApplicationForZoneRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<GetAccessApplicationForZoneResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetAccessApplicationForZoneRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<GetAccessApplicationForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8108,8 +8397,8 @@ export const getCasbApplication: API.OperationMethod<
   GetCasbApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetCasbApplicationRequest>,
-  output: __S(1639, __c51, 7) as any as S.Schema<GetCasbApplicationResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetCasbApplicationRequest>,
+  output: __S(1767, __c55, 7) as any as S.Schema<GetCasbApplicationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8126,14 +8415,32 @@ export const getCasbIntegration: API.OperationMethod<
   GetCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetCasbIntegrationRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<GetCasbIntegrationResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetCasbIntegrationRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<GetCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCasbIntegration",
+}));
+
+export type GetCasbIntegrationOauthAppError = CloudflareOpError;
+/** Get OAuth app Returns one third-party OAuth app authorized in the integration, with its permissions. */
+export const getCasbIntegrationOauthApp: API.OperationMethod<
+  GetCasbIntegrationOauthAppRequest,
+  GetCasbIntegrationOauthAppResponse,
+  GetCasbIntegrationOauthAppError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<GetCasbIntegrationOauthAppRequest>,
+  output: __S(1859, __c58, 3) as any as S.Schema<GetCasbIntegrationOauthAppResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCasbIntegrationOauthApp",
 }));
 
 export type GetCwsBasicAuthCredentialsError = CloudflareOpError;
@@ -8144,7 +8451,7 @@ export const getCwsBasicAuthCredentials: API.OperationMethod<
   GetCwsBasicAuthCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetCwsBasicAuthCredentialsRequest>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetCwsBasicAuthCredentialsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCwsBasicAuthCredentialsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -8162,8 +8469,8 @@ export const getCwsBasicAuthCredentialsSecret: API.OperationMethod<
   GetCwsBasicAuthCredentialsSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetCwsBasicAuthCredentialsSecretRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<GetCwsBasicAuthCredentialsSecretResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetCwsBasicAuthCredentialsSecretRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<GetCwsBasicAuthCredentialsSecretResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8180,8 +8487,8 @@ export const getCwsCategoryVersion: API.OperationMethod<
   GetCwsCategoryVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetCwsCategoryVersionRequest>,
-  output: __S(1832, __c57, 8) as any as S.Schema<GetCwsCategoryVersionResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetCwsCategoryVersionRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GetCwsCategoryVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8198,8 +8505,8 @@ export const getCwsCategoryVersionLatest: API.OperationMethod<
   GetCwsCategoryVersionLatestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetCwsCategoryVersionLatestRequest>,
-  output: __S(1832, __c57, 8) as any as S.Schema<GetCwsCategoryVersionLatestResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetCwsCategoryVersionLatestRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GetCwsCategoryVersionLatestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8216,8 +8523,8 @@ export const getCwsDeployment: API.OperationMethod<
   GetCwsDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetCwsDeploymentRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetCwsDeploymentResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetCwsDeploymentRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetCwsDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8234,8 +8541,8 @@ export const getCwsDomainAcl: API.OperationMethod<
   GetCwsDomainAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetCwsDomainAclRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<GetCwsDomainAclResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetCwsDomainAclRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetCwsDomainAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8252,8 +8559,8 @@ export const getCwsFilterSchema: API.OperationMethod<
   GetCwsFilterSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetCwsFilterSchemaRequest>,
-  output: __S(1955, __c61, 3) as any as S.Schema<GetCwsFilterSchemaResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetCwsFilterSchemaRequest>,
+  output: __S(2147, __c67, 3) as any as S.Schema<GetCwsFilterSchemaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8270,8 +8577,8 @@ export const getCwsPolicy: API.OperationMethod<
   GetCwsPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetCwsPolicyRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<GetCwsPolicyResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetCwsPolicyRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<GetCwsPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8288,8 +8595,8 @@ export const getCwsPolicySet: API.OperationMethod<
   GetCwsPolicySetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetCwsPolicySetRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetCwsPolicySetResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetCwsPolicySetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetCwsPolicySetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8306,8 +8613,8 @@ export const getCwsRegoMetadata: API.OperationMethod<
   GetCwsRegoMetadataError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetCwsRegoMetadataRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<GetCwsRegoMetadataResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetCwsRegoMetadataRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetCwsRegoMetadataResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8324,8 +8631,8 @@ export const getCwsRegoModule: API.OperationMethod<
   GetCwsRegoModuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetCwsRegoModuleRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<GetCwsRegoModuleResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetCwsRegoModuleRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<GetCwsRegoModuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8342,8 +8649,8 @@ export const getCwsTenantStructure: API.OperationMethod<
   GetCwsTenantStructureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetCwsTenantStructureRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<GetCwsTenantStructureResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetCwsTenantStructureRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<GetCwsTenantStructureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8360,8 +8667,8 @@ export const getCwsTenantStructureNode: API.OperationMethod<
   GetCwsTenantStructureNodeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetCwsTenantStructureNodeRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<GetCwsTenantStructureNodeResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetCwsTenantStructureNodeRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<GetCwsTenantStructureNodeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8378,8 +8685,8 @@ export const getCwsWorkload: API.OperationMethod<
   GetCwsWorkloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetCwsWorkloadRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetCwsWorkloadResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetCwsWorkloadRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetCwsWorkloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8396,8 +8703,8 @@ export const getDeviceDeploymentGroup: API.OperationMethod<
   GetDeviceDeploymentGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetDeviceDeploymentGroupRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<GetDeviceDeploymentGroupResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetDeviceDeploymentGroupRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<GetDeviceDeploymentGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8414,8 +8721,8 @@ export const getIdentityProviderFederationGrant: API.OperationMethod<
   GetIdentityProviderFederationGrantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetIdentityProviderFederationGrantRequest>,
-  output: __S(1088, __c34, 0) as any as S.Schema<GetIdentityProviderFederationGrantResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetIdentityProviderFederationGrantRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<GetIdentityProviderFederationGrantResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8434,8 +8741,8 @@ export const listAccessApplicationsForAccount: API.PaginatedOperationMethod<
   AppResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2368, __c74, 0) as any as S.Schema<ListAccessApplicationsForAccountRequest>,
-    output: __S(2370, __c74, 2) as any as S.Schema<ListAccessApplicationsForAccountResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<ListAccessApplicationsForAccountRequest>,
+    output: __S(2562, __c80, 2) as any as S.Schema<ListAccessApplicationsForAccountResponse>,
     errors: [AccessReferenceNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8463,8 +8770,8 @@ export const listAccessApplicationsForZone: API.PaginatedOperationMethod<
   AccessApps
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2400, __c75, 0) as any as S.Schema<ListAccessApplicationsForZoneRequest>,
-    output: __S(2402, __c75, 2) as any as S.Schema<ListAccessApplicationsForZoneResponse>,
+    input: __S(2592, __c81, 0) as any as S.Schema<ListAccessApplicationsForZoneRequest>,
+    output: __S(2594, __c81, 2) as any as S.Schema<ListAccessApplicationsForZoneResponse>,
     errors: [AccessReferenceNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8492,8 +8799,8 @@ export const listCasbApplicationAuthMethods: API.PaginatedOperationMethod<
   AuthMethodDetail
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2432, __c76, 0) as any as S.Schema<ListCasbApplicationAuthMethodsRequest>,
-    output: __S(2436, __c76, 4) as any as S.Schema<ListCasbApplicationAuthMethodsResponse>,
+    input: __S(2976, __c93, 0) as any as S.Schema<ListCasbApplicationAuthMethodsRequest>,
+    output: __S(2980, __c93, 4) as any as S.Schema<ListCasbApplicationAuthMethodsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8520,8 +8827,8 @@ export const listCasbApplications: API.PaginatedOperationMethod<
   ApplicationList
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2816, __c88, 0) as any as S.Schema<ListCasbApplicationsRequest>,
-    output: __S(2820, __c88, 4) as any as S.Schema<ListCasbApplicationsResponse>,
+    input: __S(3008, __c94, 0) as any as S.Schema<ListCasbApplicationsRequest>,
+    output: __S(3012, __c94, 4) as any as S.Schema<ListCasbApplicationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8548,14 +8855,60 @@ export const listCasbApplicationSetupFlows: API.PaginatedOperationMethod<
   SetupFlow
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2880, __c90, 0) as any as S.Schema<ListCasbApplicationSetupFlowsRequest>,
-    output: __S(2892, __c90, 12) as any as S.Schema<ListCasbApplicationSetupFlowsResponse>,
+    input: __S(3072, __c96, 0) as any as S.Schema<ListCasbApplicationSetupFlowsRequest>,
+    output: __S(3084, __c96, 12) as any as S.Schema<ListCasbApplicationSetupFlowsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListCasbApplicationSetupFlows",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListCasbIntegrationOauthAppGlobalGrantsError = CloudflareOpError;
+/** List OAuth app global grants Returns the app's grants to all users, one per vendor grant. */
+export const listCasbIntegrationOauthAppGlobalGrants: API.OperationMethod<
+  ListCasbIntegrationOauthAppGlobalGrantsRequest,
+  ListCasbIntegrationOauthAppGlobalGrantsResponse,
+  ListCasbIntegrationOauthAppGlobalGrantsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3104, __c97, 0) as any as S.Schema<ListCasbIntegrationOauthAppGlobalGrantsRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<ListCasbIntegrationOauthAppGlobalGrantsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCasbIntegrationOauthAppGlobalGrants",
+}));
+
+export type ListCasbIntegrationOauthAppUsersError = CloudflareOpError;
+/** List OAuth app users Returns a paginated list of users who authorized the OAuth app. */
+export const listCasbIntegrationOauthAppUsers: API.PaginatedOperationMethod<
+  ListCasbIntegrationOauthAppUsersRequest,
+  ListCasbIntegrationOauthAppUsersResponse,
+  ListCasbIntegrationOauthAppUsersError,
+  CloudflareOpContext,
+  OAuthAppUser
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3168, __c99, 0) as any as S.Schema<ListCasbIntegrationOauthAppUsersRequest>,
+    output: __S(3172, __c99, 4) as any as S.Schema<ListCasbIntegrationOauthAppUsersResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListCasbIntegrationOauthAppUsers",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -8576,14 +8929,42 @@ export const listCasbIntegrations: API.PaginatedOperationMethod<
   IntegrationV2ListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2912, __c91, 0) as any as S.Schema<ListCasbIntegrationsRequest>,
-    output: __S(2915, __c91, 3) as any as S.Schema<ListCasbIntegrationsResponse>,
+    input: __S(3200, __c100, 0) as any as S.Schema<ListCasbIntegrationsRequest>,
+    output: __S(3203, __c100, 3) as any as S.Schema<ListCasbIntegrationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListCasbIntegrations",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListCasbOauthAppsError = CloudflareOpError;
+/** List OAuth apps Returns a paginated list of third-party OAuth apps authorized in the account's integrations. */
+export const listCasbOauthApps: API.PaginatedOperationMethod<
+  ListCasbOauthAppsRequest,
+  ListCasbOauthAppsResponse,
+  ListCasbOauthAppsError,
+  CloudflareOpContext,
+  OAuthAppListItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3232, __c101, 0) as any as S.Schema<ListCasbOauthAppsRequest>,
+    output: __S(3238, __c101, 6) as any as S.Schema<ListCasbOauthAppsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListCasbOauthApps",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -8604,8 +8985,8 @@ export const listCwsBasicAuthCredentials: API.PaginatedOperationMethod<
   BasicAuthCredential
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2944, __c92, 0) as any as S.Schema<ListCwsBasicAuthCredentialsRequest>,
-    output: __S(2947, __c92, 3) as any as S.Schema<ListCwsBasicAuthCredentialsResponse>,
+    input: __S(3264, __c102, 0) as any as S.Schema<ListCwsBasicAuthCredentialsRequest>,
+    output: __S(3267, __c102, 3) as any as S.Schema<ListCwsBasicAuthCredentialsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8633,8 +9014,8 @@ export const listCwsBasicAuthCredentialsSecrets: API.PaginatedOperationMethod<
   BasicAuthSecretResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2976, __c93, 0) as any as S.Schema<ListCwsBasicAuthCredentialsSecretsRequest>,
-    output: __S(2979, __c93, 3) as any as S.Schema<ListCwsBasicAuthCredentialsSecretsResponse>,
+    input: __S(3296, __c103, 0) as any as S.Schema<ListCwsBasicAuthCredentialsSecretsRequest>,
+    output: __S(3299, __c103, 3) as any as S.Schema<ListCwsBasicAuthCredentialsSecretsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8662,8 +9043,8 @@ export const listCwsCategoriesApis: API.PaginatedOperationMethod<
   CategoryName
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3008, __c94, 0) as any as S.Schema<ListCwsCategoriesApisRequest>,
-    output: __S(3046, __c95, 6) as any as S.Schema<ListCwsCategoriesApisResponse>,
+    input: __S(3328, __c104, 0) as any as S.Schema<ListCwsCategoriesApisRequest>,
+    output: __S(3366, __c105, 6) as any as S.Schema<ListCwsCategoriesApisResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8691,8 +9072,8 @@ export const listCwsCategoriesApplications: API.PaginatedOperationMethod<
   CategoryApplication
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3072, __c96, 0) as any as S.Schema<ListCwsCategoriesApplicationsRequest>,
-    output: __S(3075, __c96, 3) as any as S.Schema<ListCwsCategoriesApplicationsResponse>,
+    input: __S(3488, __c109, 0) as any as S.Schema<ListCwsCategoriesApplicationsRequest>,
+    output: __S(3491, __c109, 3) as any as S.Schema<ListCwsCategoriesApplicationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8720,8 +9101,8 @@ export const listCwsCategoriesOperations: API.PaginatedOperationMethod<
   CategoryName
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3104, __c97, 0) as any as S.Schema<ListCwsCategoriesOperationsRequest>,
-    output: __S(3046, __c95, 6) as any as S.Schema<ListCwsCategoriesOperationsResponse>,
+    input: __S(3520, __c110, 0) as any as S.Schema<ListCwsCategoriesOperationsRequest>,
+    output: __S(3366, __c105, 6) as any as S.Schema<ListCwsCategoriesOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8749,8 +9130,8 @@ export const listCwsCategoryVersions: API.PaginatedOperationMethod<
   CategoryVersionSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3136, __c98, 0) as any as S.Schema<ListCwsCategoryVersionsRequest>,
-    output: __S(3139, __c98, 3) as any as S.Schema<ListCwsCategoryVersionsResponse>,
+    input: __S(3552, __c111, 0) as any as S.Schema<ListCwsCategoryVersionsRequest>,
+    output: __S(3555, __c111, 3) as any as S.Schema<ListCwsCategoryVersionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8778,8 +9159,8 @@ export const listCwsDeployments: API.PaginatedOperationMethod<
   CwsDeployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3168, __c99, 0) as any as S.Schema<ListCwsDeploymentsRequest>,
-    output: __S(3171, __c99, 3) as any as S.Schema<ListCwsDeploymentsResponse>,
+    input: __S(3584, __c112, 0) as any as S.Schema<ListCwsDeploymentsRequest>,
+    output: __S(3587, __c112, 3) as any as S.Schema<ListCwsDeploymentsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8807,8 +9188,8 @@ export const listCwsDomainAcls: API.PaginatedOperationMethod<
   DomainACL
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3296, __c103, 0) as any as S.Schema<ListCwsDomainAclsRequest>,
-    output: __S(3299, __c103, 3) as any as S.Schema<ListCwsDomainAclsResponse>,
+    input: __S(3616, __c113, 0) as any as S.Schema<ListCwsDomainAclsRequest>,
+    output: __S(3619, __c113, 3) as any as S.Schema<ListCwsDomainAclsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8836,8 +9217,8 @@ export const listCwsPolicies: API.PaginatedOperationMethod<
   CwsPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3328, __c104, 0) as any as S.Schema<ListCwsPoliciesRequest>,
-    output: __S(3331, __c104, 3) as any as S.Schema<ListCwsPoliciesResponse>,
+    input: __S(3648, __c114, 0) as any as S.Schema<ListCwsPoliciesRequest>,
+    output: __S(3651, __c114, 3) as any as S.Schema<ListCwsPoliciesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8865,8 +9246,8 @@ export const listCwsPolicySets: API.PaginatedOperationMethod<
   PolicySet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3360, __c105, 0) as any as S.Schema<ListCwsPolicySetsRequest>,
-    output: __S(3363, __c105, 3) as any as S.Schema<ListCwsPolicySetsResponse>,
+    input: __S(3680, __c115, 0) as any as S.Schema<ListCwsPolicySetsRequest>,
+    output: __S(3683, __c115, 3) as any as S.Schema<ListCwsPolicySetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8894,8 +9275,8 @@ export const listCwsRegoMetadata: API.PaginatedOperationMethod<
   RegoMetadata
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3392, __c106, 0) as any as S.Schema<ListCwsRegoMetadataRequest>,
-    output: __S(3395, __c106, 3) as any as S.Schema<ListCwsRegoMetadataResponse>,
+    input: __S(3712, __c116, 0) as any as S.Schema<ListCwsRegoMetadataRequest>,
+    output: __S(3715, __c116, 3) as any as S.Schema<ListCwsRegoMetadataResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8923,8 +9304,8 @@ export const listCwsRegoModules: API.PaginatedOperationMethod<
   RegoModule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3424, __c107, 0) as any as S.Schema<ListCwsRegoModulesRequest>,
-    output: __S(3427, __c107, 3) as any as S.Schema<ListCwsRegoModulesResponse>,
+    input: __S(3744, __c117, 0) as any as S.Schema<ListCwsRegoModulesRequest>,
+    output: __S(3747, __c117, 3) as any as S.Schema<ListCwsRegoModulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8952,8 +9333,8 @@ export const listCwsTenantStructureNodes: API.PaginatedOperationMethod<
   TenantStructureNode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3456, __c108, 0) as any as S.Schema<ListCwsTenantStructureNodesRequest>,
-    output: __S(3457, __c108, 1) as any as S.Schema<ListCwsTenantStructureNodesResponse>,
+    input: __S(3776, __c118, 0) as any as S.Schema<ListCwsTenantStructureNodesRequest>,
+    output: __S(3777, __c118, 1) as any as S.Schema<ListCwsTenantStructureNodesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8981,8 +9362,8 @@ export const listCwsTenantStructures: API.PaginatedOperationMethod<
   TenantStructure
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3488, __c109, 0) as any as S.Schema<ListCwsTenantStructuresRequest>,
-    output: __S(3491, __c109, 3) as any as S.Schema<ListCwsTenantStructuresResponse>,
+    input: __S(3904, __c122, 0) as any as S.Schema<ListCwsTenantStructuresRequest>,
+    output: __S(3907, __c122, 3) as any as S.Schema<ListCwsTenantStructuresResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -9010,8 +9391,8 @@ export const listCwsWorkloads: API.PaginatedOperationMethod<
   CwsWorkload
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3520, __c110, 0) as any as S.Schema<ListCwsWorkloadsRequest>,
-    output: __S(3523, __c110, 3) as any as S.Schema<ListCwsWorkloadsResponse>,
+    input: __S(3936, __c123, 0) as any as S.Schema<ListCwsWorkloadsRequest>,
+    output: __S(3939, __c123, 3) as any as S.Schema<ListCwsWorkloadsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -9039,8 +9420,8 @@ export const listDeviceClientVersions: API.PaginatedOperationMethod<
   ClientVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3552, __c111, 0) as any as S.Schema<ListDeviceClientVersionsRequest>,
-    output: __S(3555, __c111, 3) as any as S.Schema<ListDeviceClientVersionsResponse>,
+    input: __S(3968, __c124, 0) as any as S.Schema<ListDeviceClientVersionsRequest>,
+    output: __S(3971, __c124, 3) as any as S.Schema<ListDeviceClientVersionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -9066,10 +9447,10 @@ export const listDeviceClientVersionTargetEnvironments: API.OperationMethod<
   ListDeviceClientVersionTargetEnvironmentsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ListDeviceClientVersionTargetEnvironmentsRequest>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ListDeviceClientVersionTargetEnvironmentsRequest>,
   output: __S(
-    3587,
-    __c112,
+    4003,
+    __c125,
     3,
   ) as any as S.Schema<ListDeviceClientVersionTargetEnvironmentsResponse>,
   errors: [],
@@ -9090,8 +9471,8 @@ export const listDeviceDeploymentGroups: API.PaginatedOperationMethod<
   DeploymentGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3712, __c116, 0) as any as S.Schema<ListDeviceDeploymentGroupsRequest>,
-    output: __S(3715, __c116, 3) as any as S.Schema<ListDeviceDeploymentGroupsResponse>,
+    input: __S(4032, __c126, 0) as any as S.Schema<ListDeviceDeploymentGroupsRequest>,
+    output: __S(4035, __c126, 3) as any as S.Schema<ListDeviceDeploymentGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -9117,8 +9498,8 @@ export const listDexNotificationOutcomes: API.OperationMethod<
   ListDexNotificationOutcomesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListDexNotificationOutcomesRequest>,
-  output: __S(3747, __c117, 3) as any as S.Schema<ListDexNotificationOutcomesResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<ListDexNotificationOutcomesRequest>,
+  output: __S(4067, __c127, 3) as any as S.Schema<ListDexNotificationOutcomesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9135,8 +9516,8 @@ export const listDexNotifications: API.OperationMethod<
   ListDexNotificationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListDexNotificationsRequest>,
-  output: __S(3779, __c118, 3) as any as S.Schema<ListDexNotificationsResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ListDexNotificationsRequest>,
+  output: __S(4099, __c128, 3) as any as S.Schema<ListDexNotificationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9153,8 +9534,8 @@ export const listIdentityProviderFederationGrants: API.OperationMethod<
   ListIdentityProviderFederationGrantsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListIdentityProviderFederationGrantsRequest>,
-  output: __S(3811, __c119, 3) as any as S.Schema<ListIdentityProviderFederationGrantsResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<ListIdentityProviderFederationGrantsRequest>,
+  output: __S(4131, __c129, 3) as any as S.Schema<ListIdentityProviderFederationGrantsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9171,8 +9552,8 @@ export const pauseCasbIntegration: API.OperationMethod<
   PauseCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<PauseCasbIntegrationRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<PauseCasbIntegrationResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<PauseCasbIntegrationRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<PauseCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9189,8 +9570,8 @@ export const resumeCasbIntegration: API.OperationMethod<
   ResumeCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<ResumeCasbIntegrationRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<ResumeCasbIntegrationResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<ResumeCasbIntegrationRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<ResumeCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9207,8 +9588,8 @@ export const updateAccessApplicationForAccount: API.OperationMethod<
   UpdateAccessApplicationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UpdateAccessApplicationForAccountRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<UpdateAccessApplicationForAccountResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<UpdateAccessApplicationForAccountRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<UpdateAccessApplicationForAccountResponse>,
   errors: [AccessReferenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9225,8 +9606,8 @@ export const updateAccessApplicationForZone: API.OperationMethod<
   UpdateAccessApplicationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<UpdateAccessApplicationForZoneRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<UpdateAccessApplicationForZoneResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateAccessApplicationForZoneRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<UpdateAccessApplicationForZoneResponse>,
   errors: [AccessReferenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9245,8 +9626,8 @@ export const updateAccessIdentityProviderForZone: API.OperationMethod<
   UpdateAccessIdentityProviderForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<UpdateAccessIdentityProviderForZoneRequest>,
-  output: __S(3692, __c115, 12) as any as S.Schema<UpdateAccessIdentityProviderForZoneResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateAccessIdentityProviderForZoneRequest>,
+  output: __S(3884, __c121, 12) as any as S.Schema<UpdateAccessIdentityProviderForZoneResponse>,
   errors: [AccessIdentityProviderNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9263,8 +9644,8 @@ export const updateCasbIntegration: API.OperationMethod<
   UpdateCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4002, __c125, 2) as any as S.Schema<UpdateCasbIntegrationRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<UpdateCasbIntegrationResponse>,
+  input: __S(4450, __c139, 2) as any as S.Schema<UpdateCasbIntegrationRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<UpdateCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9281,8 +9662,8 @@ export const updateCwsDeployment: API.OperationMethod<
   UpdateCwsDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdateCwsDeploymentRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<UpdateCwsDeploymentResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UpdateCwsDeploymentRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<UpdateCwsDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9299,8 +9680,8 @@ export const updateCwsDomainAcl: API.OperationMethod<
   UpdateCwsDomainAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<UpdateCwsDomainAclRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<UpdateCwsDomainAclResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<UpdateCwsDomainAclRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<UpdateCwsDomainAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9317,8 +9698,8 @@ export const updateCwsPolicy: API.OperationMethod<
   UpdateCwsPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<UpdateCwsPolicyRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<UpdateCwsPolicyResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<UpdateCwsPolicyRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdateCwsPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9335,8 +9716,8 @@ export const updateCwsPolicySet: API.OperationMethod<
   UpdateCwsPolicySetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<UpdateCwsPolicySetRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<UpdateCwsPolicySetResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<UpdateCwsPolicySetRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UpdateCwsPolicySetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9353,8 +9734,8 @@ export const updateCwsRegoMetadata: API.OperationMethod<
   UpdateCwsRegoMetadataError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateCwsRegoMetadataRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<UpdateCwsRegoMetadataResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<UpdateCwsRegoMetadataRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<UpdateCwsRegoMetadataResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9371,8 +9752,8 @@ export const updateCwsRegoModule: API.OperationMethod<
   UpdateCwsRegoModuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UpdateCwsRegoModuleRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<UpdateCwsRegoModuleResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<UpdateCwsRegoModuleRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<UpdateCwsRegoModuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9389,8 +9770,8 @@ export const updateCwsTenantStructure: API.OperationMethod<
   UpdateCwsTenantStructureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateCwsTenantStructureRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateCwsTenantStructureResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<UpdateCwsTenantStructureRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<UpdateCwsTenantStructureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9407,8 +9788,8 @@ export const updateCwsTenantStructureNode: API.OperationMethod<
   UpdateCwsTenantStructureNodeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateCwsTenantStructureNodeRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<UpdateCwsTenantStructureNodeResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<UpdateCwsTenantStructureNodeRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<UpdateCwsTenantStructureNodeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9425,8 +9806,8 @@ export const updateCwsWorkload: API.OperationMethod<
   UpdateCwsWorkloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateCwsWorkloadRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<UpdateCwsWorkloadResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<UpdateCwsWorkloadRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<UpdateCwsWorkloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9443,8 +9824,8 @@ export const updateDevice: API.OperationMethod<
   UpdateDeviceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<UpdateDeviceRequest>,
-  output: __S(4452, __c139, 4) as any as S.Schema<UpdateDeviceResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateDeviceRequest>,
+  output: __S(164, __c5, 4) as any as S.Schema<UpdateDeviceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9461,8 +9842,8 @@ export const updateDeviceDeploymentGroup: API.OperationMethod<
   UpdateDeviceDeploymentGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<UpdateDeviceDeploymentGroupRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<UpdateDeviceDeploymentGroupResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateDeviceDeploymentGroupRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<UpdateDeviceDeploymentGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9510,10 +9891,151 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          structureId: S.String.pipe(T.Label("structure_id")),
+          application: S.String,
+          importPath: S.optional(S.String.pipe(T.Body("import_path"))),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/cws/tenant-structures/{structure_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateCwsTenantStructureRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          structureId: S.String.pipe(T.Label("structure_id")),
+          nodeId: S.String.pipe(T.Label("node_id")),
+          name: S.optional(S.String),
+          nativeId: S.String.pipe(T.Body("native_id")),
+          nodeKind: S.String.pipe(T.Body("node_kind")),
+          parent: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateCwsTenantStructureNodeRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workloadId: S.String.pipe(T.Label("workload_id")),
+          description: S.optional(S.String),
+          filter: S.String,
+          name: S.String,
+          tags: S.optional(__S(2880, __c90, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/cws/workloads/{workload_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateCwsWorkloadRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          deviceId: S.String.pipe(T.Label("device_id")),
+          tags: S.optional(__S(2880, __c90, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/devices/physical-devices/{device_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateDeviceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.Boolean,
+          deleted: S.Boolean,
+          id: S.String,
+          name: S.String,
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }),
+      ).annotate({ identifier: "PolicySummary" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(S.NullOr(__S(161, __c5, 1))),
+        }),
+      ).annotate({ identifier: "RegistrationDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TeamsDevicesUser" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          activeRegistrations: S.Number.pipe(T.Body("active_registrations")),
+          clientVersion: S.optional(S.NullOr(S.String).pipe(T.Body("client_version"))),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
+          deviceType: S.optional(S.NullOr(S.String).pipe(T.Body("device_type"))),
+          hardwareId: S.optional(S.NullOr(S.String).pipe(T.Body("hardware_id"))),
+          id: S.String,
+          lastSeenAt: S.NullOr(S.String).pipe(T.Body("last_seen_at")),
+          lastSeenRegistration: S.optional(
+            S.NullOr(__S(162, __c5, 2)).pipe(T.Body("last_seen_registration")),
+          ),
+          lastSeenUser: S.optional(S.NullOr(__S(163, __c5, 3)).pipe(T.Body("last_seen_user"))),
+          macAddress: S.optional(S.NullOr(S.String).pipe(T.Body("mac_address"))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          multiuser: S.optional(S.NullOr(S.Boolean)),
+          name: S.String,
+          osVersion: S.optional(S.NullOr(S.String).pipe(T.Body("os_version"))),
+          osVersionExtra: S.optional(S.NullOr(S.String).pipe(T.Body("os_version_extra"))),
+          publicIp: S.optional(S.NullOr(S.String).pipe(T.Body("public_ip"))),
+          serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
+          tags: __S(2880, __c90, 0),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateDeviceResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           groupId: S.String.pipe(T.Label("group_id")),
           name: S.optional(S.String),
-          policyIds: S.optional(__S(2688, __c84, 0).pipe(T.Body("policy_ids"))),
-          versionConfig: S.optional(__S(961, __c30, 1).pipe(T.Body("version_config"))),
+          policyIds: S.optional(__S(2848, __c89, 0).pipe(T.Body("policy_ids"))),
+          versionConfig: S.optional(__S(1089, __c34, 1).pipe(T.Body("version_config"))),
         })
           .pipe(
             T.Http({
@@ -9526,7 +10048,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateDeviceDeploymentGroupRequest" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9547,7 +10069,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateCwsBasicAuthCredentialsSecretRequest" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9559,13 +10081,13 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateCwsBasicAuthCredentialsSecretResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          basicAuthCredentialIds: S.NullOr(__S(2688, __c84, 0)).pipe(
+          basicAuthCredentialIds: S.NullOr(__S(2848, __c89, 0)).pipe(
             T.Body("basic_auth_credential_ids"),
           ),
           defaultMode: S.String.pipe(T.Body("default_mode")),
@@ -9573,9 +10095,9 @@ function __c5(j: number): any {
           domainAclId: S.optional(S.NullOr(S.String).pipe(T.Body("domain_acl_id"))),
           name: S.String,
           onErrorAction: S.optional(S.String.pipe(T.Body("on_error_action"))),
-          policySetIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("policy_set_ids")),
+          policySetIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("policy_set_ids")),
           regoRaiseError: S.optional(S.Boolean.pipe(T.Body("rego_raise_error"))),
-          tags: S.optional(__S(2720, __c85, 0)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/cws/deployments", code: 200 }),
@@ -9584,12 +10106,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateCwsDeploymentRequest" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          basicAuthCredentialIds: S.NullOr(__S(2688, __c84, 0)).pipe(
+          basicAuthCredentialIds: S.NullOr(__S(2848, __c89, 0)).pipe(
             T.Body("basic_auth_credential_ids"),
           ),
           createdAt: S.String.pipe(T.Body("created_at")),
@@ -9599,22 +10121,22 @@ function __c6(j: number): any {
           id: S.String,
           name: S.String,
           onErrorAction: S.String.pipe(T.Body("on_error_action")),
-          policySetIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("policy_set_ids")),
+          policySetIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("policy_set_ids")),
           regoRaiseError: S.Boolean.pipe(T.Body("rego_raise_error")),
-          tags: __S(2720, __c85, 0),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCwsDeploymentResponse" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           defaultAction: S.String.pipe(T.Body("default_action")),
-          entries: S.NullOr(__S(257, __c8, 1)),
+          entries: S.NullOr(__S(385, __c12, 1)),
           name: S.String,
         })
           .pipe(
@@ -9624,7 +10146,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateCwsDomainAclRequest" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9634,17 +10156,17 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "DomainACLEntry" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(384, __c12, 0));
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
           defaultAction: S.String.pipe(T.Body("default_action")),
-          entries: S.NullOr(__S(257, __c8, 1)),
+          entries: S.NullOr(__S(385, __c12, 1)),
           id: S.String,
           name: S.String,
           updatedAt: S.String.pipe(T.Body("updated_at")),
@@ -9652,7 +10174,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateCwsDomainAclResponse" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9663,14 +10185,14 @@ function __c10(j: number): any {
           filter: S.String,
           name: S.String,
           regoSource: S.String.pipe(T.Body("rego_source")),
-          tags: S.optional(__S(2720, __c85, 0)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/cws/policies", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCwsPolicyRequest" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9683,13 +10205,13 @@ function __c11(j: number): any {
           name: S.String,
           packagePath: S.String.pipe(T.Body("package_path")),
           regoSource: S.String.pipe(T.Body("rego_source")),
-          tags: __S(2720, __c85, 0),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCwsPolicyResponse" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9697,14 +10219,14 @@ function __c12(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           description: S.optional(S.String),
           excludeWorkloadIds: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("exclude_workload_ids")),
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("exclude_workload_ids")),
           ),
           includeWorkloadIds: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("include_workload_ids")),
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("include_workload_ids")),
           ),
           name: S.String,
-          policies: S.NullOr(__S(481, __c15, 1)),
-          tags: S.optional(__S(2720, __c85, 0)),
+          policies: S.NullOr(__S(609, __c19, 1)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/cws/policy-sets", code: 200 }),
@@ -9713,7 +10235,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateCwsPolicySetRequest" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9723,28 +10245,28 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "PolicySetPolicy" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(544, __c17, 0));
   }
 }
-function __c14(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
           description: S.optional(S.NullOr(S.String)),
-          excludeWorkloadIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("exclude_workload_ids")),
+          excludeWorkloadIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("exclude_workload_ids")),
           id: S.String,
-          includeWorkloadIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("include_workload_ids")),
+          includeWorkloadIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("include_workload_ids")),
           name: S.String,
-          policies: S.NullOr(__S(417, __c13, 1)),
-          tags: __S(2720, __c85, 0),
+          policies: S.NullOr(__S(545, __c17, 1)),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCwsPolicySetResponse" });
   }
 }
-function __c15(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9754,16 +10276,16 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "PolicySetPolicyInput" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(608, __c19, 0));
   }
 }
-function __c16(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          data: __S(577, __c18, 1),
+          data: __S(705, __c22, 1),
           importPath: S.String.pipe(T.Body("import_path")),
           name: S.String,
         })
@@ -9774,36 +10296,36 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateCwsRegoMetadataRequest" });
   }
 }
-function __c17(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(546, __c17, 2)),
+        /*@__PURE__*/ S.suspend(() => __S(674, __c21, 2)),
       );
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(546, __c17, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(674, __c21, 2)));
     case 2:
-      return S.Union([__S(544, __c17, 0), __S(545, __c17, 1), S.String, S.Number, S.Boolean]);
+      return S.Union([__S(672, __c21, 0), __S(673, __c21, 1), S.String, S.Number, S.Boolean]);
     case 3:
-      return S.Record(S.String, __S(546, __c17, 2));
+      return S.Record(S.String, __S(674, __c21, 2));
   }
 }
-function __c18(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(546, __c17, 2));
+      return S.Array(__S(674, __c21, 2));
     case 1:
-      return S.Union([__S(547, __c17, 3), __S(576, __c18, 0), S.String, S.Number, S.Boolean]);
+      return S.Union([__S(675, __c21, 3), __S(704, __c22, 0), S.String, S.Number, S.Boolean]);
   }
 }
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
-          data: __S(577, __c18, 1),
+          data: __S(705, __c22, 1),
           id: S.String,
           importPath: S.String.pipe(T.Body("import_path")),
           name: S.String,
@@ -9812,7 +10334,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateCwsRegoMetadataResponse" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9828,7 +10350,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateCwsRegoModuleRequest" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9843,7 +10365,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateCwsRegoModuleResponse" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9864,7 +10386,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateCwsTenantStructureRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9879,7 +10401,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateCwsTenantStructureResponse" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9902,7 +10424,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateCwsTenantStructureNodeRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9918,7 +10440,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateCwsTenantStructureNodeResponse" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9927,14 +10449,14 @@ function __c26(j: number): any {
           description: S.optional(S.String),
           filter: S.String,
           name: S.String,
-          tags: S.optional(__S(2720, __c85, 0)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/cws/workloads", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCwsWorkloadRequest" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9944,21 +10466,21 @@ function __c27(j: number): any {
           filter: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(2720, __c85, 0),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCwsWorkloadResponse" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          policyIds: S.optional(__S(2688, __c84, 0).pipe(T.Body("policy_ids"))),
-          versionConfig: __S(961, __c30, 1).pipe(T.Body("version_config")),
+          policyIds: S.optional(__S(2848, __c89, 0).pipe(T.Body("policy_ids"))),
+          versionConfig: __S(1089, __c34, 1).pipe(T.Body("version_config")),
         })
           .pipe(
             T.Http({
@@ -9971,7 +10493,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateDeviceDeploymentGroupRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9979,14 +10501,14 @@ function __c29(j: number): any {
           createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
           name: S.String,
-          policyIds: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("policy_ids"))),
+          policyIds: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("policy_ids"))),
           updatedAt: S.String.pipe(T.Body("updated_at")),
-          versionConfig: __S(961, __c30, 1).pipe(T.Body("version_config")),
+          versionConfig: __S(1089, __c34, 1).pipe(T.Body("version_config")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDeviceDeploymentGroupResponse" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9996,17 +10518,17 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "VersionConfig" });
     case 1:
-      return S.Array(__S(960, __c30, 0));
+      return S.Array(__S(1088, __c34, 0));
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           message: S.String,
-          registrationIds: S.optional(__S(2688, __c84, 0).pipe(T.Body("registration_ids"))),
+          registrationIds: S.optional(__S(2848, __c89, 0).pipe(T.Body("registration_ids"))),
           supportUrl: S.optional(S.String.pipe(T.Body("support_url"))),
           title: S.String,
         })
@@ -10021,7 +10543,7 @@ function __c31(j: number): any {
           createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
           message: S.String,
-          outcomeCounts: S.optional(S.NullOr(__S(1024, __c32, 0)).pipe(T.Body("outcome_counts"))),
+          outcomeCounts: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("outcome_counts"))),
           recipientCount: S.optional(S.NullOr(S.Number).pipe(T.Body("recipient_count"))),
           scope: S.String,
           status: S.String,
@@ -10031,7 +10553,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateDexNotificationResponse" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10043,7 +10565,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "NotificationOutcomeCounts" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10062,7 +10584,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateIdentityProviderFederationGrantRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10074,7 +10596,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "CreateIdentityProviderFederationGrantResponse" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10097,7 +10619,7 @@ function __c35(j: number): any {
       });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10116,7 +10638,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteCwsBasicAuthCredentialsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10126,7 +10648,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteCwsBasicAuthCredentialsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10146,7 +10668,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteCwsBasicAuthCredentialsSecretRequest" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10165,7 +10687,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteCwsDeploymentRequest" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10184,7 +10706,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteCwsDomainAclRequest" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10203,7 +10725,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteCwsPolicyRequest" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10222,7 +10744,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteCwsPolicySetRequest" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10241,7 +10763,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteCwsRegoMetadataRequest" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10260,7 +10782,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteCwsRegoModuleRequest" });
   }
 }
-function __c45(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10279,7 +10801,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DeleteCwsTenantStructureRequest" });
   }
 }
-function __c46(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10299,7 +10821,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteCwsTenantStructureNodeRequest" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10318,7 +10840,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DeleteCwsWorkloadRequest" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10343,7 +10865,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DeleteDeviceDeploymentGroupResponse" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10362,7 +10884,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetAccessApplicationForAccountRequest" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10375,7 +10897,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetAccessApplicationForZoneRequest" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10399,38 +10921,38 @@ function __c51(j: number): any {
           displayName: S.String.pipe(T.Body("display_name")),
           id: S.String,
           isDefault: S.Boolean.pipe(T.Body("is_default")),
-          supportedEnvironments: __S(2688, __c84, 0).pipe(T.Body("supported_environments")),
+          supportedEnvironments: __S(2848, __c89, 0).pipe(T.Body("supported_environments")),
         }),
       ).annotate({ identifier: "AuthMethod" });
     case 2:
-      return S.Array(__S(1633, __c51, 1));
+      return S.Array(__S(1761, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           displayName: S.String.pipe(T.Body("display_name")),
           id: S.String,
-          scopes: __S(1665, __c52, 1),
+          scopes: __S(1793, __c56, 1),
         }),
       ).annotate({ identifier: "FeatureScope" });
     case 4:
-      return S.Array(__S(1635, __c51, 3));
+      return S.Array(__S(1763, __c55, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          baseScopes: __S(1665, __c52, 1).pipe(T.Body("base_scopes")),
+          baseScopes: __S(1793, __c56, 1).pipe(T.Body("base_scopes")),
           description: S.String,
           displayName: S.String.pipe(T.Body("display_name")),
-          features: __S(1636, __c51, 4),
+          features: __S(1764, __c55, 4),
           id: S.String,
         }),
       ).annotate({ identifier: "UseCaseDetail" });
     case 6:
-      return S.Array(__S(1637, __c51, 5));
+      return S.Array(__S(1765, __c55, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          authMethods: __S(1634, __c51, 2).pipe(T.Body("auth_methods")),
+          authMethods: __S(1762, __c55, 2).pipe(T.Body("auth_methods")),
           category: S.String,
           description: S.String,
           displayName: S.String.pipe(T.Body("display_name")),
@@ -10438,12 +10960,12 @@ function __c51(j: number): any {
           id: S.String,
           instructions: S.NullOr(S.String),
           logo: S.NullOr(S.String),
-          useCases: __S(1638, __c51, 6).pipe(T.Body("use_cases")),
+          useCases: __S(1766, __c55, 6).pipe(T.Body("use_cases")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCasbApplicationResponse" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10454,10 +10976,10 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "OnePermission" });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1792, __c56, 0));
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10476,7 +10998,67 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetCasbIntegrationRequest" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.String.pipe(T.Label()),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCasbIntegrationOauthAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          appliesToAllUsers: S.Boolean.pipe(T.Body("applies_to_all_users")),
+          description: S.NullOr(S.String),
+          id: S.String,
+          name: S.String,
+          resource: S.NullOr(__S(1888, __c59, 0)),
+          type: S.String,
+          userCount: S.NullOr(S.Number).pipe(T.Body("user_count")),
+        }),
+      ).annotate({ identifier: "OAuthPermission" });
+    case 2:
+      return S.Array(__S(1857, __c58, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          appliesToAllUsers: S.Boolean.pipe(T.Body("applies_to_all_users")),
+          clientId: S.NullOr(S.String).pipe(T.Body("client_id")),
+          createdAt: S.NullOr(S.String).pipe(T.Body("created_at")),
+          enabled: S.NullOr(S.Boolean),
+          id: S.String,
+          name: S.String,
+          permissionCount: S.Number.pipe(T.Body("permission_count")),
+          permissions: __S(1858, __c58, 2),
+          publisher: S.NullOr(S.String),
+          userCount: S.Number.pipe(T.Body("user_count")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCasbIntegrationOauthAppResponse" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OAuthPermissionResource" });
+  }
+}
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10495,7 +11077,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetCwsBasicAuthCredentialsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10515,7 +11097,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetCwsBasicAuthCredentialsSecretRequest" });
   }
 }
-function __c56(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10534,69 +11116,12 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetCwsCategoryVersionRequest" });
   }
 }
-function __c57(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          kind: S.String,
-        }),
-      ).annotate({ identifier: "BundleScope" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          kind: S.String,
-          legacyId: S.optional(S.NullOr(S.Number).pipe(T.Body("legacy_id"))),
-          memberIds: __S(2688, __c84, 0).pipe(T.Body("member_ids")),
-          metadata: S.optional(S.NullOr(__S(547, __c17, 3))),
-          name: S.String,
-          scope: __S(1824, __c57, 0),
-        }),
-      ).annotate({ identifier: "BundleGroup" });
-    case 2:
-      return S.Array(__S(1825, __c57, 1));
-    case 3:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1830, __c57, 6)));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          metadata: S.optional(S.NullOr(__S(547, __c17, 3))),
-          name: S.optional(S.NullOr(S.String)),
-          spec: __S(547, __c17, 3),
-        }),
-      ).annotate({ identifier: "BundleDefinition" });
-    case 5:
-      return S.Array(__S(1828, __c57, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          children: S.optional(S.NullOr(__S(1827, __c57, 3))),
-          definitions: __S(1829, __c57, 5),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          key: S.String,
-          kind: S.String,
-          legacyId: S.optional(S.NullOr(S.Number).pipe(T.Body("legacy_id"))),
-          metadata: S.optional(S.NullOr(__S(547, __c17, 3))),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "BundleCategory" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.String,
-          groups: S.optional(S.NullOr(__S(1826, __c57, 2))),
-          root: __S(1830, __c57, 6),
-        }),
-      ).annotate({ identifier: "CategoryBundle" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          bundle: __S(1831, __c57, 7),
+          bundle: __S(4256, __c133, 0),
           bundleFormat: S.String.pipe(T.Body("bundle_format")),
           bundleHash: S.String.pipe(T.Body("bundle_hash")),
           categoryCount: S.Number.pipe(T.Body("category_count")),
@@ -10604,13 +11129,13 @@ function __c57(j: number): any {
           definitionCount: S.Number.pipe(T.Body("definition_count")),
           groupCount: S.Number.pipe(T.Body("group_count")),
           id: S.String,
-          metadata: __S(547, __c17, 3),
+          metadata: __S(675, __c21, 3),
           version: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCwsCategoryVersionResponse" });
   }
 }
-function __c58(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10629,7 +11154,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetCwsCategoryVersionLatestRequest" });
   }
 }
-function __c59(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10648,7 +11173,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetCwsDeploymentRequest" });
   }
 }
-function __c60(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10667,7 +11192,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetCwsDomainAclRequest" });
   }
 }
-function __c61(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10682,26 +11207,26 @@ function __c61(j: number): any {
           falseLabel: S.optional(S.NullOr(S.String).pipe(T.Body("false_label"))),
           fieldType: S.String.pipe(T.Body("field_type")),
           map: S.Boolean,
-          operators: S.NullOr(__S(2688, __c84, 0)),
+          operators: S.NullOr(__S(2848, __c89, 0)),
           splat: S.Boolean,
           trueLabel: S.optional(S.NullOr(S.String).pipe(T.Body("true_label"))),
           uiString: S.String.pipe(T.Body("ui_string")),
-          values: S.optional(S.NullOr(__S(2688, __c84, 0))),
+          values: S.optional(S.NullOr(__S(2848, __c89, 0))),
           wfString: S.String.pipe(T.Body("wf_string")),
         }),
       ).annotate({ identifier: "FilterField" });
     case 2:
-      return S.Array(__S(1953, __c61, 1));
+      return S.Array(__S(2145, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          policyFields: S.NullOr(__S(1954, __c61, 2)).pipe(T.Body("policy_fields")),
-          workloadFields: S.NullOr(__S(1954, __c61, 2)).pipe(T.Body("workload_fields")),
+          policyFields: S.NullOr(__S(2146, __c67, 2)).pipe(T.Body("policy_fields")),
+          workloadFields: S.NullOr(__S(2146, __c67, 2)).pipe(T.Body("workload_fields")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCwsFilterSchemaResponse" });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10720,7 +11245,88 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetCwsPolicyRequest" });
   }
 }
-function __c63(j: number): any {
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          nativeId: S.String.pipe(T.Body("native_id")),
+          nodeKind: S.String.pipe(T.Body("node_kind")),
+          parent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TenantNodeBody" });
+    case 1:
+      return S.Array(__S(2208, __c69, 0));
+    case 2:
+      return S.Array(__S(2240, __c70, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          parent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TenantNodeBatchUpdate" });
+    case 4:
+      return S.Array(__S(2211, __c69, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          structureId: S.String.pipe(T.Label("structure_id")),
+          creates: __S(2209, __c69, 1),
+          deletes: __S(2210, __c69, 2),
+          updates: __S(2212, __c69, 4),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/batch",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkApplyCwsTenantStructureNodesRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          created: __S(2273, __c71, 1),
+          deleted: __S(2210, __c69, 2),
+          updated: __S(2273, __c71, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkApplyCwsTenantStructureNodesResponse" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "TenantNodeBatchDelete" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          nativeId: S.String.pipe(T.Body("native_id")),
+          nodeKind: S.String.pipe(T.Body("node_kind")),
+          parent: S.optional(S.NullOr(S.String)),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }),
+      ).annotate({ identifier: "TenantStructureNode" });
+    case 1:
+      return S.Array(__S(2272, __c71, 0));
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10739,88 +11345,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetCwsPolicySetRequest" });
   }
 }
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          nativeId: S.String.pipe(T.Body("native_id")),
-          nodeKind: S.String.pipe(T.Body("node_kind")),
-          parent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TenantNodeBody" });
-    case 1:
-      return S.Array(__S(2048, __c64, 0));
-    case 2:
-      return S.Array(__S(2080, __c65, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.optional(S.String),
-          parent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TenantNodeBatchUpdate" });
-    case 4:
-      return S.Array(__S(2051, __c64, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          structureId: S.String.pipe(T.Label("structure_id")),
-          creates: __S(2049, __c64, 1),
-          deletes: __S(2050, __c64, 2),
-          updates: __S(2052, __c64, 4),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/batch",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkApplyCwsTenantStructureNodesRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          created: __S(2113, __c66, 1),
-          deleted: __S(2050, __c64, 2),
-          updated: __S(2113, __c66, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkApplyCwsTenantStructureNodesResponse" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "TenantNodeBatchDelete" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          id: S.String,
-          name: S.optional(S.NullOr(S.String)),
-          nativeId: S.String.pipe(T.Body("native_id")),
-          nodeKind: S.String.pipe(T.Body("node_kind")),
-          parent: S.optional(S.NullOr(S.String)),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-        }),
-      ).annotate({ identifier: "TenantStructureNode" });
-    case 1:
-      return S.Array(__S(2112, __c66, 0));
-  }
-}
-function __c67(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10839,7 +11364,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetCwsRegoMetadataRequest" });
   }
 }
-function __c68(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10858,7 +11383,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetCwsRegoModuleRequest" });
   }
 }
-function __c69(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10877,7 +11402,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GetCwsTenantStructureRequest" });
   }
 }
-function __c70(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10897,7 +11422,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetCwsTenantStructureNodeRequest" });
   }
 }
-function __c71(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10916,7 +11441,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetCwsWorkloadRequest" });
   }
 }
-function __c72(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10935,7 +11460,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetDeviceDeploymentGroupRequest" });
   }
 }
-function __c73(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10954,7 +11479,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetIdentityProviderFederationGrantRequest" });
   }
 }
-function __c74(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10973,17 +11498,17 @@ function __c74(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessApplicationsForAccountRequest" });
     case 1:
-      return S.Array(__S(2599, __c81, 7));
+      return S.Array(__S(2760, __c86, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2369, __c74, 1).pipe(T.EnvelopePayload()),
+          result: __S(2561, __c80, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessApplicationsForAccountResponse" });
   }
 }
-function __c75(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10996,17 +11521,1410 @@ function __c75(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessApplicationsForZoneRequest" });
     case 1:
-      return S.Array(__S(3243, __c101, 11));
+      return S.Array(__S(3435, __c107, 11));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2401, __c75, 1).pipe(T.EnvelopePayload()),
+          result: __S(2593, __c81, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessApplicationsForZoneResponse" });
   }
 }
-function __c76(j: number): any {
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          allowedIdps: S.optional(__S(2848, __c89, 0).pipe(T.Body("allowed_idps"))),
+          destinations: S.optional(__S(2664, __c83, 8)),
+          domain: S.optional(S.String),
+          name: S.optional(S.String),
+          oauthConfiguration: S.optional(__S(2668, __c83, 12).pipe(T.Body("oauth_configuration"))),
+          selfHostedDomains: S.optional(__S(2848, __c89, 0).pipe(T.Body("self_hosted_domains"))),
+          type: S.optional(S.String),
+          userPopulations: S.optional(__S(2848, __c89, 0).pipe(T.Body("user_populations"))),
+          allowAuthenticateViaWarp: S.optional(
+            S.Boolean.pipe(T.Body("allow_authenticate_via_warp")),
+          ),
+          allowIframe: S.optional(S.Boolean.pipe(T.Body("allow_iframe"))),
+          appLauncherVisible: S.optional(S.Boolean.pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.String.pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(S.Boolean.pipe(T.Body("auto_redirect_to_identity"))),
+          corsHeaders: S.optional(__S(2816, __c88, 0).pipe(T.Body("cors_headers"))),
+          customDenyMessage: S.optional(S.String.pipe(T.Body("custom_deny_message"))),
+          customDenyUrl: S.optional(S.String.pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.String.pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(__S(2848, __c89, 0).pipe(T.Body("custom_pages"))),
+          eagerRedirectCookieSetting: S.optional(
+            S.Boolean.pipe(T.Body("eager_redirect_cookie_setting")),
+          ),
+          enableBindingCookie: S.optional(S.Boolean.pipe(T.Body("enable_binding_cookie"))),
+          httpOnlyCookieAttribute: S.optional(S.Boolean.pipe(T.Body("http_only_cookie_attribute"))),
+          logoUrl: S.optional(S.String.pipe(T.Body("logo_url"))),
+          mfaConfig: S.optional(__S(2669, __c83, 13).pipe(T.Body("mfa_config"))),
+          optionsPreflightBypass: S.optional(S.Boolean.pipe(T.Body("options_preflight_bypass"))),
+          pathCookieAttribute: S.optional(S.Boolean.pipe(T.Body("path_cookie_attribute"))),
+          readServiceTokensFromHeader: S.optional(
+            S.String.pipe(T.Body("read_service_tokens_from_header")),
+          ),
+          sameSiteCookieAttribute: S.optional(S.String.pipe(T.Body("same_site_cookie_attribute"))),
+          scimConfig: S.optional(__S(2827, __c88, 11).pipe(T.Body("scim_config"))),
+          service_auth_401_redirect: S.optional(S.Boolean),
+          sessionDuration: S.optional(S.String.pipe(T.Body("session_duration"))),
+          skipInterstitial: S.optional(S.Boolean.pipe(T.Body("skip_interstitial"))),
+          tags: S.optional(__S(2848, __c89, 0)),
+          useClientlessIsolationAppLauncherUrl: S.optional(
+            S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
+          ),
+          policies: S.optional(__S(2948, __c92, 4)),
+          saasApp: S.optional(__S(2730, __c85, 10).pipe(T.Body("saas_app"))),
+          appLauncherLogoUrl: S.optional(S.String.pipe(T.Body("app_launcher_logo_url"))),
+          bgColor: S.optional(S.String.pipe(T.Body("bg_color"))),
+          footerLinks: S.optional(__S(2732, __c85, 12).pipe(T.Body("footer_links"))),
+          headerBgColor: S.optional(S.String.pipe(T.Body("header_bg_color"))),
+          landingPageDesign: S.optional(__S(2733, __c85, 13).pipe(T.Body("landing_page_design"))),
+          skipAppLauncherLoginPage: S.optional(
+            S.Boolean.pipe(T.Body("skip_app_launcher_login_page")),
+          ),
+          targetCriteria: S.optional(__S(2738, __c85, 18).pipe(T.Body("target_criteria"))),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/access/apps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessApplicationForAccountRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          behavior: S.String,
+          pathPattern: S.String.pipe(T.Body("path_pattern")),
+        }),
+      ).annotate({ identifier: "DestinationOverride" });
+    case 1:
+      return S.Array(__S(2656, __c83, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          overrides: S.optional(S.NullOr(__S(2657, __c83, 1))),
+          type: S.optional(S.NullOr(S.String)),
+          uri: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccessDestinationPublicDestination" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cidr: S.optional(S.NullOr(S.String)),
+          hostname: S.optional(S.NullOr(S.String)),
+          l4Protocol: S.optional(S.NullOr(S.String).pipe(T.Body("l4_protocol"))),
+          portRange: S.optional(S.NullOr(S.String).pipe(T.Body("port_range"))),
+          type: S.optional(S.NullOr(S.String)),
+          vnetId: S.optional(S.NullOr(S.String).pipe(T.Body("vnet_id"))),
+        }),
+      ).annotate({ identifier: "AccessDestinationPrivateDestination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mcpServerId: S.optional(S.NullOr(S.String).pipe(T.Body("mcp_server_id"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccessDestinationViaMCPServerPortalDestination" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          overrides: S.optional(S.NullOr(__S(2657, __c83, 1))),
+          type: S.String,
+          workerId: S.String.pipe(T.Body("worker_id")),
+        }),
+      ).annotate({ identifier: "AccessDestinationWorkerDestination" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          overrides: S.optional(S.NullOr(__S(2657, __c83, 1))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessDestinationAllWorkersDestination" });
+    case 7:
+      return S.Union([
+        __S(2658, __c83, 2),
+        __S(2659, __c83, 3),
+        __S(2660, __c83, 4),
+        __S(2661, __c83, 5),
+        __S(2661, __c83, 5),
+        __S(2662, __c83, 6),
+        __S(2662, __c83, 6),
+      ]);
+    case 8:
+      return S.Array(__S(2663, __c83, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "EndUserOauthConfigurationDeviceAuthorization" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          allowAnyOnLocalhost: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("allow_any_on_localhost")),
+          ),
+          allowAnyOnLoopback: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_any_on_loopback"))),
+          allowedUris: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_uris"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "EndUserOauthConfigurationDynamicClientRegistration" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenLifetime: S.optional(S.NullOr(S.String).pipe(T.Body("access_token_lifetime"))),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+        }),
+      ).annotate({ identifier: "EndUserOauthConfigurationGrant" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          deviceAuthorization: S.optional(
+            S.NullOr(__S(2665, __c83, 9)).pipe(T.Body("device_authorization")),
+          ),
+          dynamicClientRegistration: S.optional(
+            S.NullOr(__S(2666, __c83, 10)).pipe(T.Body("dynamic_client_registration")),
+          ),
+          grant: S.optional(S.NullOr(__S(2667, __c83, 11))),
+        }),
+      ).annotate({ identifier: "EndUserOauthConfiguration" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          allowedAuthenticators: S.optional(
+            S.NullOr(__S(2912, __c91, 0)).pipe(T.Body("allowed_authenticators")),
+          ),
+          mfaDisabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("mfa_disabled"))),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+        }),
+      ).annotate({ identifier: "MfaConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          group: __S(2240, __c70, 0),
+        }),
+      ).annotate({ identifier: "AccessGroupRule" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          anyValidServiceToken: S.Unknown.pipe(T.Body("any_valid_service_token")),
+        }),
+      ).annotate({ identifier: "AnyValidServiceTokenRule" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          acId: S.String.pipe(T.Body("ac_id")),
+          id: S.String,
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+        }),
+      ).annotate({ identifier: "AuthContextRuleAuthContext" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          authContext: __S(2672, __c83, 16).pipe(T.Body("auth_context")),
+        }),
+      ).annotate({ identifier: "AuthContextRule" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          authMethod: S.String.pipe(T.Body("auth_method")),
+        }),
+      ).annotate({ identifier: "AuthenticationMethodRuleAuthMethod" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          authMethod: __S(2674, __c83, 18).pipe(T.Body("auth_method")),
+        }),
+      ).annotate({ identifier: "AuthenticationMethodRule" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+        }),
+      ).annotate({ identifier: "AzureGroupRuleAzureAD" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          azureAD: __S(2676, __c83, 20),
+        }),
+      ).annotate({ identifier: "AzureGroupRule" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.Unknown,
+        }),
+      ).annotate({ identifier: "CertificateRule" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          commonName: S.String.pipe(T.Body("common_name")),
+        }),
+      ).annotate({ identifier: "CommonNameRuleCommonName" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          commonName: __S(2679, __c83, 23).pipe(T.Body("common_name")),
+        }),
+      ).annotate({ identifier: "CommonNameRule" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          countryCode: S.String.pipe(T.Body("country_code")),
+        }),
+      ).annotate({ identifier: "CountryRuleGeo" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          geo: __S(2681, __c83, 25),
+        }),
+      ).annotate({ identifier: "CountryRule" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          integrationUid: S.String.pipe(T.Body("integration_uid")),
+        }),
+      ).annotate({ identifier: "DevicePostureRuleDevicePosture" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          devicePosture: __S(2683, __c83, 27).pipe(T.Body("device_posture")),
+        }),
+      ).annotate({ identifier: "DevicePostureRule" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+        }),
+      ).annotate({ identifier: "DomainRuleEmailDomain" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          emailDomain: __S(2685, __c83, 29).pipe(T.Body("email_domain")),
+        }),
+      ).annotate({ identifier: "DomainRule" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          emailList: __S(2240, __c70, 0).pipe(T.Body("email_list")),
+        }),
+      ).annotate({ identifier: "EmailListRule" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+        }),
+      ).annotate({ identifier: "EmailRuleEmail" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          email: __S(2688, __c84, 0),
+        }),
+      ).annotate({ identifier: "EmailRule" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          everyone: S.Unknown,
+        }),
+      ).annotate({ identifier: "EveryoneRule" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          evaluateUrl: S.String.pipe(T.Body("evaluate_url")),
+          keysUrl: S.String.pipe(T.Body("keys_url")),
+        }),
+      ).annotate({ identifier: "ExternalEvaluationRuleExternalEvaluation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          externalEvaluation: __S(2691, __c84, 3).pipe(T.Body("external_evaluation")),
+        }),
+      ).annotate({ identifier: "ExternalEvaluationRule" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+          name: S.String,
+          team: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GithubOrganizationRuleGithubOrganization" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          githubOrganization: __S(2693, __c84, 5).pipe(T.Body("github-organization")),
+        }),
+      ).annotate({ identifier: "GithubOrganizationRule" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+        }),
+      ).annotate({ identifier: "GsuiteGroupRuleGsuite" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          gsuite: __S(2695, __c84, 7),
+        }),
+      ).annotate({ identifier: "GsuiteGroupRule" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          loginMethod: __S(2240, __c70, 0).pipe(T.Body("login_method")),
+        }),
+      ).annotate({ identifier: "LoginMethodRule" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          ipList: __S(2240, __c70, 0).pipe(T.Body("ip_list")),
+        }),
+      ).annotate({ identifier: "IpListRule" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          ip: S.String,
+        }),
+      ).annotate({ identifier: "IpRuleIp" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          ip: __S(2699, __c84, 11),
+        }),
+      ).annotate({ identifier: "IpRule" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "OktaGroupRuleOkta" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          okta: __S(2701, __c84, 13),
+        }),
+      ).annotate({ identifier: "OktaGroupRule" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          attributeName: S.String.pipe(T.Body("attribute_name")),
+          attributeValue: S.String.pipe(T.Body("attribute_value")),
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+        }),
+      ).annotate({ identifier: "SamlGroupRuleSaml" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          saml: __S(2703, __c84, 15),
+        }),
+      ).annotate({ identifier: "SamlGroupRule" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          claimName: S.String.pipe(T.Body("claim_name")),
+          claimValue: S.String.pipe(T.Body("claim_value")),
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+        }),
+      ).annotate({ identifier: "OidcClaimRuleOidc" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          oidc: __S(2705, __c84, 17),
+        }),
+      ).annotate({ identifier: "OidcClaimRule" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          tokenId: S.String.pipe(T.Body("token_id")),
+        }),
+      ).annotate({ identifier: "ServiceTokenRuleServiceToken" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          serviceToken: __S(2707, __c84, 19).pipe(T.Body("service_token")),
+        }),
+      ).annotate({ identifier: "ServiceTokenRule" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "ServiceTokenTagRuleServiceTokenTag" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          serviceTokenTag: __S(2709, __c84, 21).pipe(T.Body("service_token_tag")),
+        }),
+      ).annotate({ identifier: "ServiceTokenTagRule" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          appUid: S.String.pipe(T.Body("app_uid")),
+        }),
+      ).annotate({ identifier: "LinkedAppTokenRuleLinkedAppToken" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          linkedAppToken: __S(2711, __c84, 23).pipe(T.Body("linked_app_token")),
+        }),
+      ).annotate({ identifier: "LinkedAppTokenRule" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          userRiskScore: __S(2912, __c91, 0).pipe(T.Body("user_risk_score")),
+        }),
+      ).annotate({ identifier: "UserRiskScoreRuleUserRiskScore" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          userRiskScore: __S(2713, __c84, 25).pipe(T.Body("user_risk_score")),
+        }),
+      ).annotate({ identifier: "UserRiskScoreRule" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+        }),
+      ).annotate({ identifier: "CloudflareAccountMemberRuleCloudflareAccountMember" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          cloudflareAccountMember: __S(2715, __c84, 27).pipe(T.Body("cloudflare_account_member")),
+        }),
+      ).annotate({ identifier: "CloudflareAccountMemberRule" });
+    case 29:
+      return S.Union([
+        __S(2670, __c83, 14),
+        __S(2671, __c83, 15),
+        __S(2673, __c83, 17),
+        __S(2675, __c83, 19),
+        __S(2677, __c83, 21),
+        __S(2678, __c83, 22),
+        __S(2680, __c83, 24),
+        __S(2682, __c83, 26),
+        __S(2684, __c83, 28),
+        __S(2686, __c83, 30),
+        __S(2687, __c83, 31),
+        __S(2689, __c84, 1),
+        __S(2690, __c84, 2),
+        __S(2692, __c84, 4),
+        __S(2694, __c84, 6),
+        __S(2696, __c84, 8),
+        __S(2697, __c84, 9),
+        __S(2698, __c84, 10),
+        __S(2700, __c84, 12),
+        __S(2702, __c84, 14),
+        __S(2704, __c84, 16),
+        __S(2706, __c84, 18),
+        __S(2708, __c84, 20),
+        __S(2710, __c84, 22),
+        __S(2712, __c84, 24),
+        __S(2714, __c84, 26),
+        __S(2716, __c84, 28),
+      ]);
+    case 30:
+      return S.Array(__S(2717, __c84, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          approvalsNeeded: S.Number.pipe(T.Body("approvals_needed")),
+          emailAddresses: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("email_addresses"))),
+          emailListUuid: S.optional(S.NullOr(S.String).pipe(T.Body("email_list_uuid"))),
+        }),
+      ).annotate({ identifier: "ApprovalGroup" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2719, __c84, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allowedClipboardLocalToRemoteFormats: S.optional(
+            S.NullOr(__S(2912, __c91, 0)).pipe(T.Body("allowed_clipboard_local_to_remote_formats")),
+          ),
+          allowedClipboardRemoteToLocalFormats: S.optional(
+            S.NullOr(__S(2912, __c91, 0)).pipe(T.Body("allowed_clipboard_remote_to_local_formats")),
+          ),
+        }),
+      ).annotate({ identifier: "ConnectionRulesRdp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          usernames: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          allowEmailAlias: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_email_alias"))),
+        }),
+      ).annotate({ identifier: "AccessPolicyConnectionRulesSsh" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          rdp: S.optional(S.NullOr(__S(2721, __c85, 1))),
+          ssh: S.optional(S.NullOr(__S(2722, __c85, 2))),
+        }),
+      ).annotate({ identifier: "ConnectionRules" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          friendlyName: S.optional(S.NullOr(S.String).pipe(T.Body("friendly_name"))),
+          name: S.optional(S.NullOr(S.String)),
+          nameFormat: S.optional(S.NullOr(S.String).pipe(T.Body("name_format"))),
+          required: S.optional(S.NullOr(S.Boolean)),
+          source: S.optional(S.NullOr(__S(2830, __c88, 14))),
+        }),
+      ).annotate({ identifier: "SamlSaasAppCustomAttribute" });
+    case 5:
+      return S.Array(__S(2724, __c85, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          authType: S.optional(S.NullOr(S.String).pipe(T.Body("auth_type"))),
+          consumerServiceUrl: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_service_url"))),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          customAttributes: S.optional(
+            S.NullOr(__S(2725, __c85, 5)).pipe(T.Body("custom_attributes")),
+          ),
+          defaultRelayState: S.optional(S.NullOr(S.String).pipe(T.Body("default_relay_state"))),
+          idpEntityId: S.optional(S.NullOr(S.String).pipe(T.Body("idp_entity_id"))),
+          nameIdFormat: S.optional(S.NullOr(S.String).pipe(T.Body("name_id_format"))),
+          nameIdTransformJsonata: S.optional(
+            S.NullOr(S.String).pipe(T.Body("name_id_transform_jsonata")),
+          ),
+          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
+          samlAttributeTransformJsonata: S.optional(
+            S.NullOr(S.String).pipe(T.Body("saml_attribute_transform_jsonata")),
+          ),
+          spEntityId: S.optional(S.NullOr(S.String).pipe(T.Body("sp_entity_id"))),
+          ssoEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("sso_endpoint"))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+        }),
+      ).annotate({ identifier: "SamlSaasApp" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          scope: S.optional(S.NullOr(S.String)),
+          source: S.optional(S.NullOr(__S(2831, __c88, 15))),
+        }),
+      ).annotate({ identifier: "OidcSaasAppCustomClaim" });
+    case 8:
+      return S.Array(__S(2727, __c85, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenLifetime: S.optional(S.NullOr(S.String).pipe(T.Body("access_token_lifetime"))),
+          allowPkceWithoutClientSecret: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("allow_pkce_without_client_secret")),
+          ),
+          appLauncherUrl: S.optional(S.NullOr(S.String).pipe(T.Body("app_launcher_url"))),
+          authType: S.optional(S.NullOr(S.String).pipe(T.Body("auth_type"))),
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          clientSecret: S.optional(
+            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          ),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          customClaims: S.optional(S.NullOr(__S(2728, __c85, 8)).pipe(T.Body("custom_claims"))),
+          grantTypes: S.optional(S.NullOr(__S(2912, __c91, 0)).pipe(T.Body("grant_types"))),
+          groupFilterRegex: S.optional(S.NullOr(S.String).pipe(T.Body("group_filter_regex"))),
+          hybridAndImplicitOptions: S.optional(
+            S.NullOr(__S(2832, __c88, 16)).pipe(T.Body("hybrid_and_implicit_options")),
+          ),
+          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
+          redirectUris: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("redirect_uris"))),
+          refreshTokenOptions: S.optional(
+            S.NullOr(__S(2833, __c88, 17)).pipe(T.Body("refresh_token_options")),
+          ),
+          scopes: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+        }),
+      ).annotate({ identifier: "OidcSaasApp" });
+    case 10:
+      return S.Union([__S(2726, __c85, 6), __S(2729, __c85, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "FooterLink" });
+    case 12:
+      return S.Array(__S(2731, __c85, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          buttonColor: S.optional(S.NullOr(S.String).pipe(T.Body("button_color"))),
+          buttonTextColor: S.optional(S.NullOr(S.String).pipe(T.Body("button_text_color"))),
+          imageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("image_url"))),
+          message: S.optional(S.NullOr(S.String)),
+          title: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "LandingPageDesign" });
+    case 14:
+      return S.Record(S.String, __S(2848, __c89, 0));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.optional(S.NullOr(__S(2848, __c89, 0))),
+        }),
+      ).annotate({ identifier: "TargetRuleAttributes" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          tags: S.optional(S.NullOr(__S(2734, __c85, 14))),
+          targetAttributes: S.optional(
+            S.NullOr(__S(2735, __c85, 15)).pipe(T.Body("target_attributes")),
+          ),
+        }),
+      ).annotate({ identifier: "TargetRule" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(S.NullOr(__S(2736, __c85, 16))),
+          include: S.optional(S.NullOr(__S(2736, __c85, 16))),
+          port: S.Number,
+          require: S.optional(S.NullOr(__S(2736, __c85, 16))),
+          targetAttributes: S.optional(
+            S.NullOr(__S(2734, __c85, 14)).pipe(T.Body("target_attributes")),
+          ),
+          protocol: S.String,
+        }),
+      ).annotate({ identifier: "TargetCriteriaInfraApp" });
+    case 18:
+      return S.Array(__S(2737, __c85, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          overrides: S.optional(S.NullOr(__S(2657, __c83, 1))),
+          type: S.optional(S.NullOr(S.String)),
+          uri: S.String,
+        }),
+      ).annotate({ identifier: "EndUserPublicDestination" });
+    case 20:
+      return S.Union([
+        __S(2739, __c85, 19),
+        __S(2661, __c83, 5),
+        __S(2661, __c83, 5),
+        __S(2662, __c83, 6),
+        __S(2662, __c83, 6),
+      ]);
+    case 21:
+      return S.Array(__S(2740, __c85, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          destinations: S.optional(S.NullOr(__S(2741, __c85, 21))),
+          domain: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          oauthConfiguration: __S(2668, __c83, 12).pipe(T.Body("oauth_configuration")),
+          selfHostedDomains: S.optional(
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("self_hosted_domains")),
+          ),
+          type: S.String,
+          userPopulations: __S(2848, __c89, 0).pipe(T.Body("user_populations")),
+        }),
+      ).annotate({ identifier: "AppResponseEndUserApplication" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          deviceAuthorization: S.optional(
+            S.NullOr(__S(2665, __c83, 9)).pipe(T.Body("device_authorization")),
+          ),
+          dynamicClientRegistration: S.optional(
+            S.NullOr(__S(2666, __c83, 10)).pipe(T.Body("dynamic_client_registration")),
+          ),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          grant: S.optional(S.NullOr(__S(2667, __c83, 11))),
+        }),
+      ).annotate({ identifier: "OauthConfiguration" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          decision: S.optional(S.NullOr(S.String)),
+          exclude: S.optional(S.NullOr(__S(2718, __c84, 30))),
+          id: S.optional(S.NullOr(S.String)),
+          include: S.optional(S.NullOr(__S(2718, __c84, 30))),
+          name: S.optional(S.NullOr(S.String)),
+          policyResolutionAccountId: S.optional(
+            S.NullOr(S.String).pipe(T.Body("policy_resolution_account_id")),
+          ),
+          require: S.optional(S.NullOr(__S(2718, __c84, 30))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          approvalGroups: S.optional(S.NullOr(__S(2720, __c85, 0)).pipe(T.Body("approval_groups"))),
+          approvalRequired: S.optional(S.NullOr(S.Boolean).pipe(T.Body("approval_required"))),
+          connectionRules: S.optional(
+            S.NullOr(__S(2723, __c85, 3)).pipe(T.Body("connection_rules")),
+          ),
+          isolationRequired: S.optional(S.NullOr(S.Boolean).pipe(T.Body("isolation_required"))),
+          mfaConfig: S.optional(S.NullOr(__S(2669, __c83, 13)).pipe(T.Body("mfa_config"))),
+          purposeJustificationPrompt: S.optional(
+            S.NullOr(S.String).pipe(T.Body("purpose_justification_prompt")),
+          ),
+          purposeJustificationRequired: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("purpose_justification_required")),
+          ),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          precedence: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AppPolicyResponse" });
+    case 25:
+      return S.Array(__S(2744, __c85, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowAuthenticateViaWarp: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
+          ),
+          allowIframe: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_iframe"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          corsHeaders: S.optional(S.NullOr(__S(2816, __c88, 0)).pipe(T.Body("cors_headers"))),
+          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
+          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          destinations: S.optional(S.NullOr(__S(2664, __c83, 8))),
+          domain: S.String,
+          eagerRedirectCookieSetting: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("eager_redirect_cookie_setting")),
+          ),
+          enableBindingCookie: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("enable_binding_cookie")),
+          ),
+          httpOnlyCookieAttribute: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
+          ),
+          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
+          mfaConfig: S.optional(S.NullOr(__S(2669, __c83, 13)).pipe(T.Body("mfa_config"))),
+          name: S.optional(S.NullOr(S.String)),
+          oauthConfiguration: S.optional(
+            S.NullOr(__S(2743, __c85, 23)).pipe(T.Body("oauth_configuration")),
+          ),
+          optionsPreflightBypass: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
+          ),
+          pathCookieAttribute: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("path_cookie_attribute")),
+          ),
+          readServiceTokensFromHeader: S.optional(
+            S.NullOr(S.String).pipe(T.Body("read_service_tokens_from_header")),
+          ),
+          sameSiteCookieAttribute: S.optional(
+            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
+          ),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
+          selfHostedDomains: S.optional(
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("self_hosted_domains")),
+          ),
+          service_auth_401_redirect: S.optional(S.NullOr(S.Boolean)),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          skipInterstitial: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_interstitial"))),
+          tags: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          type: S.String,
+          useClientlessIsolationAppLauncherUrl: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("use_clientless_isolation_app_launcher_url")),
+          ),
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseSelfHostedApplication" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
+          name: S.optional(S.NullOr(S.String)),
+          saasApp: S.optional(S.NullOr(__S(2730, __c85, 10)).pipe(T.Body("saas_app"))),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
+          tags: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          type: S.optional(S.NullOr(S.String)),
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+          domain: S.optional(S.NullOr(S.String)),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+        }),
+      ).annotate({ identifier: "AppResponseSaaSApplication" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          domain: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          type: S.String,
+          appLauncherLogoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("app_launcher_logo_url"))),
+          bgColor: S.optional(S.NullOr(S.String).pipe(T.Body("bg_color"))),
+          footerLinks: S.optional(S.NullOr(__S(2732, __c85, 12)).pipe(T.Body("footer_links"))),
+          headerBgColor: S.optional(S.NullOr(S.String).pipe(T.Body("header_bg_color"))),
+          landingPageDesign: S.optional(
+            S.NullOr(__S(2733, __c85, 13)).pipe(T.Body("landing_page_design")),
+          ),
+          skipAppLauncherLoginPage: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("skip_app_launcher_login_page")),
+          ),
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseAppLauncherApplication" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          domain: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          type: S.String,
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseDeviceEnrollmentPermissionsApplication" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          domain: S.optional(S.NullOr(S.String)),
+          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
+          name: S.optional(S.NullOr(S.String)),
+          tags: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          type: S.optional(S.NullOr(S.String)),
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseBookmarkApplication" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          exec: S.optional(S.NullOr(S.Boolean)),
+          localPortForwarding: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("local_port_forwarding")),
+          ),
+          sftp: S.optional(S.NullOr(S.Boolean)),
+          shell: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SshCapabilities" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowEmailAlias: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_email_alias"))),
+          capabilities: S.optional(S.NullOr(__S(2751, __c85, 31))),
+          usernames: __S(2848, __c89, 0),
+        }),
+      ).annotate({ identifier: "ConnectionRulesSsh" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ssh: S.optional(S.NullOr(__S(2752, __c86, 0))),
+        }),
+      ).annotate({ identifier: "ConnectionRulesInfra" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          decision: S.optional(S.NullOr(S.String)),
+          exclude: S.optional(S.NullOr(__S(2718, __c84, 30))),
+          id: S.optional(S.NullOr(S.String)),
+          include: S.optional(S.NullOr(__S(2718, __c84, 30))),
+          name: S.optional(S.NullOr(S.String)),
+          policyResolutionAccountId: S.optional(
+            S.NullOr(S.String).pipe(T.Body("policy_resolution_account_id")),
+          ),
+          require: S.optional(S.NullOr(__S(2718, __c84, 30))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          connectionRules: S.optional(
+            S.NullOr(__S(2753, __c86, 1)).pipe(T.Body("connection_rules")),
+          ),
+          mfaConfig: S.optional(S.NullOr(__S(2669, __c83, 13)).pipe(T.Body("mfa_config"))),
+        }),
+      ).annotate({ identifier: "InfraPolicyResp" });
+    case 3:
+      return S.Array(__S(2754, __c86, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          mfaConfig: S.optional(S.NullOr(__S(2669, __c83, 13)).pipe(T.Body("mfa_config"))),
+          name: S.optional(S.NullOr(S.String)),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          type: S.String,
+          targetCriteria: __S(2738, __c85, 18).pipe(T.Body("target_criteria")),
+          policies: S.optional(S.NullOr(__S(2755, __c86, 3))),
+        }),
+      ).annotate({ identifier: "AppResponseInfrastructureApplication" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          targetCriteria: __S(2738, __c85, 18).pipe(T.Body("target_criteria")),
+          allowAuthenticateViaWarp: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
+          ),
+          allowIframe: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_iframe"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          corsHeaders: S.optional(S.NullOr(__S(2816, __c88, 0)).pipe(T.Body("cors_headers"))),
+          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
+          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          destinations: S.optional(S.NullOr(__S(2664, __c83, 8))),
+          domain: S.String,
+          eagerRedirectCookieSetting: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("eager_redirect_cookie_setting")),
+          ),
+          enableBindingCookie: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("enable_binding_cookie")),
+          ),
+          httpOnlyCookieAttribute: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
+          ),
+          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
+          mfaConfig: S.optional(S.NullOr(__S(2669, __c83, 13)).pipe(T.Body("mfa_config"))),
+          name: S.optional(S.NullOr(S.String)),
+          oauthConfiguration: S.optional(
+            S.NullOr(__S(2743, __c85, 23)).pipe(T.Body("oauth_configuration")),
+          ),
+          optionsPreflightBypass: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
+          ),
+          pathCookieAttribute: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("path_cookie_attribute")),
+          ),
+          readServiceTokensFromHeader: S.optional(
+            S.NullOr(S.String).pipe(T.Body("read_service_tokens_from_header")),
+          ),
+          sameSiteCookieAttribute: S.optional(
+            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
+          ),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
+          selfHostedDomains: S.optional(
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("self_hosted_domains")),
+          ),
+          service_auth_401_redirect: S.optional(S.NullOr(S.Boolean)),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          skipInterstitial: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_interstitial"))),
+          tags: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          type: S.String,
+          useClientlessIsolationAppLauncherUrl: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("use_clientless_isolation_app_launcher_url")),
+          ),
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseBrowserRDPApplication" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowAuthenticateViaWarp: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
+          ),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
+          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          destinations: S.optional(S.NullOr(__S(2664, __c83, 8))),
+          httpOnlyCookieAttribute: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
+          ),
+          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
+          name: S.optional(S.NullOr(S.String)),
+          oauthConfiguration: S.optional(
+            S.NullOr(__S(2743, __c85, 23)).pipe(T.Body("oauth_configuration")),
+          ),
+          optionsPreflightBypass: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
+          ),
+          sameSiteCookieAttribute: S.optional(
+            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
+          ),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          tags: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          type: S.String,
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseMCPServerApplication" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          aud: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          allowAuthenticateViaWarp: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
+          ),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
+          autoRedirectToIdentity: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
+          ),
+          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
+          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
+          customNonIdentityDenyUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
+          ),
+          customPages: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("custom_pages"))),
+          destinations: S.optional(S.NullOr(__S(2664, __c83, 8))),
+          domain: S.optional(S.NullOr(S.String)),
+          httpOnlyCookieAttribute: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
+          ),
+          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
+          name: S.optional(S.NullOr(S.String)),
+          oauthConfiguration: S.optional(
+            S.NullOr(__S(2743, __c85, 23)).pipe(T.Body("oauth_configuration")),
+          ),
+          optionsPreflightBypass: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
+          ),
+          sameSiteCookieAttribute: S.optional(
+            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
+          ),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+          tags: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          type: S.String,
+          policies: S.optional(S.NullOr(__S(2745, __c85, 25))),
+        }),
+      ).annotate({ identifier: "AppResponseMCPServerPortalApplication" });
+    case 8:
+      return S.Union([
+        __S(2742, __c85, 22),
+        __S(2746, __c85, 26),
+        __S(2747, __c85, 27),
+        __S(2746, __c85, 26),
+        __S(2746, __c85, 26),
+        __S(2748, __c85, 28),
+        __S(2749, __c85, 29),
+        __S(2749, __c85, 29),
+        __S(2749, __c85, 29),
+        __S(2750, __c85, 30),
+        __S(2756, __c86, 4),
+        __S(2757, __c86, 5),
+        __S(2758, __c86, 6),
+        __S(2759, __c86, 7),
+      ]);
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(2760, __c86, 8).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessApplicationForAccountResponse" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowAllHeaders: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_all_headers"))),
+          allowAllMethods: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_all_methods"))),
+          allowAllOrigins: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_all_origins"))),
+          allowCredentials: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_credentials"))),
+          allowedHeaders: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_headers"))),
+          allowedMethods: S.optional(S.NullOr(__S(2912, __c91, 0)).pipe(T.Body("allowed_methods"))),
+          allowedOrigins: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_origins"))),
+          maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
+        }),
+      ).annotate({ identifier: "CorsHeaders" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.String.pipe(T.SensitiveValue({})),
+          scheme: S.String,
+          user: S.String,
+        }),
+      ).annotate({ identifier: "ScimConfigAuthenticationHttpBasic" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          scheme: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ScimConfigAuthenticationOauthBearerToken" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          authorizationUrl: S.String.pipe(T.Body("authorization_url")),
+          clientId: S.String.pipe(T.Body("client_id")),
+          clientSecret: S.String.pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          scheme: S.String,
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          tokenUrl: S.String.pipe(T.Body("token_url")),
+        }),
+      ).annotate({ identifier: "ScimConfigAuthenticationOauth2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String.pipe(T.Body("client_id")),
+          clientSecret: S.String.pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          scheme: S.String,
+        }),
+      ).annotate({ identifier: "ScimConfigAuthenticationAccessServiceToken" });
+    case 5:
+      return S.Union([
+        __S(2817, __c88, 1),
+        __S(2818, __c88, 2),
+        __S(2819, __c88, 3),
+        __S(2820, __c88, 4),
+      ]);
+    case 6:
+      return S.Array(__S(2821, __c88, 5));
+    case 7:
+      return S.Union([__S(2821, __c88, 5), __S(2822, __c88, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          create: S.optional(S.NullOr(S.Boolean)),
+          delete: S.optional(S.NullOr(S.Boolean)),
+          update: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ScimConfigMappingOperations" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          filter: S.optional(S.NullOr(S.String)),
+          operations: S.optional(S.NullOr(__S(2824, __c88, 8))),
+          schema: S.String,
+          strictness: S.optional(S.NullOr(S.String)),
+          transformJsonata: S.optional(S.NullOr(S.String).pipe(T.Body("transform_jsonata"))),
+        }),
+      ).annotate({ identifier: "ScimConfigMapping" });
+    case 10:
+      return S.Array(__S(2825, __c88, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.optional(S.NullOr(__S(2823, __c88, 7))),
+          deactivateOnDelete: S.optional(S.NullOr(S.Boolean).pipe(T.Body("deactivate_on_delete"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          idpUid: S.String.pipe(T.Body("idp_uid")),
+          mappings: S.optional(S.NullOr(__S(2826, __c88, 10))),
+          remoteUri: S.String.pipe(T.Body("remote_uri")),
+        }),
+      ).annotate({ identifier: "ScimConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          idpId: S.optional(S.NullOr(S.String).pipe(T.Body("idp_id"))),
+          sourceName: S.optional(S.NullOr(S.String).pipe(T.Body("source_name"))),
+        }),
+      ).annotate({ identifier: "SamlSaasAppCustomAttributeSourceNameByIdpItem" });
+    case 13:
+      return S.Array(__S(2828, __c88, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          nameByIdp: S.optional(S.NullOr(__S(2829, __c88, 13)).pipe(T.Body("name_by_idp"))),
+        }),
+      ).annotate({ identifier: "SamlSaasAppCustomAttributeSource" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          nameByIdp: S.optional(S.NullOr(__S(2880, __c90, 0)).pipe(T.Body("name_by_idp"))),
+        }),
+      ).annotate({ identifier: "OidcSaasAppCustomClaimSource" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          returnAccessTokenFromAuthorizationEndpoint: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("return_access_token_from_authorization_endpoint")),
+          ),
+          returnIdTokenFromAuthorizationEndpoint: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("return_id_token_from_authorization_endpoint")),
+          ),
+        }),
+      ).annotate({ identifier: "OidcSaasAppHybridAndImplicitOptions" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          lifetime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OidcSaasAppRefreshTokenOptions" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
+          id: S.optional(S.String),
+          precedence: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AppPolicyLink" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          precedence: S.optional(S.Number),
+          decision: S.String,
+          exclude: S.optional(__S(2718, __c84, 30)),
+          include: __S(2718, __c84, 30),
+          name: S.optional(S.String),
+          policyResolutionAccountId: S.optional(
+            S.String.pipe(T.Body("policy_resolution_account_id")),
+          ),
+          require: S.optional(__S(2718, __c84, 30)),
+          approvalGroups: S.optional(__S(2720, __c85, 0).pipe(T.Body("approval_groups"))),
+          approvalRequired: S.optional(S.Boolean.pipe(T.Body("approval_required"))),
+          connectionRules: S.optional(__S(2723, __c85, 3).pipe(T.Body("connection_rules"))),
+          isolationRequired: S.optional(S.Boolean.pipe(T.Body("isolation_required"))),
+          mfaConfig: S.optional(__S(2669, __c83, 13).pipe(T.Body("mfa_config"))),
+          purposeJustificationPrompt: S.optional(
+            S.String.pipe(T.Body("purpose_justification_prompt")),
+          ),
+          purposeJustificationRequired: S.optional(
+            S.Boolean.pipe(T.Body("purpose_justification_required")),
+          ),
+          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
+        }),
+      ).annotate({ identifier: "InlineAccessPolicy" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          precedence: S.optional(S.Number),
+          approvalGroups: S.optional(__S(2720, __c85, 0).pipe(T.Body("approval_groups"))),
+          approvalRequired: S.optional(S.Boolean.pipe(T.Body("approval_required"))),
+          connectionRules: S.optional(__S(2723, __c85, 3).pipe(T.Body("connection_rules"))),
+          isolationRequired: S.optional(S.Boolean.pipe(T.Body("isolation_required"))),
+          mfaConfig: S.optional(__S(2669, __c83, 13).pipe(T.Body("mfa_config"))),
+          purposeJustificationPrompt: S.optional(
+            S.String.pipe(T.Body("purpose_justification_prompt")),
+          ),
+          purposeJustificationRequired: S.optional(
+            S.Boolean.pipe(T.Body("purpose_justification_required")),
+          ),
+          sessionDuration: S.optional(S.String.pipe(T.Body("session_duration"))),
+        }),
+      ).annotate({ identifier: "AccessAppPolicyOverride" });
+    case 3:
+      return S.Union([__S(2944, __c92, 0), S.String, __S(2945, __c92, 1), __S(2946, __c92, 2)]);
+    case 4:
+      return S.Array(__S(2947, __c92, 3));
+  }
+}
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11038,1395 +12956,24 @@ function __c76(j: number): any {
           displayName: S.String.pipe(T.Body("display_name")),
           humanInteractionRequired: S.Boolean.pipe(T.Body("human_interaction_required")),
           id: S.String,
-          instructions: __S(2433, __c76, 1),
-          payloadExample: S.NullOr(__S(4064, __c127, 0)).pipe(T.Body("payload_example")),
-          payloadSchema: S.NullOr(__S(4064, __c127, 0)).pipe(T.Body("payload_schema")),
+          instructions: __S(2977, __c93, 1),
+          payloadExample: S.NullOr(__S(4256, __c133, 0)).pipe(T.Body("payload_example")),
+          payloadSchema: S.NullOr(__S(4256, __c133, 0)).pipe(T.Body("payload_schema")),
           redirectUrl: S.NullOr(S.String).pipe(T.Body("redirect_url")),
         }),
       ).annotate({ identifier: "AuthMethodDetail" });
     case 3:
-      return S.Array(__S(2434, __c76, 2));
+      return S.Array(__S(2978, __c93, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2435, __c76, 3).pipe(T.EnvelopePayload()),
+          result: __S(2979, __c93, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCasbApplicationAuthMethodsResponse" });
   }
 }
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          allowedIdps: S.optional(__S(2688, __c84, 0).pipe(T.Body("allowed_idps"))),
-          destinations: S.optional(__S(2504, __c78, 8)),
-          domain: S.optional(S.String),
-          name: S.optional(S.String),
-          oauthConfiguration: S.optional(__S(2508, __c78, 12).pipe(T.Body("oauth_configuration"))),
-          selfHostedDomains: S.optional(__S(2688, __c84, 0).pipe(T.Body("self_hosted_domains"))),
-          type: S.optional(S.String),
-          userPopulations: S.optional(__S(2688, __c84, 0).pipe(T.Body("user_populations"))),
-          allowAuthenticateViaWarp: S.optional(
-            S.Boolean.pipe(T.Body("allow_authenticate_via_warp")),
-          ),
-          allowIframe: S.optional(S.Boolean.pipe(T.Body("allow_iframe"))),
-          appLauncherVisible: S.optional(S.Boolean.pipe(T.Body("app_launcher_visible"))),
-          autoRedirectToIdentity: S.optional(S.Boolean.pipe(T.Body("auto_redirect_to_identity"))),
-          corsHeaders: S.optional(__S(2656, __c83, 0).pipe(T.Body("cors_headers"))),
-          customDenyMessage: S.optional(S.String.pipe(T.Body("custom_deny_message"))),
-          customDenyUrl: S.optional(S.String.pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.String.pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(__S(2688, __c84, 0).pipe(T.Body("custom_pages"))),
-          eagerRedirectCookieSetting: S.optional(
-            S.Boolean.pipe(T.Body("eager_redirect_cookie_setting")),
-          ),
-          enableBindingCookie: S.optional(S.Boolean.pipe(T.Body("enable_binding_cookie"))),
-          httpOnlyCookieAttribute: S.optional(S.Boolean.pipe(T.Body("http_only_cookie_attribute"))),
-          logoUrl: S.optional(S.String.pipe(T.Body("logo_url"))),
-          mfaConfig: S.optional(__S(2509, __c78, 13).pipe(T.Body("mfa_config"))),
-          optionsPreflightBypass: S.optional(S.Boolean.pipe(T.Body("options_preflight_bypass"))),
-          pathCookieAttribute: S.optional(S.Boolean.pipe(T.Body("path_cookie_attribute"))),
-          readServiceTokensFromHeader: S.optional(
-            S.String.pipe(T.Body("read_service_tokens_from_header")),
-          ),
-          sameSiteCookieAttribute: S.optional(S.String.pipe(T.Body("same_site_cookie_attribute"))),
-          scimConfig: S.optional(__S(2667, __c83, 11).pipe(T.Body("scim_config"))),
-          service_auth_401_redirect: S.optional(S.Boolean),
-          sessionDuration: S.optional(S.String.pipe(T.Body("session_duration"))),
-          skipInterstitial: S.optional(S.Boolean.pipe(T.Body("skip_interstitial"))),
-          tags: S.optional(__S(2688, __c84, 0)),
-          useClientlessIsolationAppLauncherUrl: S.optional(
-            S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
-          ),
-          policies: S.optional(__S(2788, __c87, 4)),
-          saasApp: S.optional(__S(2570, __c80, 10).pipe(T.Body("saas_app"))),
-          appLauncherLogoUrl: S.optional(S.String.pipe(T.Body("app_launcher_logo_url"))),
-          bgColor: S.optional(S.String.pipe(T.Body("bg_color"))),
-          footerLinks: S.optional(__S(2572, __c80, 12).pipe(T.Body("footer_links"))),
-          headerBgColor: S.optional(S.String.pipe(T.Body("header_bg_color"))),
-          landingPageDesign: S.optional(__S(2573, __c80, 13).pipe(T.Body("landing_page_design"))),
-          skipAppLauncherLoginPage: S.optional(
-            S.Boolean.pipe(T.Body("skip_app_launcher_login_page")),
-          ),
-          targetCriteria: S.optional(__S(2578, __c80, 18).pipe(T.Body("target_criteria"))),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/access/apps", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessApplicationForAccountRequest" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          behavior: S.String,
-          pathPattern: S.String.pipe(T.Body("path_pattern")),
-        }),
-      ).annotate({ identifier: "DestinationOverride" });
-    case 1:
-      return S.Array(__S(2496, __c78, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          overrides: S.optional(S.NullOr(__S(2497, __c78, 1))),
-          type: S.optional(S.NullOr(S.String)),
-          uri: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AccessDestinationPublicDestination" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cidr: S.optional(S.NullOr(S.String)),
-          hostname: S.optional(S.NullOr(S.String)),
-          l4Protocol: S.optional(S.NullOr(S.String).pipe(T.Body("l4_protocol"))),
-          portRange: S.optional(S.NullOr(S.String).pipe(T.Body("port_range"))),
-          type: S.optional(S.NullOr(S.String)),
-          vnetId: S.optional(S.NullOr(S.String).pipe(T.Body("vnet_id"))),
-        }),
-      ).annotate({ identifier: "AccessDestinationPrivateDestination" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          mcpServerId: S.optional(S.NullOr(S.String).pipe(T.Body("mcp_server_id"))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AccessDestinationViaMCPServerPortalDestination" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          overrides: S.optional(S.NullOr(__S(2497, __c78, 1))),
-          type: S.String,
-          workerId: S.String.pipe(T.Body("worker_id")),
-        }),
-      ).annotate({ identifier: "AccessDestinationWorkerDestination" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          overrides: S.optional(S.NullOr(__S(2497, __c78, 1))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessDestinationAllWorkersDestination" });
-    case 7:
-      return S.Union([
-        __S(2498, __c78, 2),
-        __S(2499, __c78, 3),
-        __S(2500, __c78, 4),
-        __S(2501, __c78, 5),
-        __S(2501, __c78, 5),
-        __S(2502, __c78, 6),
-        __S(2502, __c78, 6),
-      ]);
-    case 8:
-      return S.Array(__S(2503, __c78, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "EndUserOauthConfigurationDeviceAuthorization" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          allowAnyOnLocalhost: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("allow_any_on_localhost")),
-          ),
-          allowAnyOnLoopback: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_any_on_loopback"))),
-          allowedUris: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_uris"))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "EndUserOauthConfigurationDynamicClientRegistration" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          accessTokenLifetime: S.optional(S.NullOr(S.String).pipe(T.Body("access_token_lifetime"))),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-        }),
-      ).annotate({ identifier: "EndUserOauthConfigurationGrant" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          deviceAuthorization: S.optional(
-            S.NullOr(__S(2505, __c78, 9)).pipe(T.Body("device_authorization")),
-          ),
-          dynamicClientRegistration: S.optional(
-            S.NullOr(__S(2506, __c78, 10)).pipe(T.Body("dynamic_client_registration")),
-          ),
-          grant: S.optional(S.NullOr(__S(2507, __c78, 11))),
-        }),
-      ).annotate({ identifier: "EndUserOauthConfiguration" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          allowedAuthenticators: S.optional(
-            S.NullOr(__S(2752, __c86, 0)).pipe(T.Body("allowed_authenticators")),
-          ),
-          mfaDisabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("mfa_disabled"))),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-        }),
-      ).annotate({ identifier: "MfaConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          group: __S(2080, __c65, 0),
-        }),
-      ).annotate({ identifier: "AccessGroupRule" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          anyValidServiceToken: S.Unknown.pipe(T.Body("any_valid_service_token")),
-        }),
-      ).annotate({ identifier: "AnyValidServiceTokenRule" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          acId: S.String.pipe(T.Body("ac_id")),
-          id: S.String,
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-        }),
-      ).annotate({ identifier: "AuthContextRuleAuthContext" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          authContext: __S(2512, __c78, 16).pipe(T.Body("auth_context")),
-        }),
-      ).annotate({ identifier: "AuthContextRule" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          authMethod: S.String.pipe(T.Body("auth_method")),
-        }),
-      ).annotate({ identifier: "AuthenticationMethodRuleAuthMethod" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          authMethod: __S(2514, __c78, 18).pipe(T.Body("auth_method")),
-        }),
-      ).annotate({ identifier: "AuthenticationMethodRule" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-        }),
-      ).annotate({ identifier: "AzureGroupRuleAzureAD" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          azureAD: __S(2516, __c78, 20),
-        }),
-      ).annotate({ identifier: "AzureGroupRule" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          certificate: S.Unknown,
-        }),
-      ).annotate({ identifier: "CertificateRule" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          commonName: S.String.pipe(T.Body("common_name")),
-        }),
-      ).annotate({ identifier: "CommonNameRuleCommonName" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          commonName: __S(2519, __c78, 23).pipe(T.Body("common_name")),
-        }),
-      ).annotate({ identifier: "CommonNameRule" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          countryCode: S.String.pipe(T.Body("country_code")),
-        }),
-      ).annotate({ identifier: "CountryRuleGeo" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          geo: __S(2521, __c78, 25),
-        }),
-      ).annotate({ identifier: "CountryRule" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
-          integrationUid: S.String.pipe(T.Body("integration_uid")),
-        }),
-      ).annotate({ identifier: "DevicePostureRuleDevicePosture" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          devicePosture: __S(2523, __c78, 27).pipe(T.Body("device_posture")),
-        }),
-      ).annotate({ identifier: "DevicePostureRule" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String,
-        }),
-      ).annotate({ identifier: "DomainRuleEmailDomain" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          emailDomain: __S(2525, __c78, 29).pipe(T.Body("email_domain")),
-        }),
-      ).annotate({ identifier: "DomainRule" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          emailList: __S(2080, __c65, 0).pipe(T.Body("email_list")),
-        }),
-      ).annotate({ identifier: "EmailListRule" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.String,
-        }),
-      ).annotate({ identifier: "EmailRuleEmail" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          email: __S(2528, __c79, 0),
-        }),
-      ).annotate({ identifier: "EmailRule" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          everyone: S.Unknown,
-        }),
-      ).annotate({ identifier: "EveryoneRule" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          evaluateUrl: S.String.pipe(T.Body("evaluate_url")),
-          keysUrl: S.String.pipe(T.Body("keys_url")),
-        }),
-      ).annotate({ identifier: "ExternalEvaluationRuleExternalEvaluation" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          externalEvaluation: __S(2531, __c79, 3).pipe(T.Body("external_evaluation")),
-        }),
-      ).annotate({ identifier: "ExternalEvaluationRule" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-          name: S.String,
-          team: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GithubOrganizationRuleGithubOrganization" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          githubOrganization: __S(2533, __c79, 5).pipe(T.Body("github-organization")),
-        }),
-      ).annotate({ identifier: "GithubOrganizationRule" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.String,
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-        }),
-      ).annotate({ identifier: "GsuiteGroupRuleGsuite" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          gsuite: __S(2535, __c79, 7),
-        }),
-      ).annotate({ identifier: "GsuiteGroupRule" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          loginMethod: __S(2080, __c65, 0).pipe(T.Body("login_method")),
-        }),
-      ).annotate({ identifier: "LoginMethodRule" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          ipList: __S(2080, __c65, 0).pipe(T.Body("ip_list")),
-        }),
-      ).annotate({ identifier: "IpListRule" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          ip: S.String,
-        }),
-      ).annotate({ identifier: "IpRuleIp" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          ip: __S(2539, __c79, 11),
-        }),
-      ).annotate({ identifier: "IpRule" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "OktaGroupRuleOkta" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          okta: __S(2541, __c79, 13),
-        }),
-      ).annotate({ identifier: "OktaGroupRule" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          attributeName: S.String.pipe(T.Body("attribute_name")),
-          attributeValue: S.String.pipe(T.Body("attribute_value")),
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-        }),
-      ).annotate({ identifier: "SamlGroupRuleSaml" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          saml: __S(2543, __c79, 15),
-        }),
-      ).annotate({ identifier: "SamlGroupRule" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          claimName: S.String.pipe(T.Body("claim_name")),
-          claimValue: S.String.pipe(T.Body("claim_value")),
-          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
-        }),
-      ).annotate({ identifier: "OidcClaimRuleOidc" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          oidc: __S(2545, __c79, 17),
-        }),
-      ).annotate({ identifier: "OidcClaimRule" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          tokenId: S.String.pipe(T.Body("token_id")),
-        }),
-      ).annotate({ identifier: "ServiceTokenRuleServiceToken" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          serviceToken: __S(2547, __c79, 19).pipe(T.Body("service_token")),
-        }),
-      ).annotate({ identifier: "ServiceTokenRule" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "ServiceTokenTagRuleServiceTokenTag" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          serviceTokenTag: __S(2549, __c79, 21).pipe(T.Body("service_token_tag")),
-        }),
-      ).annotate({ identifier: "ServiceTokenTagRule" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          appUid: S.String.pipe(T.Body("app_uid")),
-        }),
-      ).annotate({ identifier: "LinkedAppTokenRuleLinkedAppToken" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          linkedAppToken: __S(2551, __c79, 23).pipe(T.Body("linked_app_token")),
-        }),
-      ).annotate({ identifier: "LinkedAppTokenRule" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          userRiskScore: __S(2752, __c86, 0).pipe(T.Body("user_risk_score")),
-        }),
-      ).annotate({ identifier: "UserRiskScoreRuleUserRiskScore" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          userRiskScore: __S(2553, __c79, 25).pipe(T.Body("user_risk_score")),
-        }),
-      ).annotate({ identifier: "UserRiskScoreRule" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
-        }),
-      ).annotate({ identifier: "CloudflareAccountMemberRuleCloudflareAccountMember" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          cloudflareAccountMember: __S(2555, __c79, 27).pipe(T.Body("cloudflare_account_member")),
-        }),
-      ).annotate({ identifier: "CloudflareAccountMemberRule" });
-    case 29:
-      return S.Union([
-        __S(2510, __c78, 14),
-        __S(2511, __c78, 15),
-        __S(2513, __c78, 17),
-        __S(2515, __c78, 19),
-        __S(2517, __c78, 21),
-        __S(2518, __c78, 22),
-        __S(2520, __c78, 24),
-        __S(2522, __c78, 26),
-        __S(2524, __c78, 28),
-        __S(2526, __c78, 30),
-        __S(2527, __c78, 31),
-        __S(2529, __c79, 1),
-        __S(2530, __c79, 2),
-        __S(2532, __c79, 4),
-        __S(2534, __c79, 6),
-        __S(2536, __c79, 8),
-        __S(2537, __c79, 9),
-        __S(2538, __c79, 10),
-        __S(2540, __c79, 12),
-        __S(2542, __c79, 14),
-        __S(2544, __c79, 16),
-        __S(2546, __c79, 18),
-        __S(2548, __c79, 20),
-        __S(2550, __c79, 22),
-        __S(2552, __c79, 24),
-        __S(2554, __c79, 26),
-        __S(2556, __c79, 28),
-      ]);
-    case 30:
-      return S.Array(__S(2557, __c79, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          approvalsNeeded: S.Number.pipe(T.Body("approvals_needed")),
-          emailAddresses: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("email_addresses"))),
-          emailListUuid: S.optional(S.NullOr(S.String).pipe(T.Body("email_list_uuid"))),
-        }),
-      ).annotate({ identifier: "ApprovalGroup" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2559, __c79, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allowedClipboardLocalToRemoteFormats: S.optional(
-            S.NullOr(__S(2752, __c86, 0)).pipe(T.Body("allowed_clipboard_local_to_remote_formats")),
-          ),
-          allowedClipboardRemoteToLocalFormats: S.optional(
-            S.NullOr(__S(2752, __c86, 0)).pipe(T.Body("allowed_clipboard_remote_to_local_formats")),
-          ),
-        }),
-      ).annotate({ identifier: "ConnectionRulesRdp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          usernames: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          allowEmailAlias: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_email_alias"))),
-        }),
-      ).annotate({ identifier: "AccessPolicyConnectionRulesSsh" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rdp: S.optional(S.NullOr(__S(2561, __c80, 1))),
-          ssh: S.optional(S.NullOr(__S(2562, __c80, 2))),
-        }),
-      ).annotate({ identifier: "ConnectionRules" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          friendlyName: S.optional(S.NullOr(S.String).pipe(T.Body("friendly_name"))),
-          name: S.optional(S.NullOr(S.String)),
-          nameFormat: S.optional(S.NullOr(S.String).pipe(T.Body("name_format"))),
-          required: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(2670, __c83, 14))),
-        }),
-      ).annotate({ identifier: "SamlSaasAppCustomAttribute" });
-    case 5:
-      return S.Array(__S(2564, __c80, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          authType: S.optional(S.NullOr(S.String).pipe(T.Body("auth_type"))),
-          consumerServiceUrl: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_service_url"))),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customAttributes: S.optional(
-            S.NullOr(__S(2565, __c80, 5)).pipe(T.Body("custom_attributes")),
-          ),
-          defaultRelayState: S.optional(S.NullOr(S.String).pipe(T.Body("default_relay_state"))),
-          idpEntityId: S.optional(S.NullOr(S.String).pipe(T.Body("idp_entity_id"))),
-          nameIdFormat: S.optional(S.NullOr(S.String).pipe(T.Body("name_id_format"))),
-          nameIdTransformJsonata: S.optional(
-            S.NullOr(S.String).pipe(T.Body("name_id_transform_jsonata")),
-          ),
-          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
-          samlAttributeTransformJsonata: S.optional(
-            S.NullOr(S.String).pipe(T.Body("saml_attribute_transform_jsonata")),
-          ),
-          spEntityId: S.optional(S.NullOr(S.String).pipe(T.Body("sp_entity_id"))),
-          ssoEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("sso_endpoint"))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-        }),
-      ).annotate({ identifier: "SamlSaasApp" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          scope: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.NullOr(__S(2671, __c83, 15))),
-        }),
-      ).annotate({ identifier: "OidcSaasAppCustomClaim" });
-    case 8:
-      return S.Array(__S(2567, __c80, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          accessTokenLifetime: S.optional(S.NullOr(S.String).pipe(T.Body("access_token_lifetime"))),
-          allowPkceWithoutClientSecret: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("allow_pkce_without_client_secret")),
-          ),
-          appLauncherUrl: S.optional(S.NullOr(S.String).pipe(T.Body("app_launcher_url"))),
-          authType: S.optional(S.NullOr(S.String).pipe(T.Body("auth_type"))),
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          clientSecret: S.optional(
-            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
-          ),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customClaims: S.optional(S.NullOr(__S(2568, __c80, 8)).pipe(T.Body("custom_claims"))),
-          grantTypes: S.optional(S.NullOr(__S(2752, __c86, 0)).pipe(T.Body("grant_types"))),
-          groupFilterRegex: S.optional(S.NullOr(S.String).pipe(T.Body("group_filter_regex"))),
-          hybridAndImplicitOptions: S.optional(
-            S.NullOr(__S(2672, __c83, 16)).pipe(T.Body("hybrid_and_implicit_options")),
-          ),
-          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
-          redirectUris: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("redirect_uris"))),
-          refreshTokenOptions: S.optional(
-            S.NullOr(__S(2673, __c83, 17)).pipe(T.Body("refresh_token_options")),
-          ),
-          scopes: S.optional(S.NullOr(__S(2752, __c86, 0))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-        }),
-      ).annotate({ identifier: "OidcSaasApp" });
-    case 10:
-      return S.Union([__S(2566, __c80, 6), __S(2569, __c80, 9)]);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "FooterLink" });
-    case 12:
-      return S.Array(__S(2571, __c80, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          buttonColor: S.optional(S.NullOr(S.String).pipe(T.Body("button_color"))),
-          buttonTextColor: S.optional(S.NullOr(S.String).pipe(T.Body("button_text_color"))),
-          imageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("image_url"))),
-          message: S.optional(S.NullOr(S.String)),
-          title: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "LandingPageDesign" });
-    case 14:
-      return S.Record(S.String, __S(2688, __c84, 0));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.optional(S.NullOr(__S(2688, __c84, 0))),
-        }),
-      ).annotate({ identifier: "TargetRuleAttributes" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          tags: S.optional(S.NullOr(__S(2574, __c80, 14))),
-          targetAttributes: S.optional(
-            S.NullOr(__S(2575, __c80, 15)).pipe(T.Body("target_attributes")),
-          ),
-        }),
-      ).annotate({ identifier: "TargetRule" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(S.NullOr(__S(2576, __c80, 16))),
-          include: S.optional(S.NullOr(__S(2576, __c80, 16))),
-          port: S.Number,
-          require: S.optional(S.NullOr(__S(2576, __c80, 16))),
-          targetAttributes: S.optional(
-            S.NullOr(__S(2574, __c80, 14)).pipe(T.Body("target_attributes")),
-          ),
-          protocol: S.String,
-        }),
-      ).annotate({ identifier: "TargetCriteriaInfraApp" });
-    case 18:
-      return S.Array(__S(2577, __c80, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          overrides: S.optional(S.NullOr(__S(2497, __c78, 1))),
-          type: S.optional(S.NullOr(S.String)),
-          uri: S.String,
-        }),
-      ).annotate({ identifier: "EndUserPublicDestination" });
-    case 20:
-      return S.Union([
-        __S(2579, __c80, 19),
-        __S(2501, __c78, 5),
-        __S(2501, __c78, 5),
-        __S(2502, __c78, 6),
-        __S(2502, __c78, 6),
-      ]);
-    case 21:
-      return S.Array(__S(2580, __c80, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          destinations: S.optional(S.NullOr(__S(2581, __c80, 21))),
-          domain: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          oauthConfiguration: __S(2508, __c78, 12).pipe(T.Body("oauth_configuration")),
-          selfHostedDomains: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("self_hosted_domains")),
-          ),
-          type: S.String,
-          userPopulations: __S(2688, __c84, 0).pipe(T.Body("user_populations")),
-        }),
-      ).annotate({ identifier: "AppResponseEndUserApplication" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          deviceAuthorization: S.optional(
-            S.NullOr(__S(2505, __c78, 9)).pipe(T.Body("device_authorization")),
-          ),
-          dynamicClientRegistration: S.optional(
-            S.NullOr(__S(2506, __c78, 10)).pipe(T.Body("dynamic_client_registration")),
-          ),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          grant: S.optional(S.NullOr(__S(2507, __c78, 11))),
-        }),
-      ).annotate({ identifier: "OauthConfiguration" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          decision: S.optional(S.NullOr(S.String)),
-          exclude: S.optional(S.NullOr(__S(2558, __c79, 30))),
-          id: S.optional(S.NullOr(S.String)),
-          include: S.optional(S.NullOr(__S(2558, __c79, 30))),
-          name: S.optional(S.NullOr(S.String)),
-          policyResolutionAccountId: S.optional(
-            S.NullOr(S.String).pipe(T.Body("policy_resolution_account_id")),
-          ),
-          require: S.optional(S.NullOr(__S(2558, __c79, 30))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          approvalGroups: S.optional(S.NullOr(__S(2560, __c80, 0)).pipe(T.Body("approval_groups"))),
-          approvalRequired: S.optional(S.NullOr(S.Boolean).pipe(T.Body("approval_required"))),
-          connectionRules: S.optional(
-            S.NullOr(__S(2563, __c80, 3)).pipe(T.Body("connection_rules")),
-          ),
-          isolationRequired: S.optional(S.NullOr(S.Boolean).pipe(T.Body("isolation_required"))),
-          mfaConfig: S.optional(S.NullOr(__S(2509, __c78, 13)).pipe(T.Body("mfa_config"))),
-          purposeJustificationPrompt: S.optional(
-            S.NullOr(S.String).pipe(T.Body("purpose_justification_prompt")),
-          ),
-          purposeJustificationRequired: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("purpose_justification_required")),
-          ),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
-          precedence: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "AppPolicyResponse" });
-    case 25:
-      return S.Array(__S(2584, __c80, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowAuthenticateViaWarp: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
-          ),
-          allowIframe: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_iframe"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          corsHeaders: S.optional(S.NullOr(__S(2656, __c83, 0)).pipe(T.Body("cors_headers"))),
-          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
-          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(2504, __c78, 8))),
-          domain: S.String,
-          eagerRedirectCookieSetting: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("eager_redirect_cookie_setting")),
-          ),
-          enableBindingCookie: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("enable_binding_cookie")),
-          ),
-          httpOnlyCookieAttribute: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
-          ),
-          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
-          mfaConfig: S.optional(S.NullOr(__S(2509, __c78, 13)).pipe(T.Body("mfa_config"))),
-          name: S.optional(S.NullOr(S.String)),
-          oauthConfiguration: S.optional(
-            S.NullOr(__S(2583, __c80, 23)).pipe(T.Body("oauth_configuration")),
-          ),
-          optionsPreflightBypass: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
-          ),
-          pathCookieAttribute: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("path_cookie_attribute")),
-          ),
-          readServiceTokensFromHeader: S.optional(
-            S.NullOr(S.String).pipe(T.Body("read_service_tokens_from_header")),
-          ),
-          sameSiteCookieAttribute: S.optional(
-            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
-          ),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
-          selfHostedDomains: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("self_hosted_domains")),
-          ),
-          service_auth_401_redirect: S.optional(S.NullOr(S.Boolean)),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          skipInterstitial: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_interstitial"))),
-          tags: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          type: S.String,
-          useClientlessIsolationAppLauncherUrl: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("use_clientless_isolation_app_launcher_url")),
-          ),
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseSelfHostedApplication" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
-          name: S.optional(S.NullOr(S.String)),
-          saasApp: S.optional(S.NullOr(__S(2570, __c80, 10)).pipe(T.Body("saas_app"))),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
-          tags: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          type: S.optional(S.NullOr(S.String)),
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-          domain: S.optional(S.NullOr(S.String)),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-        }),
-      ).annotate({ identifier: "AppResponseSaaSApplication" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          domain: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          type: S.String,
-          appLauncherLogoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("app_launcher_logo_url"))),
-          bgColor: S.optional(S.NullOr(S.String).pipe(T.Body("bg_color"))),
-          footerLinks: S.optional(S.NullOr(__S(2572, __c80, 12)).pipe(T.Body("footer_links"))),
-          headerBgColor: S.optional(S.NullOr(S.String).pipe(T.Body("header_bg_color"))),
-          landingPageDesign: S.optional(
-            S.NullOr(__S(2573, __c80, 13)).pipe(T.Body("landing_page_design")),
-          ),
-          skipAppLauncherLoginPage: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("skip_app_launcher_login_page")),
-          ),
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseAppLauncherApplication" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          domain: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          type: S.String,
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseDeviceEnrollmentPermissionsApplication" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
-          domain: S.optional(S.NullOr(S.String)),
-          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
-          name: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          type: S.optional(S.NullOr(S.String)),
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseBookmarkApplication" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          allowEmailAlias: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_email_alias"))),
-          usernames: __S(2688, __c84, 0),
-        }),
-      ).annotate({ identifier: "ConnectionRulesSsh" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ssh: S.optional(S.NullOr(__S(2591, __c80, 31))),
-        }),
-      ).annotate({ identifier: "ConnectionRulesInfra" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          decision: S.optional(S.NullOr(S.String)),
-          exclude: S.optional(S.NullOr(__S(2558, __c79, 30))),
-          id: S.optional(S.NullOr(S.String)),
-          include: S.optional(S.NullOr(__S(2558, __c79, 30))),
-          name: S.optional(S.NullOr(S.String)),
-          policyResolutionAccountId: S.optional(
-            S.NullOr(S.String).pipe(T.Body("policy_resolution_account_id")),
-          ),
-          require: S.optional(S.NullOr(__S(2558, __c79, 30))),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          connectionRules: S.optional(
-            S.NullOr(__S(2592, __c81, 0)).pipe(T.Body("connection_rules")),
-          ),
-          mfaConfig: S.optional(S.NullOr(__S(2509, __c78, 13)).pipe(T.Body("mfa_config"))),
-        }),
-      ).annotate({ identifier: "InfraPolicyResp" });
-    case 2:
-      return S.Array(__S(2593, __c81, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          mfaConfig: S.optional(S.NullOr(__S(2509, __c78, 13)).pipe(T.Body("mfa_config"))),
-          name: S.optional(S.NullOr(S.String)),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          type: S.String,
-          targetCriteria: __S(2578, __c80, 18).pipe(T.Body("target_criteria")),
-          policies: S.optional(S.NullOr(__S(2594, __c81, 2))),
-        }),
-      ).annotate({ identifier: "AppResponseInfrastructureApplication" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          targetCriteria: __S(2578, __c80, 18).pipe(T.Body("target_criteria")),
-          allowAuthenticateViaWarp: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
-          ),
-          allowIframe: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_iframe"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          corsHeaders: S.optional(S.NullOr(__S(2656, __c83, 0)).pipe(T.Body("cors_headers"))),
-          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
-          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(2504, __c78, 8))),
-          domain: S.String,
-          eagerRedirectCookieSetting: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("eager_redirect_cookie_setting")),
-          ),
-          enableBindingCookie: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("enable_binding_cookie")),
-          ),
-          httpOnlyCookieAttribute: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
-          ),
-          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
-          mfaConfig: S.optional(S.NullOr(__S(2509, __c78, 13)).pipe(T.Body("mfa_config"))),
-          name: S.optional(S.NullOr(S.String)),
-          oauthConfiguration: S.optional(
-            S.NullOr(__S(2583, __c80, 23)).pipe(T.Body("oauth_configuration")),
-          ),
-          optionsPreflightBypass: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
-          ),
-          pathCookieAttribute: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("path_cookie_attribute")),
-          ),
-          readServiceTokensFromHeader: S.optional(
-            S.NullOr(S.String).pipe(T.Body("read_service_tokens_from_header")),
-          ),
-          sameSiteCookieAttribute: S.optional(
-            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
-          ),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
-          selfHostedDomains: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("self_hosted_domains")),
-          ),
-          service_auth_401_redirect: S.optional(S.NullOr(S.Boolean)),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          skipInterstitial: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_interstitial"))),
-          tags: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          type: S.String,
-          useClientlessIsolationAppLauncherUrl: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("use_clientless_isolation_app_launcher_url")),
-          ),
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseBrowserRDPApplication" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowAuthenticateViaWarp: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
-          ),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
-          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(2504, __c78, 8))),
-          httpOnlyCookieAttribute: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
-          ),
-          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
-          name: S.optional(S.NullOr(S.String)),
-          oauthConfiguration: S.optional(
-            S.NullOr(__S(2583, __c80, 23)).pipe(T.Body("oauth_configuration")),
-          ),
-          optionsPreflightBypass: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
-          ),
-          sameSiteCookieAttribute: S.optional(
-            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
-          ),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          tags: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          type: S.String,
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseMCPServerApplication" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          aud: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowAuthenticateViaWarp: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
-          ),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
-          autoRedirectToIdentity: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
-          ),
-          customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
-          customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
-          customNonIdentityDenyUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
-          ),
-          customPages: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(2504, __c78, 8))),
-          domain: S.optional(S.NullOr(S.String)),
-          httpOnlyCookieAttribute: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
-          ),
-          logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
-          name: S.optional(S.NullOr(S.String)),
-          oauthConfiguration: S.optional(
-            S.NullOr(__S(2583, __c80, 23)).pipe(T.Body("oauth_configuration")),
-          ),
-          optionsPreflightBypass: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
-          ),
-          sameSiteCookieAttribute: S.optional(
-            S.NullOr(S.String).pipe(T.Body("same_site_cookie_attribute")),
-          ),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-          tags: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          type: S.String,
-          policies: S.optional(S.NullOr(__S(2585, __c80, 25))),
-        }),
-      ).annotate({ identifier: "AppResponseMCPServerPortalApplication" });
-    case 7:
-      return S.Union([
-        __S(2582, __c80, 22),
-        __S(2586, __c80, 26),
-        __S(2587, __c80, 27),
-        __S(2586, __c80, 26),
-        __S(2586, __c80, 26),
-        __S(2588, __c80, 28),
-        __S(2589, __c80, 29),
-        __S(2589, __c80, 29),
-        __S(2589, __c80, 29),
-        __S(2590, __c80, 30),
-        __S(2595, __c81, 3),
-        __S(2596, __c81, 4),
-        __S(2597, __c81, 5),
-        __S(2598, __c81, 6),
-      ]);
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(2599, __c81, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessApplicationForAccountResponse" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowAllHeaders: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_all_headers"))),
-          allowAllMethods: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_all_methods"))),
-          allowAllOrigins: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_all_origins"))),
-          allowCredentials: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_credentials"))),
-          allowedHeaders: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_headers"))),
-          allowedMethods: S.optional(S.NullOr(__S(2752, __c86, 0)).pipe(T.Body("allowed_methods"))),
-          allowedOrigins: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_origins"))),
-          maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
-        }),
-      ).annotate({ identifier: "CorsHeaders" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          password: S.String.pipe(T.SensitiveValue({})),
-          scheme: S.String,
-          user: S.String,
-        }),
-      ).annotate({ identifier: "ScimConfigAuthenticationHttpBasic" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          scheme: S.String,
-          token: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ScimConfigAuthenticationOauthBearerToken" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          authorizationUrl: S.String.pipe(T.Body("authorization_url")),
-          clientId: S.String.pipe(T.Body("client_id")),
-          clientSecret: S.String.pipe(T.Body("client_secret"), T.SensitiveValue({})),
-          scheme: S.String,
-          scopes: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          tokenUrl: S.String.pipe(T.Body("token_url")),
-        }),
-      ).annotate({ identifier: "ScimConfigAuthenticationOauth2" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.String.pipe(T.Body("client_id")),
-          clientSecret: S.String.pipe(T.Body("client_secret"), T.SensitiveValue({})),
-          scheme: S.String,
-        }),
-      ).annotate({ identifier: "ScimConfigAuthenticationAccessServiceToken" });
-    case 5:
-      return S.Union([
-        __S(2657, __c83, 1),
-        __S(2658, __c83, 2),
-        __S(2659, __c83, 3),
-        __S(2660, __c83, 4),
-      ]);
-    case 6:
-      return S.Array(__S(2661, __c83, 5));
-    case 7:
-      return S.Union([__S(2661, __c83, 5), __S(2662, __c83, 6)]);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(S.NullOr(S.Boolean)),
-          delete: S.optional(S.NullOr(S.Boolean)),
-          update: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ScimConfigMappingOperations" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          filter: S.optional(S.NullOr(S.String)),
-          operations: S.optional(S.NullOr(__S(2664, __c83, 8))),
-          schema: S.String,
-          strictness: S.optional(S.NullOr(S.String)),
-          transformJsonata: S.optional(S.NullOr(S.String).pipe(T.Body("transform_jsonata"))),
-        }),
-      ).annotate({ identifier: "ScimConfigMapping" });
-    case 10:
-      return S.Array(__S(2665, __c83, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          authentication: S.optional(S.NullOr(__S(2663, __c83, 7))),
-          deactivateOnDelete: S.optional(S.NullOr(S.Boolean).pipe(T.Body("deactivate_on_delete"))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          idpUid: S.String.pipe(T.Body("idp_uid")),
-          mappings: S.optional(S.NullOr(__S(2666, __c83, 10))),
-          remoteUri: S.String.pipe(T.Body("remote_uri")),
-        }),
-      ).annotate({ identifier: "ScimConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          idpId: S.optional(S.NullOr(S.String).pipe(T.Body("idp_id"))),
-          sourceName: S.optional(S.NullOr(S.String).pipe(T.Body("source_name"))),
-        }),
-      ).annotate({ identifier: "SamlSaasAppCustomAttributeSourceNameByIdpItem" });
-    case 13:
-      return S.Array(__S(2668, __c83, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          nameByIdp: S.optional(S.NullOr(__S(2669, __c83, 13)).pipe(T.Body("name_by_idp"))),
-        }),
-      ).annotate({ identifier: "SamlSaasAppCustomAttributeSource" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          nameByIdp: S.optional(S.NullOr(__S(2720, __c85, 0)).pipe(T.Body("name_by_idp"))),
-        }),
-      ).annotate({ identifier: "OidcSaasAppCustomClaimSource" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          returnAccessTokenFromAuthorizationEndpoint: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("return_access_token_from_authorization_endpoint")),
-          ),
-          returnIdTokenFromAuthorizationEndpoint: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("return_id_token_from_authorization_endpoint")),
-          ),
-        }),
-      ).annotate({ identifier: "OidcSaasAppHybridAndImplicitOptions" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          lifetime: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "OidcSaasAppRefreshTokenOptions" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
-          id: S.optional(S.String),
-          precedence: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AppPolicyLink" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          precedence: S.optional(S.Number),
-          decision: S.String,
-          exclude: S.optional(__S(2558, __c79, 30)),
-          include: __S(2558, __c79, 30),
-          name: S.optional(S.String),
-          policyResolutionAccountId: S.optional(
-            S.String.pipe(T.Body("policy_resolution_account_id")),
-          ),
-          require: S.optional(__S(2558, __c79, 30)),
-          approvalGroups: S.optional(__S(2560, __c80, 0).pipe(T.Body("approval_groups"))),
-          approvalRequired: S.optional(S.Boolean.pipe(T.Body("approval_required"))),
-          connectionRules: S.optional(__S(2563, __c80, 3).pipe(T.Body("connection_rules"))),
-          isolationRequired: S.optional(S.Boolean.pipe(T.Body("isolation_required"))),
-          mfaConfig: S.optional(__S(2509, __c78, 13).pipe(T.Body("mfa_config"))),
-          purposeJustificationPrompt: S.optional(
-            S.String.pipe(T.Body("purpose_justification_prompt")),
-          ),
-          purposeJustificationRequired: S.optional(
-            S.Boolean.pipe(T.Body("purpose_justification_required")),
-          ),
-          sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
-        }),
-      ).annotate({ identifier: "InlineAccessPolicy" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          precedence: S.optional(S.Number),
-          approvalGroups: S.optional(__S(2560, __c80, 0).pipe(T.Body("approval_groups"))),
-          approvalRequired: S.optional(S.Boolean.pipe(T.Body("approval_required"))),
-          connectionRules: S.optional(__S(2563, __c80, 3).pipe(T.Body("connection_rules"))),
-          isolationRequired: S.optional(S.Boolean.pipe(T.Body("isolation_required"))),
-          mfaConfig: S.optional(__S(2509, __c78, 13).pipe(T.Body("mfa_config"))),
-          purposeJustificationPrompt: S.optional(
-            S.String.pipe(T.Body("purpose_justification_prompt")),
-          ),
-          purposeJustificationRequired: S.optional(
-            S.Boolean.pipe(T.Body("purpose_justification_required")),
-          ),
-          sessionDuration: S.optional(S.String.pipe(T.Body("session_duration"))),
-        }),
-      ).annotate({ identifier: "AccessAppPolicyOverride" });
-    case 3:
-      return S.Union([__S(2784, __c87, 0), S.String, __S(2785, __c87, 1), __S(2786, __c87, 2)]);
-    case 4:
-      return S.Array(__S(2787, __c87, 3));
-  }
-}
-function __c88(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12442,34 +12989,34 @@ function __c88(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCasbApplicationsRequest" });
     case 1:
-      return S.Array(__S(2848, __c89, 0));
+      return S.Array(__S(3040, __c95, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authMethods: __S(2817, __c88, 1).pipe(T.Body("auth_methods")),
+          authMethods: __S(3009, __c94, 1).pipe(T.Body("auth_methods")),
           category: S.String,
           description: S.String,
           displayName: S.String.pipe(T.Body("display_name")),
           dlpEnabled: S.Boolean.pipe(T.Body("dlp_enabled")),
           id: S.String,
           logo: S.NullOr(S.String),
-          permissions: __S(1665, __c52, 1),
-          supportedEnvironments: __S(2688, __c84, 0).pipe(T.Body("supported_environments")),
-          useCases: __S(2817, __c88, 1).pipe(T.Body("use_cases")),
+          permissions: __S(1793, __c56, 1),
+          supportedEnvironments: __S(2848, __c89, 0).pipe(T.Body("supported_environments")),
+          useCases: __S(3009, __c94, 1).pipe(T.Body("use_cases")),
         }),
       ).annotate({ identifier: "ApplicationList" });
     case 3:
-      return S.Array(__S(2818, __c88, 2));
+      return S.Array(__S(3010, __c94, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2819, __c88, 3).pipe(T.EnvelopePayload()),
+          result: __S(3011, __c94, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCasbApplicationsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12480,7 +13027,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "AuthMethodSummary" });
   }
 }
-function __c90(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12510,16 +13057,16 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "FeatureAuthOverride" });
     case 2:
-      return S.Array(__S(2881, __c90, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           authorizationUrl: S.NullOr(S.String).pipe(T.Body("authorization_url")),
           clientId: S.NullOr(S.String).pipe(T.Body("client_id")),
-          featureOverrides: __S(2882, __c90, 2).pipe(T.Body("feature_overrides")),
+          featureOverrides: __S(3074, __c96, 2).pipe(T.Body("feature_overrides")),
           requiresPkce: S.Boolean.pipe(T.Body("requires_pkce")),
-          scopes: __S(2688, __c84, 0),
-          urlPlaceholders: __S(2688, __c84, 0).pipe(T.Body("url_placeholders")),
+          scopes: __S(2848, __c89, 0),
+          urlPlaceholders: __S(2848, __c89, 0).pipe(T.Body("url_placeholders")),
         }),
       ).annotate({ identifier: "AuthConfig" });
     case 4:
@@ -12532,7 +13079,7 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "DynamicContent" });
     case 5:
-      return S.Array(__S(2884, __c90, 4));
+      return S.Array(__S(3076, __c96, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -12545,54 +13092,158 @@ function __c90(j: number): any {
           placeholder: S.NullOr(S.String),
           readonly: S.optional(S.NullOr(S.Boolean)),
           required: S.Boolean,
-          supportedFileTypes: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("supported_file_types")),
+          supportedFileTypes: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("supported_file_types")),
           type: S.String,
         }),
       ).annotate({ identifier: "FormField" });
     case 7:
-      return S.Array(__S(2886, __c90, 6));
+      return S.Array(__S(3078, __c96, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           componentId: S.optional(S.NullOr(S.String).pipe(T.Body("component_id"))),
           description: S.optional(S.NullOr(S.String)),
-          dynamicContent: S.optional(S.NullOr(__S(2885, __c90, 5)).pipe(T.Body("dynamic_content"))),
-          formFields: S.optional(S.NullOr(__S(2887, __c90, 7)).pipe(T.Body("form_fields"))),
+          dynamicContent: S.optional(S.NullOr(__S(3077, __c96, 5)).pipe(T.Body("dynamic_content"))),
+          formFields: S.optional(S.NullOr(__S(3079, __c96, 7)).pipe(T.Body("form_fields"))),
           isRequired: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_required"))),
           isUsedInCreate: S.Boolean.pipe(T.Body("is_used_in_create")),
           isUsedInUpdate: S.Boolean.pipe(T.Body("is_used_in_update")),
           isUsedInUseCaseUpdate: S.Boolean.pipe(T.Body("is_used_in_use_case_update")),
-          parameters: S.optional(S.NullOr(__S(2720, __c85, 0))),
+          parameters: S.optional(S.NullOr(__S(2880, __c90, 0))),
           title: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "SetupFlowStep" });
     case 9:
-      return S.Array(__S(2888, __c90, 8));
+      return S.Array(__S(3080, __c96, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          authConfig: S.optional(S.NullOr(__S(2883, __c90, 3)).pipe(T.Body("auth_config"))),
+          authConfig: S.optional(S.NullOr(__S(3075, __c96, 3)).pipe(T.Body("auth_config"))),
           default: S.Boolean,
           description: S.String,
           id: S.String,
           name: S.String,
-          steps: __S(2889, __c90, 9),
-          supportedEnvironments: __S(2688, __c84, 0).pipe(T.Body("supported_environments")),
+          steps: __S(3081, __c96, 9),
+          supportedEnvironments: __S(2848, __c89, 0).pipe(T.Body("supported_environments")),
         }),
       ).annotate({ identifier: "SetupFlow" });
     case 11:
-      return S.Array(__S(2890, __c90, 10));
+      return S.Array(__S(3082, __c96, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2891, __c90, 11).pipe(T.EnvelopePayload()),
+          result: __S(3083, __c96, 11).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCasbApplicationSetupFlowsResponse" });
   }
 }
-function __c91(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.String.pipe(T.Label()),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/global-grants",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCasbIntegrationOauthAppGlobalGrantsRequest" });
+    case 1:
+      return S.suspend(() =>
+        __S(3139, __c98, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCasbIntegrationOauthAppGlobalGrantsResponse" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          resource: S.NullOr(__S(1888, __c59, 0)),
+        }),
+      ).annotate({ identifier: "OAuthUserPermission" });
+    case 1:
+      return S.Array(__S(3136, __c98, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          assetId: S.NullOr(S.String).pipe(T.Body("asset_id")),
+          assetType: S.NullOr(S.String).pipe(T.Body("asset_type")),
+          id: S.NullOr(S.String),
+          permissions: __S(3137, __c98, 1),
+        }),
+      ).annotate({ identifier: "OAuthUserGrant" });
+    case 3:
+      return S.Array(__S(3138, __c98, 2));
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.String.pipe(T.Label()),
+          appId: S.String.pipe(T.Label("app_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          permission: S.optional(S.String.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/users",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCasbIntegrationOauthAppUsersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          assetId: S.NullOr(S.String).pipe(T.Body("asset_id")),
+          assetType: S.NullOr(S.String).pipe(T.Body("asset_type")),
+          email: S.NullOr(S.String),
+          id: S.String,
+          name: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "OAuthUser" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          consentType: S.String.pipe(T.Body("consent_type")),
+          grantedAt: S.NullOr(S.String).pipe(T.Body("granted_at")),
+          grants: __S(3139, __c98, 3),
+          lastUsedAt: S.NullOr(S.String).pipe(T.Body("last_used_at")),
+          useCount: S.NullOr(S.Number).pipe(T.Body("use_count")),
+          user: __S(3169, __c99, 1),
+        }),
+      ).annotate({ identifier: "OAuthAppUser" });
+    case 3:
+      return S.Array(__S(3170, __c99, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(3171, __c99, 3).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCasbIntegrationOauthAppUsersResponse" });
+  }
+}
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12616,30 +13267,90 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          application: __S(4096, __c128, 0),
-          authMethod: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("auth_method")),
-          config: __S(4100, __c128, 4),
+          application: __S(4288, __c134, 0),
+          authMethod: S.NullOr(__S(3040, __c95, 0)).pipe(T.Body("auth_method")),
+          canRemediate: S.Boolean.pipe(T.Body("can_remediate")),
+          config: __S(4292, __c134, 4),
           created: S.String,
           id: S.String,
           isPaused: S.Boolean.pipe(T.Body("is_paused")),
           name: S.String,
           status: S.String,
           updated: S.String,
-          useCases: __S(2688, __c84, 0).pipe(T.Body("use_cases")),
+          useCases: __S(2848, __c89, 0).pipe(T.Body("use_cases")),
         }),
       ).annotate({ identifier: "IntegrationV2ListItem" });
     case 2:
-      return S.Array(__S(2913, __c91, 1));
+      return S.Array(__S(3201, __c100, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2914, __c91, 2).pipe(T.EnvelopePayload()),
+          result: __S(3202, __c100, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCasbIntegrationsResponse" });
   }
 }
-function __c92(j: number): any {
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          integration: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          search: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/one/oauth-apps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCasbOauthAppsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          application: S.String,
+          canRemediate: S.Boolean.pipe(T.Body("can_remediate")),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "OAuthAppIntegration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "OAuthPermissionType" });
+    case 3:
+      return S.Array(__S(3234, __c101, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          appliesToAllUsers: S.Boolean.pipe(T.Body("applies_to_all_users")),
+          clientId: S.NullOr(S.String).pipe(T.Body("client_id")),
+          createdAt: S.NullOr(S.String).pipe(T.Body("created_at")),
+          enabled: S.NullOr(S.Boolean),
+          id: S.String,
+          integration: __S(3233, __c101, 1),
+          name: S.String,
+          permissionCount: S.Number.pipe(T.Body("permission_count")),
+          permissionTypes: __S(3235, __c101, 3).pipe(T.Body("permission_types")),
+          publisher: S.NullOr(S.String),
+          userCount: S.Number.pipe(T.Body("user_count")),
+        }),
+      ).annotate({ identifier: "OAuthAppListItem" });
+    case 5:
+      return S.Array(__S(3236, __c101, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(3237, __c101, 5).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCasbOauthAppsResponse" });
+  }
+}
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12671,17 +13382,17 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "BasicAuthCredential" });
     case 2:
-      return S.Array(__S(2945, __c92, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(2946, __c92, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3266, __c102, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsBasicAuthCredentialsResponse" });
   }
 }
-function __c93(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12711,17 +13422,17 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "BasicAuthSecretResponse" });
     case 2:
-      return S.Array(__S(2977, __c93, 1));
+      return S.Array(__S(3297, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(2978, __c93, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3298, __c103, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsBasicAuthCredentialsSecretsResponse" });
   }
 }
-function __c94(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12737,7 +13448,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "ListCwsCategoriesApisRequest" });
   }
 }
-function __c95(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12747,7 +13458,7 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "CategoryNameAncestor" });
     case 1:
-      return S.Array(__S(3040, __c95, 0));
+      return S.Array(__S(3360, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12757,162 +13468,27 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "CategoryNameVariant" });
     case 3:
-      return S.Array(__S(3042, __c95, 2));
+      return S.Array(__S(3362, __c105, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ancestors: __S(3041, __c95, 1),
+          ancestors: __S(3361, __c105, 1),
           name: S.String,
-          variants: S.optional(S.NullOr(__S(3043, __c95, 3))),
+          variants: S.optional(S.NullOr(__S(3363, __c105, 3))),
         }),
       ).annotate({ identifier: "CategoryName" });
     case 5:
-      return S.Array(__S(3044, __c95, 4));
+      return S.Array(__S(3364, __c105, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3045, __c95, 5)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3365, __c105, 5)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsCategoriesApisResponse" });
   }
 }
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          name: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/cws/categories/applications", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsCategoriesApplicationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CategoryApplication" });
-    case 2:
-      return S.Array(__S(3073, __c96, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.NullOr(__S(3074, __c96, 2)).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsCategoriesApplicationsResponse" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          application: S.optional(S.String.pipe(T.Query())),
-          api: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          variants: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/cws/categories/operations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsCategoriesOperationsRequest" });
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          applicationKey: S.String.pipe(T.Label("application_key")),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/cws/categories/applications/{application_key}/versions",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsCategoryVersionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bundleFormat: S.String.pipe(T.Body("bundle_format")),
-          bundleHash: S.String.pipe(T.Body("bundle_hash")),
-          categoryCount: S.Number.pipe(T.Body("category_count")),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          definitionCount: S.Number.pipe(T.Body("definition_count")),
-          groupCount: S.Number.pipe(T.Body("group_count")),
-          id: S.String,
-          metadata: __S(547, __c17, 3),
-          version: S.String,
-        }),
-      ).annotate({ identifier: "CategoryVersionSummary" });
-    case 2:
-      return S.Array(__S(3137, __c98, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.NullOr(__S(3138, __c98, 2)).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsCategoryVersionsResponse" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/cws/deployments", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsDeploymentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          basicAuthCredentialIds: S.NullOr(__S(2688, __c84, 0)).pipe(
-            T.Body("basic_auth_credential_ids"),
-          ),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          defaultMode: S.String.pipe(T.Body("default_mode")),
-          description: S.optional(S.NullOr(S.String)),
-          domainAclId: S.optional(S.NullOr(S.String).pipe(T.Body("domain_acl_id"))),
-          id: S.String,
-          name: S.String,
-          onErrorAction: S.String.pipe(T.Body("on_error_action")),
-          policySetIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("policy_set_ids")),
-          regoRaiseError: S.Boolean.pipe(T.Body("rego_raise_error")),
-          tags: __S(2720, __c85, 0),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-        }),
-      ).annotate({ identifier: "CwsDeployment" });
-    case 2:
-      return S.Array(__S(3169, __c99, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.NullOr(__S(3170, __c99, 2)).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCwsDeploymentsResponse" });
-  }
-}
-function __c100(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12920,13 +13496,14 @@ function __c100(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
           id: S.optional(S.String),
-          scimConfig: S.optional(__S(2667, __c83, 11).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(__S(2827, __c88, 11).pipe(T.Body("scim_config"))),
           updatedAt: S.optional(S.String.pipe(T.Body("updated_at"))),
           allowIframe: S.optional(S.Boolean.pipe(T.Body("allow_iframe"))),
-          allowedIdps: S.optional(__S(2688, __c84, 0).pipe(T.Body("allowed_idps"))),
+          allowedIdps: S.optional(__S(2848, __c89, 0).pipe(T.Body("allowed_idps"))),
           appLauncherVisible: S.optional(S.Boolean.pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.String.pipe(T.Body("assertion_alg"))),
           autoRedirectToIdentity: S.optional(S.Boolean.pipe(T.Body("auto_redirect_to_identity"))),
-          corsHeaders: S.optional(__S(2656, __c83, 0).pipe(T.Body("cors_headers"))),
+          corsHeaders: S.optional(__S(2816, __c88, 0).pipe(T.Body("cors_headers"))),
           customDenyMessage: S.optional(S.String.pipe(T.Body("custom_deny_message"))),
           customDenyUrl: S.optional(S.String.pipe(T.Body("custom_deny_url"))),
           domain: S.optional(S.String),
@@ -12946,14 +13523,14 @@ function __c100(j: number): any {
           useClientlessIsolationAppLauncherUrl: S.optional(
             S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
           ),
-          saasApp: S.optional(__S(3238, __c101, 6).pipe(T.Body("saas_app"))),
+          saasApp: S.optional(__S(3430, __c107, 6).pipe(T.Body("saas_app"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/access/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAccessApplicationForZoneRequest" });
   }
 }
-function __c101(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12962,11 +13539,11 @@ function __c101(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           nameFormat: S.optional(S.NullOr(S.String).pipe(T.Body("name_format"))),
           required: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(__S(2671, __c83, 15))),
+          source: S.optional(S.NullOr(__S(2831, __c88, 15))),
         }),
       ).annotate({ identifier: "SamlSaasAppCustomAttribute2" });
     case 1:
-      return S.Array(__S(3232, __c101, 0));
+      return S.Array(__S(3424, __c107, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12974,7 +13551,7 @@ function __c101(j: number): any {
           consumerServiceUrl: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_service_url"))),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           customAttributes: S.optional(
-            S.NullOr(__S(3233, __c101, 1)).pipe(T.Body("custom_attributes")),
+            S.NullOr(__S(3425, __c107, 1)).pipe(T.Body("custom_attributes")),
           ),
           idpEntityId: S.optional(S.NullOr(S.String).pipe(T.Body("idp_entity_id"))),
           nameIdFormat: S.optional(S.NullOr(S.String).pipe(T.Body("name_id_format"))),
@@ -12993,11 +13570,11 @@ function __c101(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           required: S.optional(S.NullOr(S.Boolean)),
           scope: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.NullOr(__S(2670, __c83, 14))),
+          source: S.optional(S.NullOr(__S(2830, __c88, 14))),
         }),
       ).annotate({ identifier: "OidcSaasAppCustomClaim2" });
     case 4:
-      return S.Array(__S(3235, __c101, 3));
+      return S.Array(__S(3427, __c107, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -13012,38 +13589,39 @@ function __c101(j: number): any {
             S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
           ),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customClaims: S.optional(S.NullOr(__S(3236, __c101, 4)).pipe(T.Body("custom_claims"))),
-          grantTypes: S.optional(S.NullOr(__S(2752, __c86, 0)).pipe(T.Body("grant_types"))),
+          customClaims: S.optional(S.NullOr(__S(3428, __c107, 4)).pipe(T.Body("custom_claims"))),
+          grantTypes: S.optional(S.NullOr(__S(2912, __c91, 0)).pipe(T.Body("grant_types"))),
           groupFilterRegex: S.optional(S.NullOr(S.String).pipe(T.Body("group_filter_regex"))),
           hybridAndImplicitOptions: S.optional(
-            S.NullOr(__S(2672, __c83, 16)).pipe(T.Body("hybrid_and_implicit_options")),
+            S.NullOr(__S(2832, __c88, 16)).pipe(T.Body("hybrid_and_implicit_options")),
           ),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
-          redirectUris: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("redirect_uris"))),
+          redirectUris: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("redirect_uris"))),
           refreshTokenOptions: S.optional(
-            S.NullOr(__S(2673, __c83, 17)).pipe(T.Body("refresh_token_options")),
+            S.NullOr(__S(2833, __c88, 17)).pipe(T.Body("refresh_token_options")),
           ),
-          scopes: S.optional(S.NullOr(__S(2752, __c86, 0))),
+          scopes: S.optional(S.NullOr(__S(2912, __c91, 0))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
       ).annotate({ identifier: "AccessOidcSaasApp" });
     case 6:
-      return S.Union([__S(3234, __c101, 2), __S(3237, __c101, 5)]);
+      return S.Union([__S(3426, __c107, 2), __S(3429, __c107, 5)]);
     case 7:
       return S.suspend(() =>
         S.Struct({
           aud: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           allowIframe: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_iframe"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
           appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
           autoRedirectToIdentity: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
           ),
-          corsHeaders: S.optional(S.NullOr(__S(2656, __c83, 0)).pipe(T.Body("cors_headers"))),
+          corsHeaders: S.optional(S.NullOr(__S(2816, __c88, 0)).pipe(T.Body("cors_headers"))),
           customDenyMessage: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_message"))),
           customDenyUrl: S.optional(S.NullOr(S.String).pipe(T.Body("custom_deny_url"))),
           domain: S.String,
@@ -13079,16 +13657,17 @@ function __c101(j: number): any {
           aud: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
           appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
           autoRedirectToIdentity: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
           ),
           logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
           name: S.optional(S.NullOr(S.String)),
-          saasApp: S.optional(S.NullOr(__S(3238, __c101, 6)).pipe(T.Body("saas_app"))),
+          saasApp: S.optional(S.NullOr(__S(3430, __c107, 6)).pipe(T.Body("saas_app"))),
           type: S.optional(S.NullOr(S.String)),
           domain: S.optional(S.NullOr(S.String)),
           sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
@@ -13100,9 +13679,10 @@ function __c101(j: number): any {
           aud: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          allowedIdps: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("allowed_idps"))),
+          allowedIdps: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("allowed_idps"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
           autoRedirectToIdentity: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("auto_redirect_to_identity")),
           ),
@@ -13118,9 +13698,10 @@ function __c101(j: number): any {
           aud: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
-          scimConfig: S.optional(S.NullOr(__S(2667, __c83, 11)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(2827, __c88, 11)).pipe(T.Body("scim_config"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           appLauncherVisible: S.optional(S.NullOr(S.Boolean).pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.NullOr(S.String).pipe(T.Body("assertion_alg"))),
           domain: S.String,
           logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
           name: S.optional(S.NullOr(S.String)),
@@ -13129,26 +13710,161 @@ function __c101(j: number): any {
       ).annotate({ identifier: "AccessAppsBookmarkApplication" });
     case 11:
       return S.Union([
-        __S(3239, __c101, 7),
-        __S(3240, __c101, 8),
-        __S(3239, __c101, 7),
-        __S(3239, __c101, 7),
-        __S(3241, __c101, 9),
-        __S(3241, __c101, 9),
-        __S(3241, __c101, 9),
-        __S(3242, __c101, 10),
+        __S(3431, __c107, 7),
+        __S(3432, __c107, 8),
+        __S(3431, __c107, 7),
+        __S(3431, __c107, 7),
+        __S(3433, __c107, 9),
+        __S(3433, __c107, 9),
+        __S(3433, __c107, 9),
+        __S(3434, __c107, 10),
       ]);
   }
 }
-function __c102(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(3243, __c101, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(3435, __c107, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAccessApplicationForZoneResponse" });
   }
 }
-function __c103(j: number): any {
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          name: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/cws/categories/applications", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsCategoriesApplicationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CategoryApplication" });
+    case 2:
+      return S.Array(__S(3489, __c109, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.NullOr(__S(3490, __c109, 2)).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsCategoriesApplicationsResponse" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          application: S.optional(S.String.pipe(T.Query())),
+          api: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          variants: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/cws/categories/operations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsCategoriesOperationsRequest" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationKey: S.String.pipe(T.Label("application_key")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/cws/categories/applications/{application_key}/versions",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsCategoryVersionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bundleFormat: S.String.pipe(T.Body("bundle_format")),
+          bundleHash: S.String.pipe(T.Body("bundle_hash")),
+          categoryCount: S.Number.pipe(T.Body("category_count")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          definitionCount: S.Number.pipe(T.Body("definition_count")),
+          groupCount: S.Number.pipe(T.Body("group_count")),
+          id: S.String,
+          metadata: __S(675, __c21, 3),
+          version: S.String,
+        }),
+      ).annotate({ identifier: "CategoryVersionSummary" });
+    case 2:
+      return S.Array(__S(3553, __c111, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.NullOr(__S(3554, __c111, 2)).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsCategoryVersionsResponse" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/cws/deployments", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsDeploymentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          basicAuthCredentialIds: S.NullOr(__S(2848, __c89, 0)).pipe(
+            T.Body("basic_auth_credential_ids"),
+          ),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          defaultMode: S.String.pipe(T.Body("default_mode")),
+          description: S.optional(S.NullOr(S.String)),
+          domainAclId: S.optional(S.NullOr(S.String).pipe(T.Body("domain_acl_id"))),
+          id: S.String,
+          name: S.String,
+          onErrorAction: S.String.pipe(T.Body("on_error_action")),
+          policySetIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("policy_set_ids")),
+          regoRaiseError: S.Boolean.pipe(T.Body("rego_raise_error")),
+          tags: __S(2880, __c90, 0),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }),
+      ).annotate({ identifier: "CwsDeployment" });
+    case 2:
+      return S.Array(__S(3585, __c112, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.NullOr(__S(3586, __c112, 2)).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCwsDeploymentsResponse" });
+  }
+}
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13169,24 +13885,24 @@ function __c103(j: number): any {
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
           defaultAction: S.String.pipe(T.Body("default_action")),
-          entries: S.NullOr(__S(257, __c8, 1)),
+          entries: S.NullOr(__S(385, __c12, 1)),
           id: S.String,
           name: S.String,
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
       ).annotate({ identifier: "DomainACL" });
     case 2:
-      return S.Array(__S(3297, __c103, 1));
+      return S.Array(__S(3617, __c113, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3298, __c103, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3618, __c113, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsDomainAclsResponse" });
   }
 }
-function __c104(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13214,22 +13930,22 @@ function __c104(j: number): any {
           name: S.String,
           packagePath: S.String.pipe(T.Body("package_path")),
           regoSource: S.String.pipe(T.Body("rego_source")),
-          tags: __S(2720, __c85, 0),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
       ).annotate({ identifier: "CwsPolicy" });
     case 2:
-      return S.Array(__S(3329, __c104, 1));
+      return S.Array(__S(3649, __c114, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3330, __c104, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3650, __c114, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsPoliciesResponse" });
   }
 }
-function __c105(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13250,27 +13966,27 @@ function __c105(j: number): any {
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
           description: S.optional(S.NullOr(S.String)),
-          excludeWorkloadIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("exclude_workload_ids")),
+          excludeWorkloadIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("exclude_workload_ids")),
           id: S.String,
-          includeWorkloadIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("include_workload_ids")),
+          includeWorkloadIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("include_workload_ids")),
           name: S.String,
-          policies: S.NullOr(__S(417, __c13, 1)),
-          tags: __S(2720, __c85, 0),
+          policies: S.NullOr(__S(545, __c17, 1)),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
       ).annotate({ identifier: "PolicySet" });
     case 2:
-      return S.Array(__S(3361, __c105, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3362, __c105, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3682, __c115, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsPolicySetsResponse" });
   }
 }
-function __c106(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13292,7 +14008,7 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
-          data: __S(577, __c18, 1),
+          data: __S(705, __c22, 1),
           id: S.String,
           importPath: S.String.pipe(T.Body("import_path")),
           name: S.String,
@@ -13300,17 +14016,17 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "RegoMetadata" });
     case 2:
-      return S.Array(__S(3393, __c106, 1));
+      return S.Array(__S(3713, __c116, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3394, __c106, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3714, __c116, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsRegoMetadataResponse" });
   }
 }
-function __c107(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13340,17 +14056,17 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "RegoModule" });
     case 2:
-      return S.Array(__S(3425, __c107, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3426, __c107, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3746, __c117, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsRegoModulesResponse" });
   }
 }
-function __c108(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13378,13 +14094,497 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(2113, __c66, 1)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(2273, __c71, 1)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsTenantStructureNodesResponse" });
   }
 }
-function __c109(j: number): any {
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          config: S.optional(__S(3856, __c120, 16)),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          scimConfig: S.optional(__S(3857, __c120, 17).pipe(T.Body("scim_config"))),
+          type: S.optional(S.String),
+          samlCertificateSetId: S.optional(S.String.pipe(T.Body("saml_certificate_set_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/access/identity_providers",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessIdentityProviderForZoneRequest" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          scopes: S.optional(__S(2848, __c89, 0)),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          conditionalAccessEnabled: S.optional(
+            S.Boolean.pipe(T.Body("conditional_access_enabled")),
+          ),
+          directoryId: S.optional(S.String.pipe(T.Body("directory_id"))),
+          prompt: S.optional(S.String),
+          supportGroups: S.optional(S.Boolean.pipe(T.Body("support_groups"))),
+        }),
+      ).annotate({ identifier: "AzureADConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          scopes: S.optional(__S(2848, __c89, 0)),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          centrifyAccount: S.optional(S.String.pipe(T.Body("centrify_account"))),
+          centrifyAppId: S.optional(S.String.pipe(T.Body("centrify_app_id"))),
+        }),
+      ).annotate({ identifier: "AccessCentrifyConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "GenericOauthConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+        }),
+      ).annotate({ identifier: "AccessGoogleConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          appsDomain: S.optional(S.String.pipe(T.Body("apps_domain"))),
+          prompt: S.optional(S.String),
+          useLoginHint: S.optional(S.Boolean.pipe(T.Body("use_login_hint"))),
+        }),
+      ).annotate({ identifier: "GoogleAppsConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          authUrl: S.optional(S.String.pipe(T.Body("auth_url"))),
+          certsUrl: S.optional(S.String.pipe(T.Body("certs_url"))),
+          pkceEnabled: S.optional(S.Boolean.pipe(T.Body("pkce_enabled"))),
+          publicClient: S.optional(S.Boolean.pipe(T.Body("public_client"))),
+          scopes: S.optional(__S(2848, __c89, 0)),
+          tokenUrl: S.optional(S.String.pipe(T.Body("token_url"))),
+        }),
+      ).annotate({ identifier: "AccessOidcConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          issuerUrl: S.optional(S.String.pipe(T.Body("issuer_url"))),
+        }),
+      ).annotate({ identifier: "AccessDuoConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          scopes: S.optional(__S(2848, __c89, 0)),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          authorizationServerId: S.optional(S.String.pipe(T.Body("authorization_server_id"))),
+          oktaAccount: S.optional(S.String.pipe(T.Body("okta_account"))),
+        }),
+      ).annotate({ identifier: "AccessOktaConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          scopes: S.optional(__S(2848, __c89, 0)),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          oneloginAccount: S.optional(S.String.pipe(T.Body("onelogin_account"))),
+        }),
+      ).annotate({ identifier: "AccessOneloginConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          scopes: S.optional(__S(2848, __c89, 0)),
+          claims: S.optional(__S(2848, __c89, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          pingEnvId: S.optional(S.String.pipe(T.Body("ping_env_id"))),
+        }),
+      ).annotate({ identifier: "AccessPingoneConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          attributeName: S.optional(S.String.pipe(T.Body("attribute_name"))),
+          headerName: S.optional(S.String.pipe(T.Body("header_name"))),
+        }),
+      ).annotate({ identifier: "AccessSamlConfigHeaderAttribute" });
+    case 11:
+      return S.Array(__S(3850, __c120, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.optional(__S(2848, __c89, 0)),
+          emailAttributeName: S.optional(S.String.pipe(T.Body("email_attribute_name"))),
+          enableEncryption: S.optional(S.Boolean.pipe(T.Body("enable_encryption"))),
+          forceAuthn: S.optional(S.Boolean.pipe(T.Body("force_authn"))),
+          headerAttributes: S.optional(__S(3851, __c120, 11).pipe(T.Body("header_attributes"))),
+          idpPublicCerts: S.optional(__S(2848, __c89, 0).pipe(T.Body("idp_public_certs"))),
+          issuerUrl: S.optional(S.String.pipe(T.Body("issuer_url"))),
+          maxSsoUrlLength: S.optional(S.Number.pipe(T.Body("max_sso_url_length"))),
+          metadataUrl: S.optional(S.String.pipe(T.Body("metadata_url"))),
+          signRequest: S.optional(S.Boolean.pipe(T.Body("sign_request"))),
+          ssoTargetUrl: S.optional(S.String.pipe(T.Body("sso_target_url"))),
+        }),
+      ).annotate({ identifier: "AccessSamlConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
+        }),
+      ).annotate({ identifier: "AccessOnetimepinConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
+          restrictToAccountMembers: S.optional(
+            S.Boolean.pipe(T.Body("restrict_to_account_members")),
+          ),
+        }),
+      ).annotate({ identifier: "AccessCloudflareConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          loginPageAutoPrompt: S.optional(S.Boolean.pipe(T.Body("login_page_auto_prompt"))),
+          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
+        }),
+      ).annotate({ identifier: "AccessPasskeysConfig" });
+    case 16:
+      return S.Union([
+        __S(3840, __c120, 0),
+        __S(3841, __c120, 1),
+        __S(3842, __c120, 2),
+        __S(3843, __c120, 3),
+        __S(3844, __c120, 4),
+        __S(3845, __c120, 5),
+        __S(3846, __c120, 6),
+        __S(3847, __c120, 7),
+        __S(3848, __c120, 8),
+        __S(3849, __c120, 9),
+        __S(3852, __c120, 12),
+        __S(3853, __c120, 13),
+        __S(3854, __c120, 14),
+        __S(3855, __c120, 15),
+      ]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          identityUpdateBehavior: S.optional(S.String.pipe(T.Body("identity_update_behavior"))),
+          seatDeprovision: S.optional(S.Boolean.pipe(T.Body("seat_deprovision"))),
+          userDeprovision: S.optional(S.Boolean.pipe(T.Body("user_deprovision"))),
+        }),
+      ).annotate({ identifier: "CreateAccessIdentityProviderForZoneRequestScimConfig" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          conditionalAccessEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("conditional_access_enabled")),
+          ),
+          directoryId: S.optional(S.NullOr(S.String).pipe(T.Body("directory_id"))),
+          prompt: S.optional(S.NullOr(S.String)),
+          supportGroups: S.optional(S.NullOr(S.Boolean).pipe(T.Body("support_groups"))),
+        }),
+      ).annotate({ identifier: "AzureADOutputConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          identityUpdateBehavior: S.optional(
+            S.NullOr(S.String).pipe(T.Body("identity_update_behavior")),
+          ),
+          scimBaseUrl: S.optional(S.NullOr(S.String).pipe(T.Body("scim_base_url"))),
+          seatDeprovision: S.optional(S.NullOr(S.Boolean).pipe(T.Body("seat_deprovision"))),
+          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          userDeprovision: S.optional(S.NullOr(S.Boolean).pipe(T.Body("user_deprovision"))),
+        }),
+      ).annotate({ identifier: "AzureADOutputScimConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3858, __c120, 18),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AzureADOutput" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          centrifyAccount: S.optional(S.NullOr(S.String).pipe(T.Body("centrify_account"))),
+          centrifyAppId: S.optional(S.NullOr(S.String).pipe(T.Body("centrify_app_id"))),
+        }),
+      ).annotate({ identifier: "AccessCentrifyOutputConfig" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3861, __c120, 21),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessCentrifyOutput" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+        }),
+      ).annotate({ identifier: "GenericOauthConfigOutput" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3863, __c120, 23),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessFacebookOutput" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          appsDomain: S.optional(S.NullOr(S.String).pipe(T.Body("apps_domain"))),
+          prompt: S.optional(S.NullOr(S.String)),
+          useLoginHint: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_login_hint"))),
+        }),
+      ).annotate({ identifier: "GoogleAppsOutputConfig" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3865, __c120, 25),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GoogleAppsOutput" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          authUrl: S.optional(S.NullOr(S.String).pipe(T.Body("auth_url"))),
+          certsUrl: S.optional(S.NullOr(S.String).pipe(T.Body("certs_url"))),
+          claims: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          pkceEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("pkce_enabled"))),
+          publicClient: S.optional(S.NullOr(S.Boolean).pipe(T.Body("public_client"))),
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          tokenUrl: S.optional(S.NullOr(S.String).pipe(T.Body("token_url"))),
+        }),
+      ).annotate({ identifier: "AccessOidcOutputConfig" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3867, __c120, 27),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessOidcOutput" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          clientSecret: S.optional(
+            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          ),
+          issuerUrl: S.optional(S.NullOr(S.String).pipe(T.Body("issuer_url"))),
+        }),
+      ).annotate({ identifier: "AccessDuoConfig2" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3869, __c120, 29),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessDuo2" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          oktaAccount: S.optional(S.NullOr(S.String).pipe(T.Body("okta_account"))),
+        }),
+      ).annotate({ identifier: "AccessOktaOutputConfig" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3871, __c120, 31),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessOktaOutput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          oneloginAccount: S.optional(S.NullOr(S.String).pipe(T.Body("onelogin_account"))),
+        }),
+      ).annotate({ identifier: "AccessOneloginOutputConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3873, __c121, 1),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessOneloginOutput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          scopes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          pingEnvId: S.optional(S.NullOr(S.String).pipe(T.Body("ping_env_id"))),
+        }),
+      ).annotate({ identifier: "AccessPingoneOutputConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3875, __c121, 3),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessPingoneOutput" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          attributeName: S.optional(S.NullOr(S.String).pipe(T.Body("attribute_name"))),
+          headerName: S.optional(S.NullOr(S.String).pipe(T.Body("header_name"))),
+        }),
+      ).annotate({ identifier: "AccessSamlHeaderAttribute" });
+    case 6:
+      return S.Array(__S(3877, __c121, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          emailAttributeName: S.optional(S.NullOr(S.String).pipe(T.Body("email_attribute_name"))),
+          forceAuthn: S.optional(S.NullOr(S.Boolean).pipe(T.Body("force_authn"))),
+          headerAttributes: S.optional(
+            S.NullOr(__S(3878, __c121, 6)).pipe(T.Body("header_attributes")),
+          ),
+          idpPublicCerts: S.optional(
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("idp_public_certs")),
+          ),
+          issuerUrl: S.optional(S.NullOr(S.String).pipe(T.Body("issuer_url"))),
+          maxSsoUrlLength: S.optional(S.NullOr(S.Number).pipe(T.Body("max_sso_url_length"))),
+          metadataUrl: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_url"))),
+          signRequest: S.optional(S.NullOr(S.Boolean).pipe(T.Body("sign_request"))),
+          ssoTargetUrl: S.optional(S.NullOr(S.String).pipe(T.Body("sso_target_url"))),
+        }),
+      ).annotate({ identifier: "AccessSamlConfig2" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3879, __c121, 7),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessSaml2" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          redirectUrl: S.optional(S.NullOr(S.String).pipe(T.Body("redirect_url"))),
+          restrictToAccountMembers: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("restrict_to_account_members")),
+          ),
+        }),
+      ).annotate({ identifier: "AccessCloudflareConfig2" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(3881, __c121, 9),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          scimConfig: S.optional(S.NullOr(__S(3859, __c120, 19)).pipe(T.Body("scim_config"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AccessCloudflare2" });
+    case 11:
+      return S.Union([
+        __S(3860, __c120, 20),
+        __S(3862, __c120, 22),
+        __S(3864, __c120, 24),
+        __S(3864, __c120, 24),
+        __S(3864, __c120, 24),
+        __S(3866, __c120, 26),
+        __S(3864, __c120, 24),
+        __S(3868, __c120, 28),
+        __S(3870, __c120, 30),
+        __S(3872, __c121, 0),
+        __S(3874, __c121, 2),
+        __S(3876, __c121, 4),
+        __S(3880, __c121, 8),
+        __S(3864, __c120, 24),
+        __S(3882, __c121, 10),
+      ]);
+    case 12:
+      return S.suspend(() =>
+        __S(3883, __c121, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessIdentityProviderForZoneResponse" });
+  }
+}
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13418,17 +14618,17 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "TenantStructure" });
     case 2:
-      return S.Array(__S(3489, __c109, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3490, __c109, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3906, __c122, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsTenantStructuresResponse" });
   }
 }
-function __c110(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13452,22 +14652,22 @@ function __c110(j: number): any {
           filter: S.String,
           id: S.String,
           name: S.String,
-          tags: __S(2720, __c85, 0),
+          tags: __S(2880, __c90, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
       ).annotate({ identifier: "CwsWorkload" });
     case 2:
-      return S.Array(__S(3521, __c110, 1));
+      return S.Array(__S(3937, __c123, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(3522, __c110, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(3938, __c123, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCwsWorkloadsResponse" });
   }
 }
-function __c111(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13498,17 +14698,17 @@ function __c111(j: number): any {
         }),
       ).annotate({ identifier: "ClientVersion" });
     case 2:
-      return S.Array(__S(3553, __c111, 1));
+      return S.Array(__S(3969, __c124, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3554, __c111, 2).pipe(T.EnvelopePayload()),
+          result: __S(3970, __c124, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeviceClientVersionsResponse" });
   }
 }
-function __c112(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13532,485 +14732,14 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "TargetEnvironmentInfo" });
     case 2:
-      return S.Array(__S(3585, __c112, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
       return S.suspend(() =>
-        __S(3586, __c112, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(4002, __c125, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeviceClientVersionTargetEnvironmentsResponse" });
   }
 }
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          config: S.optional(__S(3664, __c114, 16)),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          scimConfig: S.optional(__S(3665, __c114, 17).pipe(T.Body("scim_config"))),
-          type: S.optional(S.String),
-          samlCertificateSetId: S.optional(S.String.pipe(T.Body("saml_certificate_set_id"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/zones/{zone_id}/access/identity_providers",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessIdentityProviderForZoneRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          conditionalAccessEnabled: S.optional(
-            S.Boolean.pipe(T.Body("conditional_access_enabled")),
-          ),
-          directoryId: S.optional(S.String.pipe(T.Body("directory_id"))),
-          prompt: S.optional(S.String),
-          supportGroups: S.optional(S.Boolean.pipe(T.Body("support_groups"))),
-        }),
-      ).annotate({ identifier: "AzureADConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          centrifyAccount: S.optional(S.String.pipe(T.Body("centrify_account"))),
-          centrifyAppId: S.optional(S.String.pipe(T.Body("centrify_app_id"))),
-        }),
-      ).annotate({ identifier: "AccessCentrifyConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GenericOauthConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-        }),
-      ).annotate({ identifier: "AccessGoogleConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          appsDomain: S.optional(S.String.pipe(T.Body("apps_domain"))),
-          prompt: S.optional(S.String),
-          useLoginHint: S.optional(S.Boolean.pipe(T.Body("use_login_hint"))),
-        }),
-      ).annotate({ identifier: "GoogleAppsConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          authUrl: S.optional(S.String.pipe(T.Body("auth_url"))),
-          certsUrl: S.optional(S.String.pipe(T.Body("certs_url"))),
-          pkceEnabled: S.optional(S.Boolean.pipe(T.Body("pkce_enabled"))),
-          scopes: S.optional(__S(2688, __c84, 0)),
-          tokenUrl: S.optional(S.String.pipe(T.Body("token_url"))),
-        }),
-      ).annotate({ identifier: "AccessOidcConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          issuerUrl: S.optional(S.String.pipe(T.Body("issuer_url"))),
-        }),
-      ).annotate({ identifier: "AccessDuoConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          authorizationServerId: S.optional(S.String.pipe(T.Body("authorization_server_id"))),
-          oktaAccount: S.optional(S.String.pipe(T.Body("okta_account"))),
-        }),
-      ).annotate({ identifier: "AccessOktaConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          oneloginAccount: S.optional(S.String.pipe(T.Body("onelogin_account"))),
-        }),
-      ).annotate({ identifier: "AccessOneloginConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
-          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
-          claims: S.optional(__S(2688, __c84, 0)),
-          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
-          pingEnvId: S.optional(S.String.pipe(T.Body("ping_env_id"))),
-        }),
-      ).annotate({ identifier: "AccessPingoneConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          attributeName: S.optional(S.String.pipe(T.Body("attribute_name"))),
-          headerName: S.optional(S.String.pipe(T.Body("header_name"))),
-        }),
-      ).annotate({ identifier: "AccessSamlConfigHeaderAttribute" });
-    case 11:
-      return S.Array(__S(3658, __c114, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: S.optional(__S(2688, __c84, 0)),
-          emailAttributeName: S.optional(S.String.pipe(T.Body("email_attribute_name"))),
-          enableEncryption: S.optional(S.Boolean.pipe(T.Body("enable_encryption"))),
-          forceAuthn: S.optional(S.Boolean.pipe(T.Body("force_authn"))),
-          headerAttributes: S.optional(__S(3659, __c114, 11).pipe(T.Body("header_attributes"))),
-          idpPublicCerts: S.optional(__S(2688, __c84, 0).pipe(T.Body("idp_public_certs"))),
-          issuerUrl: S.optional(S.String.pipe(T.Body("issuer_url"))),
-          maxSsoUrlLength: S.optional(S.Number.pipe(T.Body("max_sso_url_length"))),
-          metadataUrl: S.optional(S.String.pipe(T.Body("metadata_url"))),
-          signRequest: S.optional(S.Boolean.pipe(T.Body("sign_request"))),
-          ssoTargetUrl: S.optional(S.String.pipe(T.Body("sso_target_url"))),
-        }),
-      ).annotate({ identifier: "AccessSamlConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
-        }),
-      ).annotate({ identifier: "AccessOnetimepinConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
-          restrictToAccountMembers: S.optional(
-            S.Boolean.pipe(T.Body("restrict_to_account_members")),
-          ),
-        }),
-      ).annotate({ identifier: "AccessCloudflareConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          loginPageAutoPrompt: S.optional(S.Boolean.pipe(T.Body("login_page_auto_prompt"))),
-          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
-        }),
-      ).annotate({ identifier: "AccessPasskeysConfig" });
-    case 16:
-      return S.Union([
-        __S(3648, __c114, 0),
-        __S(3649, __c114, 1),
-        __S(3650, __c114, 2),
-        __S(3651, __c114, 3),
-        __S(3652, __c114, 4),
-        __S(3653, __c114, 5),
-        __S(3654, __c114, 6),
-        __S(3655, __c114, 7),
-        __S(3656, __c114, 8),
-        __S(3657, __c114, 9),
-        __S(3660, __c114, 12),
-        __S(3661, __c114, 13),
-        __S(3662, __c114, 14),
-        __S(3663, __c114, 15),
-      ]);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          identityUpdateBehavior: S.optional(S.String.pipe(T.Body("identity_update_behavior"))),
-          seatDeprovision: S.optional(S.Boolean.pipe(T.Body("seat_deprovision"))),
-          userDeprovision: S.optional(S.Boolean.pipe(T.Body("user_deprovision"))),
-        }),
-      ).annotate({ identifier: "CreateAccessIdentityProviderForZoneRequestScimConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          conditionalAccessEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("conditional_access_enabled")),
-          ),
-          directoryId: S.optional(S.NullOr(S.String).pipe(T.Body("directory_id"))),
-          prompt: S.optional(S.NullOr(S.String)),
-          supportGroups: S.optional(S.NullOr(S.Boolean).pipe(T.Body("support_groups"))),
-        }),
-      ).annotate({ identifier: "AzureADOutputConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          identityUpdateBehavior: S.optional(
-            S.NullOr(S.String).pipe(T.Body("identity_update_behavior")),
-          ),
-          scimBaseUrl: S.optional(S.NullOr(S.String).pipe(T.Body("scim_base_url"))),
-          seatDeprovision: S.optional(S.NullOr(S.Boolean).pipe(T.Body("seat_deprovision"))),
-          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          userDeprovision: S.optional(S.NullOr(S.Boolean).pipe(T.Body("user_deprovision"))),
-        }),
-      ).annotate({ identifier: "AzureADOutputScimConfig" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3666, __c114, 18),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AzureADOutput" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          centrifyAccount: S.optional(S.NullOr(S.String).pipe(T.Body("centrify_account"))),
-          centrifyAppId: S.optional(S.NullOr(S.String).pipe(T.Body("centrify_app_id"))),
-        }),
-      ).annotate({ identifier: "AccessCentrifyOutputConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3669, __c114, 21),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessCentrifyOutput" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-        }),
-      ).annotate({ identifier: "GenericOauthConfigOutput" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3671, __c114, 23),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessFacebookOutput" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          appsDomain: S.optional(S.NullOr(S.String).pipe(T.Body("apps_domain"))),
-          prompt: S.optional(S.NullOr(S.String)),
-          useLoginHint: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_login_hint"))),
-        }),
-      ).annotate({ identifier: "GoogleAppsOutputConfig" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3673, __c114, 25),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GoogleAppsOutput" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          authUrl: S.optional(S.NullOr(S.String).pipe(T.Body("auth_url"))),
-          certsUrl: S.optional(S.NullOr(S.String).pipe(T.Body("certs_url"))),
-          claims: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          scopes: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          tokenUrl: S.optional(S.NullOr(S.String).pipe(T.Body("token_url"))),
-        }),
-      ).annotate({ identifier: "AccessOidcOutputConfig" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3675, __c114, 27),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessOidcOutput" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          clientSecret: S.optional(
-            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
-          ),
-          issuerUrl: S.optional(S.NullOr(S.String).pipe(T.Body("issuer_url"))),
-        }),
-      ).annotate({ identifier: "AccessDuoConfig2" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3677, __c114, 29),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessDuo2" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          oktaAccount: S.optional(S.NullOr(S.String).pipe(T.Body("okta_account"))),
-        }),
-      ).annotate({ identifier: "AccessOktaOutputConfig" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3679, __c114, 31),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessOktaOutput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          oneloginAccount: S.optional(S.NullOr(S.String).pipe(T.Body("onelogin_account"))),
-        }),
-      ).annotate({ identifier: "AccessOneloginOutputConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3681, __c115, 1),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessOneloginOutput" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
-          pingEnvId: S.optional(S.NullOr(S.String).pipe(T.Body("ping_env_id"))),
-        }),
-      ).annotate({ identifier: "AccessPingoneOutputConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3683, __c115, 3),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessPingoneOutput" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          attributeName: S.optional(S.NullOr(S.String).pipe(T.Body("attribute_name"))),
-          headerName: S.optional(S.NullOr(S.String).pipe(T.Body("header_name"))),
-        }),
-      ).annotate({ identifier: "AccessSamlHeaderAttribute" });
-    case 6:
-      return S.Array(__S(3685, __c115, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: S.optional(S.NullOr(__S(2688, __c84, 0))),
-          emailAttributeName: S.optional(S.NullOr(S.String).pipe(T.Body("email_attribute_name"))),
-          forceAuthn: S.optional(S.NullOr(S.Boolean).pipe(T.Body("force_authn"))),
-          headerAttributes: S.optional(
-            S.NullOr(__S(3686, __c115, 6)).pipe(T.Body("header_attributes")),
-          ),
-          idpPublicCerts: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("idp_public_certs")),
-          ),
-          issuerUrl: S.optional(S.NullOr(S.String).pipe(T.Body("issuer_url"))),
-          maxSsoUrlLength: S.optional(S.NullOr(S.Number).pipe(T.Body("max_sso_url_length"))),
-          metadataUrl: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_url"))),
-          signRequest: S.optional(S.NullOr(S.Boolean).pipe(T.Body("sign_request"))),
-          ssoTargetUrl: S.optional(S.NullOr(S.String).pipe(T.Body("sso_target_url"))),
-        }),
-      ).annotate({ identifier: "AccessSamlConfig2" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3687, __c115, 7),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessSaml2" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          redirectUrl: S.optional(S.NullOr(S.String).pipe(T.Body("redirect_url"))),
-          restrictToAccountMembers: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("restrict_to_account_members")),
-          ),
-        }),
-      ).annotate({ identifier: "AccessCloudflareConfig2" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(3689, __c115, 9),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AccessCloudflare2" });
-    case 11:
-      return S.Union([
-        __S(3668, __c114, 20),
-        __S(3670, __c114, 22),
-        __S(3672, __c114, 24),
-        __S(3672, __c114, 24),
-        __S(3672, __c114, 24),
-        __S(3674, __c114, 26),
-        __S(3672, __c114, 24),
-        __S(3676, __c114, 28),
-        __S(3678, __c114, 30),
-        __S(3680, __c115, 0),
-        __S(3682, __c115, 2),
-        __S(3684, __c115, 4),
-        __S(3688, __c115, 8),
-        __S(3672, __c114, 24),
-        __S(3690, __c115, 10),
-      ]);
-    case 12:
-      return S.suspend(() =>
-        __S(3691, __c115, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessIdentityProviderForZoneResponse" });
-  }
-}
-function __c116(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14034,23 +14763,23 @@ function __c116(j: number): any {
           createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
           name: S.String,
-          policyIds: S.optional(S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("policy_ids"))),
+          policyIds: S.optional(S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("policy_ids"))),
           updatedAt: S.String.pipe(T.Body("updated_at")),
-          versionConfig: __S(961, __c30, 1).pipe(T.Body("version_config")),
+          versionConfig: __S(1089, __c34, 1).pipe(T.Body("version_config")),
         }),
       ).annotate({ identifier: "DeploymentGroup" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(4033, __c126, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3714, __c116, 2).pipe(T.EnvelopePayload()),
+          result: __S(4034, __c126, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeviceDeploymentGroupsResponse" });
   }
 }
-function __c117(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14080,16 +14809,16 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "NotificationOutcome" });
     case 2:
-      return S.Array(__S(3745, __c117, 1));
+      return S.Array(__S(4065, __c127, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          outcomes: __S(3746, __c117, 2),
+          outcomes: __S(4066, __c127, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDexNotificationOutcomesResponse" });
   }
 }
-function __c118(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14114,7 +14843,7 @@ function __c118(j: number): any {
           createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
           message: S.String,
-          outcomeCounts: S.optional(S.NullOr(__S(1024, __c32, 0)).pipe(T.Body("outcome_counts"))),
+          outcomeCounts: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("outcome_counts"))),
           recipientCount: S.optional(S.NullOr(S.Number).pipe(T.Body("recipient_count"))),
           scope: S.String,
           status: S.String,
@@ -14123,16 +14852,16 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "ClientNotification" });
     case 2:
-      return S.Array(__S(3777, __c118, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notifications: __S(3778, __c118, 2),
+          notifications: __S(4098, __c128, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDexNotificationsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14157,14 +14886,14 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "IdpFederationGrant" });
     case 2:
-      return S.Array(__S(3809, __c119, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
-        __S(3810, __c119, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(4130, __c129, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIdentityProviderFederationGrantsResponse" });
   }
 }
-function __c120(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14183,7 +14912,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "PauseCasbIntegrationRequest" });
   }
 }
-function __c121(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14202,66 +14931,158 @@ function __c121(j: number): any {
       ).annotate({ identifier: "ResumeCasbIntegrationRequest" });
   }
 }
-function __c122(j: number): any {
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          application: S.String,
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          credentials: __S(4256, __c133, 0),
+          dlpProfiles: S.optional(__S(2848, __c89, 0).pipe(T.Body("dlp_profiles"))),
+          name: S.String,
+          permissions: S.optional(__S(2848, __c89, 0)),
+          useCases: __S(2912, __c91, 0).pipe(T.Body("use_cases")),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/one/integrations", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCasbIntegrationRequest" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.String.pipe(T.Body("display_name")),
+          id: S.String,
+          path: S.String,
+          uri: S.String,
+        }),
+      ).annotate({ identifier: "SelectedGitLabResource" });
+    case 2:
+      return S.Array(__S(4289, __c134, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(4290, __c134, 2),
+          projects: __S(4290, __c134, 2),
+        }),
+      ).annotate({ identifier: "SelectedGitLabIntegrationConfiguration" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          gitlab: S.optional(S.NullOr(__S(4291, __c134, 3))),
+        }),
+      ).annotate({ identifier: "IntegrationConfig" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          components: S.NullOr(__S(4256, __c133, 0)),
+          link: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CreateCasbIntegrationResponseAuthorizationLink" });
+    case 1:
+      return S.Array(__S(4256, __c133, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          application: __S(4288, __c134, 0),
+          authMethod: S.NullOr(__S(2880, __c90, 0)).pipe(T.Body("auth_method")),
+          authorizationLink: S.NullOr(__S(4320, __c135, 0)).pipe(T.Body("authorization_link")),
+          canRemediate: S.Boolean.pipe(T.Body("can_remediate")),
+          config: __S(4292, __c134, 4),
+          created: S.String,
+          credentialsExpiry: S.String.pipe(T.Body("credentials_expiry")),
+          dlpProfiles: __S(2848, __c89, 0).pipe(T.Body("dlp_profiles")),
+          healthDetails: __S(4321, __c135, 1).pipe(T.Body("health_details")),
+          id: S.String,
+          isPaused: S.Boolean.pipe(T.Body("is_paused")),
+          lastHydrated: S.String.pipe(T.Body("last_hydrated")),
+          name: S.String,
+          status: S.String,
+          updated: S.String,
+          useCases: __S(4321, __c135, 1).pipe(T.Body("use_cases")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCasbIntegrationResponse" });
+  }
+}
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
-          allowedIdps: S.optional(__S(2688, __c84, 0).pipe(T.Body("allowed_idps"))),
-          destinations: S.optional(__S(2504, __c78, 8)),
+          allowedIdps: S.optional(__S(2848, __c89, 0).pipe(T.Body("allowed_idps"))),
+          destinations: S.optional(__S(2664, __c83, 8)),
           domain: S.optional(S.String),
           name: S.optional(S.String),
-          oauthConfiguration: S.optional(__S(2508, __c78, 12).pipe(T.Body("oauth_configuration"))),
-          selfHostedDomains: S.optional(__S(2688, __c84, 0).pipe(T.Body("self_hosted_domains"))),
+          oauthConfiguration: S.optional(__S(2668, __c83, 12).pipe(T.Body("oauth_configuration"))),
+          selfHostedDomains: S.optional(__S(2848, __c89, 0).pipe(T.Body("self_hosted_domains"))),
           type: S.optional(S.String),
-          userPopulations: S.optional(__S(2688, __c84, 0).pipe(T.Body("user_populations"))),
+          userPopulations: S.optional(__S(2848, __c89, 0).pipe(T.Body("user_populations"))),
           allowAuthenticateViaWarp: S.optional(
             S.Boolean.pipe(T.Body("allow_authenticate_via_warp")),
           ),
           allowIframe: S.optional(S.Boolean.pipe(T.Body("allow_iframe"))),
           appLauncherVisible: S.optional(S.Boolean.pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.String.pipe(T.Body("assertion_alg"))),
           autoRedirectToIdentity: S.optional(S.Boolean.pipe(T.Body("auto_redirect_to_identity"))),
-          corsHeaders: S.optional(__S(2656, __c83, 0).pipe(T.Body("cors_headers"))),
+          corsHeaders: S.optional(__S(2816, __c88, 0).pipe(T.Body("cors_headers"))),
           customDenyMessage: S.optional(S.String.pipe(T.Body("custom_deny_message"))),
           customDenyUrl: S.optional(S.String.pipe(T.Body("custom_deny_url"))),
           customNonIdentityDenyUrl: S.optional(
             S.String.pipe(T.Body("custom_non_identity_deny_url")),
           ),
-          customPages: S.optional(__S(2688, __c84, 0).pipe(T.Body("custom_pages"))),
+          customPages: S.optional(__S(2848, __c89, 0).pipe(T.Body("custom_pages"))),
           eagerRedirectCookieSetting: S.optional(
             S.Boolean.pipe(T.Body("eager_redirect_cookie_setting")),
           ),
           enableBindingCookie: S.optional(S.Boolean.pipe(T.Body("enable_binding_cookie"))),
           httpOnlyCookieAttribute: S.optional(S.Boolean.pipe(T.Body("http_only_cookie_attribute"))),
           logoUrl: S.optional(S.String.pipe(T.Body("logo_url"))),
-          mfaConfig: S.optional(__S(2509, __c78, 13).pipe(T.Body("mfa_config"))),
+          mfaConfig: S.optional(__S(2669, __c83, 13).pipe(T.Body("mfa_config"))),
           optionsPreflightBypass: S.optional(S.Boolean.pipe(T.Body("options_preflight_bypass"))),
           pathCookieAttribute: S.optional(S.Boolean.pipe(T.Body("path_cookie_attribute"))),
           readServiceTokensFromHeader: S.optional(
             S.String.pipe(T.Body("read_service_tokens_from_header")),
           ),
           sameSiteCookieAttribute: S.optional(S.String.pipe(T.Body("same_site_cookie_attribute"))),
-          scimConfig: S.optional(__S(2667, __c83, 11).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(__S(2827, __c88, 11).pipe(T.Body("scim_config"))),
           service_auth_401_redirect: S.optional(S.Boolean),
           sessionDuration: S.optional(S.String.pipe(T.Body("session_duration"))),
           skipInterstitial: S.optional(S.Boolean.pipe(T.Body("skip_interstitial"))),
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(2848, __c89, 0)),
           useClientlessIsolationAppLauncherUrl: S.optional(
             S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
           ),
-          policies: S.optional(__S(2788, __c87, 4)),
-          saasApp: S.optional(__S(2570, __c80, 10).pipe(T.Body("saas_app"))),
+          policies: S.optional(__S(2948, __c92, 4)),
+          saasApp: S.optional(__S(2730, __c85, 10).pipe(T.Body("saas_app"))),
           appLauncherLogoUrl: S.optional(S.String.pipe(T.Body("app_launcher_logo_url"))),
           bgColor: S.optional(S.String.pipe(T.Body("bg_color"))),
-          footerLinks: S.optional(__S(2572, __c80, 12).pipe(T.Body("footer_links"))),
+          footerLinks: S.optional(__S(2732, __c85, 12).pipe(T.Body("footer_links"))),
           headerBgColor: S.optional(S.String.pipe(T.Body("header_bg_color"))),
-          landingPageDesign: S.optional(__S(2573, __c80, 13).pipe(T.Body("landing_page_design"))),
+          landingPageDesign: S.optional(__S(2733, __c85, 13).pipe(T.Body("landing_page_design"))),
           skipAppLauncherLoginPage: S.optional(
             S.Boolean.pipe(T.Body("skip_app_launcher_login_page")),
           ),
-          targetCriteria: S.optional(__S(2578, __c80, 18).pipe(T.Body("target_criteria"))),
+          targetCriteria: S.optional(__S(2738, __c85, 18).pipe(T.Body("target_criteria"))),
         })
           .pipe(
             T.Http({
@@ -14274,7 +15095,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "UpdateAccessApplicationForAccountRequest" });
   }
 }
-function __c123(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14283,13 +15104,14 @@ function __c123(j: number): any {
           appId: S.String.pipe(T.Label("app_id")),
           createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
           id: S.optional(S.String),
-          scimConfig: S.optional(__S(2667, __c83, 11).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(__S(2827, __c88, 11).pipe(T.Body("scim_config"))),
           updatedAt: S.optional(S.String.pipe(T.Body("updated_at"))),
           allowIframe: S.optional(S.Boolean.pipe(T.Body("allow_iframe"))),
-          allowedIdps: S.optional(__S(2688, __c84, 0).pipe(T.Body("allowed_idps"))),
+          allowedIdps: S.optional(__S(2848, __c89, 0).pipe(T.Body("allowed_idps"))),
           appLauncherVisible: S.optional(S.Boolean.pipe(T.Body("app_launcher_visible"))),
+          assertionAlg: S.optional(S.String.pipe(T.Body("assertion_alg"))),
           autoRedirectToIdentity: S.optional(S.Boolean.pipe(T.Body("auto_redirect_to_identity"))),
-          corsHeaders: S.optional(__S(2656, __c83, 0).pipe(T.Body("cors_headers"))),
+          corsHeaders: S.optional(__S(2816, __c88, 0).pipe(T.Body("cors_headers"))),
           customDenyMessage: S.optional(S.String.pipe(T.Body("custom_deny_message"))),
           customDenyUrl: S.optional(S.String.pipe(T.Body("custom_deny_url"))),
           domain: S.optional(S.String),
@@ -14309,24 +15131,24 @@ function __c123(j: number): any {
           useClientlessIsolationAppLauncherUrl: S.optional(
             S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
           ),
-          saasApp: S.optional(__S(3238, __c101, 6).pipe(T.Body("saas_app"))),
+          saasApp: S.optional(__S(3430, __c107, 6).pipe(T.Body("saas_app"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/access/apps/{app_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAccessApplicationForZoneRequest" });
   }
 }
-function __c124(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           identityProviderId: S.String.pipe(T.Label("identity_provider_id")),
-          config: S.optional(__S(3664, __c114, 16)),
+          config: S.optional(__S(3856, __c120, 16)),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          scimConfig: S.optional(__S(3665, __c114, 17).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(__S(3857, __c120, 17).pipe(T.Body("scim_config"))),
           type: S.optional(S.String),
           samlCertificateSetId: S.optional(S.String.pipe(T.Body("saml_certificate_set_id"))),
         })
@@ -14341,19 +15163,19 @@ function __c124(j: number): any {
       ).annotate({ identifier: "UpdateAccessIdentityProviderForZoneRequest" });
   }
 }
-function __c125(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          groupIds: S.optional(__S(2688, __c84, 0).pipe(T.Body("group_ids"))),
-          projectIds: S.optional(__S(2688, __c84, 0).pipe(T.Body("project_ids"))),
+          groupIds: S.optional(__S(2848, __c89, 0).pipe(T.Body("group_ids"))),
+          projectIds: S.optional(__S(2848, __c89, 0).pipe(T.Body("project_ids"))),
         }),
       ).annotate({ identifier: "GitLabIntegrationConfigurationRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gitlab: S.optional(__S(4000, __c125, 0)),
+          gitlab: S.optional(__S(4448, __c139, 0)),
         }),
       ).annotate({ identifier: "UpdateIntegrationConfigRequest" });
     case 2:
@@ -14361,12 +15183,12 @@ function __c125(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          config: S.optional(__S(4001, __c125, 1)),
-          credentials: S.optional(__S(4064, __c127, 0)),
-          dlpProfiles: S.optional(__S(2688, __c84, 0).pipe(T.Body("dlp_profiles"))),
+          config: S.optional(__S(4449, __c139, 1)),
+          credentials: S.optional(__S(4256, __c133, 0)),
+          dlpProfiles: S.optional(__S(2848, __c89, 0).pipe(T.Body("dlp_profiles"))),
           name: S.optional(S.String),
-          permissions: S.optional(__S(2688, __c84, 0)),
-          useCases: S.optional(__S(2752, __c86, 0).pipe(T.Body("use_cases"))),
+          permissions: S.optional(__S(2848, __c89, 0)),
+          useCases: S.optional(__S(2912, __c91, 0).pipe(T.Body("use_cases"))),
         })
           .pipe(
             T.Http({
@@ -14379,104 +15201,14 @@ function __c125(j: number): any {
       ).annotate({ identifier: "UpdateCasbIntegrationRequest" });
   }
 }
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          application: S.String,
-          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
-          credentials: __S(4064, __c127, 0),
-          dlpProfiles: S.optional(__S(2688, __c84, 0).pipe(T.Body("dlp_profiles"))),
-          name: S.String,
-          permissions: S.optional(__S(2688, __c84, 0)),
-          useCases: __S(2752, __c86, 0).pipe(T.Body("use_cases")),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/accounts/{account_id}/one/integrations", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCasbIntegrationRequest" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.String.pipe(T.Body("display_name")),
-          id: S.String,
-          path: S.String,
-          uri: S.String,
-        }),
-      ).annotate({ identifier: "SelectedGitLabResource" });
-    case 2:
-      return S.Array(__S(4097, __c128, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          groups: __S(4098, __c128, 2),
-          projects: __S(4098, __c128, 2),
-        }),
-      ).annotate({ identifier: "SelectedGitLabIntegrationConfiguration" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          gitlab: S.optional(S.NullOr(__S(4099, __c128, 3))),
-        }),
-      ).annotate({ identifier: "IntegrationConfig" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          components: S.NullOr(__S(4064, __c127, 0)),
-          link: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "CreateCasbIntegrationResponseAuthorizationLink" });
-    case 1:
-      return S.Array(__S(4064, __c127, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          application: __S(4096, __c128, 0),
-          authMethod: S.NullOr(__S(2720, __c85, 0)).pipe(T.Body("auth_method")),
-          authorizationLink: S.NullOr(__S(4128, __c129, 0)).pipe(T.Body("authorization_link")),
-          config: __S(4100, __c128, 4),
-          created: S.String,
-          credentialsExpiry: S.String.pipe(T.Body("credentials_expiry")),
-          dlpProfiles: __S(2688, __c84, 0).pipe(T.Body("dlp_profiles")),
-          healthDetails: __S(4129, __c129, 1).pipe(T.Body("health_details")),
-          id: S.String,
-          isPaused: S.Boolean.pipe(T.Body("is_paused")),
-          lastHydrated: S.String.pipe(T.Body("last_hydrated")),
-          name: S.String,
-          status: S.String,
-          updated: S.String,
-          useCases: __S(4129, __c129, 1).pipe(T.Body("use_cases")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCasbIntegrationResponse" });
-  }
-}
-function __c130(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           deploymentId: S.String.pipe(T.Label("deployment_id")),
-          basicAuthCredentialIds: S.NullOr(__S(2688, __c84, 0)).pipe(
+          basicAuthCredentialIds: S.NullOr(__S(2848, __c89, 0)).pipe(
             T.Body("basic_auth_credential_ids"),
           ),
           defaultMode: S.String.pipe(T.Body("default_mode")),
@@ -14484,9 +15216,9 @@ function __c130(j: number): any {
           domainAclId: S.optional(S.NullOr(S.String).pipe(T.Body("domain_acl_id"))),
           name: S.String,
           onErrorAction: S.optional(S.String.pipe(T.Body("on_error_action"))),
-          policySetIds: S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("policy_set_ids")),
+          policySetIds: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("policy_set_ids")),
           regoRaiseError: S.optional(S.Boolean.pipe(T.Body("rego_raise_error"))),
-          tags: S.optional(__S(2720, __c85, 0)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(
             T.Http({
@@ -14499,7 +15231,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "UpdateCwsDeploymentRequest" });
   }
 }
-function __c131(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14507,7 +15239,7 @@ function __c131(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           domainAclId: S.String.pipe(T.Label("domain_acl_id")),
           defaultAction: S.String.pipe(T.Body("default_action")),
-          entries: S.NullOr(__S(257, __c8, 1)),
+          entries: S.NullOr(__S(385, __c12, 1)),
           name: S.String,
         })
           .pipe(
@@ -14521,7 +15253,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "UpdateCwsDomainAclRequest" });
   }
 }
-function __c132(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14533,7 +15265,7 @@ function __c132(j: number): any {
           filter: S.String,
           name: S.String,
           regoSource: S.String.pipe(T.Body("rego_source")),
-          tags: S.optional(__S(2720, __c85, 0)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(
             T.Http({
@@ -14546,7 +15278,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "UpdateCwsPolicyRequest" });
   }
 }
-function __c133(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14555,14 +15287,14 @@ function __c133(j: number): any {
           policySetId: S.String.pipe(T.Label("policy_set_id")),
           description: S.optional(S.String),
           excludeWorkloadIds: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("exclude_workload_ids")),
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("exclude_workload_ids")),
           ),
           includeWorkloadIds: S.optional(
-            S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("include_workload_ids")),
+            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("include_workload_ids")),
           ),
           name: S.String,
-          policies: S.NullOr(__S(481, __c15, 1)),
-          tags: S.optional(__S(2720, __c85, 0)),
+          policies: S.NullOr(__S(609, __c19, 1)),
+          tags: S.optional(__S(2880, __c90, 0)),
         })
           .pipe(
             T.Http({
@@ -14575,14 +15307,14 @@ function __c133(j: number): any {
       ).annotate({ identifier: "UpdateCwsPolicySetRequest" });
   }
 }
-function __c134(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           regoMetadataId: S.String.pipe(T.Label("rego_metadata_id")),
-          data: __S(577, __c18, 1),
+          data: __S(705, __c22, 1),
           importPath: S.String.pipe(T.Body("import_path")),
           name: S.String,
         })
@@ -14597,7 +15329,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "UpdateCwsRegoMetadataRequest" });
   }
 }
-function __c135(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14616,147 +15348,6 @@ function __c135(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateCwsRegoModuleRequest" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          structureId: S.String.pipe(T.Label("structure_id")),
-          application: S.String,
-          importPath: S.optional(S.String.pipe(T.Body("import_path"))),
-          name: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/cws/tenant-structures/{structure_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateCwsTenantStructureRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          structureId: S.String.pipe(T.Label("structure_id")),
-          nodeId: S.String.pipe(T.Label("node_id")),
-          name: S.optional(S.String),
-          nativeId: S.String.pipe(T.Body("native_id")),
-          nodeKind: S.String.pipe(T.Body("node_kind")),
-          parent: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateCwsTenantStructureNodeRequest" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workloadId: S.String.pipe(T.Label("workload_id")),
-          description: S.optional(S.String),
-          filter: S.String,
-          name: S.String,
-          tags: S.optional(__S(2720, __c85, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/cws/workloads/{workload_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateCwsWorkloadRequest" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          deviceId: S.String.pipe(T.Label("device_id")),
-          tags: S.optional(__S(2720, __c85, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/devices/physical-devices/{device_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateDeviceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          default: S.Boolean,
-          deleted: S.Boolean,
-          id: S.String,
-          name: S.String,
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-        }),
-      ).annotate({ identifier: "PolicySummary" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(S.NullOr(__S(4449, __c139, 1))),
-        }),
-      ).annotate({ identifier: "RegistrationDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TeamsDevicesUser" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          activeRegistrations: S.Number.pipe(T.Body("active_registrations")),
-          clientVersion: S.optional(S.NullOr(S.String).pipe(T.Body("client_version"))),
-          createdAt: S.String.pipe(T.Body("created_at")),
-          deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
-          deviceType: S.optional(S.NullOr(S.String).pipe(T.Body("device_type"))),
-          hardwareId: S.optional(S.NullOr(S.String).pipe(T.Body("hardware_id"))),
-          id: S.String,
-          lastSeenAt: S.NullOr(S.String).pipe(T.Body("last_seen_at")),
-          lastSeenRegistration: S.optional(
-            S.NullOr(__S(4450, __c139, 2)).pipe(T.Body("last_seen_registration")),
-          ),
-          lastSeenUser: S.optional(S.NullOr(__S(4451, __c139, 3)).pipe(T.Body("last_seen_user"))),
-          macAddress: S.optional(S.NullOr(S.String).pipe(T.Body("mac_address"))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          multiuser: S.optional(S.NullOr(S.Boolean)),
-          name: S.String,
-          osVersion: S.optional(S.NullOr(S.String).pipe(T.Body("os_version"))),
-          osVersionExtra: S.optional(S.NullOr(S.String).pipe(T.Body("os_version_extra"))),
-          publicIp: S.optional(S.NullOr(S.String).pipe(T.Body("public_ip"))),
-          serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
-          tags: __S(2720, __c85, 0),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateDeviceResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

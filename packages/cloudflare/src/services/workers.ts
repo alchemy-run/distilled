@@ -995,7 +995,7 @@ export interface CreateDeploymentRequest {
 export interface CreateDeploymentResponseAnnotations {
   /** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
   workersMessage?: string | null | undefined;
-  /** Operation that triggered the creation of the deployment. */
+  /** Operation that triggered the creation of the deployment. This is read-only and set by the server. */
   workersTriggeredBy?: string | null | undefined;
 }
 /** Strategy for routing traffic across the listed versions. `percentage` splits traffic according to each version's `percentage`. */
@@ -2092,6 +2092,127 @@ export interface BindingKindWorkerLoader {
   /** The kind of resource that the binding provides. */
   type: BindingKindWorkerLoaderType;
 }
+/** The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256. */
+export type BindingKindOidcTokenAlg = "ES256" | "RS256";
+/** The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo. */
+export type BindingKindOidcTokenTyp = "JWT" | "oauth-wag+jwt";
+/** The kind of resource that the binding provides. */
+export type BindingKindOidcTokenType = "oidc_token";
+/** Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method. */
+export interface BindingKindOidcToken {
+  /** The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256. */
+  alg?: BindingKindOidcTokenAlg | (string & {}) | null | undefined;
+  /** The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace. */
+  audience: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo. */
+  typ?: BindingKindOidcTokenTyp | (string & {}) | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindOidcTokenType;
+}
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialAwsProvider = "aws";
+/** The kind of resource that the binding provides. */
+export type FederatedCredentialType = "federated_credential";
+/** Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4. */
+export interface BindingKindFederatedCredentialAws {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialAwsProvider;
+  /** The AWS region of the STS endpoint that the binding exchanges tokens with. */
+  region: string;
+  /** The IAM role to assume, in the `aws` partition. */
+  roleArn: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+}
+/** The provider the binding exchanges credentials with. */
+export type FederatedCredentialGcpProvider = "gcp";
+/** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
+export interface BindingKindFederatedCredentialGcpCloudRun {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: FederatedCredentialGcpProvider;
+  /** The email address of the service account whose ID token the service receives. */
+  serviceAccount: string;
+  /** The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL. */
+  targetUrl: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+  workloadIdentityProvider: string;
+}
+/** Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs. */
+export type BindingKindFederatedCredentialGcp = unknown | BindingKindFederatedCredentialGcpCloudRun;
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialAnthropicProvider = "anthropic";
+/** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
+export interface BindingKindFederatedCredentialAnthropic {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** The federation rule to exchange tokens under, starting with `fdrl_`. */
+  federationRuleId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The Anthropic organization's UUID, in lowercase. */
+  organizationId: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialAnthropicProvider;
+  /** The service account the rule targets, starting with `svac_`. */
+  serviceAccountId?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces. */
+  workspaceId?: string | null | undefined;
+}
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialOpenaiProvider = "openai";
+/** Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token. */
+export interface BindingKindFederatedCredentialOpenai {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** The OpenAI workload identity provider that trusts the Worker's issuer. */
+  identityProviderId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialOpenaiProvider;
+  /** The OpenAI service account to get credentials for. */
+  serviceAccountId: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+}
+/** The provider the binding exchanges credentials with. */
+export type BindingKindFederatedCredentialAzureProvider = "azure";
+/** Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token. */
+export interface BindingKindFederatedCredentialAzure {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** The application (client) ID of the app registration, a GUID. */
+  clientId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: BindingKindFederatedCredentialAzureProvider;
+  /** The directory (tenant) ID of the Microsoft Entra tenant, a GUID. */
+  tenantId: string;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+}
+/** Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields. */
+export type BindingKindFederatedCredential =
+  | BindingKindFederatedCredentialAws
+  | BindingKindFederatedCredentialGcp
+  | BindingKindFederatedCredentialAnthropic
+  | BindingKindFederatedCredentialOpenai
+  | BindingKindFederatedCredentialAzure;
 /** A binding to allow the Worker to communicate with resources. */
 export type BindingItemOutput =
   | BindingKindAi
@@ -2132,7 +2253,9 @@ export type BindingItemOutput =
   | BindingKindWasmModule
   | BindingKindVpcService
   | BindingKindVpcNetwork
-  | BindingKindWorkerLoader;
+  | BindingKindWorkerLoader
+  | BindingKindOidcToken
+  | BindingKindFederatedCredential;
 /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
 export type WorkersBindingsOutput = Array<BindingItemOutput>;
 /** The names of handlers exported as part of the default export. */
@@ -3030,7 +3153,9 @@ export type BindingItem =
   | BindingKindWasmModule
   | BindingKindVpcService
   | BindingKindVpcNetwork
-  | BindingKindWorkerLoader;
+  | BindingKindWorkerLoader
+  | BindingKindOidcToken
+  | BindingKindFederatedCredential;
 /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
 export type WorkersBindings = Array<BindingItem>;
 /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
@@ -9803,6 +9928,84 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "BindingKindVpcNetwork" });
     case 14:
+      return S.suspend(() =>
+        S.Struct({
+          alg: S.optional(S.NullOr(S.String)),
+          audience: S.String,
+          name: S.String,
+          typ: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindOidcToken" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
+          region: S.String,
+          roleArn: S.String.pipe(T.Body("role_arn")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialAws" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
+          serviceAccount: S.String.pipe(T.Body("service_account")),
+          targetUrl: S.String.pipe(T.Body("target_url")),
+          type: S.String,
+          workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialGcpCloudRun" });
+    case 17:
+      return S.Union([S.Unknown, __S(1296, __c40, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          federationRuleId: S.String.pipe(T.Body("federation_rule_id")),
+          name: S.String,
+          organizationId: S.String.pipe(T.Body("organization_id")),
+          provider: S.String,
+          serviceAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("service_account_id"))),
+          type: S.String,
+          workspaceId: S.optional(S.NullOr(S.String).pipe(T.Body("workspace_id"))),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialAnthropic" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          identityProviderId: S.String.pipe(T.Body("identity_provider_id")),
+          name: S.String,
+          provider: S.String,
+          serviceAccountId: S.String.pipe(T.Body("service_account_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialOpenai" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          clientId: S.String.pipe(T.Body("client_id")),
+          name: S.String,
+          provider: S.String,
+          tenantId: S.String.pipe(T.Body("tenant_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialAzure" });
+    case 21:
+      return S.Union([
+        __S(1295, __c40, 15),
+        __S(1297, __c40, 17),
+        __S(1298, __c40, 18),
+        __S(1299, __c40, 19),
+        __S(1300, __c40, 20),
+      ]);
+    case 22:
       return S.Union([
         __S(417, __c13, 1),
         __S(1280, __c40, 0),
@@ -9843,9 +10046,11 @@ function __c40(j: number): any {
         __S(1325, __c41, 13),
         __S(1293, __c40, 13),
         __S(417, __c13, 1),
+        __S(1294, __c40, 14),
+        __S(1301, __c40, 21),
       ]);
-    case 15:
-      return S.Array(__S(1294, __c40, 14));
+    case 23:
+      return S.Array(__S(1302, __c40, 22));
   }
 }
 function __c41(j: number): any {
@@ -10152,7 +10357,7 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(S.NullOr(__S(1295, __c40, 15))),
+          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
           script: S.optional(S.NullOr(__S(1504, __c47, 0))),
           scriptRuntime: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("script_runtime"))),
         }),
@@ -10897,6 +11102,8 @@ function __c62(j: number): any {
         __S(1325, __c41, 13),
         __S(1293, __c40, 13),
         __S(417, __c13, 1),
+        __S(1294, __c40, 14),
+        __S(1301, __c40, 21),
       ]);
     case 2:
       return S.Array(__S(1985, __c62, 1));
@@ -10985,7 +11192,7 @@ function __c65(j: number): any {
           assets: S.optional(S.NullOr(__S(2117, __c66, 5))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(1295, __c40, 15))),
+          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
           cacheOptions: S.optional(S.NullOr(__S(1920, __c60, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
@@ -11649,7 +11856,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           annotations: S.optional(S.NullOr(__S(2016, __c63, 0))),
-          bindings: S.optional(S.NullOr(__S(1295, __c40, 15))),
+          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
           cacheOptions: S.optional(S.NullOr(__S(1920, __c60, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
@@ -12759,7 +12966,7 @@ function __c135(j: number): any {
           assets: S.optional(S.NullOr(__S(2117, __c66, 5))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(1295, __c40, 15))),
+          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
           cacheOptions: S.optional(S.NullOr(__S(1920, __c60, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(

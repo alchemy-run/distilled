@@ -861,7 +861,7 @@ export type CreateGatewayRequestLogManagementStrategy = "STOP_INSERTING" | "DELE
 export type CreateGatewayRequestOtelItemContentType = "json" | "protobuf";
 export type CreateGatewayRequestOtelItemHeaders = { [key: string]: string | undefined };
 export interface CreateGatewayRequestOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | undefined;
   contentType?: CreateGatewayRequestOtelItemContentType | (string & {}) | undefined;
   headers: CreateGatewayRequestOtelItemHeaders;
@@ -871,8 +871,6 @@ export type CreateGatewayRequestOtel = Array<CreateGatewayRequestOtelItem>;
 export type CreateGatewayRequestRateLimitingTechnique = "fixed" | "sliding";
 /** Backoff strategy for retry delays */
 export type CreateGatewayRequestRetryBackoff = "constant" | "linear" | "exponential";
-/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
-export type CreateGatewayRequestSecretNameFormat = "id" | "internal_id";
 export type CreateGatewayRequestSpendLimitsRuleLimitType = "cost";
 export type CreateGatewayRequestRuleMetadataValuePartitionMode = "partition";
 export interface CreateGatewayRequestSpendLimitsRuleMetadataValuePartition {
@@ -967,8 +965,6 @@ export interface CreateGatewayRequest {
   retryDelay?: number | null | undefined;
   /** Maximum number of retry attempts for failed requests (1-5) */
   retryMaxAttempts?: number | null | undefined;
-  /** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
-  secretNameFormat?: CreateGatewayRequestSecretNameFormat | (string & {}) | undefined;
   spendLimits?: CreateGatewayRequestSpendLimits | null | undefined;
   /** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it. */
   storeId?: string | null | undefined;
@@ -1077,7 +1073,7 @@ export type CreateGatewayResponseLogManagementStrategy = "STOP_INSERTING" | "DEL
 export type CreateGatewayResponseOtelItemContentType = "json" | "protobuf";
 export type CreateGatewayResponseOtelItemHeaders = { [key: string]: unknown | undefined };
 export interface CreateGatewayResponseOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | null | undefined;
   contentType?: CreateGatewayResponseOtelItemContentType | null | undefined;
   headers: CreateGatewayResponseOtelItemHeaders;
@@ -1087,7 +1083,7 @@ export type CreateGatewayResponseOtel = Array<CreateGatewayResponseOtelItem>;
 export type CreateGatewayResponseRateLimitingTechnique = "fixed" | "sliding";
 /** Backoff strategy for retry delays */
 export type CreateGatewayResponseRetryBackoff = "constant" | "linear" | "exponential";
-/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+/** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
 export type CreateGatewayResponseSecretNameFormat = "id" | "internal_id";
 export type CreateGatewayResponseSpendLimitsRuleLimitType = "cost";
 export type UntypedMetadataMap = { [key: string]: unknown | undefined };
@@ -1166,7 +1162,7 @@ export interface CreateGatewayResponse {
   retryDelay?: number | null | undefined;
   /** Maximum number of retry attempts for failed requests (1-5) */
   retryMaxAttempts?: number | null | undefined;
-  /** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+  /** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
   secretNameFormat: CreateGatewayResponseSecretNameFormat;
   /** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
   secretNamePrefix?: string | null | undefined;
@@ -1178,10 +1174,16 @@ export interface CreateGatewayResponse {
   workersAiBillingMode?: CreateGatewayResponseWorkersAiBillingMode | null | undefined;
   zdr?: boolean | null | undefined;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type CreateGatewayProviderRequestAwsRoleSourceIdentity = "uuid" | "email";
 /** An IAM role in your AWS account for AI Gateway to assume, in place of a key. */
 export interface CreateGatewayProviderRequestAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking?: boolean | undefined;
   /** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
   roleArn: string;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity?: CreateGatewayProviderRequestAwsRoleSourceIdentity | (string & {}) | undefined;
   /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
   stsRegion: string;
 }
@@ -1201,8 +1203,12 @@ export interface CreateGatewayProviderRequest {
   secret?: Redacted.Redacted<string> | undefined;
   secretId?: string | undefined;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type CreateGatewayProviderResponseAwsRoleSourceIdentity = "uuid" | "email";
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
 export interface CreateGatewayProviderResponseAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking: boolean;
   /** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
   oidcAudience: string;
   /** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
@@ -1213,6 +1219,8 @@ export interface CreateGatewayProviderResponseAwsRole {
   roleArn: string;
   /** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
   roleSessionName: string;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity: CreateGatewayProviderResponseAwsRoleSourceIdentity;
   /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
   stsRegion: string;
 }
@@ -1514,7 +1522,7 @@ export type DeleteGatewayResponseLogManagementStrategy = "STOP_INSERTING" | "DEL
 export type DeleteGatewayResponseOtelItemContentType = "json" | "protobuf";
 export type DeleteGatewayResponseOtelItemHeaders = { [key: string]: unknown | undefined };
 export interface DeleteGatewayResponseOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | null | undefined;
   contentType?: DeleteGatewayResponseOtelItemContentType | null | undefined;
   headers: DeleteGatewayResponseOtelItemHeaders;
@@ -1524,7 +1532,7 @@ export type DeleteGatewayResponseOtel = Array<DeleteGatewayResponseOtelItem>;
 export type DeleteGatewayResponseRateLimitingTechnique = "fixed" | "sliding";
 /** Backoff strategy for retry delays */
 export type DeleteGatewayResponseRetryBackoff = "constant" | "linear" | "exponential";
-/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+/** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
 export type DeleteGatewayResponseSecretNameFormat = "id" | "internal_id";
 export type DeleteGatewayResponseSpendLimitsRuleLimitType = "cost";
 export type DeleteGatewayResponseSpendLimitsRuleModelMode = "filter";
@@ -1602,7 +1610,7 @@ export interface DeleteGatewayResponse {
   retryDelay?: number | null | undefined;
   /** Maximum number of retry attempts for failed requests (1-5) */
   retryMaxAttempts?: number | null | undefined;
-  /** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+  /** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
   secretNameFormat: DeleteGatewayResponseSecretNameFormat;
   /** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
   secretNamePrefix?: string | null | undefined;
@@ -1620,12 +1628,31 @@ export interface DeleteGatewayProviderRequest {
   gatewayId: string;
   id: string;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type DeleteGatewayProviderResponseAwsRoleSourceIdentity = "uuid" | "email";
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-export type DeleteGatewayProviderResponseAwsRole = CreateGatewayProviderResponseAwsRole;
+export interface DeleteGatewayProviderResponseAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking: boolean;
+  /** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+  oidcAudience: string;
+  /** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+  oidcIssuer: string;
+  /** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+  oidcSubject: string;
+  /** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+  roleArn: string;
+  /** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+  roleSessionName: string;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity: DeleteGatewayProviderResponseAwsRoleSourceIdentity;
+  /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+  stsRegion: string;
+}
 export interface DeleteGatewayProviderResponse {
   alias: string;
   /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-  awsRole?: CreateGatewayProviderResponseAwsRole | null | undefined;
+  awsRole?: DeleteGatewayProviderResponseAwsRole | null | undefined;
   defaultConfig: boolean;
   /** Unique identifier of the AI Gateway within the account. */
   gatewayId: string;
@@ -2009,6 +2036,367 @@ export interface GetBillingUsageHistoryResponse {
   /** Usage cost per window of `value_grouping_window`. */
   history: GetBillingUsageHistoryResponseHistory;
 }
+export interface GetCatalogModelRequest {
+  /** The part of the model ID before the slash. For google/gemini-2.5-flash, use google. */
+  author: string;
+  /** The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash. */
+  name: string;
+}
+/** Link to show in the banner. */
+export interface GetCatalogModelResponseBannerLink {
+  /** Link text. */
+  label?: string | null | undefined;
+  /** Link URL. */
+  url: string;
+}
+/** Announcement to show with the model, such as a deprecation notice. */
+export interface GetCatalogModelResponseBanner {
+  /** True when users can close the banner. */
+  dismissible?: boolean | null | undefined;
+  /** Revision ID. Changes when the banner content changes. */
+  id?: string | null | undefined;
+  /** Link to show in the banner. */
+  link?: GetCatalogModelResponseBannerLink | null | undefined;
+  /** How important the banner is, such as info, warning, or critical. */
+  severity: string;
+  /** Banner text. */
+  text: string;
+  /** Banner title. */
+  title?: string | null | undefined;
+}
+/** Code that sends a request. */
+export interface CodeSnippet {
+  /** The code. */
+  code: string;
+  /** Display name, such as cURL. */
+  label: string;
+  /** Programming language, for syntax highlighting. */
+  language?: string | null | undefined;
+}
+/** Always empty. Code snippets are on each example. Kept for compatibility. */
+export type GetCatalogModelResponseCodeSnippets = Array<CodeSnippet>;
+/** Always null. Kept for compatibility. */
+export type GetCatalogModelResponseDefaultExample = { [key: string]: unknown | undefined };
+/** Code that sends this example request. */
+export type AiModelCatalogExampleCodeSnippets = Array<CodeSnippet>;
+/** The error from the last attempt to record a response, when it failed. */
+export interface AiModelCatalogExampleError {
+  /** Error category. */
+  kind: string;
+  /** Error message. */
+  message: string;
+  /** When the error occurred. */
+  timestamp: string;
+}
+/** Request body. */
+export type AiModelCatalogExampleInput = { [key: string]: unknown | undefined };
+export type AiModelCatalogExampleOutputMap = { [key: string]: unknown | undefined };
+export type AiModelCatalogExampleOutputListItemMap = { [key: string]: unknown | undefined };
+export type AiModelCatalogExampleOutputListItem = AiModelCatalogExampleOutputListItemMap | string;
+export type AiModelCatalogExampleOutputList = Array<AiModelCatalogExampleOutputListItem>;
+/** Provider response, when recorded. */
+export type AiModelCatalogExampleOutput =
+  | AiModelCatalogExampleOutputMap
+  | string
+  | AiModelCatalogExampleOutputList;
+export type AiModelCatalogExampleRawResponseMap = { [key: string]: unknown | undefined };
+export type AiModelCatalogExampleRawResponseListItem = { [key: string]: unknown | undefined };
+export type AiModelCatalogExampleRawResponseList = Array<AiModelCatalogExampleRawResponseListItem>;
+/** Raw provider response, when recorded. */
+export type AiModelCatalogExampleRawResponse =
+  | AiModelCatalogExampleRawResponseMap
+  | AiModelCatalogExampleRawResponseList;
+/** An example request, with its recorded response or error. */
+export interface AiModelCatalogExample {
+  /** Code that sends this example request. */
+  codeSnippets?: AiModelCatalogExampleCodeSnippets | null | undefined;
+  /** What the example shows. */
+  description?: string | null | undefined;
+  /** The error from the last attempt to record a response, when it failed. */
+  error?: AiModelCatalogExampleError | null | undefined;
+  /** Request body. */
+  input?: AiModelCatalogExampleInput | null | undefined;
+  /** Example name. */
+  name?: string | null | undefined;
+  /** Provider response, when recorded. */
+  output?: AiModelCatalogExampleOutput | null | undefined;
+  /** Raw provider response, when recorded. */
+  rawResponse?: AiModelCatalogExampleRawResponse | null | undefined;
+}
+/** Example requests, with recorded responses when available. */
+export type GetCatalogModelResponseExamples = Array<AiModelCatalogExample>;
+/** Other model attributes, as key-value pairs. */
+export type GetCatalogModelResponseMetadata = { [key: string]: unknown | undefined };
+/** Present only for verified account-scoped prices. */
+export type ModelProviderDiscountedPricing = { [key: string]: unknown | undefined };
+/** Prices for this provider, keyed by rate name. Null when unknown. */
+export type ModelProviderPricing = { [key: string]: unknown | undefined };
+export interface RateGroupRate {
+  /** Key of the rate in the group. */
+  key: string;
+  /** Display name of the rate. */
+  label: string;
+  /** What the price is for, such as one million input tokens. */
+  unit: string | null;
+  /** Price in USD for one unit. */
+  value: number;
+}
+/** The rates in this group. */
+export type RateGroupRates = Array<RateGroupRate>;
+/** Rates that share a condition, such as a context-length tier. Rates without a condition form one group with null key, label, and description. */
+export interface RateGroup {
+  /** Description of the condition for the group. */
+  description: string | null;
+  /** Path of the group in pricing, such as under_512k. */
+  key: string | null;
+  /** Display name of the group. */
+  label: string | null;
+  /** The rates in this group. */
+  rates: RateGroupRates;
+}
+/** The prices in pricing, grouped and labelled. Null when they cannot be labelled. */
+export type ModelProviderRates = Array<RateGroup>;
+/** A provider that serves the model, with its prices. */
+export interface ModelProvider {
+  /** True when the provider runs only with your own provider key. Cloudflare does not bill for these requests. */
+  byokOnly: boolean;
+  /** Present only for verified account-scoped prices. */
+  discountedPricing?: ModelProviderDiscountedPricing | null | undefined;
+  /** Prices for this provider, keyed by rate name. Null when unknown. */
+  pricing: ModelProviderPricing | null;
+  /** Provider ID, such as workers-ai. */
+  provider: string;
+  /** The prices in pricing, grouped and labelled. Null when they cannot be labelled. */
+  rates: ModelProviderRates | null;
+}
+/** Providers that serve the model, in routing order, highest priority first. */
+export type GetCatalogModelResponseModelProviders = Array<ModelProvider>;
+/** Display prices for the model, keyed by rate name. */
+export type GetCatalogModelResponsePricing = { [key: string]: unknown | undefined };
+/** Prices for this provider, keyed by rate name. Null when unknown. */
+export type GetCatalogModelResponseProviderDetailPricing = { [key: string]: unknown | undefined };
+export interface GetCatalogModelResponseProviderDetail {
+  /** Provider ID. */
+  id: string;
+  /** Prices for this provider, keyed by rate name. Null when unknown. */
+  pricing: GetCatalogModelResponseProviderDetailPricing | null;
+}
+/** Legacy list of providers with their prices. Use model_providers instead. */
+export type GetCatalogModelResponseProviderDetails = Array<GetCatalogModelResponseProviderDetail>;
+/** IDs of the providers that serve the model. */
+export type GetCatalogModelResponseProviders = Array<string>;
+/** Request formats that the model accepts, such as openai. */
+export type GetCatalogModelResponseRequestFormats = Array<string>;
+/** JSON Schema for the request body. */
+export type InputOutputSchemaInput = { [key: string]: unknown | undefined };
+/** JSON Schema for the response body. */
+export type InputOutputSchemaOutput = { [key: string]: unknown | undefined };
+/** JSON Schemas for the model's request and response bodies. */
+export interface InputOutputSchema {
+  /** JSON Schema for the request body. */
+  input: InputOutputSchemaInput;
+  /** JSON Schema for the response body. */
+  output: InputOutputSchemaOutput;
+}
+/** Tags that describe the model. */
+export type GetCatalogModelResponseTags = Array<string>;
+export interface GetCatalogModelResponse {
+  /** Author of the model, such as google. For a @cf/author/name ID, this is the middle part, such as aisingapore. */
+  author?: string | null | undefined;
+  /** Announcement to show with the model, such as a deprecation notice. */
+  banner?: GetCatalogModelResponseBanner | null | undefined;
+  /** Present only on imported, catalog-only Workers AI listings. */
+  catalogOnly?: boolean | null | undefined;
+  /** Always empty. Code snippets are on each example. Kept for compatibility. */
+  codeSnippets: GetCatalogModelResponseCodeSnippets;
+  /** Maximum number of tokens in the context window. Null when unknown. */
+  contextLength?: number | null | undefined;
+  /** URL of the model's cover image. */
+  coverImageUrl?: string | null | undefined;
+  /** When the model was added to the catalog, in UTC. The value is usually in the form YYYY-MM-DD HH:MM:SS, which is not an RFC 3339 date-time, so parse it leniently. */
+  createdAt: string;
+  /** Always null. Kept for compatibility. */
+  defaultExample: GetCatalogModelResponseDefaultExample | null;
+  /** Description of the model. */
+  description: string;
+  /** Example requests, with recorded responses when available. */
+  examples: GetCatalogModelResponseExamples;
+  /** Link to more information about the model. */
+  externalInfo?: string | null | undefined;
+  /** Maximum number of tokens in one response. Null when unknown. */
+  maxOutputTokens?: number | null | undefined;
+  /** Other model attributes, as key-value pairs. */
+  metadata: GetCatalogModelResponseMetadata;
+  /** What the model does, such as text-generation. */
+  modality: string;
+  /** Canonical model ID, in the form author/name, such as google/gemini-2.5-flash, or @cf/author/name for Workers AI models. */
+  modelId: string;
+  /** Providers that serve the model, in routing order, highest priority first. */
+  modelProviders?: GetCatalogModelResponseModelProviders | null | undefined;
+  /** Display name. */
+  name: string;
+  /** True when the model is pinned. Clients show pinned models first. */
+  pinned: boolean;
+  /** Display prices for the model, keyed by rate name. */
+  pricing: GetCatalogModelResponsePricing;
+  /** Legacy list of providers with their prices. Use model_providers instead. */
+  providerDetails?: GetCatalogModelResponseProviderDetails | null | undefined;
+  /** ID of the catalog provider for the model. */
+  providerId?: string | null | undefined;
+  /** IDs of the providers that serve the model. */
+  providers?: GetCatalogModelResponseProviders | null | undefined;
+  /** Request formats that the model accepts, such as openai. */
+  requestFormats?: GetCatalogModelResponseRequestFormats | null | undefined;
+  /** Input and output JSON Schemas. Null when the model has no published schema. */
+  schema: InputOutputSchema | null;
+  /** Version of the schema format, 1.0.0. Null when the model has no published schema. On list results this is a hint: the schema route can still return 404 if the schema cannot be read. */
+  schemaVersion?: string | null | undefined;
+  /** True when the model accepts asynchronous requests. */
+  supportsAsync: boolean;
+  /** Tags that describe the model. */
+  tags: GetCatalogModelResponseTags;
+  /** Legacy title-case name of the modality, such as Text Generation. */
+  task: string;
+  /** Link to the model's terms of use. */
+  terms?: string | null | undefined;
+  /** True when the model is available with zero data retention. */
+  zdr: boolean;
+  /** Notes about zero data retention for this model. */
+  zdrComment?: string | null | undefined;
+}
+export interface GetCatalogModelSchemaRequest {
+  /** The part of the model ID before the slash. For google/gemini-2.5-flash, use google. */
+  author: string;
+  /** The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash. */
+  name: string;
+}
+export interface GetCatalogModelSchemaResponse {
+  /** Canonical model ID. */
+  modelId: string;
+  /** JSON Schemas for the model's request and response bodies. */
+  schema: InputOutputSchema;
+  /** Version of the schema format. */
+  version: string;
+}
+export interface GetCatalogModelWorkersAiRequest {
+  /** The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore. */
+  author: string;
+  /** The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it. */
+  name: string;
+}
+/** Link to show in the banner. */
+export type GetCatalogModelWorkersAiResponseBannerLink = GetCatalogModelResponseBannerLink;
+/** Announcement to show with the model, such as a deprecation notice. */
+export type GetCatalogModelWorkersAiResponseBanner = GetCatalogModelResponseBanner;
+/** Always empty. Code snippets are on each example. Kept for compatibility. */
+export type GetCatalogModelWorkersAiResponseCodeSnippets = Array<CodeSnippet>;
+/** Always null. Kept for compatibility. */
+export type GetCatalogModelWorkersAiResponseDefaultExample = { [key: string]: unknown | undefined };
+/** Example requests, with recorded responses when available. */
+export type GetCatalogModelWorkersAiResponseExamples = Array<AiModelCatalogExample>;
+/** Other model attributes, as key-value pairs. */
+export type GetCatalogModelWorkersAiResponseMetadata = { [key: string]: unknown | undefined };
+/** Providers that serve the model, in routing order, highest priority first. */
+export type GetCatalogModelWorkersAiResponseModelProviders = Array<ModelProvider>;
+/** Display prices for the model, keyed by rate name. */
+export type GetCatalogModelWorkersAiResponsePricing = { [key: string]: unknown | undefined };
+/** Prices for this provider, keyed by rate name. Null when unknown. */
+export type GetCatalogModelWorkersAiResponseProviderDetailPricing = {
+  [key: string]: unknown | undefined;
+};
+export interface GetCatalogModelWorkersAiResponseProviderDetail {
+  /** Provider ID. */
+  id: string;
+  /** Prices for this provider, keyed by rate name. Null when unknown. */
+  pricing: GetCatalogModelWorkersAiResponseProviderDetailPricing | null;
+}
+/** Legacy list of providers with their prices. Use model_providers instead. */
+export type GetCatalogModelWorkersAiResponseProviderDetails =
+  Array<GetCatalogModelWorkersAiResponseProviderDetail>;
+/** IDs of the providers that serve the model. */
+export type GetCatalogModelWorkersAiResponseProviders = Array<string>;
+/** Request formats that the model accepts, such as openai. */
+export type GetCatalogModelWorkersAiResponseRequestFormats = Array<string>;
+/** Tags that describe the model. */
+export type GetCatalogModelWorkersAiResponseTags = Array<string>;
+export interface GetCatalogModelWorkersAiResponse {
+  /** Author of the model, such as google. For a @cf/author/name ID, this is the middle part, such as aisingapore. */
+  author?: string | null | undefined;
+  /** Announcement to show with the model, such as a deprecation notice. */
+  banner?: GetCatalogModelResponseBanner | null | undefined;
+  /** Present only on imported, catalog-only Workers AI listings. */
+  catalogOnly?: boolean | null | undefined;
+  /** Always empty. Code snippets are on each example. Kept for compatibility. */
+  codeSnippets: GetCatalogModelWorkersAiResponseCodeSnippets;
+  /** Maximum number of tokens in the context window. Null when unknown. */
+  contextLength?: number | null | undefined;
+  /** URL of the model's cover image. */
+  coverImageUrl?: string | null | undefined;
+  /** When the model was added to the catalog, in UTC. The value is usually in the form YYYY-MM-DD HH:MM:SS, which is not an RFC 3339 date-time, so parse it leniently. */
+  createdAt: string;
+  /** Always null. Kept for compatibility. */
+  defaultExample: GetCatalogModelWorkersAiResponseDefaultExample | null;
+  /** Description of the model. */
+  description: string;
+  /** Example requests, with recorded responses when available. */
+  examples: GetCatalogModelWorkersAiResponseExamples;
+  /** Link to more information about the model. */
+  externalInfo?: string | null | undefined;
+  /** Maximum number of tokens in one response. Null when unknown. */
+  maxOutputTokens?: number | null | undefined;
+  /** Other model attributes, as key-value pairs. */
+  metadata: GetCatalogModelWorkersAiResponseMetadata;
+  /** What the model does, such as text-generation. */
+  modality: string;
+  /** Canonical model ID, in the form author/name, such as google/gemini-2.5-flash, or @cf/author/name for Workers AI models. */
+  modelId: string;
+  /** Providers that serve the model, in routing order, highest priority first. */
+  modelProviders?: GetCatalogModelWorkersAiResponseModelProviders | null | undefined;
+  /** Display name. */
+  name: string;
+  /** True when the model is pinned. Clients show pinned models first. */
+  pinned: boolean;
+  /** Display prices for the model, keyed by rate name. */
+  pricing: GetCatalogModelWorkersAiResponsePricing;
+  /** Legacy list of providers with their prices. Use model_providers instead. */
+  providerDetails?: GetCatalogModelWorkersAiResponseProviderDetails | null | undefined;
+  /** ID of the catalog provider for the model. */
+  providerId?: string | null | undefined;
+  /** IDs of the providers that serve the model. */
+  providers?: GetCatalogModelWorkersAiResponseProviders | null | undefined;
+  /** Request formats that the model accepts, such as openai. */
+  requestFormats?: GetCatalogModelWorkersAiResponseRequestFormats | null | undefined;
+  /** Input and output JSON Schemas. Null when the model has no published schema. */
+  schema: InputOutputSchema | null;
+  /** Version of the schema format, 1.0.0. Null when the model has no published schema. On list results this is a hint: the schema route can still return 404 if the schema cannot be read. */
+  schemaVersion?: string | null | undefined;
+  /** True when the model accepts asynchronous requests. */
+  supportsAsync: boolean;
+  /** Tags that describe the model. */
+  tags: GetCatalogModelWorkersAiResponseTags;
+  /** Legacy title-case name of the modality, such as Text Generation. */
+  task: string;
+  /** Link to the model's terms of use. */
+  terms?: string | null | undefined;
+  /** True when the model is available with zero data retention. */
+  zdr: boolean;
+  /** Notes about zero data retention for this model. */
+  zdrComment?: string | null | undefined;
+}
+export interface GetCatalogModelWorkersAiSchemaRequest {
+  /** The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore. */
+  author: string;
+  /** The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it. */
+  name: string;
+}
+export interface GetCatalogModelWorkersAiSchemaResponse {
+  /** Canonical model ID. */
+  modelId: string;
+  /** JSON Schemas for the model's request and response bodies. */
+  schema: InputOutputSchema;
+  /** Version of the schema format. */
+  version: string;
+}
 export interface GetCustomDomainRequest {
   accountId: string;
   /** Unique identifier of the AI Gateway within the account. */
@@ -2277,7 +2665,7 @@ export type GetGatewayResponseLogManagementStrategy = "STOP_INSERTING" | "DELETE
 export type GetGatewayResponseOtelItemContentType = "json" | "protobuf";
 export type GetGatewayResponseOtelItemHeaders = { [key: string]: unknown | undefined };
 export interface GetGatewayResponseOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | null | undefined;
   contentType?: GetGatewayResponseOtelItemContentType | null | undefined;
   headers: GetGatewayResponseOtelItemHeaders;
@@ -2287,7 +2675,7 @@ export type GetGatewayResponseOtel = Array<GetGatewayResponseOtelItem>;
 export type GetGatewayResponseRateLimitingTechnique = "fixed" | "sliding";
 /** Backoff strategy for retry delays */
 export type GetGatewayResponseRetryBackoff = "constant" | "linear" | "exponential";
-/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+/** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
 export type GetGatewayResponseSecretNameFormat = "id" | "internal_id";
 export type GetGatewayResponseSpendLimitsRuleLimitType = "cost";
 export type GetGatewayResponseSpendLimitsRuleModelMode = "filter";
@@ -2365,7 +2753,7 @@ export interface GetGatewayResponse {
   retryDelay?: number | null | undefined;
   /** Maximum number of retry attempts for failed requests (1-5) */
   retryMaxAttempts?: number | null | undefined;
-  /** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+  /** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
   secretNameFormat: GetGatewayResponseSecretNameFormat;
   /** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
   secretNamePrefix?: string | null | undefined;
@@ -2383,12 +2771,31 @@ export interface GetGatewayProviderRequest {
   gatewayId: string;
   id: string;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type GetGatewayProviderResponseAwsRoleSourceIdentity = "uuid" | "email";
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-export type GetGatewayProviderResponseAwsRole = CreateGatewayProviderResponseAwsRole;
+export interface GetGatewayProviderResponseAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking: boolean;
+  /** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+  oidcAudience: string;
+  /** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+  oidcIssuer: string;
+  /** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+  oidcSubject: string;
+  /** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+  roleArn: string;
+  /** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+  roleSessionName: string;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity: GetGatewayProviderResponseAwsRoleSourceIdentity;
+  /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+  stsRegion: string;
+}
 export interface GetGatewayProviderResponse {
   alias: string;
   /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-  awsRole?: CreateGatewayProviderResponseAwsRole | null | undefined;
+  awsRole?: GetGatewayProviderResponseAwsRole | null | undefined;
   defaultConfig: boolean;
   /** Unique identifier of the AI Gateway within the account. */
   gatewayId: string;
@@ -2463,6 +2870,377 @@ export interface GetLogResponseRequest {
   id: string;
 }
 export type GetLogResponseOutput = unknown;
+export interface GetModelRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** The part of the model ID before the slash. For google/gemini-2.5-flash, use google. */
+  author: string;
+  /** The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash. */
+  name: string;
+}
+/** Link to show in the banner. */
+export type GetModelResponseBannerLink = GetCatalogModelResponseBannerLink;
+/** Announcement to show with the model, such as a deprecation notice. */
+export type GetModelResponseBanner = GetCatalogModelResponseBanner;
+/** Always empty. Code snippets are on each example. Kept for compatibility. */
+export type GetModelResponseCodeSnippets = Array<CodeSnippet>;
+/** Always null. Kept for compatibility. */
+export type GetModelResponseDefaultExample = { [key: string]: unknown | undefined };
+/** Example requests, with recorded responses when available. */
+export type GetModelResponseExamples = Array<AiModelCatalogExample>;
+/** Other model attributes, as key-value pairs. */
+export type GetModelResponseMetadata = { [key: string]: unknown | undefined };
+/** Providers that serve the model, in routing order, highest priority first. */
+export type GetModelResponseModelProviders = Array<ModelProvider>;
+/** Display prices for the model, keyed by rate name. */
+export type GetModelResponsePricing = { [key: string]: unknown | undefined };
+/** Prices for this provider, keyed by rate name. Null when unknown. */
+export type GetModelResponseProviderDetailPricing = { [key: string]: unknown | undefined };
+export interface GetModelResponseProviderDetail {
+  /** Provider ID. */
+  id: string;
+  /** Prices for this provider, keyed by rate name. Null when unknown. */
+  pricing: GetModelResponseProviderDetailPricing | null;
+}
+/** Legacy list of providers with their prices. Use model_providers instead. */
+export type GetModelResponseProviderDetails = Array<GetModelResponseProviderDetail>;
+/** IDs of the providers that serve the model. */
+export type GetModelResponseProviders = Array<string>;
+/** Request formats that the model accepts, such as openai. */
+export type GetModelResponseRequestFormats = Array<string>;
+/** Tags that describe the model. */
+export type GetModelResponseTags = Array<string>;
+export interface GetModelResponse {
+  /** Author of the model, such as google. For a @cf/author/name ID, this is the middle part, such as aisingapore. */
+  author?: string | null | undefined;
+  /** Announcement to show with the model, such as a deprecation notice. */
+  banner?: GetCatalogModelResponseBanner | null | undefined;
+  /** Present only on imported, catalog-only Workers AI listings. */
+  catalogOnly?: boolean | null | undefined;
+  /** Always empty. Code snippets are on each example. Kept for compatibility. */
+  codeSnippets: GetModelResponseCodeSnippets;
+  /** Maximum number of tokens in the context window. Null when unknown. */
+  contextLength?: number | null | undefined;
+  /** URL of the model's cover image. */
+  coverImageUrl?: string | null | undefined;
+  /** When the model was added to the catalog, in UTC. The value is usually in the form YYYY-MM-DD HH:MM:SS, which is not an RFC 3339 date-time, so parse it leniently. */
+  createdAt: string;
+  /** Always null. Kept for compatibility. */
+  defaultExample: GetModelResponseDefaultExample | null;
+  /** Description of the model. */
+  description: string;
+  /** Example requests, with recorded responses when available. */
+  examples: GetModelResponseExamples;
+  /** Link to more information about the model. */
+  externalInfo?: string | null | undefined;
+  /** Maximum number of tokens in one response. Null when unknown. */
+  maxOutputTokens?: number | null | undefined;
+  /** Other model attributes, as key-value pairs. */
+  metadata: GetModelResponseMetadata;
+  /** What the model does, such as text-generation. */
+  modality: string;
+  /** Canonical model ID, in the form author/name, such as google/gemini-2.5-flash, or @cf/author/name for Workers AI models. */
+  modelId: string;
+  /** Providers that serve the model, in routing order, highest priority first. */
+  modelProviders?: GetModelResponseModelProviders | null | undefined;
+  /** Display name. */
+  name: string;
+  /** True when the model is pinned. Clients show pinned models first. */
+  pinned: boolean;
+  /** Display prices for the model, keyed by rate name. */
+  pricing: GetModelResponsePricing;
+  /** Legacy list of providers with their prices. Use model_providers instead. */
+  providerDetails?: GetModelResponseProviderDetails | null | undefined;
+  /** ID of the catalog provider for the model. */
+  providerId?: string | null | undefined;
+  /** IDs of the providers that serve the model. */
+  providers?: GetModelResponseProviders | null | undefined;
+  /** Request formats that the model accepts, such as openai. */
+  requestFormats?: GetModelResponseRequestFormats | null | undefined;
+  /** Input and output JSON Schemas. Null when the model has no published schema. */
+  schema: InputOutputSchema | null;
+  /** Version of the schema format, 1.0.0. Null when the model has no published schema. On list results this is a hint: the schema route can still return 404 if the schema cannot be read. */
+  schemaVersion?: string | null | undefined;
+  /** True when the model accepts asynchronous requests. */
+  supportsAsync: boolean;
+  /** Tags that describe the model. */
+  tags: GetModelResponseTags;
+  /** Legacy title-case name of the modality, such as Text Generation. */
+  task: string;
+  /** Link to the model's terms of use. */
+  terms?: string | null | undefined;
+  /** True when the model is available with zero data retention. */
+  zdr: boolean;
+  /** Notes about zero data retention for this model. */
+  zdrComment?: string | null | undefined;
+}
+export interface GetModelSchemaRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** The part of the model ID before the slash. For google/gemini-2.5-flash, use google. */
+  author: string;
+  /** The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash. */
+  name: string;
+}
+export interface GetModelSchemaResponse {
+  /** Canonical model ID. */
+  modelId: string;
+  /** JSON Schemas for the model's request and response bodies. */
+  schema: InputOutputSchema;
+  /** Version of the schema format. */
+  version: string;
+}
+export interface GetModelWorkersAiRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore. */
+  author: string;
+  /** The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it. */
+  name: string;
+}
+/** Link to show in the banner. */
+export type GetModelWorkersAiResponseBannerLink = GetCatalogModelResponseBannerLink;
+/** Announcement to show with the model, such as a deprecation notice. */
+export type GetModelWorkersAiResponseBanner = GetCatalogModelResponseBanner;
+/** Always empty. Code snippets are on each example. Kept for compatibility. */
+export type GetModelWorkersAiResponseCodeSnippets = Array<CodeSnippet>;
+/** Always null. Kept for compatibility. */
+export type GetModelWorkersAiResponseDefaultExample = { [key: string]: unknown | undefined };
+/** Example requests, with recorded responses when available. */
+export type GetModelWorkersAiResponseExamples = Array<AiModelCatalogExample>;
+/** Other model attributes, as key-value pairs. */
+export type GetModelWorkersAiResponseMetadata = { [key: string]: unknown | undefined };
+/** Providers that serve the model, in routing order, highest priority first. */
+export type GetModelWorkersAiResponseModelProviders = Array<ModelProvider>;
+/** Display prices for the model, keyed by rate name. */
+export type GetModelWorkersAiResponsePricing = { [key: string]: unknown | undefined };
+/** Prices for this provider, keyed by rate name. Null when unknown. */
+export type GetModelWorkersAiResponseProviderDetailPricing = { [key: string]: unknown | undefined };
+export interface GetModelWorkersAiResponseProviderDetail {
+  /** Provider ID. */
+  id: string;
+  /** Prices for this provider, keyed by rate name. Null when unknown. */
+  pricing: GetModelWorkersAiResponseProviderDetailPricing | null;
+}
+/** Legacy list of providers with their prices. Use model_providers instead. */
+export type GetModelWorkersAiResponseProviderDetails =
+  Array<GetModelWorkersAiResponseProviderDetail>;
+/** IDs of the providers that serve the model. */
+export type GetModelWorkersAiResponseProviders = Array<string>;
+/** Request formats that the model accepts, such as openai. */
+export type GetModelWorkersAiResponseRequestFormats = Array<string>;
+/** Tags that describe the model. */
+export type GetModelWorkersAiResponseTags = Array<string>;
+export interface GetModelWorkersAiResponse {
+  /** Author of the model, such as google. For a @cf/author/name ID, this is the middle part, such as aisingapore. */
+  author?: string | null | undefined;
+  /** Announcement to show with the model, such as a deprecation notice. */
+  banner?: GetCatalogModelResponseBanner | null | undefined;
+  /** Present only on imported, catalog-only Workers AI listings. */
+  catalogOnly?: boolean | null | undefined;
+  /** Always empty. Code snippets are on each example. Kept for compatibility. */
+  codeSnippets: GetModelWorkersAiResponseCodeSnippets;
+  /** Maximum number of tokens in the context window. Null when unknown. */
+  contextLength?: number | null | undefined;
+  /** URL of the model's cover image. */
+  coverImageUrl?: string | null | undefined;
+  /** When the model was added to the catalog, in UTC. The value is usually in the form YYYY-MM-DD HH:MM:SS, which is not an RFC 3339 date-time, so parse it leniently. */
+  createdAt: string;
+  /** Always null. Kept for compatibility. */
+  defaultExample: GetModelWorkersAiResponseDefaultExample | null;
+  /** Description of the model. */
+  description: string;
+  /** Example requests, with recorded responses when available. */
+  examples: GetModelWorkersAiResponseExamples;
+  /** Link to more information about the model. */
+  externalInfo?: string | null | undefined;
+  /** Maximum number of tokens in one response. Null when unknown. */
+  maxOutputTokens?: number | null | undefined;
+  /** Other model attributes, as key-value pairs. */
+  metadata: GetModelWorkersAiResponseMetadata;
+  /** What the model does, such as text-generation. */
+  modality: string;
+  /** Canonical model ID, in the form author/name, such as google/gemini-2.5-flash, or @cf/author/name for Workers AI models. */
+  modelId: string;
+  /** Providers that serve the model, in routing order, highest priority first. */
+  modelProviders?: GetModelWorkersAiResponseModelProviders | null | undefined;
+  /** Display name. */
+  name: string;
+  /** True when the model is pinned. Clients show pinned models first. */
+  pinned: boolean;
+  /** Display prices for the model, keyed by rate name. */
+  pricing: GetModelWorkersAiResponsePricing;
+  /** Legacy list of providers with their prices. Use model_providers instead. */
+  providerDetails?: GetModelWorkersAiResponseProviderDetails | null | undefined;
+  /** ID of the catalog provider for the model. */
+  providerId?: string | null | undefined;
+  /** IDs of the providers that serve the model. */
+  providers?: GetModelWorkersAiResponseProviders | null | undefined;
+  /** Request formats that the model accepts, such as openai. */
+  requestFormats?: GetModelWorkersAiResponseRequestFormats | null | undefined;
+  /** Input and output JSON Schemas. Null when the model has no published schema. */
+  schema: InputOutputSchema | null;
+  /** Version of the schema format, 1.0.0. Null when the model has no published schema. On list results this is a hint: the schema route can still return 404 if the schema cannot be read. */
+  schemaVersion?: string | null | undefined;
+  /** True when the model accepts asynchronous requests. */
+  supportsAsync: boolean;
+  /** Tags that describe the model. */
+  tags: GetModelWorkersAiResponseTags;
+  /** Legacy title-case name of the modality, such as Text Generation. */
+  task: string;
+  /** Link to the model's terms of use. */
+  terms?: string | null | undefined;
+  /** True when the model is available with zero data retention. */
+  zdr: boolean;
+  /** Notes about zero data retention for this model. */
+  zdrComment?: string | null | undefined;
+}
+export interface GetModelWorkersAiSchemaRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore. */
+  author: string;
+  /** The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it. */
+  name: string;
+}
+export interface GetModelWorkersAiSchemaResponse {
+  /** Canonical model ID. */
+  modelId: string;
+  /** JSON Schemas for the model's request and response bodies. */
+  schema: InputOutputSchema;
+  /** Version of the schema format. */
+  version: string;
+}
+export type ListCatalogModelsRequestOrderBy = "name" | "created_at";
+export type ListCatalogModelsRequestOrderByDirection = "asc" | "desc";
+export interface ListCatalogModelsRequest {
+  /** Text to find in model IDs, names, and descriptions. The value can be at most 48 bytes in UTF-8, and each %, _, or ! counts as 2 bytes. */
+  search?: string | undefined;
+  /** Returns only models from this author. For an author/name ID, the author is the part before the slash, such as google. For a @cf/author/name ID, it is the middle part, such as aisingapore for @cf/aisingapore/gemma-sea-lion-v4-27b-it. */
+  author?: string | undefined;
+  /** Returns only models with this modality. Do not combine with task. */
+  modality?: string | undefined;
+  /** Legacy name for the modality filter. Use modality instead. Do not combine with modality. */
+  task?: string | undefined;
+  /** Returns only models with this catalog provider ID. */
+  providerId?: string | undefined;
+  /** Comma-separated tags. Returns only models that have every tag. Send at most 20 tags. Tags longer than 64 characters are ignored. */
+  tags?: string | undefined;
+  /** Field to sort the results by. */
+  orderBy?: ListCatalogModelsRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction for order_by. */
+  orderByDirection?: ListCatalogModelsRequestOrderByDirection | (string & {}) | undefined;
+  /** Page number to return, starting at 1. */
+  page?: number | undefined;
+  /** Number of models on each page. */
+  perPage?: number | undefined;
+  /** Include examples on list results. Detail always includes examples. */
+  examples?: boolean | undefined;
+}
+/** Link to show in the banner. */
+export type AiModelCatalogModelBannerLink = GetCatalogModelResponseBannerLink;
+/** Announcement to show with the model, such as a deprecation notice. */
+export type AiModelCatalogModelBanner = GetCatalogModelResponseBanner;
+/** Always empty. Code snippets are on each example. Kept for compatibility. */
+export type AiModelCatalogModelCodeSnippets = Array<CodeSnippet>;
+/** Always null. Kept for compatibility. */
+export type AiModelCatalogModelDefaultExample = { [key: string]: unknown | undefined };
+/** Example requests, with recorded responses when available. */
+export type AiModelCatalogModelExamples = Array<AiModelCatalogExample>;
+/** Other model attributes, as key-value pairs. */
+export type AiModelCatalogModelMetadata = { [key: string]: unknown | undefined };
+/** Providers that serve the model, in routing order, highest priority first. */
+export type AiModelCatalogModelProviders = Array<ModelProvider>;
+/** Display prices for the model, keyed by rate name. */
+export type AiModelCatalogModelPricing = { [key: string]: unknown | undefined };
+/** Prices for this provider, keyed by rate name. Null when unknown. */
+export type AiModelCatalogModelProviderDetailPricing = { [key: string]: unknown | undefined };
+export interface AiModelCatalogModelProviderDetail {
+  /** Provider ID. */
+  id: string;
+  /** Prices for this provider, keyed by rate name. Null when unknown. */
+  pricing: AiModelCatalogModelProviderDetailPricing | null;
+}
+/** Legacy list of providers with their prices. Use model_providers instead. */
+export type AiModelCatalogModelProviderDetails = Array<AiModelCatalogModelProviderDetail>;
+/** IDs of the providers that serve the model. */
+export type AiModelCatalogModelProviders2 = Array<string>;
+/** Request formats that the model accepts, such as openai. */
+export type AiModelCatalogModelRequestFormats = Array<string>;
+/** Tags that describe the model. */
+export type AiModelCatalogModelTags = Array<string>;
+/** List responses omit schema and omit examples unless requested. Detail responses always include examples and include schema as an object or null. */
+export interface AiModelCatalogModel {
+  /** Author of the model, such as google. For a @cf/author/name ID, this is the middle part, such as aisingapore. */
+  author?: string | null | undefined;
+  /** Announcement to show with the model, such as a deprecation notice. */
+  banner?: GetCatalogModelResponseBanner | null | undefined;
+  /** Present only on imported, catalog-only Workers AI listings. */
+  catalogOnly?: boolean | null | undefined;
+  /** Always empty. Code snippets are on each example. Kept for compatibility. */
+  codeSnippets: AiModelCatalogModelCodeSnippets;
+  /** Maximum number of tokens in the context window. Null when unknown. */
+  contextLength?: number | null | undefined;
+  /** URL of the model's cover image. */
+  coverImageUrl?: string | null | undefined;
+  /** When the model was added to the catalog, in UTC. The value is usually in the form YYYY-MM-DD HH:MM:SS, which is not an RFC 3339 date-time, so parse it leniently. */
+  createdAt: string;
+  /** Always null. Kept for compatibility. */
+  defaultExample: AiModelCatalogModelDefaultExample | null;
+  /** Description of the model. */
+  description: string;
+  /** Example requests, with recorded responses when available. */
+  examples?: AiModelCatalogModelExamples | null | undefined;
+  /** Link to more information about the model. */
+  externalInfo?: string | null | undefined;
+  /** Maximum number of tokens in one response. Null when unknown. */
+  maxOutputTokens?: number | null | undefined;
+  /** Other model attributes, as key-value pairs. */
+  metadata: AiModelCatalogModelMetadata;
+  /** What the model does, such as text-generation. */
+  modality: string;
+  /** Canonical model ID, in the form author/name, such as google/gemini-2.5-flash, or @cf/author/name for Workers AI models. */
+  modelId: string;
+  /** Providers that serve the model, in routing order, highest priority first. */
+  modelProviders?: AiModelCatalogModelProviders | null | undefined;
+  /** Display name. */
+  name: string;
+  /** True when the model is pinned. Clients show pinned models first. */
+  pinned: boolean;
+  /** Display prices for the model, keyed by rate name. */
+  pricing: AiModelCatalogModelPricing;
+  /** Legacy list of providers with their prices. Use model_providers instead. */
+  providerDetails?: AiModelCatalogModelProviderDetails | null | undefined;
+  /** ID of the catalog provider for the model. */
+  providerId?: string | null | undefined;
+  /** IDs of the providers that serve the model. */
+  providers?: AiModelCatalogModelProviders2 | null | undefined;
+  /** Request formats that the model accepts, such as openai. */
+  requestFormats?: AiModelCatalogModelRequestFormats | null | undefined;
+  /** Input and output JSON Schemas. Null when the model has no published schema. */
+  schema?: InputOutputSchema | null | undefined;
+  /** Version of the schema format, 1.0.0. Null when the model has no published schema. On list results this is a hint: the schema route can still return 404 if the schema cannot be read. */
+  schemaVersion?: string | null | undefined;
+  /** True when the model accepts asynchronous requests. */
+  supportsAsync: boolean;
+  /** Tags that describe the model. */
+  tags: AiModelCatalogModelTags;
+  /** Legacy title-case name of the modality, such as Text Generation. */
+  task: string;
+  /** Link to the model's terms of use. */
+  terms?: string | null | undefined;
+  /** True when the model is available with zero data retention. */
+  zdr: boolean;
+  /** Notes about zero data retention for this model. */
+  zdrComment?: string | null | undefined;
+}
+/** The models on this page. */
+export type ListCatalogModelsResponseResult = Array<AiModelCatalogModel>;
+export interface ListCatalogModelsResponse {
+  result: ListCatalogModelsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export type ListCustomDomainsRequestStatus =
   | "initializing"
   | "pending_dcv"
@@ -2723,12 +3501,31 @@ export interface ListGatewayProvidersRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type ListGatewayProvidersResponseBodyItemAwsRoleSourceIdentity = "uuid" | "email";
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-export type ListGatewayProvidersResponseBodyItemAwsRole = CreateGatewayProviderResponseAwsRole;
+export interface ListGatewayProvidersResponseBodyItemAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking: boolean;
+  /** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+  oidcAudience: string;
+  /** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+  oidcIssuer: string;
+  /** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+  oidcSubject: string;
+  /** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+  roleArn: string;
+  /** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+  roleSessionName: string;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity: ListGatewayProvidersResponseBodyItemAwsRoleSourceIdentity;
+  /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+  stsRegion: string;
+}
 export interface GatewayProvider {
   alias: string;
   /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-  awsRole?: CreateGatewayProviderResponseAwsRole | null | undefined;
+  awsRole?: ListGatewayProvidersResponseBodyItemAwsRole | null | undefined;
   defaultConfig: boolean;
   /** Unique identifier of the AI Gateway within the account. */
   gatewayId: string;
@@ -2864,7 +3661,7 @@ export type ListGatewaysResponseResultItemLogManagementStrategy =
 export type ListGatewaysResponseResultItemOtelItemContentType = "json" | "protobuf";
 export type ListGatewaysResponseResultItemOtelItemHeaders = { [key: string]: unknown | undefined };
 export interface ListGatewaysResponseResultItemOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | null | undefined;
   contentType?: ListGatewaysResponseResultItemOtelItemContentType | null | undefined;
   headers: ListGatewaysResponseResultItemOtelItemHeaders;
@@ -2874,7 +3671,7 @@ export type ListGatewaysResponseResultItemOtel = Array<ListGatewaysResponseResul
 export type ListGatewaysResponseResultItemRateLimitingTechnique = "fixed" | "sliding";
 /** Backoff strategy for retry delays */
 export type ListGatewaysResponseResultItemRetryBackoff = "constant" | "linear" | "exponential";
-/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+/** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
 export type ListGatewaysResponseResultItemSecretNameFormat = "id" | "internal_id";
 export type ListGatewaysResponseResultItemSpendLimitsRuleLimitType = "cost";
 export type ListGatewaysResponseResultItemSpendLimitsRuleModelMode = "filter";
@@ -2954,7 +3751,7 @@ export interface ListGatewaysResponseResultItem {
   retryDelay?: number | null | undefined;
   /** Maximum number of retry attempts for failed requests (1-5) */
   retryMaxAttempts?: number | null | undefined;
-  /** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+  /** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
   secretNameFormat: ListGatewaysResponseResultItemSecretNameFormat;
   /** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
   secretNamePrefix?: string | null | undefined;
@@ -3080,6 +3877,41 @@ export interface ListLogsResponseResultItem {
 export type ListLogsResponseResult = Array<ListLogsResponseResultItem>;
 export interface ListLogsResponse {
   result: ListLogsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListModelsRequestOrderBy = "name" | "created_at";
+export type ListModelsRequestOrderByDirection = "asc" | "desc";
+export interface ListModelsRequest {
+  /** Cloudflare account identifier. */
+  accountId: string;
+  /** Text to find in model IDs, names, and descriptions. The value can be at most 48 bytes in UTF-8, and each %, _, or ! counts as 2 bytes. */
+  search?: string | undefined;
+  /** Returns only models from this author. For an author/name ID, the author is the part before the slash, such as google. For a @cf/author/name ID, it is the middle part, such as aisingapore for @cf/aisingapore/gemma-sea-lion-v4-27b-it. */
+  author?: string | undefined;
+  /** Returns only models with this modality. Do not combine with task. */
+  modality?: string | undefined;
+  /** Legacy name for the modality filter. Use modality instead. Do not combine with modality. */
+  task?: string | undefined;
+  /** Returns only models with this catalog provider ID. */
+  providerId?: string | undefined;
+  /** Comma-separated tags. Returns only models that have every tag. Send at most 20 tags. Tags longer than 64 characters are ignored. */
+  tags?: string | undefined;
+  /** Field to sort the results by. */
+  orderBy?: ListModelsRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction for order_by. */
+  orderByDirection?: ListModelsRequestOrderByDirection | (string & {}) | undefined;
+  /** Page number to return, starting at 1. */
+  page?: number | undefined;
+  /** Number of models on each page. */
+  perPage?: number | undefined;
+  /** Include examples on list results. Detail always includes examples. */
+  examples?: boolean | undefined;
+}
+/** The models on this page. */
+export type ListModelsResponseResult = Array<AiModelCatalogModel>;
+export interface ListModelsResponse {
+  result: ListModelsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3408,7 +4240,7 @@ export type UpdateGatewayRequestLogManagementStrategy = "STOP_INSERTING" | "DELE
 export type UpdateGatewayRequestOtelItemContentType = "json" | "protobuf";
 export type UpdateGatewayRequestOtelItemHeaders = { [key: string]: unknown | undefined };
 export interface UpdateGatewayRequestOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | undefined;
   contentType?: UpdateGatewayRequestOtelItemContentType | (string & {}) | undefined;
   headers: UpdateGatewayRequestOtelItemHeaders;
@@ -3602,7 +4434,7 @@ export type UpdateGatewayResponseLogManagementStrategy = "STOP_INSERTING" | "DEL
 export type UpdateGatewayResponseOtelItemContentType = "json" | "protobuf";
 export type UpdateGatewayResponseOtelItemHeaders = { [key: string]: unknown | undefined };
 export interface UpdateGatewayResponseOtelItem {
-  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. */
+  /** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
   authorization?: string | null | undefined;
   contentType?: UpdateGatewayResponseOtelItemContentType | null | undefined;
   headers: UpdateGatewayResponseOtelItemHeaders;
@@ -3612,7 +4444,7 @@ export type UpdateGatewayResponseOtel = Array<UpdateGatewayResponseOtelItem>;
 export type UpdateGatewayResponseRateLimitingTechnique = "fixed" | "sliding";
 /** Backoff strategy for retry delays */
 export type UpdateGatewayResponseRetryBackoff = "constant" | "linear" | "exponential";
-/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+/** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
 export type UpdateGatewayResponseSecretNameFormat = "id" | "internal_id";
 export type UpdateGatewayResponseSpendLimitsRuleLimitType = "cost";
 export type UpdateGatewayResponseSpendLimitsRuleModelMode = "filter";
@@ -3690,7 +4522,7 @@ export interface UpdateGatewayResponse {
   retryDelay?: number | null | undefined;
   /** Maximum number of retry attempts for failed requests (1-5) */
   retryMaxAttempts?: number | null | undefined;
-  /** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+  /** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`. */
   secretNameFormat: UpdateGatewayResponseSecretNameFormat;
   /** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
   secretNamePrefix?: string | null | undefined;
@@ -3702,20 +4534,50 @@ export interface UpdateGatewayResponse {
   workersAiBillingMode?: UpdateGatewayResponseWorkersAiBillingMode | null | undefined;
   zdr?: boolean | null | undefined;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type UpdateGatewayProviderRequestAwsRoleSourceIdentity = "uuid" | "email";
+/** Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change. */
+export interface UpdateGatewayProviderRequestAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking?: boolean | undefined;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity?: UpdateGatewayProviderRequestAwsRoleSourceIdentity | (string & {}) | undefined;
+}
 export interface UpdateGatewayProviderRequest {
   accountId: string;
   /** Unique identifier of the AI Gateway within the account. */
   gatewayId: string;
   id: string;
-  /** Provider API key to store in the Secrets Store configured on the gateway. */
-  secret: Redacted.Redacted<string>;
+  /** Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change. */
+  awsRole?: UpdateGatewayProviderRequestAwsRole | undefined;
+  /** Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key. */
+  secret?: Redacted.Redacted<string> | undefined;
 }
+/** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+export type UpdateGatewayProviderResponseAwsRoleSourceIdentity = "uuid" | "email";
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-export type UpdateGatewayProviderResponseAwsRole = CreateGatewayProviderResponseAwsRole;
+export interface UpdateGatewayProviderResponseAwsRole {
+  /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
+  identityTracking: boolean;
+  /** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+  oidcAudience: string;
+  /** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+  oidcIssuer: string;
+  /** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+  oidcSubject: string;
+  /** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+  roleArn: string;
+  /** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+  roleSessionName: string;
+  /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
+  sourceIdentity: UpdateGatewayProviderResponseAwsRoleSourceIdentity;
+  /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+  stsRegion: string;
+}
 export interface UpdateGatewayProviderResponse {
   alias: string;
   /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-  awsRole?: CreateGatewayProviderResponseAwsRole | null | undefined;
+  awsRole?: UpdateGatewayProviderResponseAwsRole | null | undefined;
   defaultConfig: boolean;
   /** Unique identifier of the AI Gateway within the account. */
   gatewayId: string;
@@ -3962,7 +4824,7 @@ export const createGateway: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(681, __c21, 9) as any as S.Schema<CreateGatewayRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<CreateGatewayResponse>,
+  output: __S(768, __c24, 0) as any as S.Schema<CreateGatewayResponse>,
   errors: [GatewayAlreadyExists, GatewayAuthenticationRequired],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3983,8 +4845,8 @@ export const createGatewayProvider: API.OperationMethod<
   CreateGatewayProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(801, __c25, 1) as any as S.Schema<CreateGatewayProviderRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<CreateGatewayProviderResponse>,
+  input: __S(833, __c26, 1) as any as S.Schema<CreateGatewayProviderRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<CreateGatewayProviderResponse>,
   errors: [ProviderConfigSecretNotFound, ProviderConfigAlreadyExists, GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4001,7 +4863,7 @@ export const deleteBillingSpendingLimit: API.OperationMethod<
   DeleteBillingSpendingLimitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteBillingSpendingLimitRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteBillingSpendingLimitRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteBillingSpendingLimitResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4019,7 +4881,7 @@ export const deleteBillingTopupConfig: API.OperationMethod<
   DeleteBillingTopupConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteBillingTopupConfigRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteBillingTopupConfigRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteBillingTopupConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4037,8 +4899,8 @@ export const deleteCustomDomain: API.OperationMethod<
   DeleteCustomDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteCustomDomainRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteCustomDomainResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteCustomDomainRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<DeleteCustomDomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4055,7 +4917,7 @@ export const deleteCustomProvider: API.OperationMethod<
   DeleteCustomProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteCustomProviderRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteCustomProviderRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<DeleteCustomProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4073,7 +4935,7 @@ export const deleteCustomProviderCost: API.OperationMethod<
   DeleteCustomProviderCostError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteCustomProviderCostRequest>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteCustomProviderCostRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<DeleteCustomProviderCostResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4091,7 +4953,7 @@ export const deleteDataset: API.OperationMethod<
   DeleteDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteDatasetRequest>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteDatasetRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<DeleteDatasetResponse>,
   errors: [DatasetNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4109,7 +4971,7 @@ export const deleteEvaluation: API.OperationMethod<
   DeleteEvaluationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteEvaluationRequest>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteEvaluationRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<DeleteEvaluationResponse>,
   errors: [EvaluationNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4127,8 +4989,8 @@ export const deleteGateway: API.OperationMethod<
   DeleteGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteGatewayRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteGatewayResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeleteGatewayRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteGatewayResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4145,8 +5007,8 @@ export const deleteGatewayProvider: API.OperationMethod<
   DeleteGatewayProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteGatewayProviderRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteGatewayProviderResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DeleteGatewayProviderRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteGatewayProviderResponse>,
   errors: [ProviderConfigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4163,8 +5025,8 @@ export const deleteLog: API.OperationMethod<
   DeleteLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteLogRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<DeleteLogResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteLogRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<DeleteLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4181,8 +5043,8 @@ export const getBillingCreditBalance: API.OperationMethod<
   GetBillingCreditBalanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetBillingCreditBalanceRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<GetBillingCreditBalanceResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetBillingCreditBalanceRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<GetBillingCreditBalanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4199,8 +5061,8 @@ export const getBillingInvoiceHistory: API.OperationMethod<
   GetBillingInvoiceHistoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetBillingInvoiceHistoryRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<GetBillingInvoiceHistoryResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetBillingInvoiceHistoryRequest>,
+  output: __S(1316, __c41, 4) as any as S.Schema<GetBillingInvoiceHistoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4217,8 +5079,8 @@ export const getBillingSpendingLimit: API.OperationMethod<
   GetBillingSpendingLimitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetBillingSpendingLimitRequest>,
-  output: __S(1314, __c41, 2) as any as S.Schema<GetBillingSpendingLimitResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetBillingSpendingLimitRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<GetBillingSpendingLimitResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4235,8 +5097,8 @@ export const getBillingTopupConfig: API.OperationMethod<
   GetBillingTopupConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetBillingTopupConfigRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<GetBillingTopupConfigResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetBillingTopupConfigRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<GetBillingTopupConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4253,8 +5115,8 @@ export const getBillingTopupEligibility: API.OperationMethod<
   GetBillingTopupEligibilityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetBillingTopupEligibilityRequest>,
-  output: __S(1384, __c43, 8) as any as S.Schema<GetBillingTopupEligibilityResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetBillingTopupEligibilityRequest>,
+  output: __S(1416, __c44, 8) as any as S.Schema<GetBillingTopupEligibilityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4271,8 +5133,8 @@ export const getBillingTopupLimits: API.OperationMethod<
   GetBillingTopupLimitsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetBillingTopupLimitsRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<GetBillingTopupLimitsResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetBillingTopupLimitsRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<GetBillingTopupLimitsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4289,14 +5151,86 @@ export const getBillingUsageHistory: API.OperationMethod<
   GetBillingUsageHistoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetBillingUsageHistoryRequest>,
-  output: __S(1443, __c45, 3) as any as S.Schema<GetBillingUsageHistoryResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetBillingUsageHistoryRequest>,
+  output: __S(1475, __c46, 3) as any as S.Schema<GetBillingUsageHistoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBillingUsageHistory",
+}));
+
+export type GetCatalogModelError = CloudflareOpError;
+/** Get a public model Gets one published model whose ID has the form author/name, such as google/gemini-2.5-flash, including its examples and its input/output schema when available. */
+export const getCatalogModel: API.OperationMethod<
+  GetCatalogModelRequest,
+  GetCatalogModelResponse,
+  GetCatalogModelError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1504, __c47, 0) as any as S.Schema<GetCatalogModelRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetCatalogModelResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCatalogModel",
+}));
+
+export type GetCatalogModelSchemaError = CloudflareOpError;
+/** Get a public model schema Gets the input and output JSON Schemas for a published model whose ID has the form author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema. */
+export const getCatalogModelSchema: API.OperationMethod<
+  GetCatalogModelSchemaRequest,
+  GetCatalogModelSchemaResponse,
+  GetCatalogModelSchemaError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1632, __c51, 0) as any as S.Schema<GetCatalogModelSchemaRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GetCatalogModelSchemaResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCatalogModelSchema",
+}));
+
+export type GetCatalogModelWorkersAiError = CloudflareOpError;
+/** Get a public Workers AI model Gets one published Workers AI model whose ID has the form @cf/author/name, such as @cf/aisingapore/gemma-sea-lion-v4-27b-it, including its examples and its input/output schema when available. */
+export const getCatalogModelWorkersAi: API.OperationMethod<
+  GetCatalogModelWorkersAiRequest,
+  GetCatalogModelWorkersAiResponse,
+  GetCatalogModelWorkersAiError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1696, __c53, 0) as any as S.Schema<GetCatalogModelWorkersAiRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetCatalogModelWorkersAiResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCatalogModelWorkersAi",
+}));
+
+export type GetCatalogModelWorkersAiSchemaError = CloudflareOpError;
+/** Get a public Workers AI model schema Gets the input and output JSON Schemas for a published Workers AI model whose ID has the form @cf/author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema. */
+export const getCatalogModelWorkersAiSchema: API.OperationMethod<
+  GetCatalogModelWorkersAiSchemaRequest,
+  GetCatalogModelWorkersAiSchemaResponse,
+  GetCatalogModelWorkersAiSchemaError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1728, __c54, 0) as any as S.Schema<GetCatalogModelWorkersAiSchemaRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GetCatalogModelWorkersAiSchemaResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCatalogModelWorkersAiSchema",
 }));
 
 export type GetCustomDomainError = CloudflareOpError;
@@ -4307,8 +5241,8 @@ export const getCustomDomain: API.OperationMethod<
   GetCustomDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetCustomDomainRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetCustomDomainResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetCustomDomainRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetCustomDomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4325,7 +5259,7 @@ export const getCustomProvider: API.OperationMethod<
   GetCustomProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetCustomProviderRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetCustomProviderRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<GetCustomProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4343,7 +5277,7 @@ export const getCustomProviderCost: API.OperationMethod<
   GetCustomProviderCostError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetCustomProviderCostRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetCustomProviderCostRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<GetCustomProviderCostResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4361,7 +5295,7 @@ export const getDataset: API.OperationMethod<
   GetDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetDatasetRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetDatasetRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<GetDatasetResponse>,
   errors: [DatasetNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4379,7 +5313,7 @@ export const getEvaluation: API.OperationMethod<
   GetEvaluationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetEvaluationRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetEvaluationRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<GetEvaluationResponse>,
   errors: [EvaluationNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4397,8 +5331,8 @@ export const getGateway: API.OperationMethod<
   GetGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetGatewayRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<GetGatewayResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetGatewayRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<GetGatewayResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4415,8 +5349,8 @@ export const getGatewayProvider: API.OperationMethod<
   GetGatewayProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetGatewayProviderRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetGatewayProviderResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetGatewayProviderRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<GetGatewayProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4433,8 +5367,8 @@ export const getLog: API.OperationMethod<
   GetLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetLogInput>,
-  output: __S(1697, __c53, 1) as any as S.Schema<GetLogOutput>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetLogInput>,
+  output: __S(1985, __c62, 1) as any as S.Schema<GetLogOutput>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4451,8 +5385,8 @@ export const getLoggingState: API.OperationMethod<
   GetLoggingStateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetLoggingStateRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<GetLoggingStateResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetLoggingStateRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<GetLoggingStateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4469,7 +5403,7 @@ export const getLogRequest: API.OperationMethod<
   GetLogRequestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetLogRequestInput>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetLogRequestInput>,
   output: __S(96, __c3, 0) as any as S.Schema<GetLogRequestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4487,7 +5421,7 @@ export const getLogResponse: API.OperationMethod<
   GetLogResponseError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetLogResponseRequest>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetLogResponseRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<GetLogResponseOutput>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4497,6 +5431,107 @@ export const getLogResponse: API.OperationMethod<
   span: "GetLogResponse",
 }));
 
+export type GetModelError = CloudflareOpError;
+/** Get a model for an account Gets one published model whose ID has the form author/name, such as google/gemini-2.5-flash, including its examples and its input/output schema when available. */
+export const getModel: API.OperationMethod<
+  GetModelRequest,
+  GetModelResponse,
+  GetModelError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2144, __c67, 0) as any as S.Schema<GetModelRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetModelResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModel",
+}));
+
+export type GetModelSchemaError = CloudflareOpError;
+/** Get a model schema for an account Gets the input and output JSON Schemas for a published model whose ID has the form author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema. */
+export const getModelSchema: API.OperationMethod<
+  GetModelSchemaRequest,
+  GetModelSchemaResponse,
+  GetModelSchemaError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2176, __c68, 0) as any as S.Schema<GetModelSchemaRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GetModelSchemaResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModelSchema",
+}));
+
+export type GetModelWorkersAiError = CloudflareOpError;
+/** Get a Workers AI model for an account Gets one published Workers AI model whose ID has the form @cf/author/name, such as @cf/aisingapore/gemma-sea-lion-v4-27b-it, including its examples and its input/output schema when available. */
+export const getModelWorkersAi: API.OperationMethod<
+  GetModelWorkersAiRequest,
+  GetModelWorkersAiResponse,
+  GetModelWorkersAiError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2208, __c69, 0) as any as S.Schema<GetModelWorkersAiRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetModelWorkersAiResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModelWorkersAi",
+}));
+
+export type GetModelWorkersAiSchemaError = CloudflareOpError;
+/** Get a Workers AI model schema for an account Gets the input and output JSON Schemas for a published Workers AI model whose ID has the form @cf/author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema. */
+export const getModelWorkersAiSchema: API.OperationMethod<
+  GetModelWorkersAiSchemaRequest,
+  GetModelWorkersAiSchemaResponse,
+  GetModelWorkersAiSchemaError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<GetModelWorkersAiSchemaRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GetModelWorkersAiSchemaResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModelWorkersAiSchema",
+}));
+
+export type ListCatalogModelsError = CloudflareOpError;
+/** List public models Lists published, non-private models without an account. Prices are account-independent. Examples are omitted unless examples=true is supplied. */
+export const listCatalogModels: API.PaginatedOperationMethod<
+  ListCatalogModelsRequest,
+  ListCatalogModelsResponse,
+  ListCatalogModelsError,
+  CloudflareOpContext,
+  AiModelCatalogModel
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2272, __c71, 0) as any as S.Schema<ListCatalogModelsRequest>,
+    output: __S(2306, __c72, 2) as any as S.Schema<ListCatalogModelsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListCatalogModels",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListCustomDomainsError = CloudflareOpError;
 /** List custom domains Lists the custom domains attached to an AI Gateway, including the certificate and validation status of each domain. */
 export const listCustomDomains: API.OperationMethod<
@@ -4505,8 +5540,8 @@ export const listCustomDomains: API.OperationMethod<
   ListCustomDomainsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListCustomDomainsRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<ListCustomDomainsResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListCustomDomainsRequest>,
+  output: __S(2339, __c73, 3) as any as S.Schema<ListCustomDomainsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4523,8 +5558,8 @@ export const listCustomProviderCosts: API.OperationMethod<
   ListCustomProviderCostsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListCustomProviderCostsRequest>,
-  output: __S(1891, __c59, 3) as any as S.Schema<ListCustomProviderCostsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListCustomProviderCostsRequest>,
+  output: __S(2371, __c74, 3) as any as S.Schema<ListCustomProviderCostsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4543,8 +5578,8 @@ export const listCustomProviders: API.PaginatedOperationMethod<
   ListCustomProvidersResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1920, __c60, 0) as any as S.Schema<ListCustomProvidersRequest>,
-    output: __S(1923, __c60, 3) as any as S.Schema<ListCustomProvidersResponse>,
+    input: __S(2400, __c75, 0) as any as S.Schema<ListCustomProvidersRequest>,
+    output: __S(2403, __c75, 3) as any as S.Schema<ListCustomProvidersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4572,8 +5607,8 @@ export const listDatasets: API.PaginatedOperationMethod<
   ListDatasetsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1952, __c61, 0) as any as S.Schema<ListDatasetsRequest>,
-    output: __S(1955, __c61, 3) as any as S.Schema<ListDatasetsResponse>,
+    input: __S(2432, __c76, 0) as any as S.Schema<ListDatasetsRequest>,
+    output: __S(2435, __c76, 3) as any as S.Schema<ListDatasetsResponse>,
     errors: [GatewayNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4601,8 +5636,8 @@ export const listEvaluations: API.PaginatedOperationMethod<
   ListEvaluationsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1984, __c62, 0) as any as S.Schema<ListEvaluationsRequest>,
-    output: __S(1987, __c62, 3) as any as S.Schema<ListEvaluationsResponse>,
+    input: __S(2464, __c77, 0) as any as S.Schema<ListEvaluationsRequest>,
+    output: __S(2467, __c77, 3) as any as S.Schema<ListEvaluationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4630,8 +5665,8 @@ export const listEvaluationTypes: API.PaginatedOperationMethod<
   ListEvaluationTypesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2016, __c63, 0) as any as S.Schema<ListEvaluationTypesRequest>,
-    output: __S(2019, __c63, 3) as any as S.Schema<ListEvaluationTypesResponse>,
+    input: __S(2496, __c78, 0) as any as S.Schema<ListEvaluationTypesRequest>,
+    output: __S(2499, __c78, 3) as any as S.Schema<ListEvaluationTypesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4659,8 +5694,8 @@ export const listGatewayProviders: API.PaginatedOperationMethod<
   GatewayProvider
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2048, __c64, 0) as any as S.Schema<ListGatewayProvidersRequest>,
-    output: __S(2051, __c64, 3) as any as S.Schema<ListGatewayProvidersResponse>,
+    input: __S(2528, __c79, 0) as any as S.Schema<ListGatewayProvidersRequest>,
+    output: __S(2531, __c79, 3) as any as S.Schema<ListGatewayProvidersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4688,8 +5723,8 @@ export const listGateways: API.PaginatedOperationMethod<
   ListGatewaysResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2080, __c65, 0) as any as S.Schema<ListGatewaysRequest>,
-    output: __S(2083, __c65, 3) as any as S.Schema<ListGatewaysResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<ListGatewaysRequest>,
+    output: __S(2563, __c80, 3) as any as S.Schema<ListGatewaysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4717,14 +5752,43 @@ export const listLogs: API.PaginatedOperationMethod<
   ListLogsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2112, __c66, 0) as any as S.Schema<ListLogsRequest>,
-    output: __S(2115, __c66, 3) as any as S.Schema<ListLogsResponse>,
+    input: __S(2592, __c81, 0) as any as S.Schema<ListLogsRequest>,
+    output: __S(2595, __c81, 3) as any as S.Schema<ListLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListLogs",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListModelsError = CloudflareOpError;
+/** List models for an account Lists public models. Prices may reflect this account's catalog discounts. Examples are omitted unless examples=true is supplied. */
+export const listModels: API.PaginatedOperationMethod<
+  ListModelsRequest,
+  ListModelsResponse,
+  ListModelsError,
+  CloudflareOpContext,
+  AiModelCatalogModel
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2624, __c82, 0) as any as S.Schema<ListModelsRequest>,
+    output: __S(2306, __c72, 2) as any as S.Schema<ListModelsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListModels",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -4744,8 +5808,8 @@ export const previewBillingInvoice: API.OperationMethod<
   PreviewBillingInvoiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<PreviewBillingInvoiceRequest>,
-  output: __S(2151, __c67, 7) as any as S.Schema<PreviewBillingInvoiceResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<PreviewBillingInvoiceRequest>,
+  output: __S(2663, __c83, 7) as any as S.Schema<PreviewBillingInvoiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4762,8 +5826,8 @@ export const testGatewayProvider: API.OperationMethod<
   TestGatewayProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<TestGatewayProviderRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<TestGatewayProviderResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<TestGatewayProviderRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<TestGatewayProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4780,7 +5844,7 @@ export const updateCustomProvider: API.OperationMethod<
   UpdateCustomProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<UpdateCustomProviderRequest>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateCustomProviderRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<UpdateCustomProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4798,7 +5862,7 @@ export const updateCustomProviderCost: API.OperationMethod<
   UpdateCustomProviderCostError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<UpdateCustomProviderCostRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<UpdateCustomProviderCostRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<UpdateCustomProviderCostResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4816,7 +5880,7 @@ export const updateDataset: API.OperationMethod<
   UpdateDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<UpdateDatasetRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateDatasetRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<UpdateDatasetResponse>,
   errors: [DatasetNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4834,8 +5898,8 @@ export const updateGateway: API.OperationMethod<
   UpdateGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2309, __c72, 5) as any as S.Schema<UpdateGatewayRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateGatewayResponse>,
+  input: __S(2821, __c88, 5) as any as S.Schema<UpdateGatewayRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<UpdateGatewayResponse>,
   errors: [GatewayNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4845,15 +5909,15 @@ export const updateGateway: API.OperationMethod<
 }));
 
 export type UpdateGatewayProviderError = CloudflareOpError;
-/** Rotate a provider key Replaces the stored API key of a provider key configuration. Only the key can change. */
+/** Update a provider config Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change. */
 export const updateGatewayProvider: API.OperationMethod<
   UpdateGatewayProviderRequest,
   UpdateGatewayProviderResponse,
   UpdateGatewayProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<UpdateGatewayProviderRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<UpdateGatewayProviderResponse>,
+  input: __S(2849, __c89, 1) as any as S.Schema<UpdateGatewayProviderRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<UpdateGatewayProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4870,7 +5934,7 @@ export const updateLog: API.OperationMethod<
   UpdateLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2369, __c74, 1) as any as S.Schema<UpdateLogRequest>,
+  input: __S(2881, __c90, 1) as any as S.Schema<UpdateLogRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UpdateLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4888,8 +5952,8 @@ export const updateLoggingState: API.OperationMethod<
   UpdateLoggingStateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<UpdateLoggingStateRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<UpdateLoggingStateResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdateLoggingStateRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<UpdateLoggingStateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5432,7 +6496,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "CreateGatewayRequestSpendLimitsRuleMetadataValuePartition" });
     case 4:
-      return S.Union([__S(675, __c21, 3), __S(710, __c22, 6)]);
+      return S.Union([__S(675, __c21, 3), __S(742, __c23, 6)]);
     case 5:
       return S.Record(S.String, __S(676, __c21, 4));
     case 6:
@@ -5443,8 +6507,8 @@ function __c21(j: number): any {
           limit: S.Number,
           limitType: S.String,
           metadata: S.optional(__S(677, __c21, 5)),
-          model: S.optional(__S(710, __c22, 6)),
-          provider: S.optional(__S(710, __c22, 6)),
+          model: S.optional(__S(742, __c23, 6)),
+          provider: S.optional(__S(742, __c23, 6)),
           technique: S.optional(S.String),
           window: S.Number,
         }),
@@ -5467,8 +6531,8 @@ function __c21(j: number): any {
           cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
           cacheTtl: S.NullOr(S.Number).pipe(T.Body("cache_ttl")),
           collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
-          dlp: S.optional(__S(709, __c22, 5)),
-          guardrails: S.optional(S.NullOr(__S(769, __c24, 1))),
+          dlp: S.optional(__S(741, __c23, 5)),
+          guardrails: S.optional(S.NullOr(__S(801, __c25, 1))),
           id: S.String,
           logClassification: S.optional(S.Boolean.pipe(T.Body("log_classification"))),
           logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
@@ -5487,10 +6551,9 @@ function __c21(j: number): any {
           retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
           retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
           retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          secretNameFormat: S.optional(S.String.pipe(T.Body("secret_name_format"))),
           spendLimits: S.optional(S.NullOr(__S(680, __c21, 8)).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(713, __c22, 9))),
+          stripe: S.optional(S.NullOr(__S(745, __c23, 9))),
           workersAiBillingMode: S.optional(S.String.pipe(T.Body("workers_ai_billing_mode"))),
           zdr: S.optional(S.Boolean),
         })
@@ -5508,6 +6571,12 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
@@ -5521,23 +6590,23 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          check: __S(705, __c22, 1),
+          check: __S(737, __c23, 1),
           enabled: S.Boolean,
           id: S.String,
           profiles: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CreateGatewayRequestDlpPolicy" });
     case 3:
-      return S.Array(__S(706, __c22, 2));
+      return S.Array(__S(738, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          policies: __S(707, __c22, 3),
+          policies: __S(739, __c23, 3),
         }),
       ).annotate({ identifier: "CreateGatewayRequestPolicies" });
     case 5:
-      return S.Union([__S(704, __c22, 0), __S(708, __c22, 4)]);
+      return S.Union([__S(736, __c23, 0), __S(740, __c23, 4)]);
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5552,12 +6621,12 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "CreateGatewayRequestStripeUsageEvent" });
     case 8:
-      return S.Array(__S(711, __c22, 7));
+      return S.Array(__S(743, __c23, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           authorization: S.String,
-          usageEvents: __S(712, __c22, 8).pipe(T.Body("usage_events")),
+          usageEvents: __S(744, __c23, 8).pipe(T.Body("usage_events")),
         }),
       ).annotate({ identifier: "CreateGatewayRequestStripe" });
     case 10:
@@ -5583,49 +6652,47 @@ function __c22(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          prompt: __S(714, __c22, 10),
-          response: __S(714, __c22, 10),
+          prompt: __S(746, __c23, 10),
+          response: __S(746, __c23, 10),
         }),
       ).annotate({ identifier: "CreateGatewayResponseGuardrails" });
     case 12:
-      return S.Record(S.String, S.Unknown);
-    case 13:
       return S.suspend(() =>
         S.Struct({
           authorization: S.optional(S.NullOr(S.String)),
           contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
-          headers: __S(716, __c22, 12),
+          headers: __S(704, __c22, 0),
           url: S.String,
         }),
       ).annotate({ identifier: "CreateGatewayResponseOtelItem" });
+    case 13:
+      return S.Array(__S(748, __c23, 12));
     case 14:
-      return S.Array(__S(717, __c22, 13));
-    case 15:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
           limit: S.Number,
           limitType: S.String,
-          metadata: S.optional(S.NullOr(__S(716, __c22, 12))),
-          model: S.optional(S.NullOr(__S(710, __c22, 6))),
-          provider: S.optional(S.NullOr(__S(710, __c22, 6))),
+          metadata: S.optional(S.NullOr(__S(704, __c22, 0))),
+          model: S.optional(S.NullOr(__S(742, __c23, 6))),
+          provider: S.optional(S.NullOr(__S(742, __c23, 6))),
           technique: S.optional(S.NullOr(S.String)),
           window: S.Number,
         }),
       ).annotate({ identifier: "CreateGatewayResponseSpendLimitsRule" });
+    case 15:
+      return S.Array(__S(750, __c23, 14));
     case 16:
-      return S.Array(__S(719, __c22, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          rules: S.optional(S.NullOr(__S(720, __c22, 16))),
+          rules: S.optional(S.NullOr(__S(751, __c23, 15))),
         }),
       ).annotate({ identifier: "CreateGatewayResponseSpendLimits" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5636,10 +6703,10 @@ function __c23(j: number): any {
           cacheTtl: S.NullOr(S.Number).pipe(T.Body("cache_ttl")),
           collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          dlp: S.optional(S.NullOr(__S(709, __c22, 5))),
+          dlp: S.optional(S.NullOr(__S(741, __c23, 5))),
           fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
           fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(715, __c22, 11))),
+          guardrails: S.optional(S.NullOr(__S(747, __c23, 11))),
           id: S.String,
           internalId: S.String.pipe(T.Body("internal_id")),
           isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
@@ -5654,7 +6721,7 @@ function __c23(j: number): any {
           multiproviderEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
           ),
-          otel: S.optional(S.NullOr(__S(718, __c22, 14))),
+          otel: S.optional(S.NullOr(__S(749, __c23, 13))),
           rateLimitingInterval: S.NullOr(S.Number).pipe(T.Body("rate_limiting_interval")),
           rateLimitingLimit: S.NullOr(S.Number).pipe(T.Body("rate_limiting_limit")),
           rateLimitingTechnique: S.optional(
@@ -5665,9 +6732,9 @@ function __c23(j: number): any {
           retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
           secretNameFormat: S.String.pipe(T.Body("secret_name_format")),
           secretNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("secret_name_prefix"))),
-          spendLimits: S.optional(S.NullOr(__S(721, __c22, 17)).pipe(T.Body("spend_limits"))),
+          spendLimits: S.optional(S.NullOr(__S(752, __c23, 16)).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(713, __c22, 9))),
+          stripe: S.optional(S.NullOr(__S(745, __c23, 9))),
           workersAiBillingMode: S.optional(
             S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
           ),
@@ -5676,7 +6743,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateGatewayResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5701,18 +6768,20 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          prompt: __S(768, __c24, 0),
-          response: __S(768, __c24, 0),
+          prompt: __S(800, __c25, 0),
+          response: __S(800, __c25, 0),
         }),
       ).annotate({ identifier: "CreateGatewayRequestGuardrails" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          identityTracking: S.optional(S.Boolean.pipe(T.Body("identity_tracking"))),
           roleArn: S.String.pipe(T.Body("role_arn")),
+          sourceIdentity: S.optional(S.String.pipe(T.Body("source_identity"))),
           stsRegion: S.String.pipe(T.Body("sts_region")),
         }),
       ).annotate({ identifier: "CreateGatewayProviderRequestAwsRole" });
@@ -5722,7 +6791,7 @@ function __c25(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           alias: S.optional(S.String),
-          awsRole: S.optional(__S(800, __c25, 0).pipe(T.Body("aws_role"))),
+          awsRole: S.optional(__S(832, __c26, 0).pipe(T.Body("aws_role"))),
           defaultConfig: S.optional(S.Boolean.pipe(T.Body("default_config"))),
           providerSlug: S.optional(S.String.pipe(T.Body("provider_slug"))),
           rateLimit: S.optional(S.Number.pipe(T.Body("rate_limit"))),
@@ -5741,28 +6810,30 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateGatewayProviderRequest" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          oidcAudience: S.String.pipe(T.Body("oidc_audience")),
-          oidcIssuer: S.String.pipe(T.Body("oidc_issuer")),
-          oidcSubject: S.String.pipe(T.Body("oidc_subject")),
-          roleArn: S.String.pipe(T.Body("role_arn")),
-          roleSessionName: S.String.pipe(T.Body("role_session_name")),
-          stsRegion: S.String.pipe(T.Body("sts_region")),
-        }),
-      ).annotate({ identifier: "CreateGatewayProviderResponseAwsRole" });
-  }
-}
 function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          identityTracking: S.Boolean.pipe(T.Body("identity_tracking")),
+          oidcAudience: S.String.pipe(T.Body("oidc_audience")),
+          oidcIssuer: S.String.pipe(T.Body("oidc_issuer")),
+          oidcSubject: S.String.pipe(T.Body("oidc_subject")),
+          roleArn: S.String.pipe(T.Body("role_arn")),
+          roleSessionName: S.String.pipe(T.Body("role_session_name")),
+          sourceIdentity: S.String.pipe(T.Body("source_identity")),
+          stsRegion: S.String.pipe(T.Body("sts_region")),
+        }),
+      ).annotate({ identifier: "CreateGatewayProviderResponseAwsRole" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           alias: S.String,
-          awsRole: S.optional(S.NullOr(__S(832, __c26, 0)).pipe(T.Body("aws_role"))),
+          awsRole: S.optional(S.NullOr(__S(864, __c27, 0)).pipe(T.Body("aws_role"))),
           defaultConfig: S.Boolean.pipe(T.Body("default_config")),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           id: S.String,
@@ -5778,7 +6849,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateGatewayProviderResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5796,7 +6867,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteBillingSpendingLimitRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5814,7 +6885,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteBillingTopupConfigRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5834,7 +6905,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteCustomDomainRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5849,7 +6920,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteCustomDomainResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5868,7 +6939,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteCustomProviderRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5887,7 +6958,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteCustomProviderCostRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5907,7 +6978,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteDatasetRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5927,7 +6998,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteEvaluationRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5946,7 +7017,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteGatewayRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5966,7 +7037,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteGatewayProviderRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5995,7 +7066,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteLogResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6034,13 +7105,13 @@ function __c39(j: number): any {
           balance: S.Number,
           firstTopupSuccess: S.optional(S.NullOr(S.Boolean).pipe(T.Body("first_topup_success"))),
           hasDefaultPaymentMethod: S.Boolean.pipe(T.Body("has_default_payment_method")),
-          paymentMethod: S.NullOr(__S(1249, __c39, 1)).pipe(T.Body("payment_method")),
-          topupConfig: __S(1250, __c39, 2).pipe(T.Body("topup_config")),
+          paymentMethod: S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("payment_method")),
+          topupConfig: __S(1282, __c40, 2).pipe(T.Body("topup_config")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingCreditBalanceResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6077,7 +7148,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "GetBillingInvoiceHistoryResponseInvoice" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1313, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6090,13 +7161,13 @@ function __c40(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          invoices: __S(1282, __c40, 2),
-          pagination: __S(1283, __c40, 3),
+          invoices: __S(1314, __c41, 2),
+          pagination: __S(1315, __c41, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingInvoiceHistoryResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6123,13 +7194,13 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: __S(1313, __c41, 1),
+          config: __S(1345, __c42, 1),
           enabled: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingSpendingLimitResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6157,7 +7228,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetBillingTopupConfigResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6192,8 +7263,8 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           canConfigure: S.Boolean.pipe(T.Body("can_configure")),
-          config: S.NullOr(__S(1377, __c43, 1)),
-          limits: __S(1378, __c43, 2),
+          config: S.NullOr(__S(1409, __c44, 1)),
+          limits: __S(1410, __c44, 2),
           paymentMethodId: S.NullOr(S.String).pipe(T.Body("payment_method_id")),
           state: S.String,
           stoppedReason: S.optional(S.NullOr(S.String).pipe(T.Body("stopped_reason"))),
@@ -6212,7 +7283,7 @@ function __c43(j: number): any {
         S.Struct({
           available: S.Boolean,
           defaultPaymentMethodId: S.NullOr(S.String).pipe(T.Body("default_payment_method_id")),
-          limits: __S(1380, __c43, 4),
+          limits: __S(1412, __c44, 4),
         }),
       ).annotate({ identifier: "GetBillingTopupEligibilityResponseManualTopup" });
     case 6:
@@ -6230,22 +7301,22 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "GetBillingTopupEligibilityResponsePaymentMethod" });
     case 7:
-      return S.Array(__S(1382, __c43, 6));
+      return S.Array(__S(1414, __c44, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          autoTopup: __S(1379, __c43, 3).pipe(T.Body("auto_topup")),
+          autoTopup: __S(1411, __c44, 3).pipe(T.Body("auto_topup")),
           contractVersion: S.Number.pipe(T.Body("contract_version")),
           evaluatedAt: S.String.pipe(T.Body("evaluated_at")),
-          manualTopup: __S(1381, __c43, 5).pipe(T.Body("manual_topup")),
-          paymentMethods: __S(1383, __c43, 7).pipe(T.Body("payment_methods")),
+          manualTopup: __S(1413, __c44, 5).pipe(T.Body("manual_topup")),
+          paymentMethods: __S(1415, __c44, 7).pipe(T.Body("payment_methods")),
           reason: S.String,
           status: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingTopupEligibilityResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6271,7 +7342,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetBillingTopupLimitsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6300,16 +7371,252 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "GetBillingUsageHistoryResponseHistoryItem" });
     case 2:
-      return S.Array(__S(1441, __c45, 1));
+      return S.Array(__S(1473, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          history: __S(1442, __c45, 2),
+          history: __S(1474, __c46, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingUsageHistoryResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/ai/catalog/models/{author}/{name}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCatalogModelRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          input: __S(704, __c22, 0),
+          output: __S(704, __c22, 0),
+        }),
+      ).annotate({ identifier: "InputOutputSchema" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.optional(S.NullOr(S.String)),
+          banner: S.optional(S.NullOr(__S(1601, __c50, 1))),
+          catalogOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("catalog_only"))),
+          codeSnippets: __S(1603, __c50, 3).pipe(T.Body("code_snippets")),
+          contextLength: S.optional(S.NullOr(S.Number).pipe(T.Body("context_length"))),
+          coverImageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("cover_image_url"))),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          defaultExample: S.NullOr(__S(704, __c22, 0)).pipe(T.Body("default_example")),
+          description: S.String,
+          examples: __S(1611, __c50, 11),
+          externalInfo: S.optional(S.NullOr(S.String).pipe(T.Body("external_info"))),
+          maxOutputTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("max_output_tokens"))),
+          metadata: __S(704, __c22, 0),
+          modality: S.String,
+          modelId: S.String.pipe(T.Body("model_id")),
+          modelProviders: S.optional(
+            S.NullOr(__S(1617, __c50, 17)).pipe(T.Body("model_providers")),
+          ),
+          name: S.String,
+          pinned: S.Boolean,
+          pricing: __S(704, __c22, 0),
+          providerDetails: S.optional(
+            S.NullOr(__S(1619, __c50, 19)).pipe(T.Body("provider_details")),
+          ),
+          providerId: S.optional(S.NullOr(S.String).pipe(T.Body("provider_id"))),
+          providers: S.optional(S.NullOr(__S(32, __c1, 0))),
+          requestFormats: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("request_formats"))),
+          schema: S.NullOr(__S(1536, __c48, 0)),
+          schemaVersion: S.optional(S.NullOr(S.String).pipe(T.Body("schema_version"))),
+          supportsAsync: S.Boolean.pipe(T.Body("supports_async")),
+          tags: __S(32, __c1, 0),
+          task: S.String,
+          terms: S.optional(S.NullOr(S.String)),
+          zdr: S.Boolean,
+          zdrComment: S.optional(S.NullOr(S.String).pipe(T.Body("zdr_comment"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCatalogModelResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.NullOr(S.String)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetCatalogModelResponseBannerLink" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dismissible: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          link: S.optional(S.NullOr(__S(1600, __c50, 0))),
+          severity: S.String,
+          text: S.String,
+          title: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCatalogModelResponseBanner" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          label: S.String,
+          language: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CodeSnippet" });
+    case 3:
+      return S.Array(__S(1602, __c50, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          message: S.String,
+          timestamp: S.String,
+        }),
+      ).annotate({ identifier: "AiModelCatalogExampleError" });
+    case 5:
+      return S.Union([__S(704, __c22, 0), S.String]);
+    case 6:
+      return S.Array(__S(1605, __c50, 5));
+    case 7:
+      return S.Union([__S(704, __c22, 0), S.String, __S(1606, __c50, 6)]);
+    case 8:
+      return S.Array(__S(704, __c22, 0));
+    case 9:
+      return S.Union([__S(704, __c22, 0), __S(1608, __c50, 8)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          codeSnippets: S.optional(S.NullOr(__S(1603, __c50, 3)).pipe(T.Body("code_snippets"))),
+          description: S.optional(S.NullOr(S.String)),
+          error: S.optional(S.NullOr(__S(1604, __c50, 4))),
+          input: S.optional(S.NullOr(__S(704, __c22, 0))),
+          name: S.optional(S.NullOr(S.String)),
+          output: S.optional(S.NullOr(__S(1607, __c50, 7))),
+          rawResponse: S.optional(S.NullOr(__S(1609, __c50, 9)).pipe(T.Body("raw_response"))),
+        }),
+      ).annotate({ identifier: "AiModelCatalogExample" });
+    case 11:
+      return S.Array(__S(1610, __c50, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+          unit: S.NullOr(S.String),
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "RateGroupRate" });
+    case 13:
+      return S.Array(__S(1612, __c50, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.NullOr(S.String),
+          key: S.NullOr(S.String),
+          label: S.NullOr(S.String),
+          rates: __S(1613, __c50, 13),
+        }),
+      ).annotate({ identifier: "RateGroup" });
+    case 15:
+      return S.Array(__S(1614, __c50, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          byokOnly: S.Boolean.pipe(T.Body("byok_only")),
+          discountedPricing: S.optional(
+            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("discounted_pricing")),
+          ),
+          pricing: S.NullOr(__S(704, __c22, 0)),
+          provider: S.String,
+          rates: S.NullOr(__S(1615, __c50, 15)),
+        }),
+      ).annotate({ identifier: "ModelProvider" });
+    case 17:
+      return S.Array(__S(1616, __c50, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          pricing: S.NullOr(__S(704, __c22, 0)),
+        }),
+      ).annotate({ identifier: "GetCatalogModelResponseProviderDetail" });
+    case 19:
+      return S.Array(__S(1618, __c50, 18));
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/ai/catalog/models/{author}/{name}/schema", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCatalogModelSchemaRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          modelId: S.String.pipe(T.Body("model_id")),
+          schema: __S(1536, __c48, 0),
+          version: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCatalogModelSchemaResponse" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/ai/catalog/models/@cf/{author}/{name}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCatalogModelWorkersAiRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/ai/catalog/models/@cf/{author}/{name}/schema",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCatalogModelWorkersAiSchemaRequest" });
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6329,7 +7636,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetCustomDomainRequest" });
   }
 }
-function __c47(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6348,7 +7655,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetCustomProviderRequest" });
   }
 }
-function __c48(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6367,7 +7674,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetCustomProviderCostRequest" });
   }
 }
-function __c49(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6387,7 +7694,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetDatasetRequest" });
   }
 }
-function __c50(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6407,7 +7714,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetEvaluationRequest" });
   }
 }
-function __c51(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6426,7 +7733,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetGatewayRequest" });
   }
 }
-function __c52(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6446,7 +7753,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetGatewayProviderRequest" });
   }
 }
-function __c53(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6501,7 +7808,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetLogOutput" });
   }
 }
-function __c54(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6519,7 +7826,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetLoggingStateRequest" });
   }
 }
-function __c55(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6531,7 +7838,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetLoggingStateResponse" });
   }
 }
-function __c56(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6551,7 +7858,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetLogRequestInput" });
   }
 }
-function __c57(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6571,7 +7878,162 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetLogResponseRequest" });
   }
 }
-function __c58(j: number): any {
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai/models/{author}/{name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetModelRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai/models/{author}/{name}/schema",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetModelSchemaRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai/models/@cf/{author}/{name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetModelWorkersAiRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          author: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai/models/@cf/{author}/{name}/schema",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetModelWorkersAiSchemaRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query())),
+          author: S.optional(S.String.pipe(T.Query())),
+          modality: S.optional(S.String.pipe(T.Query())),
+          task: S.optional(S.String.pipe(T.Query())),
+          providerId: S.optional(S.String.pipe(T.Query("provider_id"))),
+          tags: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          examples: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/ai/catalog/models", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCatalogModelsRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.optional(S.NullOr(S.String)),
+          banner: S.optional(S.NullOr(__S(1601, __c50, 1))),
+          catalogOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("catalog_only"))),
+          codeSnippets: __S(1603, __c50, 3).pipe(T.Body("code_snippets")),
+          contextLength: S.optional(S.NullOr(S.Number).pipe(T.Body("context_length"))),
+          coverImageUrl: S.optional(S.NullOr(S.String).pipe(T.Body("cover_image_url"))),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          defaultExample: S.NullOr(__S(704, __c22, 0)).pipe(T.Body("default_example")),
+          description: S.String,
+          examples: S.optional(S.NullOr(__S(1611, __c50, 11))),
+          externalInfo: S.optional(S.NullOr(S.String).pipe(T.Body("external_info"))),
+          maxOutputTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("max_output_tokens"))),
+          metadata: __S(704, __c22, 0),
+          modality: S.String,
+          modelId: S.String.pipe(T.Body("model_id")),
+          modelProviders: S.optional(
+            S.NullOr(__S(1617, __c50, 17)).pipe(T.Body("model_providers")),
+          ),
+          name: S.String,
+          pinned: S.Boolean,
+          pricing: __S(704, __c22, 0),
+          providerDetails: S.optional(
+            S.NullOr(__S(1619, __c50, 19)).pipe(T.Body("provider_details")),
+          ),
+          providerId: S.optional(S.NullOr(S.String).pipe(T.Body("provider_id"))),
+          providers: S.optional(S.NullOr(__S(32, __c1, 0))),
+          requestFormats: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("request_formats"))),
+          schema: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          schemaVersion: S.optional(S.NullOr(S.String).pipe(T.Body("schema_version"))),
+          supportsAsync: S.Boolean.pipe(T.Body("supports_async")),
+          tags: __S(32, __c1, 0),
+          task: S.String,
+          terms: S.optional(S.NullOr(S.String)),
+          zdr: S.Boolean,
+          zdrComment: S.optional(S.NullOr(S.String).pipe(T.Body("zdr_comment"))),
+        }),
+      ).annotate({ identifier: "AiModelCatalogModel" });
+    case 1:
+      return S.Array(__S(2304, __c72, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(2305, __c72, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCatalogModelsResponse" });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6604,14 +8066,14 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "ListCustomDomainsResponseResultItem" });
     case 2:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
-        __S(1858, __c58, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2338, __c73, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomDomainsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6653,14 +8115,14 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "ListCustomProviderCostsResponseResultItem" });
     case 2:
-      return S.Array(__S(1889, __c59, 1));
+      return S.Array(__S(2369, __c74, 1));
     case 3:
       return S.suspend(() =>
-        __S(1890, __c59, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2370, __c74, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomProviderCostsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6702,17 +8164,17 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "ListCustomProvidersResponseResultItem" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(2401, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1922, __c60, 2).pipe(T.EnvelopePayload()),
+          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomProvidersResponse" });
   }
 }
-function __c61(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6747,17 +8209,17 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "ListDatasetsResponseResultItem" });
     case 2:
-      return S.Array(__S(1953, __c61, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1954, __c61, 2).pipe(T.EnvelopePayload()),
+          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDatasetsResponse" });
   }
 }
-function __c62(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6794,17 +8256,17 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "ListEvaluationsResponseResultItem" });
     case 2:
-      return S.Array(__S(1985, __c62, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1986, __c62, 2).pipe(T.EnvelopePayload()),
+          result: __S(2466, __c77, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEvaluationsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6838,17 +8300,17 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ListEvaluationTypesResponseResultItem" });
     case 2:
-      return S.Array(__S(2017, __c63, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2018, __c63, 2).pipe(T.EnvelopePayload()),
+          result: __S(2498, __c78, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEvaluationTypesResponse" });
   }
 }
-function __c64(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6871,7 +8333,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
-          awsRole: S.optional(S.NullOr(__S(832, __c26, 0)).pipe(T.Body("aws_role"))),
+          awsRole: S.optional(S.NullOr(__S(864, __c27, 0)).pipe(T.Body("aws_role"))),
           defaultConfig: S.Boolean.pipe(T.Body("default_config")),
           gatewayId: S.String.pipe(T.Body("gateway_id")),
           id: S.String,
@@ -6886,17 +8348,17 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "GatewayProvider" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2050, __c64, 2).pipe(T.EnvelopePayload()),
+          result: __S(2530, __c79, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListGatewayProvidersResponse" });
   }
 }
-function __c65(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6920,10 +8382,10 @@ function __c65(j: number): any {
           cacheTtl: S.NullOr(S.Number).pipe(T.Body("cache_ttl")),
           collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
           createdAt: S.String.pipe(T.Body("created_at")),
-          dlp: S.optional(S.NullOr(__S(709, __c22, 5))),
+          dlp: S.optional(S.NullOr(__S(741, __c23, 5))),
           fedrampLevel: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_level"))),
           fedrampMode: S.optional(S.NullOr(S.String).pipe(T.Body("fedramp_mode"))),
-          guardrails: S.optional(S.NullOr(__S(715, __c22, 11))),
+          guardrails: S.optional(S.NullOr(__S(747, __c23, 11))),
           id: S.String,
           internalId: S.String.pipe(T.Body("internal_id")),
           isDefault: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_default"))),
@@ -6938,7 +8400,7 @@ function __c65(j: number): any {
           multiproviderEnabled: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("multiprovider_enabled")),
           ),
-          otel: S.optional(S.NullOr(__S(718, __c22, 14))),
+          otel: S.optional(S.NullOr(__S(749, __c23, 13))),
           rateLimitingInterval: S.NullOr(S.Number).pipe(T.Body("rate_limiting_interval")),
           rateLimitingLimit: S.NullOr(S.Number).pipe(T.Body("rate_limiting_limit")),
           rateLimitingTechnique: S.optional(
@@ -6949,9 +8411,9 @@ function __c65(j: number): any {
           retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
           secretNameFormat: S.String.pipe(T.Body("secret_name_format")),
           secretNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("secret_name_prefix"))),
-          spendLimits: S.optional(S.NullOr(__S(721, __c22, 17)).pipe(T.Body("spend_limits"))),
+          spendLimits: S.optional(S.NullOr(__S(752, __c23, 16)).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(713, __c22, 9))),
+          stripe: S.optional(S.NullOr(__S(745, __c23, 9))),
           workersAiBillingMode: S.optional(
             S.NullOr(S.String).pipe(T.Body("workers_ai_billing_mode")),
           ),
@@ -6959,17 +8421,17 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "ListGatewaysResponseResultItem" });
     case 2:
-      return S.Array(__S(2081, __c65, 1));
+      return S.Array(__S(2561, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2082, __c65, 2).pipe(T.EnvelopePayload()),
+          result: __S(2562, __c80, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListGatewaysResponse" });
   }
 }
-function __c66(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7040,17 +8502,40 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "ListLogsResponseResultItem" });
     case 2:
-      return S.Array(__S(2113, __c66, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2114, __c66, 2).pipe(T.EnvelopePayload()),
+          result: __S(2594, __c81, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLogsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          search: S.optional(S.String.pipe(T.Query())),
+          author: S.optional(S.String.pipe(T.Query())),
+          modality: S.optional(S.String.pipe(T.Query())),
+          task: S.optional(S.String.pipe(T.Query())),
+          providerId: S.optional(S.String.pipe(T.Query("provider_id"))),
+          tags: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          orderByDirection: S.optional(S.String.pipe(T.Query("order_by_direction"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          examples: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/models", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListModelsRequest" });
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7085,7 +8570,7 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "PreviewBillingInvoiceResponseInvoiceLinePretaxCreditAmount" });
     case 3:
-      return S.Array(__S(2146, __c67, 2));
+      return S.Array(__S(2658, __c83, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7098,16 +8583,16 @@ function __c67(j: number): any {
           amount: S.Number,
           currency: S.String,
           description: S.NullOr(S.String),
-          period: __S(2145, __c67, 1),
+          period: __S(2657, __c83, 1),
           pretaxCreditAmounts: S.optional(
-            S.NullOr(__S(2147, __c67, 3)).pipe(T.Body("pretax_credit_amounts")),
+            S.NullOr(__S(2659, __c83, 3)).pipe(T.Body("pretax_credit_amounts")),
           ),
-          pricing: __S(2148, __c67, 4),
+          pricing: __S(2660, __c83, 4),
           quantity: S.Number,
         }),
       ).annotate({ identifier: "PreviewBillingInvoiceResponseInvoiceLine" });
     case 6:
-      return S.Array(__S(2149, __c67, 5));
+      return S.Array(__S(2661, __c83, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -7116,7 +8601,7 @@ function __c67(j: number): any {
           amountRemaining: S.Number.pipe(T.Body("amount_remaining")),
           currency: S.String,
           id: S.String,
-          invoiceLines: __S(2150, __c67, 6).pipe(T.Body("invoice_lines")),
+          invoiceLines: __S(2662, __c83, 6).pipe(T.Body("invoice_lines")),
           periodEnd: S.Number.pipe(T.Body("period_end")),
           periodStart: S.Number.pipe(T.Body("period_start")),
           status: S.String,
@@ -7124,7 +8609,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "PreviewBillingInvoiceResponse" });
   }
 }
-function __c68(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7153,7 +8638,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "TestGatewayProviderResponse" });
   }
 }
-function __c69(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7184,7 +8669,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateCustomProviderRequest" });
   }
 }
-function __c70(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7210,7 +8695,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateCustomProviderCostRequest" });
   }
 }
-function __c71(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7233,19 +8718,19 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateDatasetRequest" });
   }
 }
-function __c72(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           authorization: S.optional(S.String),
           contentType: S.optional(S.String.pipe(T.Body("content_type"))),
-          headers: __S(716, __c22, 12),
+          headers: __S(704, __c22, 0),
           url: S.String,
         }),
       ).annotate({ identifier: "UpdateGatewayRequestOtelItem" });
     case 1:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7253,20 +8738,20 @@ function __c72(j: number): any {
           id: S.optional(S.String),
           limit: S.Number,
           limitType: S.String,
-          metadata: S.optional(__S(716, __c22, 12)),
-          model: S.optional(__S(710, __c22, 6)),
-          provider: S.optional(__S(710, __c22, 6)),
+          metadata: S.optional(__S(704, __c22, 0)),
+          model: S.optional(__S(742, __c23, 6)),
+          provider: S.optional(__S(742, __c23, 6)),
           technique: S.optional(S.String),
           window: S.Number,
         }),
       ).annotate({ identifier: "UpdateGatewayRequestSpendLimitsRule" });
     case 3:
-      return S.Array(__S(2306, __c72, 2));
+      return S.Array(__S(2818, __c88, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          rules: S.optional(__S(2307, __c72, 3)),
+          rules: S.optional(__S(2819, __c88, 3)),
         }),
       ).annotate({ identifier: "UpdateGatewayRequestSpendLimits" });
     case 5:
@@ -7279,8 +8764,8 @@ function __c72(j: number): any {
           cacheInvalidateOnUpdate: S.Boolean.pipe(T.Body("cache_invalidate_on_update")),
           cacheTtl: S.NullOr(S.Number).pipe(T.Body("cache_ttl")),
           collectLogs: S.Boolean.pipe(T.Body("collect_logs")),
-          dlp: S.optional(__S(709, __c22, 5)),
-          guardrails: S.optional(S.NullOr(__S(769, __c24, 1))),
+          dlp: S.optional(__S(741, __c23, 5)),
+          guardrails: S.optional(S.NullOr(__S(801, __c25, 1))),
           logClassification: S.optional(S.Boolean.pipe(T.Body("log_classification"))),
           logManagement: S.optional(S.NullOr(S.Number).pipe(T.Body("log_management"))),
           logManagementStrategy: S.optional(
@@ -7289,7 +8774,7 @@ function __c72(j: number): any {
           logpush: S.optional(S.Boolean),
           logpushPublicKey: S.optional(S.NullOr(S.String).pipe(T.Body("logpush_public_key"))),
           multiproviderEnabled: S.optional(S.Boolean.pipe(T.Body("multiprovider_enabled"))),
-          otel: S.optional(S.NullOr(__S(2305, __c72, 1))),
+          otel: S.optional(S.NullOr(__S(2817, __c88, 1))),
           rateLimitingInterval: S.NullOr(S.Number).pipe(T.Body("rate_limiting_interval")),
           rateLimitingLimit: S.NullOr(S.Number).pipe(T.Body("rate_limiting_limit")),
           rateLimitingTechnique: S.optional(
@@ -7298,9 +8783,9 @@ function __c72(j: number): any {
           retryBackoff: S.optional(S.NullOr(S.String).pipe(T.Body("retry_backoff"))),
           retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
           retryMaxAttempts: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_max_attempts"))),
-          spendLimits: S.optional(S.NullOr(__S(2308, __c72, 4)).pipe(T.Body("spend_limits"))),
+          spendLimits: S.optional(S.NullOr(__S(2820, __c88, 4)).pipe(T.Body("spend_limits"))),
           storeId: S.optional(S.NullOr(S.String).pipe(T.Body("store_id"))),
-          stripe: S.optional(S.NullOr(__S(713, __c22, 9))),
+          stripe: S.optional(S.NullOr(__S(745, __c23, 9))),
           workersAiBillingMode: S.optional(S.String.pipe(T.Body("workers_ai_billing_mode"))),
           zdr: S.optional(S.Boolean),
         })
@@ -7315,15 +8800,23 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UpdateGatewayRequest" });
   }
 }
-function __c73(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identityTracking: S.optional(S.Boolean.pipe(T.Body("identity_tracking"))),
+          sourceIdentity: S.optional(S.String.pipe(T.Body("source_identity"))),
+        }),
+      ).annotate({ identifier: "UpdateGatewayProviderRequestAwsRole" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.SensitiveValue({})),
+          awsRole: S.optional(__S(2848, __c89, 0).pipe(T.Body("aws_role"))),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         })
           .pipe(
             T.Http({
@@ -7336,7 +8829,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateGatewayProviderRequest" });
   }
 }
-function __c74(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, __S(512, __c16, 0));
@@ -7347,7 +8840,7 @@ function __c74(j: number): any {
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
           feedback: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          metadata: S.optional(S.NullOr(__S(2880, __c90, 0))),
           score: S.optional(S.NullOr(S.Number)),
         })
           .pipe(
@@ -7361,7 +8854,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UpdateLogRequest" });
   }
 }
-function __c75(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

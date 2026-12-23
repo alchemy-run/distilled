@@ -711,8 +711,22 @@ export type GetInstanceResponseStep =
   | GetInstanceResponseStepTermination
   | GetInstanceResponseStepWaitForEvent;
 export type GetInstanceResponseSteps = Array<GetInstanceResponseStep>;
+export type GetInstanceResponseTriggerEventSourceValue = string | number | boolean;
+/** Lists the fields of the event source that trigger filters match on, named as in trigger filters. */
+export type GetInstanceResponseTriggerEventSource = {
+  [key: string]: GetInstanceResponseTriggerEventSourceValue | undefined;
+};
+/** Describes the event that created the instance, for an event trigger. */
+export interface GetInstanceResponseTriggerEvent {
+  /** Lists the fields of the event source that trigger filters match on, named as in trigger filters. */
+  source: GetInstanceResponseTriggerEventSource;
+  /** Specifies the type of the event that created the instance. */
+  type: string;
+}
 export type GetInstanceResponseTriggerSource = "unknown" | "api" | "binding" | "event" | "cron";
 export interface GetInstanceResponseTrigger {
+  /** Describes the event that created the instance, for an event trigger. */
+  event?: GetInstanceResponseTriggerEvent | null | undefined;
   source: GetInstanceResponseTriggerSource;
 }
 export interface GetInstanceResponse {
@@ -980,10 +994,30 @@ export interface GetVersionGraphResponseGraphWorkflowNodeStepRunnerConfig {
   /** Duration as milliseconds (number) or human-readable string. */
   timeout: GetVersionGraphResponseWorkflowNodeStepRunnerConfigTimeout;
 }
+export type GetVersionGraphResponseNodeStepRunnerOptionsCacheOffMode = "off";
+export interface GetVersionGraphResponseWorkflowNodeStepRunnerOptionsCacheOff {
+  mode: GetVersionGraphResponseNodeStepRunnerOptionsCacheOffMode;
+}
+export type GetVersionGraphResponseNodeStepRunnerOptionsCacheManualMode = "manual";
+export interface GetVersionGraphResponseNodeStepRunnerOptionsCacheManual {
+  key: string | null;
+  mode: GetVersionGraphResponseNodeStepRunnerOptionsCacheManualMode;
+}
+export type GetVersionGraphResponseNodeStepRunnerOptionsCacheAutoMode = "auto";
+export interface GetVersionGraphResponseNodeStepRunnerOptionsCacheAuto {
+  mode: GetVersionGraphResponseNodeStepRunnerOptionsCacheAutoMode;
+}
+/** The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto ("auto"). */
+export type GetVersionGraphResponseWorkflowNodeStepRunnerOptionsCache =
+  | GetVersionGraphResponseWorkflowNodeStepRunnerOptionsCacheOff
+  | GetVersionGraphResponseNodeStepRunnerOptionsCacheManual
+  | GetVersionGraphResponseNodeStepRunnerOptionsCacheAuto;
 export type GetVersionGraphResponseWorkflowNodeStepRunnerOptionsOutputs = Array<string>;
-/** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). */
+/** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. */
 export interface GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions {
   allowFailure: boolean | null;
+  /** The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto ("auto"). */
+  cache?: GetVersionGraphResponseWorkflowNodeStepRunnerOptionsCache | null | undefined;
   command: string | null;
   image: string | null;
   instanceSize: string | null;
@@ -995,7 +1029,7 @@ export interface GetVersionGraphResponseGraphWorkflowNodeStepRunner {
   /** Configuration for a step (retries and timeout). */
   config: GetVersionGraphResponseGraphWorkflowNodeStepRunnerConfig;
   name: string;
-  /** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). */
+  /** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. */
   options: GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
@@ -1297,7 +1331,30 @@ export type ListInstancesResponseResultItemStatus =
   | "waitingForPause"
   | "waiting"
   | "rollingBack";
+export type ListInstancesResponseResultItemTriggerEventSourceValue = string | number | boolean;
+/** Lists the fields of the event source that trigger filters match on, named as in trigger filters. */
+export type ListInstancesResponseResultItemTriggerEventSource = {
+  [key: string]: ListInstancesResponseResultItemTriggerEventSourceValue | undefined;
+};
+/** Describes the event that created the instance, for an event trigger. */
+export interface ListInstancesResponseResultItemTriggerEvent {
+  /** Lists the fields of the event source that trigger filters match on, named as in trigger filters. */
+  source: ListInstancesResponseResultItemTriggerEventSource;
+  /** Specifies the type of the event that created the instance. */
+  type: string;
+}
 export type ListInstancesResponseResultItemTriggerSource =
+  | "unknown"
+  | "api"
+  | "binding"
+  | "event"
+  | "cron";
+export interface ListInstancesResponseResultItemTrigger {
+  /** Describes the event that created the instance, for an event trigger. */
+  event?: ListInstancesResponseResultItemTriggerEvent | null | undefined;
+  source: ListInstancesResponseResultItemTriggerSource;
+}
+export type ListInstancesResponseItemTriggerSource =
   | "unknown"
   | "api"
   | "binding"
@@ -1310,7 +1367,8 @@ export interface ListInstancesResponseResultItem {
   modifiedOn: string;
   startedOn: string | null;
   status: ListInstancesResponseResultItemStatus;
-  triggerSource?: ListInstancesResponseResultItemTriggerSource | null | undefined;
+  trigger?: ListInstancesResponseResultItemTrigger | null | undefined;
+  triggerSource?: ListInstancesResponseItemTriggerSource | null | undefined;
   versionId: string;
   workflowId: string;
 }
@@ -1515,7 +1573,7 @@ export const addTrigger: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddTriggerRequest>,
-  output: __S(38, __c1, 6) as any as S.Schema<AddTriggerResponse>,
+  output: __S(68, __c2, 4) as any as S.Schema<AddTriggerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1538,8 +1596,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<CreateInstanceResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<CreateInstanceResponse>,
   errors: [
     WorkflowNotFound,
     InstanceAlreadyExists,
@@ -1569,8 +1627,8 @@ export const createInstanceBatch: API.PaginatedOperationMethod<
   CreateInstanceBatchResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(194, __c6, 2) as any as S.Schema<CreateInstanceBatchRequest>,
-    output: __S(197, __c6, 5) as any as S.Schema<CreateInstanceBatchResponse>,
+    input: __S(226, __c7, 2) as any as S.Schema<CreateInstanceBatchRequest>,
+    output: __S(229, __c7, 5) as any as S.Schema<CreateInstanceBatchResponse>,
     errors: [WorkflowNotFound, InstanceAlreadyExists, InvalidRoute, InvalidBody],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1590,8 +1648,8 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<DeleteInstanceResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1608,8 +1666,8 @@ export const deleteInstanceBatch: API.OperationMethod<
   DeleteInstanceBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<DeleteInstanceBatchRequest>,
-  output: __S(293, __c9, 5) as any as S.Schema<DeleteInstanceBatchResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<DeleteInstanceBatchRequest>,
+  output: __S(325, __c10, 5) as any as S.Schema<DeleteInstanceBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1626,8 +1684,8 @@ export const deleteTrigger: API.OperationMethod<
   DeleteTriggerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DeleteTriggerRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<DeleteTriggerResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<DeleteTriggerRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<DeleteTriggerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1644,8 +1702,8 @@ export const deleteWorkflow: API.OperationMethod<
   DeleteWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteWorkflowRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<DeleteWorkflowResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteWorkflowRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<DeleteWorkflowResponse>,
   errors: [WorkflowNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1668,8 +1726,8 @@ export const editInstanceStatus: API.OperationMethod<
   EditInstanceStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(417, __c13, 1) as any as S.Schema<EditInstanceStatusRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<EditInstanceStatusResponse>,
+  input: __S(449, __c14, 1) as any as S.Schema<EditInstanceStatusRequest>,
+  output: __S(450, __c14, 2) as any as S.Schema<EditInstanceStatusResponse>,
   errors: [
     WorkflowNotFound,
     InvalidRoute,
@@ -1692,8 +1750,8 @@ export const editSettings: API.OperationMethod<
   EditSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<EditSettingsRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<EditSettingsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<EditSettingsRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<EditSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1715,8 +1773,8 @@ export const getInstance: API.OperationMethod<
   GetInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(560, __c17, 16) as any as S.Schema<GetInstanceResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetInstanceRequest>,
+  output: __S(591, __c18, 15) as any as S.Schema<GetInstanceResponse>,
   errors: [WorkflowNotFound, InvalidRoute, InstanceNotFound, WorkflowInternalError],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1733,8 +1791,8 @@ export const getInstanceBatchTerminationStatus: API.OperationMethod<
   GetInstanceBatchTerminationStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetInstanceBatchTerminationStatusRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<GetInstanceBatchTerminationStatusResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetInstanceBatchTerminationStatusRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<GetInstanceBatchTerminationStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1751,8 +1809,8 @@ export const getInstanceStep: API.OperationMethod<
   GetInstanceStepError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetInstanceStepRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<GetInstanceStepResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetInstanceStepRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<GetInstanceStepResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1769,8 +1827,8 @@ export const getSettings: API.OperationMethod<
   GetSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetSettingsRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<GetSettingsResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1787,8 +1845,8 @@ export const getTrigger: API.OperationMethod<
   GetTriggerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetTriggerRequest>,
-  output: __S(38, __c1, 6) as any as S.Schema<GetTriggerResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetTriggerRequest>,
+  output: __S(68, __c2, 4) as any as S.Schema<GetTriggerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1805,8 +1863,8 @@ export const getVersion: API.OperationMethod<
   GetVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetVersionRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<GetVersionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetVersionRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<GetVersionResponse>,
   errors: [WorkflowNotFound, InvalidRoute, VersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1823,8 +1881,8 @@ export const getVersionDag: API.OperationMethod<
   GetVersionDagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetVersionDagRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<GetVersionDagResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetVersionDagRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<GetVersionDagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1841,8 +1899,8 @@ export const getVersionGraph: API.OperationMethod<
   GetVersionGraphError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetVersionGraphRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetVersionGraphResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetVersionGraphRequest>,
+  output: __S(931, __c29, 3) as any as S.Schema<GetVersionGraphResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1859,8 +1917,8 @@ export const getWorkflow: API.OperationMethod<
   GetWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetWorkflowRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<GetWorkflowResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetWorkflowRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetWorkflowResponse>,
   errors: [WorkflowNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1884,8 +1942,8 @@ export const listInstances: API.PaginatedOperationMethod<
   ListInstancesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c30, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(963, __c30, 3) as any as S.Schema<ListInstancesResponse>,
+    input: __S(1024, __c32, 0) as any as S.Schema<ListInstancesRequest>,
+    output: __S(1027, __c32, 3) as any as S.Schema<ListInstancesResponse>,
     errors: [WorkflowNotFound, WorkflowInternalError, InvalidRoute, InvalidBody],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1913,8 +1971,8 @@ export const listVersions: API.PaginatedOperationMethod<
   ListVersionsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c31, 0) as any as S.Schema<ListVersionsRequest>,
-    output: __S(995, __c31, 3) as any as S.Schema<ListVersionsResponse>,
+    input: __S(1056, __c33, 0) as any as S.Schema<ListVersionsRequest>,
+    output: __S(1059, __c33, 3) as any as S.Schema<ListVersionsResponse>,
     errors: [WorkflowNotFound, InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1942,8 +2000,8 @@ export const listWorkflows: API.PaginatedOperationMethod<
   ListWorkflowsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c32, 0) as any as S.Schema<ListWorkflowsRequest>,
-    output: __S(1027, __c32, 3) as any as S.Schema<ListWorkflowsResponse>,
+    input: __S(1088, __c34, 0) as any as S.Schema<ListWorkflowsRequest>,
+    output: __S(1091, __c34, 3) as any as S.Schema<ListWorkflowsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1972,8 +2030,8 @@ export const replaceTrigger: API.OperationMethod<
   ReplaceTriggerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ReplaceTriggerRequest>,
-  output: __S(38, __c1, 6) as any as S.Schema<ReplaceTriggerResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ReplaceTriggerRequest>,
+  output: __S(68, __c2, 4) as any as S.Schema<ReplaceTriggerResponse>,
   errors: [EventTriggerWorkflowNotFound, InvalidEventTriggers],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1995,8 +2053,8 @@ export const sendInstanceEvent: API.OperationMethod<
   SendInstanceEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<SendInstanceEventRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<SendInstanceEventResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<SendInstanceEventRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<SendInstanceEventResponse>,
   errors: [WorkflowNotFound, InvalidRoute, InstanceNotFound, InvalidBody],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2013,8 +2071,8 @@ export const subscribeInstanceToken: API.OperationMethod<
   SubscribeInstanceTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<SubscribeInstanceTokenRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<SubscribeInstanceTokenResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<SubscribeInstanceTokenRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<SubscribeInstanceTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2031,8 +2089,8 @@ export const terminateInstanceBatch: API.OperationMethod<
   TerminateInstanceBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<TerminateInstanceBatchRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<TerminateInstanceBatchResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<TerminateInstanceBatchRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<TerminateInstanceBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2049,8 +2107,8 @@ export const updateWorkflow: API.OperationMethod<
   UpdateWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1188, __c37, 4) as any as S.Schema<UpdateWorkflowRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<UpdateWorkflowResponse>,
+  input: __S(1252, __c39, 4) as any as S.Schema<UpdateWorkflowRequest>,
+  output: __S(1253, __c39, 5) as any as S.Schema<UpdateWorkflowResponse>,
   errors: [WorkflowInternalError, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2067,7 +2125,7 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          body: __S(65, __c2, 1).pipe(T.HttpBody()),
+          body: __S(97, __c3, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2086,33 +2144,6 @@ function __c1(j: number): any {
       return S.Union([S.String, S.Number, S.Boolean]);
     case 1:
       return S.Record(S.String, __S(32, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          scriptName: S.String.pipe(T.Body("script_name")),
-          type: S.String,
-          workflowName: S.String.pipe(T.Body("workflow_name")),
-        }),
-      ).annotate({ identifier: "AddTriggerRequestBodyItemTarget" });
-    case 3:
-      return S.Array(__S(34, __c1, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.NullOr(__S(33, __c1, 1))),
-          targets: __S(35, __c1, 3),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AddTriggerResponseTrigger" });
-    case 5:
-      return S.Array(__S(36, __c1, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          scriptName: S.String.pipe(T.Body("script_name")),
-          triggers: __S(37, __c1, 5),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddTriggerResponse" });
   }
 }
 function __c2(j: number): any {
@@ -2120,13 +2151,30 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(33, __c1, 1)),
-          targets: __S(35, __c1, 3),
+          scriptName: S.String.pipe(T.Body("script_name")),
           type: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
         }),
-      ).annotate({ identifier: "AddTriggerRequestBodyItem" });
+      ).annotate({ identifier: "AddTriggerRequestBodyItemTarget" });
     case 1:
       return S.Array(__S(64, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(S.NullOr(__S(33, __c1, 1))),
+          targets: __S(65, __c2, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AddTriggerResponseTrigger" });
+    case 3:
+      return S.Array(__S(66, __c2, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          scriptName: S.String.pipe(T.Body("script_name")),
+          triggers: __S(67, __c2, 3),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AddTriggerResponse" });
   }
 }
 function __c3(j: number): any {
@@ -2134,10 +2182,24 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(__S(33, __c1, 1)),
+          targets: __S(65, __c2, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AddTriggerRequestBodyItem" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
           instanceId: S.optional(S.String.pipe(T.Body("instance_id"))),
-          instanceRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("instance_retention"))),
+          instanceRetention: S.optional(__S(192, __c6, 0).pipe(T.Body("instance_retention"))),
           locationHint: S.optional(S.String.pipe(T.Body("location_hint"))),
           params: S.optional(S.Unknown),
         })
@@ -2162,21 +2224,10 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateInstanceResponse" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.Number, S.String]);
-  }
-}
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          errorRetention: S.optional(__S(128, __c4, 0).pipe(T.Body("error_retention"))),
-          successRetention: S.optional(__S(128, __c4, 0).pipe(T.Body("success_retention"))),
-        }),
-      ).annotate({ identifier: "CreateInstanceRequestInstanceRetention" });
+      return S.Union([S.Number, S.String]);
   }
 }
 function __c6(j: number): any {
@@ -2184,20 +2235,31 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          errorRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("error_retention"))),
+          successRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("success_retention"))),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestInstanceRetention" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           instanceId: S.optional(S.String.pipe(T.Body("instance_id"))),
-          instanceRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("instance_retention"))),
+          instanceRetention: S.optional(__S(192, __c6, 0).pipe(T.Body("instance_retention"))),
           locationHint: S.optional(S.String.pipe(T.Body("location_hint"))),
           params: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateInstanceBatchRequestBodyItem" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
-          body: __S(193, __c6, 1).pipe(T.HttpBody()),
+          body: __S(225, __c7, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2219,17 +2281,17 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CreateInstanceBatchResponseResultItem" });
     case 4:
-      return S.Array(__S(195, __c6, 3));
+      return S.Array(__S(227, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(196, __c6, 4).pipe(T.EnvelopePayload()),
+          result: __S(228, __c7, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateInstanceBatchResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2249,7 +2311,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2260,14 +2322,14 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteInstanceResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
-          instances: __S(320, __c10, 0),
+          instances: __S(352, __c11, 0),
         })
           .pipe(
             T.Http({
@@ -2285,7 +2347,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "DeleteInstanceBatchResponseDeletedItem" });
     case 2:
-      return S.Array(__S(289, __c9, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2295,23 +2357,23 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "DeleteInstanceBatchResponseError" });
     case 4:
-      return S.Array(__S(291, __c9, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deleted: __S(290, __c9, 2),
-          errors: __S(292, __c9, 4),
+          deleted: __S(322, __c10, 2),
+          errors: __S(324, __c10, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteInstanceBatchResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2336,7 +2398,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteTriggerResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2362,7 +2424,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteWorkflowResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2380,7 +2442,7 @@ function __c13(j: number): any {
           instanceId: S.String.pipe(T.Label("instance_id")),
           status: S.optional(S.String),
           rollback: S.optional(S.Boolean),
-          from: S.optional(__S(416, __c13, 0)),
+          from: S.optional(__S(448, __c14, 0)),
         })
           .pipe(
             T.Http({
@@ -2400,13 +2462,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "EditInstanceStatusResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          defaultRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("default_retention"))),
+          defaultRetention: S.optional(__S(192, __c6, 0).pipe(T.Body("default_retention"))),
         })
           .pipe(
             T.Http({
@@ -2419,19 +2481,19 @@ function __c14(j: number): any {
       ).annotate({ identifier: "EditSettingsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           defaultRetention: S.optional(
-            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("default_retention")),
+            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("default_retention")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSettingsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2442,7 +2504,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "EditSettingsResponseDefaultRetention" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2467,7 +2529,7 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.NullOr(__S(576, __c18, 0)),
+          error: S.NullOr(__S(608, __c19, 0)),
           outcome: S.String,
         }),
       ).annotate({ identifier: "GetInstanceResponseRollback" });
@@ -2482,34 +2544,34 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.NullOr(S.String),
-          error: S.NullOr(__S(576, __c18, 0)),
+          error: S.NullOr(__S(608, __c19, 0)),
           start: S.String,
           success: S.NullOr(S.Boolean),
         }),
       ).annotate({ identifier: "GetInstanceResponseStepAttempt" });
     case 5:
-      return S.Array(__S(548, __c17, 4));
+      return S.Array(__S(580, __c18, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           backoff: S.optional(S.NullOr(S.String)),
-          delay: __S(545, __c17, 1),
+          delay: __S(577, __c18, 1),
           limit: S.Number,
         }),
       ).annotate({ identifier: "GetInstanceResponseStepAttemptsConfigRetries" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          retries: __S(550, __c17, 6),
+          retries: __S(582, __c18, 6),
           sensitive: S.optional(S.NullOr(S.String)),
-          timeout: __S(545, __c17, 1),
+          timeout: __S(577, __c18, 1),
         }),
       ).annotate({ identifier: "GetInstanceResponseStepAttemptsConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          attempts: __S(549, __c17, 5),
-          config: __S(551, __c17, 7),
+          attempts: __S(581, __c18, 5),
+          config: __S(583, __c18, 7),
           end: S.NullOr(S.String),
           name: S.String,
           output: S.NullOr(S.String),
@@ -2522,7 +2584,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.String,
-          error: S.NullOr(__S(576, __c18, 0)),
+          error: S.NullOr(__S(608, __c19, 0)),
           finished: S.Boolean,
           name: S.String,
           start: S.String,
@@ -2538,7 +2600,7 @@ function __c17(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          trigger: __S(554, __c17, 10),
+          trigger: __S(586, __c18, 10),
           type: S.String,
         }),
       ).annotate({ identifier: "GetInstanceResponseStepTermination" });
@@ -2546,7 +2608,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.optional(S.NullOr(S.String)),
-          error: S.NullOr(__S(576, __c18, 0)),
+          error: S.NullOr(__S(608, __c19, 0)),
           eventType: S.optional(S.NullOr(S.String).pipe(T.Body("event_type"))),
           finished: S.Boolean,
           name: S.String,
@@ -2557,41 +2619,35 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetInstanceResponseStepWaitForEvent" });
     case 13:
       return S.Union([
-        __S(552, __c17, 8),
-        __S(553, __c17, 9),
-        __S(555, __c17, 11),
-        __S(556, __c17, 12),
+        __S(584, __c18, 8),
+        __S(585, __c18, 9),
+        __S(587, __c18, 11),
+        __S(588, __c18, 12),
       ]);
     case 14:
-      return S.Array(__S(557, __c17, 13));
+      return S.Array(__S(589, __c18, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          source: S.String,
-        }),
-      ).annotate({ identifier: "GetInstanceResponseTrigger" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
           end: S.NullOr(S.String),
-          error: S.NullOr(__S(576, __c18, 0)),
-          output: __S(545, __c17, 1),
+          error: S.NullOr(__S(608, __c19, 0)),
+          output: __S(577, __c18, 1),
           params: S.Unknown,
           queued: S.String,
-          rollback: S.NullOr(__S(546, __c17, 2)),
-          schedule: S.optional(S.NullOr(__S(547, __c17, 3))),
+          rollback: S.NullOr(__S(578, __c18, 2)),
+          schedule: S.optional(S.NullOr(__S(579, __c18, 3))),
           start: S.NullOr(S.String),
           status: S.String,
           stepCount: S.Number.pipe(T.Body("step_count")),
-          steps: __S(558, __c17, 14),
+          steps: __S(590, __c18, 14),
           success: S.NullOr(S.Boolean),
-          trigger: __S(559, __c17, 15),
+          trigger: __S(641, __c20, 1),
           versionId: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInstanceResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2602,7 +2658,25 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetInstanceResponseError" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source: __S(33, __c1, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetInstanceResponseTriggerEvent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          event: S.optional(S.NullOr(__S(640, __c20, 0))),
+          source: S.String,
+        }),
+      ).annotate({ identifier: "GetInstanceResponseTrigger" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2627,7 +2701,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetInstanceBatchTerminationStatusResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2651,7 +2725,7 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: S.NullOr(__S(576, __c18, 0)),
+          error: S.NullOr(__S(608, __c19, 0)),
           eventType: S.optional(S.NullOr(S.String).pipe(T.Body("event_type"))),
           output: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -2659,7 +2733,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetInstanceStepResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2673,7 +2747,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetSettingsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2692,7 +2766,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetTriggerRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2714,22 +2788,22 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
-          concurrency: S.optional(S.NullOr(__S(768, __c24, 0))),
+          concurrency: S.optional(S.NullOr(__S(832, __c26, 0))),
           createdOn: S.String.pipe(T.Body("created_on")),
           defaultRetention: S.optional(
-            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("default_retention")),
+            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("default_retention")),
           ),
           hasDag: S.Boolean.pipe(T.Body("has_dag")),
           id: S.String,
           language: S.String,
-          limits: S.optional(S.NullOr(__S(769, __c24, 1))),
+          limits: S.optional(S.NullOr(__S(833, __c26, 1))),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetVersionResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2745,7 +2819,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetVersionResponseLimits" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2776,7 +2850,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetVersionDagResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2800,16 +2874,16 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          nodes: __S(833, __c26, 1),
+          nodes: __S(897, __c28, 1),
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowFunction" });
     case 3:
-      return S.Record(S.String, __S(834, __c26, 2));
+      return S.Record(S.String, __S(898, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          duration: __S(128, __c4, 0),
+          duration: __S(160, __c5, 0),
           name: S.String,
           resolves: S.optional(S.NullOr(S.Number)),
           starts: S.optional(S.NullOr(S.Number)),
@@ -2820,23 +2894,23 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backoff: S.String,
-          delay: __S(128, __c4, 0),
+          delay: __S(160, __c5, 0),
           limit: S.Number,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDoConfigRetries" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          retries: __S(837, __c26, 5),
-          timeout: __S(128, __c4, 0),
+          retries: __S(901, __c28, 5),
+          timeout: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDoConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          config: __S(838, __c26, 6),
+          config: __S(902, __c28, 6),
           name: S.String,
-          nodes: __S(833, __c26, 1),
+          nodes: __S(897, __c28, 1),
           resolves: S.optional(S.NullOr(S.Number)),
           starts: S.optional(S.NullOr(S.Number)),
           type: S.String,
@@ -2846,7 +2920,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventType: S.String.pipe(T.Body("event_type")),
-          timeout: __S(128, __c4, 0),
+          timeout: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GetVersionGraphResponseWorkflowNodeStepWaitForEventOptions" });
     case 9:
@@ -2860,18 +2934,18 @@ function __c26(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(842, __c26, 10),
+          fields: __S(906, __c28, 10),
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseNodeStepWaitForEventPayloadObject" });
     case 12:
-      return S.Union([__S(841, __c26, 9), __S(843, __c26, 11)]);
+      return S.Union([__S(905, __c28, 9), __S(907, __c28, 11)]);
     case 13:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          options: S.NullOr(__S(840, __c26, 8)),
-          payload: S.optional(S.NullOr(__S(844, __c26, 12))),
+          options: S.NullOr(__S(904, __c28, 8)),
+          payload: S.optional(S.NullOr(__S(908, __c28, 12))),
           resolves: S.optional(S.NullOr(S.Number)),
           starts: S.optional(S.NullOr(S.Number)),
           type: S.String,
@@ -2890,95 +2964,111 @@ function __c26(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          allowFailure: S.NullOr(S.Boolean).pipe(T.Body("allow_failure")),
-          command: S.NullOr(S.String),
-          image: S.NullOr(S.String),
-          instanceSize: S.NullOr(S.String).pipe(T.Body("instance_size")),
-          outputs: __S(320, __c10, 0),
+          mode: S.String,
         }),
-      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions" });
+      ).annotate({ identifier: "GetVersionGraphResponseWorkflowNodeStepRunnerOptionsCacheOff" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          config: __S(838, __c26, 6),
+          key: S.NullOr(S.String),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseNodeStepRunnerOptionsCacheManual" });
+    case 17:
+      return S.Union([__S(911, __c28, 15), __S(912, __c28, 16), __S(911, __c28, 15)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          allowFailure: S.NullOr(S.Boolean).pipe(T.Body("allow_failure")),
+          cache: S.optional(S.NullOr(__S(913, __c28, 17))),
+          command: S.NullOr(S.String),
+          image: S.NullOr(S.String),
+          instanceSize: S.NullOr(S.String).pipe(T.Body("instance_size")),
+          outputs: __S(352, __c11, 0),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(902, __c28, 6),
           name: S.String,
-          options: __S(847, __c26, 15),
+          options: __S(914, __c28, 18),
           resolves: S.optional(S.NullOr(S.Number)),
           starts: S.optional(S.NullOr(S.Number)),
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepRunner" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           entrypoint: S.NullOr(S.String),
           isolationKey: S.NullOr(S.String).pipe(T.Body("isolation_key")),
           name: S.String,
-          nodes: __S(833, __c26, 1),
+          nodes: __S(897, __c28, 1),
           resolves: S.optional(S.NullOr(S.Number)),
           starts: S.optional(S.NullOr(S.Number)),
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDynamic" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          nodes: __S(833, __c26, 1),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeLoop" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          nodes: __S(833, __c26, 1),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeParallel" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          catchBlock: S.NullOr(__S(850, __c26, 18)).pipe(T.Body("catch_block")),
-          finallyBlock: S.NullOr(__S(850, __c26, 18)).pipe(T.Body("finally_block")),
-          tryBlock: S.NullOr(__S(850, __c26, 18)).pipe(T.Body("try_block")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeTry" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          condition: S.NullOr(S.String),
-          nodes: __S(833, __c26, 1),
+          nodes: __S(897, __c28, 1),
+          type: S.String,
         }),
-      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeIfBranch" });
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeLoop" });
     case 22:
-      return S.Array(__S(853, __c26, 21));
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          nodes: __S(897, __c28, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeParallel" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          branches: __S(854, __c26, 22),
+          catchBlock: S.NullOr(__S(917, __c28, 21)).pipe(T.Body("catch_block")),
+          finallyBlock: S.NullOr(__S(917, __c28, 21)).pipe(T.Body("finally_block")),
+          tryBlock: S.NullOr(__S(917, __c28, 21)).pipe(T.Body("try_block")),
           type: S.String,
         }),
-      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeIf" });
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeTry" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          branches: __S(854, __c26, 22),
+          condition: S.NullOr(S.String),
+          nodes: __S(897, __c28, 1),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeIfBranch" });
+    case 25:
+      return S.Array(__S(920, __c28, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          branches: __S(921, __c28, 25),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeIf" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          branches: __S(921, __c28, 25),
           discriminant: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeSwitch" });
-    case 25:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
-          functions: __S(835, __c26, 3),
-          nodes: __S(833, __c26, 1),
-          payload: S.optional(S.NullOr(__S(844, __c26, 12))),
+          functions: __S(899, __c28, 3),
+          nodes: __S(897, __c28, 1),
+          payload: S.optional(S.NullOr(__S(908, __c28, 12))),
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStart" });
-    case 26:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2987,60 +3077,60 @@ function __c26(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeFunctionCall" });
-    case 27:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeBreak" });
-    case 28:
+    case 31:
       return S.Union([
-        __S(836, __c26, 4),
-        __S(839, __c26, 7),
-        __S(845, __c26, 13),
-        __S(846, __c26, 14),
-        __S(848, __c26, 16),
-        __S(849, __c26, 17),
-        __S(850, __c26, 18),
-        __S(851, __c26, 19),
-        __S(852, __c26, 20),
-        __S(850, __c26, 18),
-        __S(855, __c26, 23),
-        __S(856, __c26, 24),
-        __S(857, __c26, 25),
-        __S(858, __c26, 26),
-        __S(834, __c26, 2),
-        __S(859, __c26, 27),
+        __S(900, __c28, 4),
+        __S(903, __c28, 7),
+        __S(909, __c28, 13),
+        __S(910, __c28, 14),
+        __S(915, __c28, 19),
+        __S(916, __c28, 20),
+        __S(917, __c28, 21),
+        __S(918, __c28, 22),
+        __S(919, __c28, 23),
+        __S(917, __c28, 21),
+        __S(922, __c28, 26),
+        __S(923, __c28, 27),
+        __S(924, __c28, 28),
+        __S(925, __c28, 29),
+        __S(898, __c28, 2),
+        __S(926, __c28, 30),
       ]);
-    case 29:
-      return S.Array(__S(860, __c26, 28));
-    case 30:
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(927, __c28, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
-          functions: __S(835, __c26, 3),
-          nodes: __S(861, __c26, 29),
-          payload: S.optional(S.NullOr(__S(844, __c26, 12))),
+          functions: __S(899, __c28, 3),
+          nodes: __S(928, __c29, 0),
+          payload: S.optional(S.NullOr(__S(908, __c28, 12))),
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflow" });
-    case 31:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           version: S.Number,
-          workflow: __S(862, __c26, 30),
+          workflow: __S(929, __c29, 1),
         }),
       ).annotate({ identifier: "GetVersionGraphResponseGraph" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          graph: S.NullOr(__S(863, __c26, 31)),
+          graph: S.NullOr(__S(930, __c29, 2)),
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
@@ -3048,7 +3138,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetVersionGraphResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3071,11 +3161,11 @@ function __c28(j: number): any {
           className: S.String.pipe(T.Body("class_name")),
           createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
-          instances: __S(928, __c29, 0),
+          instances: __S(992, __c31, 0),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          schedules: S.optional(S.NullOr(__S(930, __c29, 2))),
+          schedules: S.optional(S.NullOr(__S(994, __c31, 2))),
           scriptDeleted: S.optional(S.NullOr(S.Boolean).pipe(T.Body("script_deleted"))),
           scriptName: S.String.pipe(T.Body("script_name")),
           triggeredOn: S.NullOr(S.String).pipe(T.Body("triggered_on")),
@@ -3083,7 +3173,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetWorkflowResponse" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -3095,10 +3185,10 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "GetWorkflowResponseSchedule" });
     case 2:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(993, __c31, 1));
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3131,23 +3221,24 @@ function __c30(j: number): any {
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           startedOn: S.NullOr(S.String).pipe(T.Body("started_on")),
           status: S.String,
+          trigger: S.optional(S.NullOr(__S(641, __c20, 1))),
           triggerSource: S.optional(S.NullOr(S.String).pipe(T.Body("trigger_source"))),
           versionId: S.String.pipe(T.Body("version_id")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }),
       ).annotate({ identifier: "ListInstancesResponseResultItem" });
     case 2:
-      return S.Array(__S(961, __c30, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(962, __c30, 2).pipe(T.EnvelopePayload()),
+          result: __S(1026, __c32, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3170,31 +3261,31 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
-          concurrency: S.optional(S.NullOr(__S(768, __c24, 0))),
+          concurrency: S.optional(S.NullOr(__S(832, __c26, 0))),
           createdOn: S.String.pipe(T.Body("created_on")),
           defaultRetention: S.optional(
-            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("default_retention")),
+            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("default_retention")),
           ),
           hasDag: S.Boolean.pipe(T.Body("has_dag")),
           id: S.String,
           language: S.String,
-          limits: S.optional(S.NullOr(__S(769, __c24, 1))),
+          limits: S.optional(S.NullOr(__S(833, __c26, 1))),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }),
       ).annotate({ identifier: "ListVersionsResponseResultItem" });
     case 2:
-      return S.Array(__S(993, __c31, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(994, __c31, 2).pipe(T.EnvelopePayload()),
+          result: __S(1058, __c33, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3213,35 +3304,35 @@ function __c32(j: number): any {
           className: S.String.pipe(T.Body("class_name")),
           createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
-          instances: __S(928, __c29, 0),
+          instances: __S(992, __c31, 0),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          schedules: S.optional(S.NullOr(__S(930, __c29, 2))),
+          schedules: S.optional(S.NullOr(__S(994, __c31, 2))),
           scriptDeleted: S.optional(S.NullOr(S.Boolean).pipe(T.Body("script_deleted"))),
           scriptName: S.String.pipe(T.Body("script_name")),
           triggeredOn: S.NullOr(S.String).pipe(T.Body("triggered_on")),
         }),
       ).annotate({ identifier: "ListWorkflowsResponseResultItem" });
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1089, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1026, __c32, 2).pipe(T.EnvelopePayload()),
+          result: __S(1090, __c34, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWorkflowsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          body: __S(65, __c2, 1).pipe(T.HttpBody()),
+          body: __S(97, __c3, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -3254,7 +3345,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ReplaceTriggerRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3275,7 +3366,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "SendInstanceEventRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3302,14 +3393,14 @@ function __c35(j: number): any {
       ).annotate({ identifier: "SubscribeInstanceTokenResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
-          body: __S(320, __c10, 0).pipe(T.HttpBody()),
+          body: __S(352, __c11, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -3329,7 +3420,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "TerminateInstanceBatchResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3350,18 +3441,18 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "UpdateWorkflowRequestSchedule" });
     case 3:
-      return S.Array(__S(1186, __c37, 2));
+      return S.Array(__S(1250, __c39, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
           className: S.String.pipe(T.Body("class_name")),
-          concurrency: S.optional(__S(1184, __c37, 0)),
-          defaultRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("default_retention"))),
+          concurrency: S.optional(__S(1248, __c39, 0)),
+          defaultRetention: S.optional(__S(192, __c6, 0).pipe(T.Body("default_retention"))),
           jurisdiction: S.optional(S.String),
-          limits: S.optional(__S(1185, __c37, 1)),
-          schedules: S.optional(__S(1187, __c37, 3)),
+          limits: S.optional(__S(1249, __c39, 1)),
+          schedules: S.optional(__S(1251, __c39, 3)),
           scriptName: S.String.pipe(T.Body("script_name")),
         })
           .pipe(

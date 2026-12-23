@@ -317,9 +317,9 @@ export type OrderBy = "host" | "created";
 export interface ListSiteInfoRequest {
   /** Identifier. */
   accountId: string;
-  /** Number of items to return per page of results. */
+  /** Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10. */
   perPage?: number | undefined;
-  /** Current page within the paginated list of results. */
+  /** Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1. */
   page?: number | undefined;
   /** The property used to sort the list of results. */
   orderBy?: OrderBy | (string & {}) | undefined;

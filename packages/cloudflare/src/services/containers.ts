@@ -938,6 +938,8 @@ export interface GenerateRegistryCredentialsRequest {
   expirationMinutes?: number | undefined;
   /** The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries. */
   permissions?: GenerateRegistryCredentialsRequestPermissions | undefined;
+  /** A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The `cf-` prefix is reserved. For external registries, Cloudflare validates the value and then ignores it. */
+  service?: string | undefined;
 }
 export interface GenerateRegistryCredentialsResponse {
   /** A unique identifier for the user's account. */
@@ -2321,6 +2323,7 @@ function __c13(j: number): any {
           domain: S.String.pipe(T.Label()),
           expirationMinutes: S.optional(S.Number.pipe(T.Body("expiration_minutes"))),
           permissions: S.optional(__S(208, __c13, 0)),
+          service: S.optional(S.String),
         })
           .pipe(
             T.Http({

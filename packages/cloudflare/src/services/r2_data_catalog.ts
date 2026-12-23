@@ -217,6 +217,8 @@ export interface CatalogCredentialRequest {
   /** Provides the Cloudflare API token for accessing R2. */
   token: Redacted.Redacted<string>;
 }
+/** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+export type CatalogJurisdiction = "default" | "fedramp";
 export interface EnableR2DataCatalogRequest {
   /** Identifies the account. */
   accountId: string;
@@ -224,6 +226,8 @@ export interface EnableR2DataCatalogRequest {
   bucketName: string;
   /** Contains request to store catalog credentials. */
   credential?: CatalogCredentialRequest | undefined;
+  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+  jurisdiction?: CatalogJurisdiction | (string & {}) | undefined;
 }
 export interface EnableR2DataCatalogResponse {
   /** Specifies the Iceberg REST catalog URI that clients use to connect to the catalog. */
@@ -394,8 +398,8 @@ export interface GetR2DataCatalogResponse {
   credentialStatus?: GetR2DataCatalogResponseCredentialStatus | null | undefined;
   /** Use this to uniquely identify the catalog. */
   id: string;
-  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
-  jurisdiction?: string | null | undefined;
+  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+  jurisdiction?: CatalogJurisdiction | null | undefined;
   /** Configures maintenance for the catalog. */
   maintenanceConfig?: CatalogMaintenanceConfig | null | undefined;
   /** Specifies the catalog name (generated from account and bucket name). */
@@ -557,8 +561,8 @@ export interface R2DataCatalog2 {
   credentialStatus?: R2DataCatalogCredentialStatus | null | undefined;
   /** Use this to uniquely identify the catalog. */
   id: string;
-  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
-  jurisdiction?: string | null | undefined;
+  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+  jurisdiction?: CatalogJurisdiction | null | undefined;
   /** Configures maintenance for the catalog. */
   maintenanceConfig?: CatalogMaintenanceConfig | null | undefined;
   /** Specifies the catalog name (generated from account and bucket name). */
@@ -1056,6 +1060,7 @@ function __c2(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           credential: S.optional(__S(16, __c2, 0)),
+          jurisdiction: S.optional(S.String),
         })
           .pipe(
             T.Http({

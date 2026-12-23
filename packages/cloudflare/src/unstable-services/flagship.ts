@@ -136,6 +136,8 @@ export type JsonValueList = Array<JsonValue>;
 export type JsonValue = string | number | boolean | JsonValueMap | JsonValueList;
 export interface BaseCondition {
   attribute: string;
+  /** Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators. */
+  caseSensitive?: boolean | null | undefined;
   operator: BaseConditionOperator | (string & {});
   value: JsonValue;
 }
@@ -211,6 +213,8 @@ export interface CreateAppFlagRequest {
   key: string;
   /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
   metadata?: CreateAppFlagRequestMetadata | null | undefined;
+  /** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). */
+  public?: boolean | undefined;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: CreateAppFlagRequestRules;
   /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
@@ -238,6 +242,8 @@ export interface CreateAppFlagResponse {
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
   metadata?: CreateAppFlagResponseMetadata | null | undefined;
+  /** Whether the flag can be evaluated without credentials. */
+  public: boolean;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: CreateAppFlagResponseRules;
   /** Server-inferred value type shared by all of the flag's variations. */
@@ -337,6 +343,8 @@ export interface EvaluateAppOfrepResponse {
   /** Name of the variation that supplied the resolved value. Omitted when the flag is disabled. */
   variant?: string | null | undefined;
 }
+/** Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`. */
+export type EvaluateAppOfrepAllRequestFlagshipEventStream = "sse";
 /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
 export type EvaluateAppOfrepAllRequestContext = { [key: string]: JsonValue | undefined };
 export interface EvaluateAppOfrepAllRequest {
@@ -344,11 +352,24 @@ export interface EvaluateAppOfrepAllRequest {
   accountId: string;
   /** Flagship app ID returned when the app was created. */
   appId: string;
+  /** Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches. */
+  flagConfigEtag?: string | undefined;
   /** Previously returned ETag, or `*`. */
   ifNoneMatch?: string | undefined;
+  /** Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`. */
+  flagshipEventStream?: EvaluateAppOfrepAllRequestFlagshipEventStream | (string & {}) | undefined;
   /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
   context?: EvaluateAppOfrepAllRequestContext | undefined;
 }
+export type EvaluateAppOfrepAllResponseEventStreamType = "sse";
+export interface EvaluateAppOfrepAllResponseEventStream {
+  inactivityDelaySec: number;
+  type: EvaluateAppOfrepAllResponseEventStreamType;
+  /** Single-use, ticket-authenticated SSE URL. */
+  url: string;
+}
+/** Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available. */
+export type EvaluateAppOfrepAllResponseEventStreams = Array<EvaluateAppOfrepAllResponseEventStream>;
 /** OpenFeature error code for the failed evaluation. */
 export type Error400BodyErrorCode2 =
   | "PROVIDER_NOT_READY"
@@ -371,9 +392,16 @@ export type EvaluateAppOfrepAllResponseFlag =
   | FlagshipOfrepEvaluationFailure;
 /** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
 export type EvaluateAppOfrepAllResponseFlags = Array<EvaluateAppOfrepAllResponseFlag>;
+export interface EvaluateAppOfrepAllResponseMetadata {
+  /** Hash of the configuration used for this response. */
+  version: string;
+}
 export interface EvaluateAppOfrepAllResponse {
+  /** Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available. */
+  eventStreams?: EvaluateAppOfrepAllResponseEventStreams | null | undefined;
   /** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
   flags: EvaluateAppOfrepAllResponseFlags;
+  metadata: EvaluateAppOfrepAllResponseMetadata;
 }
 export interface GetAppRequest {
   /** Cloudflare account ID that owns the Flagship app. */
@@ -389,14 +417,29 @@ export interface GetAppResponse {
   /** Email of the actor who last modified the app, or `unknown` when unavailable. */
   updatedBy: string;
 }
+/** Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`. */
+export type GetAppDefinitionRequestFlagshipEventStream = "sse";
 export interface GetAppDefinitionRequest {
   /** Cloudflare account ID that owns the Flagship app. */
   accountId: string;
   /** Flagship app ID returned when the app was created. */
   appId: string;
+  /** Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches. */
+  flagConfigEtag?: string | undefined;
   /** Previously returned ETag, or `*`. */
   ifNoneMatch?: string | undefined;
+  /** Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`. */
+  flagshipEventStream?: GetAppDefinitionRequestFlagshipEventStream | (string & {}) | undefined;
 }
+export type GetAppDefinitionResponseEventStreamType = "sse";
+export interface GetAppDefinitionResponseEventStream {
+  inactivityDelaySec: number;
+  type: GetAppDefinitionResponseEventStreamType;
+  /** Single-use, ticket-authenticated SSE URL. */
+  url: string;
+}
+/** Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available. */
+export type GetAppDefinitionResponseEventStreams = Array<GetAppDefinitionResponseEventStream>;
 export type GetAppDefinitionResponseFlagMetadataValue = boolean | string | number;
 /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
 export type GetAppDefinitionResponseFlagMetadata = {
@@ -424,6 +467,8 @@ export interface GetAppDefinitionResponseFlag {
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
   metadata?: GetAppDefinitionResponseFlagMetadata | null | undefined;
+  /** Present only on flags that can be evaluated without credentials. */
+  public?: boolean | null | undefined;
   rules: GetAppDefinitionResponseFlagRules;
   /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
   variations: GetAppDefinitionResponseFlagVariations;
@@ -431,8 +476,12 @@ export interface GetAppDefinitionResponseFlag {
 export type GetAppDefinitionResponseFlags = {
   [key: string]: GetAppDefinitionResponseFlag | undefined;
 };
+export type GetAppDefinitionResponseMetadata = EvaluateAppOfrepAllResponseMetadata;
 export interface GetAppDefinitionResponse {
+  /** Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available. */
+  eventStreams?: GetAppDefinitionResponseEventStreams | null | undefined;
   flags: GetAppDefinitionResponseFlags;
+  metadata: EvaluateAppOfrepAllResponseMetadata;
 }
 export interface GetAppEvaluateRequest {
   /** Cloudflare account ID that owns the Flagship app. */
@@ -472,6 +521,8 @@ export interface GetAppFlagResponse {
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
   metadata?: GetAppFlagResponseMetadata | null | undefined;
+  /** Whether the flag can be evaluated without credentials. */
+  public: boolean;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: GetAppFlagResponseRules;
   /** Server-inferred value type shared by all of the flag's variations. */
@@ -511,6 +562,8 @@ export interface FlagshipFlag {
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
   metadata?: FlagshipFlagMetadata | null | undefined;
+  /** Whether the flag can be evaluated without credentials. */
+  public: boolean;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: FlagshipFlagRules;
   /** Server-inferred value type shared by all of the flag's variations. */
@@ -605,6 +658,8 @@ export interface PatchAppFlagRequest {
   enabled?: boolean | undefined;
   /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
   metadata?: PatchAppFlagRequestMetadata | null | undefined;
+  /** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). */
+  public?: boolean | undefined;
 }
 export type PatchAppFlagResponseMetadataValue = boolean | string | number;
 /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
@@ -628,6 +683,8 @@ export interface PatchAppFlagResponse {
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
   metadata?: PatchAppFlagResponseMetadata | null | undefined;
+  /** Whether the flag can be evaluated without credentials. */
+  public: boolean;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: PatchAppFlagResponseRules;
   /** Server-inferred value type shared by all of the flag's variations. */
@@ -679,6 +736,8 @@ export interface UpdateAppFlagRequest {
   key: string;
   /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
   metadata?: UpdateAppFlagRequestMetadata | null | undefined;
+  /** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). */
+  public?: boolean | undefined;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: UpdateAppFlagRequestRules;
   /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
@@ -706,6 +765,8 @@ export interface UpdateAppFlagResponse {
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
   metadata?: UpdateAppFlagResponseMetadata | null | undefined;
+  /** Whether the flag can be evaluated without credentials. */
+  public: boolean;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
   rules: UpdateAppFlagResponseRules;
   /** Server-inferred value type shared by all of the flag's variations. */
@@ -748,7 +809,7 @@ export type CreateAppFlagError =
   | FlagshipFlagAlreadyExists
   | FlagshipAppNotFound
   | CloudflareOpError;
-/** Create flag Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation. */
+/** Create flag Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only. */
 export const createAppFlag: API.OperationMethod<
   CreateAppFlagRequest,
   CreateAppFlagResponse,
@@ -838,7 +899,7 @@ export const evaluateAppOfrep: API.OperationMethod<
 }));
 
 export type EvaluateAppOfrepAllError = CloudflareOpError;
-/** Evaluate all flags (OFREP) Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body. */
+/** Evaluate all flags (OFREP) Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results and `metadata.version` are unchanged; pass an SSE event version as `flagConfigEtag` to refetch with `200` even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body. */
 export const evaluateAppOfrepAll: API.OperationMethod<
   EvaluateAppOfrepAllRequest,
   EvaluateAppOfrepAllResponse,
@@ -874,7 +935,7 @@ export const getApp: API.OperationMethod<
 }));
 
 export type GetAppDefinitionError = CloudflareOpError;
-/** Get flag definitions Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. */
+/** Get flag definitions Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches. */
 export const getAppDefinition: API.OperationMethod<
   GetAppDefinitionRequest,
   GetAppDefinitionResponse,
@@ -1007,7 +1068,7 @@ export const listApps: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchAppFlagError = CloudflareOpError;
-/** Partially update flag Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes. */
+/** Partially update flag Applies a partial update to lightweight flag fields: `enabled`, `public`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes. */
 export const patchAppFlag: API.OperationMethod<
   PatchAppFlagRequest,
   PatchAppFlagResponse,
@@ -1108,7 +1169,9 @@ function __c2(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
+          flagConfigEtag: S.optional(S.String.pipe(T.Query())),
           ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+          flagshipEventStream: S.optional(S.String.pipe(T.Header("Flagship-Event-Stream"))),
         })
           .pipe(
             T.Http({
@@ -1136,6 +1199,7 @@ function __c2(j: number): any {
           enabled: S.Boolean,
           key: S.String,
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.optional(S.NullOr(S.Boolean)),
           rules: __S(66, __c2, 2),
           variations: __S(768, __c24, 0),
         }),
@@ -1145,7 +1209,9 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          eventStreams: S.optional(S.NullOr(__S(897, __c28, 1))),
           flags: __S(68, __c2, 4),
+          metadata: __S(898, __c28, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAppDefinitionResponse" });
   }
@@ -1260,6 +1326,7 @@ function __c6(j: number): any {
           enabled: S.Boolean,
           key: S.String,
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.Boolean,
           rules: __S(513, __c16, 1),
           type: S.String,
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
@@ -1342,6 +1409,7 @@ function __c9(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.optional(S.Boolean),
         })
           .pipe(
             T.Http({
@@ -1360,6 +1428,7 @@ function __c9(j: number): any {
           enabled: S.Boolean,
           key: S.String,
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.Boolean,
           rules: __S(513, __c16, 1),
           type: S.String,
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
@@ -1402,6 +1471,7 @@ function __c11(j: number): any {
           enabled: S.Boolean,
           key: S.String,
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.optional(S.Boolean),
           rules: __S(513, __c16, 1),
           type: S.optional(S.String),
           variations: __S(544, __c17, 0),
@@ -1456,6 +1526,7 @@ function __c14(j: number): any {
           enabled: S.Boolean,
           key: S.String,
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.optional(S.Boolean),
           rules: __S(513, __c16, 1),
           type: S.optional(S.String),
           variations: __S(544, __c17, 0),
@@ -1477,6 +1548,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attribute: S.String,
+          caseSensitive: S.optional(S.NullOr(S.Boolean).pipe(T.Body("case_sensitive"))),
           operator: S.String,
           value: __S(612, __c19, 4),
         }),
@@ -1578,6 +1650,7 @@ function __c18(j: number): any {
           enabled: S.Boolean,
           key: S.String,
           metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          public: S.Boolean,
           rules: __S(513, __c16, 1),
           type: S.String,
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
@@ -1738,7 +1811,9 @@ function __c27(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
+          flagConfigEtag: S.optional(S.String.pipe(T.Query())),
           ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+          flagshipEventStream: S.optional(S.String.pipe(T.Header("Flagship-Event-Stream"))),
           context: S.optional(__S(768, __c24, 0)),
         })
           .pipe(
@@ -1765,9 +1840,31 @@ function __c27(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          eventStreams: S.optional(S.NullOr(__S(897, __c28, 1))),
           flags: __S(867, __c27, 3),
+          metadata: __S(898, __c28, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EvaluateAppOfrepAllResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          inactivityDelaySec: S.Number,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "EvaluateAppOfrepAllResponseEventStream" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.String,
+        }),
+      ).annotate({ identifier: "EvaluateAppOfrepAllResponseMetadata" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
