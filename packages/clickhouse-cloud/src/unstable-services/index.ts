@@ -3,6 +3,7 @@ export * as backup from "./backup.ts";
 export * as billing from "./billing.ts";
 export * as clickPipes from "./click_pipes.ts";
 export * as clickStack from "./click_stack.ts";
+export * as notifications from "./notifications.ts";
 export * as organization from "./organization.ts";
 export * as postgres from "./postgres.ts";
 export * as queryAdvisor from "./query_advisor.ts";
