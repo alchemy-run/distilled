@@ -24,6 +24,9 @@
  * time; `GET {apiUrl}/tunnel/status` and `DELETE {apiUrl}/tunnel/{tunnelId}`
  * are plain HTTP.
  *
+ * {@link connect} is the tunnel, as a layer, and `dial` is the caller's answer
+ * to each `open`; {@link status} and {@link done} are operations on it.
+ *
  * The caller supplies `dial`, so nothing here opens a socket of its own: on
  * Workers it can use `connect()` from `cloudflare:sockets`, on Node a
  * `net.Socket`, or it can answer in memory.
@@ -31,12 +34,14 @@
 
 import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
+import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FiberSet from "effect/FiberSet";
 import * as Latch from "effect/Latch";
+import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
@@ -125,6 +130,7 @@ export interface DestinationTunnelRequest {
    * `invalid_selector`.
    */
   readonly selectors: ReadonlyArray<string>;
+  /** Answers each connection the guest opens: with the connection it dialed, or with why it could not. */
   readonly dial: (
     target: DialTarget,
   ) => Effect.Effect<DialedConnection, DestinationDialFailed, Scope.Scope>;
@@ -154,15 +160,20 @@ export const SelectorReport = Schema.Struct({
 });
 export type SelectorReport = typeof SelectorReport.Type;
 
-/** A running destination tunnel. It stops with the scope it was opened in. */
-export interface DestinationTunnel {
+/** A running tunnel, as the instance acknowledged it. */
+export interface DestinationTunnelStatus {
   readonly tunnelId: string;
   /** The selectors as the instance acknowledged them, with what each bound in the guest. */
   readonly selectors: ReadonlyArray<SelectorReport>;
   readonly configHash: string;
-  /** Waits until the tunnel ends, and fails with why. */
-  readonly done: Effect.Effect<never, DestinationTunnelError>;
 }
+
+/** A running destination tunnel; {@link connect} starts it. */
+export class DestinationTunnel
+  extends /*@__PURE__*/ Context.Service<
+    DestinationTunnel,
+    DestinationTunnelStatus & { readonly done: Effect.Effect<never, DestinationTunnelError> }
+  >()("LimrunDestinationTunnel") {}
 
 const ConnectionId = Schema.Number;
 
@@ -264,15 +275,13 @@ const dataFrame = (id: number, payload: Uint8Array): Uint8Array => {
   return frame;
 };
 
-/**
- * Starts a destination tunnel on the instance on the fiber's
- * `InstanceConnection`, in the ambient scope, and waits until the instance
- * is ready. Each connection the guest makes to a selector runs `dial` and
- * relays bytes both ways under the protocol's flow control.
- */
-export const openDestinationTunnel = (
+const start = (
   request: DestinationTunnelRequest,
-): Effect.Effect<DestinationTunnel, DestinationTunnelOpenError, Scope.Scope | GuestSocketContext> =>
+): Effect.Effect<
+  DestinationTunnel["Service"],
+  DestinationTunnelOpenError,
+  Scope.Scope | GuestSocketContext
+> =>
   Effect.gen(function* () {
     const window = request.window ?? DEFAULT_WINDOW;
     const socket = yield* openGuestSocket("/tunnel");
@@ -530,5 +539,26 @@ export const openDestinationTunnel = (
       selectors: started.selectors,
       configHash: started.configHash,
       done: Deferred.await(ended),
-    } satisfies DestinationTunnel;
+    };
   });
+
+/**
+ * A destination tunnel on the instance on the fiber's `InstanceConnection`.
+ * It is ready when the layer is built, and stops with the layer's scope. Each
+ * connection the guest makes to a selector runs `dial` and relays bytes both
+ * ways under the protocol's flow control.
+ */
+export const connect = (
+  request: DestinationTunnelRequest,
+): Layer.Layer<DestinationTunnel, DestinationTunnelOpenError, GuestSocketContext> =>
+  Layer.effect(DestinationTunnel, start(request));
+
+/** The tunnel's id, and its selectors with what each bound in the guest. */
+export const status = (): Effect.Effect<DestinationTunnelStatus, never, DestinationTunnel> =>
+  DestinationTunnel.use(({ tunnelId, selectors, configHash }) =>
+    Effect.succeed({ tunnelId, selectors, configHash }),
+  );
+
+/** Waits until the tunnel ends, and fails with why. */
+export const done = (): Effect.Effect<never, DestinationTunnelError, DestinationTunnel> =>
+  DestinationTunnel.use((tunnel) => tunnel.done);

@@ -13,8 +13,8 @@
  * services (`processes`, `files`, `git`, `computer_use`, ...) go to the
  * sandbox's toolbox, so configure a sandbox on the credentials (or provide
  * `withSandbox`). `Toolbox` holds what REST can't carry (SSE logs and
- * watches, the attach WebSocket, multipart transfers), `Events` the sandbox
- * events WebSocket, and `Webhooks` the signed webhook payloads.
+ * watches, multipart transfers), `Pty` the attach WebSocket, `Events` the
+ * sandbox events WebSocket, and `Webhooks` the signed webhook payloads.
  *
  * @example
  * ```ts
@@ -51,6 +51,7 @@ export * as Errors from "./errors.ts";
 export * as Events from "./events.ts";
 export * as Pagination from "./pagination.ts";
 export * as Protocol from "./protocol.ts";
+export * as Pty from "./pty.ts";
 export * as Retry from "./retry.ts";
 export * as Toolbox from "./toolbox.ts";
 export * as Traits from "./traits.ts";

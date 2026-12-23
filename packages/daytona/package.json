@@ -51,6 +51,12 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./Pty": {
+      "types": "./lib/pty.d.ts",
+      "bun": "./src/pty.ts",
+      "worker": "./src/pty.ts",
+      "default": "./lib/pty.js"
+    },
     "./Toolbox": {
       "types": "./lib/toolbox.d.ts",
       "bun": "./src/toolbox.ts",
@@ -104,6 +110,12 @@
       "bun": "./src/v2/retry.ts",
       "worker": "./src/v2/retry.ts",
       "default": "./lib/v2/retry.js"
+    },
+    "./v2/Pty": {
+      "types": "./lib/v2/pty.d.ts",
+      "bun": "./src/v2/pty.ts",
+      "worker": "./src/v2/pty.ts",
+      "default": "./lib/v2/pty.js"
     },
     "./v2/Toolbox": {
       "types": "./lib/v2/toolbox.d.ts",
