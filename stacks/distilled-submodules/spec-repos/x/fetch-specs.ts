@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fetches the X API v2 OpenAPI spec and the X Ads API documentation to
- * ../specs/.
+ * Fetches the X API v2 OpenAPI spec, the X Ads API documentation and the
+ * X Money (X Pay) OpenAPI spec to ../specs/.
  *
  * X publishes ONE OpenAPI 3.0 document for API v2, served by the API itself
  * at https://api.x.com/2/openapi.json (the document its developer docs
@@ -16,6 +16,10 @@
  *   page: https://docs.x.com/x-ads-api/campaign-management/reference.md
  *   file: ../specs/ads/campaign-management/reference.md
  *
+ * X Money publishes one OpenAPI 3.1 document in YAML at
+ * https://api.money.x.com/docs/openapi.yaml (the document its API reference
+ * renders). It is mirrored verbatim.
+ *
  * Usage:
  *   node fetch-specs.ts
  *
@@ -24,6 +28,7 @@
  *   ../specs/ads/_manifest.json  every X Ads page, sorted
  *   ../specs/ads/llms.txt        X's index of the X Ads pages
  *   ../specs/ads/<page>.md       one file per X Ads page
+ *   ../specs/money/openapi.yaml  the X Money OpenAPI document
  */
 
 import { mkdir, rm, writeFile } from "node:fs/promises";
@@ -77,6 +82,26 @@ const fetchOpenApi = async () => {
   await writeFile(output, JSON.stringify(spec, null, 2) + "\n");
 
   console.log(`Done! OpenAPI ${spec.openapi} — ${Object.keys(spec.paths as object).length} paths`);
+};
+
+const MONEY_SPEC_URL = "https://api.money.x.com/docs/openapi.yaml";
+
+const fetchMoneyOpenApi = async () => {
+  console.log(`Fetching OpenAPI spec from ${MONEY_SPEC_URL}...`);
+  const response = await fetch(MONEY_SPEC_URL, {
+    headers: { accept: "application/yaml, text/yaml", "user-agent": ADS_USER_AGENT },
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${MONEY_SPEC_URL}: ${response.status} ${response.statusText}`);
+  }
+  const text = await response.text();
+  if (!/^openapi: 3\./m.test(text) || !/^paths:/m.test(text)) {
+    throw new Error(`${MONEY_SPEC_URL} returned no top-level \`openapi\`/\`paths\` keys`);
+  }
+  const dir = join(SPECS_DIR, "money");
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, "openapi.yaml"), text);
+  console.log(`Done! X Money OpenAPI, ${text.length} bytes`);
 };
 
 const fetchMarkdown = async (path: string): Promise<string> => {
@@ -151,3 +176,4 @@ const fetchAdsDocs = async () => {
 
 await fetchOpenApi();
 await fetchAdsDocs();
+await fetchMoneyOpenApi();

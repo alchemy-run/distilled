@@ -1,8 +1,9 @@
 # spec-mirror-x
 
 A git mirror of the [X API v2](https://docs.x.com/x-api)
-[OpenAPI spec](https://api.x.com/2/openapi.json) and the
-[X Ads API documentation](https://docs.x.com/x-ads-api), reduced to exactly the
+[OpenAPI spec](https://api.x.com/2/openapi.json), the
+[X Ads API documentation](https://docs.x.com/x-ads-api) and the
+[X Money OpenAPI spec](https://api.money.x.com/docs), reduced to exactly the
 files the [`@distilled.cloud/x`](https://github.com/alchemy-run/distilled)
 generator reads:
 
@@ -14,6 +15,7 @@ generator reads:
   - `specs/ads/llms.txt` — X's index of the pages
   - `specs/ads/<area>/reference.md` — the endpoint reference pages
   - `specs/ads/<guide>.md` — the analytics, measurement, and fundamentals guides
+- `specs/money/openapi.yaml` — `https://api.money.x.com/docs/openapi.yaml`
 
 The mirror is updated every 24 hours by
 [`.github/workflows/update-specs.yml`](./.github/workflows/update-specs.yml).
