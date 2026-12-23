@@ -34,6 +34,7 @@ import {
   ServiceUnavailable,
   TooManyRequests,
   Unauthorized,
+  isRetryableServerStatus,
 } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
@@ -236,7 +237,7 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
           }),
         );
       }
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,

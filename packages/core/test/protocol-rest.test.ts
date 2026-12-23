@@ -1392,6 +1392,14 @@ describe("restProtocol status classes and fallbacks", () => {
     expect(error.retryAfter).toBeUndefined();
   });
 
+  test("501 and 505 go to the unknownError hook, since they are permanent", async () => {
+    for (const status of [501, 505]) {
+      const error = await failOn(() => json({ message: "not implemented" }, status));
+      expect(error).toBeInstanceOf(TestUnknownError);
+      expect((error.info as RestErrorInfo).status).toBe(status);
+    }
+  });
+
   test("undeclared 4xx statuses go to the unknownError hook with the wire details", async () => {
     const error = await failOn(() =>
       json({ code: "PAYMENT", message: "pay up" }, 402, { "x-id": "r1" }),

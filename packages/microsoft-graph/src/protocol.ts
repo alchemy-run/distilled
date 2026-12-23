@@ -28,7 +28,11 @@
  *             from the classes the operation lists.
  */
 
-import { InternalServerError, InvalidInput } from "@distilled.cloud/core/errors";
+import {
+  InternalServerError,
+  InvalidInput,
+  isRetryableServerStatus,
+} from "@distilled.cloud/core/errors";
 import type {
   DeclaredErrorClass,
   DecodeArgs,
@@ -255,8 +259,8 @@ const decodeWith = ({ response, outputAst, errors }: DecodeArgs, oauthErrors: bo
         );
       }
 
-      // 5. Any other 5xx -> retryable server error.
-      if (status >= 500) {
+      // 5. Any other retryable 5xx -> retryable server error.
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message: graph?.message ?? `HTTP ${status}`,

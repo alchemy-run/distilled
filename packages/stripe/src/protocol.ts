@@ -31,7 +31,11 @@
  */
 
 import * as API from "@distilled.cloud/core/api";
-import { InternalServerError, type InvalidInput } from "@distilled.cloud/core/errors";
+import {
+  InternalServerError,
+  type InvalidInput,
+  isRetryableServerStatus,
+} from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
   DeclaredErrorClass,
@@ -218,7 +222,7 @@ const matchStripeError = (
   if (!err || typeof err.type !== "string") {
     // A 5xx without an envelope (a proxy page) is a server fault worth a
     // retry, as below.
-    if (status >= 500) {
+    if (isRetryableServerStatus(status)) {
       return new InternalServerError({
         message: `HTTP ${status}`,
         retryAfter: parseRetryAfterForStatus(status, headers),
@@ -286,9 +290,9 @@ const matchStripeError = (
     });
   }
 
-  // Unmapped 5xx (e.g. proxy statuses) -> retryable server error (v1
+  // Unmapped retryable 5xx (e.g. proxy statuses) -> retryable server error (v1
   // convention; v0 fell through to UnknownStripeError here).
-  if (status >= 500) {
+  if (isRetryableServerStatus(status)) {
     return new InternalServerError({
       message: common.message ?? `HTTP ${status}`,
       retryAfter: parseRetryAfterForStatus(status, headers),
