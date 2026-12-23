@@ -82,10 +82,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type AddSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Mount a file uploaded via the Files API into the session. */
 export interface BetaManagedAgentsFileResourceParams {
@@ -114,7 +114,6 @@ export interface BetaManagedAgentsFileResource {
   updated_at: string;
 }
 export type AddSessionResourceResponse = BetaManagedAgentsFileResource;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveSessionRequest {
   session_id: string;
@@ -663,7 +662,6 @@ export interface BetaManagedAgentsSession {
   /** Whether the agent can keep working and respond to messages while its tool calls run. */
   async_tools: BetaManagedAgentsSessionAsyncTools;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveSessionThreadRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveSessionThreadRequest {
   session_id: string;
@@ -755,7 +753,6 @@ export interface BetaManagedAgentsSessionThread {
   /** Timing statistics for this thread. Null until the thread's first status transition. */
   stats: BetaManagedAgentsSessionThreadStats | null;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type CreateSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent version */
 export interface BetaManagedAgentsAgentParams {
@@ -1231,7 +1228,6 @@ export interface CreateSessionRequest {
   /** Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools. */
   async_tools?: BetaManagedAgentsSessionAsyncToolsParams | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type DeleteSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteSessionRequest {
   session_id: string;
@@ -1247,7 +1243,6 @@ export interface BetaManagedAgentsDeletedSession {
   type: string;
   id: string;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type DeleteSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteSessionResourceRequest {
   session_id: string;
@@ -1266,7 +1261,6 @@ export interface BetaManagedAgentsDeleteSessionResource {
   session_resource_id: string;
   id: string;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetSessionRequest {
   session_id: string;
@@ -1277,7 +1271,6 @@ export interface GetSessionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetSessionResourceRequest {
   session_id: string;
@@ -1295,7 +1288,6 @@ export type BetaManagedAgentsGetSessionResource =
   | BetaManagedAgentsFileResource
   | BetaManagedAgentsMemoryStoreResource;
 export type GetSessionResourceResponse = BetaManagedAgentsGetSessionResource;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetSessionThreadRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetSessionThreadRequest {
   session_id: string;
@@ -1354,7 +1346,6 @@ export type BetaManagedAgentsSessionEventType =
 export type ListSessionEventsRequestTypesList = Array<
   BetaManagedAgentsSessionEventType | (string & {})
 >;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListSessionEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSessionEventsRequest {
   session_id: string;
@@ -2300,7 +2291,6 @@ export interface BetaManagedAgentsListSessionEvents {
   /** Opaque cursor for the next page. Null when no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListSessionResourcesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSessionResourcesRequest {
   session_id: string;
@@ -2325,7 +2315,6 @@ export interface BetaManagedAgentsListSessionResources {
   next_page?: string | null | undefined;
 }
 export type ListSessionsRequestStatusesList = Array<BetaManagedAgentsSessionStatus | (string & {})>;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListSessionsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSessionsRequest {
   /** Maximum number of results to return. */
@@ -2372,7 +2361,6 @@ export interface BetaManagedAgentsListSessions {
   /** Opaque cursor for the previous page. Null when on the first page. Pass as the `page` parameter to navigate backward. */
   prev_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListSessionThreadEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSessionThreadEventsRequest {
   session_id: string;
@@ -2398,7 +2386,6 @@ export interface BetaManagedAgentsListSessionThreadEvents {
 export type ListSessionThreadsRequestStatusesList = Array<
   BetaManagedAgentsSessionThreadStatus | (string & {})
 >;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListSessionThreadsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSessionThreadsRequest {
   session_id: string;
@@ -2424,7 +2411,6 @@ export interface BetaManagedAgentsListSessionThreads {
   /** Opaque cursor for the next page. Null when no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type SendSessionEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Parameters for sending an interrupt to pause the agent. */
 export interface BetaManagedAgentsUserInterruptEventParams {
@@ -2515,7 +2501,6 @@ export interface BetaManagedAgentsSendSessionEvents {
   /** Sent events */
   data?: BetaManagedAgentsSendSessionEventsDataList | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateSessionRequestMetadataMap = { [key: string]: string | null | undefined };
 /** Vault IDs (`vlt_*`) to attach to the session. Not yet supported; requests setting this field are rejected. Reserved for future use. */
@@ -2551,7 +2536,6 @@ export interface UpdateSessionRequest {
   /** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit to preserve. A budget cannot be added to a session created without one (rejected with reason `budget_create_only`), and a removed budget cannot be re-added. Allowed in any non-terminated status. Lowering `max_list_cost` to at or below the session's consumed list cost is rejected with reason `budget_not_raised`, and every model the session can run must have a public list price or the request is rejected with reason `model_not_budgetable`. */
   budget?: BetaManagedAgentsBudgetLimit | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface UpdateSessionResourceRequest {
   session_id: string;
