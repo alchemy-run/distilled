@@ -77,6 +77,7 @@ export interface ProjectCapabilities {
   canManageAgents?: boolean | undefined;
   canManagePlugins: boolean;
   canManageTrails: boolean;
+  can_manage_security_reports?: boolean | undefined;
   can_manage_service_accounts?: boolean | undefined;
   [key: string]: unknown;
 }
@@ -2200,6 +2201,7 @@ function __c17(j: number): any {
             canManageAgents: S.optional(S.Boolean),
             canManagePlugins: S.Boolean,
             canManageTrails: S.Boolean,
+            can_manage_security_reports: S.optional(S.Boolean),
             can_manage_service_accounts: S.optional(S.Boolean),
           }),
           [S.Record(S.String, S.Unknown)],
