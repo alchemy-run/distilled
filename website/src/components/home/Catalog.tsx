@@ -4,6 +4,7 @@ import type { CatalogGroup, CatalogPackage } from "../../../build/site-data.ts";
 import { n, plural } from "../../lib/format.ts";
 import { installCommand, installVerb, restorePm } from "../../lib/pm.ts";
 import { npmUrl, patchesUrl, REPO_URL, sourceUrl } from "../../lib/site.ts";
+import { Seasonal } from "../layout/Festive.tsx";
 import { ProviderMark } from "../ui/BrandMark.tsx";
 import { CopyButton } from "../ui/CopyButton.tsx";
 import { CaretIcon, GitHubIcon, NpmIcon, SearchIcon } from "../ui/Icons.tsx";
@@ -92,14 +93,15 @@ const PackageCard = (props: {
 
             <Show when={stats().honour}>
               <p class="m-0 text-teal">
-                Honour roll — generated as published, and used by{" "}
-                <UsedByLinks usedBy={stats().usedBy} />.
+                <Seasonal xmas="Nice list" usual="Honour roll" /> — generated as published, and used
+                by <UsedByLinks usedBy={stats().usedBy} />.
               </p>
             </Show>
             <Show when={stats().rank !== null}>
               <p class="m-0">
                 <A class="text-rose hover:text-rose-2" href="/shame">
-                  No. {stats().rank} of {stats().ranked} on the Wall of Shame →
+                  No. {stats().rank} of {stats().ranked} on the{" "}
+                  <Seasonal xmas="Naughty List" usual="Wall of Shame" /> →
                 </A>
               </p>
             </Show>
@@ -222,7 +224,7 @@ export const Catalog = (props: {
             look and published to npm as <code>@distilled.cloud/&lt;provider&gt;</code>. Pair it
             with <code>effect</code>. Some specs need a lot of patches{" "}
             <A class="whitespace-nowrap text-rose hover:text-rose-2" href="/shame">
-              see the Wall of Shame →
+              see the <Seasonal xmas="Naughty & Nice List" usual="Wall of Shame" /> →
             </A>
           </p>
         </div>
