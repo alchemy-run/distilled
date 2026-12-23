@@ -34,22 +34,26 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** The host agent answered something the Cloud could not handle. Retry; report it if it persists. */
+/** The host agent answered something the Cloud could not handle. Retry; report it if it persists. Sending the same request again is safe: a read changes nothing, an R2 put or delete that was already applied leaves the same object, and a D1 query that may have written answers `write-unknown` instead. */
 export class AgentError
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<AgentError>()("AgentError", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withServerError),
+    }).pipe(C.withServerError, C.withRetryableError),
     [{ status: 502, body: { "/reason": "agent-error" } }],
   )
 {
   declare readonly message: string;
-  declare readonly body?: ErrorAgentError | string;
+  declare readonly body?: ErrorAgentError | Error502Body | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -140,7 +144,7 @@ export class BlobsMissing
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Uploads: too many large uploads in flight at once on this API process (429), or the host is busy with the app's data (503). Retry shortly. */
+/** Uploads: too many large uploads in flight at once on this API process (429), or the host is busy with the app's data (503). Retry shortly. Sending the request again is safe: on a D1 query nothing was committed (a key with `data:write` and `transaction: false`, where earlier statements may have been, gets 502 `write-unknown` instead). */
 export class Busy
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<Busy>()("Busy", {
@@ -150,7 +154,7 @@ export class Busy
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "busy" } }],
   )
 {
@@ -178,7 +182,7 @@ export class CaptureActive
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The claim changed while it was being checked. Try again. */
+/** The claim changed while it was being checked. Nothing was changed; try again. */
 export class ClaimChanged
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ClaimChanged>()("ClaimChanged", {
@@ -187,13 +191,15 @@ export class ClaimChanged
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withConflictError),
+      retryAfter: /*@__PURE__*/ S.optional(S.Duration),
+    }).pipe(C.withConflictError, C.withRetryableError),
     [{ status: 409, body: { "/reason": "claim-changed" } }],
   )
 {
   declare readonly message: string;
   declare readonly body?: Error409Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
+  declare readonly retryAfter?: Duration.Duration;
 }
 
 /** An app of the team still routes this hostname. Remove those routes (`PATCH /v1/apps/{project}/routes`) first. */
@@ -366,7 +372,7 @@ export class KeyRateLimited
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "key-rate-limited" } }],
   )
 {
@@ -596,7 +602,7 @@ export class PayloadTooLarge
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The platform-wide build queue is full. */
+/** The platform-wide build queue is full. No build was created; send it again after `retry_after_s`. */
 export class QueueFull
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<QueueFull>()("QueueFull", {
@@ -606,7 +612,7 @@ export class QueueFull
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "queue-full" } }],
   )
 {
@@ -844,7 +850,7 @@ export class Rate
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "rate" } }],
   )
 {
@@ -999,7 +1005,7 @@ export class TailViewers
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "tail-viewers" } }],
   )
 {
@@ -1029,7 +1035,7 @@ export class TeamHourlyLimit
   declare readonly retryAfter?: Duration.Duration;
 }
 
-/** The team already has 3 builds queued or running. Wait for one to finish. */
+/** The team already has 3 builds queued or running. No build was created; send it again when one has finished. */
 export class TeamQueueFull
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<TeamQueueFull>()("TeamQueueFull", {
@@ -1039,7 +1045,7 @@ export class TeamQueueFull
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "team-queue-full" } }],
   )
 {
@@ -1108,7 +1114,7 @@ export class TxtMissing
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Verification: the lookup could not be confirmed (a resolver failed or the two disagree). Try again after the cooldown. */
+/** Verification: the lookup could not be confirmed (a resolver failed or the two disagree). Check again once DNS has settled, not sooner than the cooldown. */
 export class TxtUnconfirmed
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<TxtUnconfirmed>()("TxtUnconfirmed", {
@@ -1141,7 +1147,7 @@ export class UploadRate
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "upload-rate" } }],
   )
 {
@@ -1171,7 +1177,7 @@ export class VerifyCap
   declare readonly retryAfter?: Duration.Duration;
 }
 
-/** One check per domain every 10 seconds. */
+/** One check per domain every 10 seconds. Nothing was checked; send it again after `retry_after_s`. */
 export class VerifyCooldown
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<VerifyCooldown>()("VerifyCooldown", {
@@ -1181,12 +1187,32 @@ export class VerifyCooldown
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withThrottlingError),
+    }).pipe(C.withThrottlingError, C.withRetryableError),
     [{ status: 429, body: { "/reason": "verify-cooldown" } }],
   )
 {
   declare readonly message: string;
   declare readonly body?: Error429Body6 | string;
+  declare readonly headers?: { readonly [key: string]: string };
+  declare readonly retryAfter?: Duration.Duration;
+}
+
+/** A D1 query sent with `data:write` may have run on the host, and its result cannot be handed back. `committed` is `unknown` when nothing says whether the statements were committed: the host agent failed (`agent-error` elsewhere), its answer was lost on the way (503 `host-unavailable` elsewhere), the host was busy during a request with `transaction: false` (503 `busy` elsewhere), or the Cloud failed by itself after it asked the host (a plain 500 elsewhere). It is `yes` when the host ran them and the audit log could not record the outcome (503 `audit-unavailable` elsewhere), so the result is withheld. Never send the statements again on this answer without reading the data first. */
+export class WriteUnknown
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WriteUnknown>()("WriteUnknown", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      retryAfter: /*@__PURE__*/ S.optional(S.Duration),
+    }).pipe(C.withServerError),
+    [{ status: 502, body: { "/reason": "write-unknown" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: Error502Body | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -2480,12 +2506,22 @@ export interface VerifyDomainRequest {
   host: string;
 }
 export type ErrorAgentErrorReason = "agent-error";
-/** The host agent answered something the Cloud could not handle. Retry; report it if it persists. */
+/** The host agent answered something the Cloud could not handle. Retry; report it if it persists. Sending the same request again is safe: a read changes nothing, an R2 put or delete that was already applied leaves the same object, and a D1 query that may have written answers `write-unknown` instead. */
 export interface ErrorAgentError {
   /** A message for people. Do not parse it. */
   error: string;
   reason: ErrorAgentErrorReason;
 }
+export type ErrorWriteUnknownReason = "write-unknown";
+export type ErrorWriteUnknownCommitted = "unknown" | "yes";
+/** A D1 query sent with `data:write` may have run on the host, and its result cannot be handed back. `committed` is `unknown` when nothing says whether the statements were committed: the host agent failed (`agent-error` elsewhere), its answer was lost on the way (503 `host-unavailable` elsewhere), the host was busy during a request with `transaction: false` (503 `busy` elsewhere), or the Cloud failed by itself after it asked the host (a plain 500 elsewhere). It is `yes` when the host ran them and the audit log could not record the outcome (503 `audit-unavailable` elsewhere), so the result is withheld. Never send the statements again on this answer without reading the data first. */
+export interface ErrorWriteUnknown {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorWriteUnknownReason;
+  committed: ErrorWriteUnknownCommitted;
+}
+export type Error502Body = ErrorAgentError | ErrorWriteUnknown;
 export type ErrorCaptureActiveReason = "capture-active";
 /** D1: remote writes are not available for a database with backup capture on; write through the app. */
 export interface ErrorCaptureActive {
@@ -2579,7 +2615,7 @@ export interface ErrorTxtMissing {
   detail: string;
 }
 export type ErrorTxtUnconfirmedReason = "txt-unconfirmed";
-/** Verification: the lookup could not be confirmed (a resolver failed or the two disagree). Try again after the cooldown. */
+/** Verification: the lookup could not be confirmed (a resolver failed or the two disagree). Check again once DNS has settled, not sooner than the cooldown. */
 export interface ErrorTxtUnconfirmed {
   /** A message for people. Do not parse it. */
   error: string;
@@ -2638,7 +2674,7 @@ export interface ErrorQuotaUpload {
   retry_after_s: number;
 }
 export type ErrorBusyReason = "busy";
-/** Uploads: too many large uploads in flight at once on this API process (429), or the host is busy with the app's data (503). Retry shortly. */
+/** Uploads: too many large uploads in flight at once on this API process (429), or the host is busy with the app's data (503). Retry shortly. Sending the request again is safe: on a D1 query nothing was committed (a key with `data:write` and `transaction: false`, where earlier statements may have been, gets 502 `write-unknown` instead). */
 export interface ErrorBusy {
   /** A message for people. Do not parse it. */
   error: string;
@@ -2655,7 +2691,7 @@ export interface ErrorHostClaimed {
   reason: ErrorHostClaimedReason;
 }
 export type ErrorClaimChangedReason = "claim-changed";
-/** The claim changed while it was being checked. Try again. */
+/** The claim changed while it was being checked. Nothing was changed; try again. */
 export interface ErrorClaimChanged {
   /** A message for people. Do not parse it. */
   error: string;
@@ -2801,7 +2837,7 @@ export type Error403Body =
   | ErrorQuotaRate
   | ErrorQuotaOps;
 export type ErrorTeamQueueFullReason = "team-queue-full";
-/** The team already has 3 builds queued or running. Wait for one to finish. */
+/** The team already has 3 builds queued or running. No build was created; send it again when one has finished. */
 export interface ErrorTeamQueueFull {
   /** A message for people. Do not parse it. */
   error: string;
@@ -2830,7 +2866,7 @@ export interface ErrorQuotaBuilds {
   retry_after_s: number;
 }
 export type ErrorQueueFullReason = "queue-full";
-/** The platform-wide build queue is full. */
+/** The platform-wide build queue is full. No build was created; send it again after `retry_after_s`. */
 export interface ErrorQueueFull {
   /** A message for people. Do not parse it. */
   error: string;
@@ -2874,7 +2910,7 @@ export interface ErrorTailViewers {
 }
 export type Error429Body8 = ErrorKeyRateLimited | ErrorTailViewers;
 export type ErrorVerifyCooldownReason = "verify-cooldown";
-/** One check per domain every 10 seconds. */
+/** One check per domain every 10 seconds. Nothing was checked; send it again after `retry_after_s`. */
 export interface ErrorVerifyCooldown {
   /** A message for people. Do not parse it. */
   error: string;
@@ -3990,10 +4026,11 @@ export type QueryD1Error =
   | KeyRateLimited
   | Rate
   | AgentError
+  | WriteUnknown
   | Timeout
   | QuotaExceeded
   | SproutboatOpError;
-/** Query D1 Runs `statements` on the host that holds the app's database. With only `data:read` the database is opened read-only (a write is refused); changing data needs `data:write`. Up to 100 statements, 4 MiB of SQL, 100 bound parameters per statement. `transaction` defaults to true (all or nothing). A first-filter guard refuses `ATTACH`, `PRAGMA` (except introspection), `load_extension` and transaction control. This route is audited (no SQL text is stored) and counts against the data-route limits. */
+/** Query D1 Runs `statements` on the host that holds the app's database. With only `data:read` the database is opened read-only (a write is refused); changing data needs `data:write`. Up to 100 statements, 4 MiB of SQL, 100 bound parameters per statement. `transaction` defaults to true (all or nothing). A first-filter guard refuses `ATTACH`, `PRAGMA` (except introspection), `load_extension` and transaction control. This route is audited (no SQL text is stored) and counts against the data-route limits. A key with `data:write` never gets an answer that is safe to repeat once the host may have run the statements: where another route says 502 `agent-error`, or 503 after the request left, this one says 502 `write-unknown` with `committed` (`unknown` or `yes`). Read the data before sending the statements again. */
 export const queryD1: API.OperationMethod<
   QueryD1Request,
   QueryD1Response,
@@ -4021,6 +4058,7 @@ export const queryD1: API.OperationMethod<
     KeyRateLimited,
     Rate,
     AgentError,
+    WriteUnknown,
     Timeout,
     QuotaExceeded,
   ],
@@ -4267,7 +4305,7 @@ function __c8(j: number): any {
           reason: S.String,
           committed: S.String,
         }),
-      ).annotate({ identifier: "ErrorTimeout" });
+      ).annotate({ identifier: "ErrorWriteUnknown" });
   }
 }
 function __c9(j: number): any {
