@@ -155,7 +155,7 @@ export class DashboardNotFoundError
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InternalServiceFault
   extends /*@__PURE__*/ S.TaggedError<InternalServiceFault>()(
     "InternalServiceFault",
@@ -257,7 +257,7 @@ export class ResourceNotFound
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotFoundException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotFoundException>()(
     "ResourceNotFoundException",
@@ -270,7 +270,7 @@ export class ResourceNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnsupportedOperation
   extends /*@__PURE__*/ S.TaggedError<UnsupportedOperation>()("UnsupportedOperation", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),

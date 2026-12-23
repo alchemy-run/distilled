@@ -121,7 +121,7 @@ export class ResourceNotFoundError
     "ResourceNotFoundError",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnauthorizedError
   extends /*@__PURE__*/ S.TaggedError<UnauthorizedError>()(
     "UnauthorizedError",

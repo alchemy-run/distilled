@@ -103,7 +103,7 @@ export class Gone
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410 }],
   )
 {
@@ -126,7 +126,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -143,7 +143,7 @@ export class ProfileNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/code": "profile_not_found" } }],
   )
 {
@@ -161,7 +161,7 @@ export class SessionEnded
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410, body: { "/error/code": "session_ended" } }],
   )
 {

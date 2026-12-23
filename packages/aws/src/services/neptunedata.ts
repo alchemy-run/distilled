@@ -125,7 +125,7 @@ export class BulkLoadIdNotFoundException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.all(/*@__PURE__*/ T.HttpError(404), /*@__PURE__*/ T.Retryable()),
-  ).pipe(C.withBadRequestError, C.withRetryableError) {}
+  ).pipe(C.withNotFoundError, C.withRetryableError) {}
 export class CancelledByMaintenanceException
   extends /*@__PURE__*/ S.TaggedError<CancelledByMaintenanceException>()(
     "CancelledByMaintenanceException",
@@ -323,7 +323,7 @@ export class MLResourceNotFoundException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ParsingException
   extends /*@__PURE__*/ S.TaggedError<ParsingException>()(
     "ParsingException",
@@ -400,7 +400,7 @@ export class ResourceNotFoundException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class S3Exception
   extends /*@__PURE__*/ S.TaggedError<S3Exception>()(
     "S3Exception",
@@ -444,7 +444,7 @@ export class StreamRecordsNotFoundException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ThrottlingException
   extends /*@__PURE__*/ S.TaggedError<ThrottlingException>()(
     "ThrottlingException",

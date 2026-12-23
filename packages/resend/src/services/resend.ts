@@ -51,7 +51,7 @@ export class ApiKeyNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "API key not found" } },
@@ -70,7 +70,7 @@ export class AttachmentNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       {
@@ -93,7 +93,7 @@ export class AutomationNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       {
@@ -138,7 +138,7 @@ export class AutomationRunNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       {
@@ -232,7 +232,7 @@ export class BroadcastNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Broadcast not found" } },
@@ -267,7 +267,7 @@ export class ContactImportNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" } }],
   )
 {
@@ -283,7 +283,7 @@ export class ContactNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Contact not found" } },
@@ -302,7 +302,7 @@ export class ContactPropertyNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" } }],
   )
 {
@@ -356,7 +356,7 @@ export class DomainClaimNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       {
         status: 404,
@@ -378,7 +378,7 @@ export class DomainNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Domain not found" } },
@@ -435,7 +435,7 @@ export class EmailNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Email not found" } },
@@ -476,7 +476,7 @@ export class EventNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Event not found" } },
@@ -589,7 +589,7 @@ export class InboxDraftNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" } }],
   )
 {
@@ -605,7 +605,7 @@ export class InboxLabelNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Label not found" } },
@@ -646,7 +646,7 @@ export class InboxNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Inbox not found" } },
@@ -665,7 +665,7 @@ export class InboxThreadNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Thread not found" } },
@@ -716,7 +716,7 @@ export class LogNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" } }],
   )
 {
@@ -748,7 +748,7 @@ export class OAuthGrantNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" } }],
   )
 {
@@ -764,7 +764,7 @@ export class PaginationCursorNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" }, message: { includes: "pagination cursor" } }],
   )
 {
@@ -780,7 +780,7 @@ export class ReceivedEmailNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       {
@@ -837,7 +837,7 @@ export class SegmentNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Audience not found" } },
@@ -856,7 +856,7 @@ export class SuppressionNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       {
@@ -879,7 +879,7 @@ export class TemplateNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Template not found" } },
@@ -925,7 +925,7 @@ export class TopicNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       { status: 404, body: { "/name": "not_found" }, message: { includes: "Topic not found" } },
@@ -971,7 +971,7 @@ export class WebhookEventNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/name": "not_found" } }],
   )
 {
@@ -987,7 +987,7 @@ export class WebhookNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/name": "not_found" } },
       {

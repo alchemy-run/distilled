@@ -40,7 +40,7 @@ export class WorkspaceMemberNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 400, message: { includes: "is not in the Workspace" } }],
   )
 {

@@ -135,7 +135,7 @@ export class ResourceNotFoundException
       ),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type ExecutionRoleArn = string;
 export type PolicyDescription = string;
 export type SettablePolicyStateValues = "ENABLED" | "DISABLED" | (string & {});

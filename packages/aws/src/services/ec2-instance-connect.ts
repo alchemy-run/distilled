@@ -113,7 +113,7 @@ export class EC2InstanceNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "EC2InstanceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class EC2InstanceStateInvalidException
   extends /*@__PURE__*/ S.TaggedError<EC2InstanceStateInvalidException>()(
     "EC2InstanceStateInvalidException",

@@ -485,7 +485,7 @@ export class NoBucket
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/reason": "no-bucket" } }],
   )
 {
@@ -503,7 +503,7 @@ export class NoClaim
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/reason": "no-claim" } }],
   )
 {
@@ -521,7 +521,7 @@ export class NoDatabase
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/reason": "no-database" } }],
   )
 {
@@ -539,7 +539,7 @@ export class NoObject
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/reason": "no-object" } }],
   )
 {
@@ -562,7 +562,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {

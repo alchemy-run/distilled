@@ -59,7 +59,7 @@ export class ActionNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: "That action does not exist." },
       { status: 404, message: "Tenant does not exist." },
@@ -117,7 +117,7 @@ export class BrandingThemeNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "theme_not_found" } }],
   )
 {
@@ -171,7 +171,7 @@ export class ClientCredentialNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_credential" } }],
   )
 {
@@ -189,7 +189,7 @@ export class ClientGrantNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_client_grant" } }],
   )
 {
@@ -246,7 +246,7 @@ export class ClientNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_client" } }],
   )
 {
@@ -284,7 +284,7 @@ export class ConnectionConnectorNotConnected
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError),
+    ).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "not connected to any node" } }],
   )
 {
@@ -356,7 +356,7 @@ export class ConnectionNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_connection" } }],
   )
 {
@@ -374,7 +374,7 @@ export class ConnectionProfileNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Connection profile not found" } }],
   )
 {
@@ -410,7 +410,7 @@ export class CustomDomainNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_custom_domain" } }],
   )
 {
@@ -473,7 +473,7 @@ export class DirectoryProvisioningNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Directory provisioning configuration not found" } }],
   )
 {
@@ -551,7 +551,7 @@ export class EmailProviderNotConfigured
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_email_provider" } }],
   )
 {
@@ -587,7 +587,7 @@ export class EmailTemplateNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_email_template" } }],
   )
 {
@@ -605,7 +605,7 @@ export class EncryptionKeyNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_encryption_key" } }],
   )
 {
@@ -623,7 +623,7 @@ export class EventStreamNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: "The requested stream does not exist." },
       { status: 404, message: "The requested stream or event does not exist." },
@@ -662,7 +662,7 @@ export class FlowNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Flow not found" } }],
   )
 {
@@ -680,7 +680,7 @@ export class FlowVaultConnectionNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Connection not found" } }],
   )
 {
@@ -717,7 +717,7 @@ export class FormNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Form not found" } }],
   )
 {
@@ -756,7 +756,7 @@ export class GuardianEnrollmentNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "enrollment_not_found" } }],
   )
 {
@@ -854,7 +854,7 @@ export class LogStreamNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: "The log stream does not exist." }],
   )
 {
@@ -890,7 +890,7 @@ export class NetworkAclNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "NetworkACL with this ID was not found" } }],
   )
 {
@@ -907,7 +907,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -970,7 +970,7 @@ export class OrganizationDiscoveryDomainNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError),
+    ).pipe(C.withNotFoundError),
     [
       { status: 404, message: { includes: "No organization domain found" } },
       { status: 404, message: { includes: "Organization Domain not found" } },
@@ -991,7 +991,7 @@ export class OrganizationNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "No organization found by that id" } }],
   )
 {
@@ -1027,7 +1027,7 @@ export class PhoneProviderNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Notification Resource not found" } }],
   )
 {
@@ -1045,7 +1045,7 @@ export class PhoneTemplateNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Notification Resource not found" } }],
   )
 {
@@ -1063,7 +1063,7 @@ export class ResourceServerNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_resource_server" } }],
   )
 {
@@ -1081,7 +1081,7 @@ export class RoleNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: "The role does not exist." },
       { status: 404, message: "No such role." },
@@ -1102,7 +1102,7 @@ export class ScimConfigurationNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: "Not Found" }],
   )
 {
@@ -1120,7 +1120,7 @@ export class ScimNotSupported
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "does not support SCIM" } }],
   )
 {
@@ -1138,7 +1138,7 @@ export class ScimTokenNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: "Not Found" }],
   )
 {
@@ -1156,7 +1156,7 @@ export class SelfServiceProfileNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^Profile with (ID|id):? \\S+ not found" } }],
   )
 {
@@ -1174,7 +1174,7 @@ export class TokenExchangeProfileNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Token exchange profile not found" } }],
   )
 {
@@ -1195,7 +1195,7 @@ export class UniversalLoginTemplateNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError),
+    ).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Template does not exist" } }],
   )
 {

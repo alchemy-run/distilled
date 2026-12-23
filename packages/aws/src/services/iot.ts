@@ -195,7 +195,7 @@ export class LimitExceededException
     "LimitExceededException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(410),
-  ).pipe(C.withBadRequestError, C.withThrottlingError, C.withRetryableError) {}
+  ).pipe(C.withNotFoundError, C.withThrottlingError, C.withRetryableError) {}
 export class MalformedPolicyException
   extends /*@__PURE__*/ S.TaggedError<MalformedPolicyException>()(
     "MalformedPolicyException",
@@ -207,7 +207,7 @@ export class NotConfiguredException
     "NotConfiguredException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RegistrationCodeValidationException
   extends /*@__PURE__*/ S.TaggedError<RegistrationCodeValidationException>()(
     "RegistrationCodeValidationException",
@@ -229,7 +229,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceRegistrationFailureException
   extends /*@__PURE__*/ S.TaggedError<ResourceRegistrationFailureException>()(
     "ResourceRegistrationFailureException",
@@ -280,7 +280,7 @@ export class TransferAlreadyCompletedException
     "TransferAlreadyCompletedException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(410),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TransferConflictException
   extends /*@__PURE__*/ S.TaggedError<TransferConflictException>()(
     "TransferConflictException",

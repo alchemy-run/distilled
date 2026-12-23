@@ -141,7 +141,7 @@ export class InvalidAddress
       /*@__PURE__*/ T.AwsQueryError({ code: "InvalidAddress", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InvalidAttributeName
   extends /*@__PURE__*/ S.TaggedError<InvalidAttributeName>()("InvalidAttributeName", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -333,7 +333,7 @@ export class ReceiptHandleIsInvalid
       /*@__PURE__*/ T.AwsQueryError({ code: "ReceiptHandleIsInvalid", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RequestLimitExceeded
   extends /*@__PURE__*/ S.TaggedError<RequestLimitExceeded>()("RequestLimitExceeded", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -355,7 +355,7 @@ export class ResourceNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TooManyEntriesInBatchRequest
   extends /*@__PURE__*/ S.TaggedError<TooManyEntriesInBatchRequest>()(
     "TooManyEntriesInBatchRequest",

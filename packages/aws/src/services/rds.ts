@@ -110,7 +110,7 @@ export class AuthorizationNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "AuthorizationNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class AuthorizationQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<AuthorizationQuotaExceededFault>()(
     "AuthorizationQuotaExceededFault",
@@ -128,7 +128,7 @@ export class BackupPolicyNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "BackupPolicyNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class BlueGreenDeploymentAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<BlueGreenDeploymentAlreadyExistsFault>()(
     "BlueGreenDeploymentAlreadyExistsFault",
@@ -152,7 +152,7 @@ export class BlueGreenDeploymentNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class BranchAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<BranchAlreadyExistsFault>()(
     "BranchAlreadyExistsFault",
@@ -170,7 +170,7 @@ export class BranchNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "BranchNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
+  ).pipe(C.withNotFoundError) {}
 export class BranchQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<BranchQuotaExceededFault>()(
     "BranchQuotaExceededFault",
@@ -206,7 +206,7 @@ export class CertificateNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "CertificateNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CreateCustomDBEngineVersionFault
   extends /*@__PURE__*/ S.TaggedError<CreateCustomDBEngineVersionFault>()(
     "CreateCustomDBEngineVersionFault",
@@ -230,7 +230,7 @@ export class CustomAvailabilityZoneNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CustomDBEngineVersionAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<CustomDBEngineVersionAlreadyExistsFault>()(
     "CustomDBEngineVersionAlreadyExistsFault",
@@ -254,7 +254,7 @@ export class CustomDBEngineVersionNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CustomDBEngineVersionQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<CustomDBEngineVersionQuotaExceededFault>()(
     "CustomDBEngineVersionQuotaExceededFault",
@@ -320,7 +320,7 @@ export class DataGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DataGroupNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DataGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DataGroupQuotaExceededFault>()(
     "DataGroupQuotaExceededFault",
@@ -341,7 +341,7 @@ export class DataGroupRestoreWindowNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBCapacityReservationAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<DBCapacityReservationAlreadyExistsFault>()(
     "DBCapacityReservationAlreadyExistsFault",
@@ -365,7 +365,7 @@ export class DBCapacityReservationNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBCapacityReservationUnsupportedFault
   extends /*@__PURE__*/ S.TaggedError<DBCapacityReservationUnsupportedFault>()(
     "DBCapacityReservationUnsupportedFault",
@@ -398,7 +398,7 @@ export class DBClusterAutomatedBackupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterAutomatedBackupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterAutomatedBackupQuotaExceededFault>()(
     "DBClusterAutomatedBackupQuotaExceededFault",
@@ -422,7 +422,7 @@ export class DBClusterBacktrackNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterDeletionProtected
   extends /*@__PURE__*/ S.TaggedError<DBClusterDeletionProtected>()(
     "DBClusterDeletionProtected",
@@ -488,7 +488,7 @@ export class DBClusterGroupAutomatedBackupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterGroupMemberQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterGroupMemberQuotaExceededFault>()(
     "DBClusterGroupMemberQuotaExceededFault",
@@ -509,7 +509,7 @@ export class DBClusterGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBClusterGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterGroupQuotaExceededFault>()(
     "DBClusterGroupQuotaExceededFault",
@@ -542,7 +542,7 @@ export class DBClusterGroupSnapshotNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterGroupSnapshotQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterGroupSnapshotQuotaExceededFault>()(
     "DBClusterGroupSnapshotQuotaExceededFault",
@@ -563,7 +563,7 @@ export class DBClusterNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBClusterNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterParameterGroupNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterParameterGroupNotFoundFault>()(
     "DBClusterParameterGroupNotFoundFault",
@@ -575,7 +575,7 @@ export class DBClusterParameterGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterQuotaExceededFault>()(
     "DBClusterQuotaExceededFault",
@@ -602,7 +602,7 @@ export class DBClusterRoleNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBClusterRoleNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterRoleQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterRoleQuotaExceededFault>()(
     "DBClusterRoleQuotaExceededFault",
@@ -635,7 +635,7 @@ export class DBClusterSnapshotDataGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBClusterSnapshotNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<DBClusterSnapshotNotFoundFault>()(
     "DBClusterSnapshotNotFoundFault",
@@ -647,7 +647,7 @@ export class DBClusterSnapshotNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBInstanceAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<DBInstanceAlreadyExistsFault>()(
     "DBInstanceAlreadyExistsFault",
@@ -668,7 +668,7 @@ export class DBInstanceAutomatedBackupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBInstanceAutomatedBackupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBInstanceAutomatedBackupQuotaExceededFault>()(
     "DBInstanceAutomatedBackupQuotaExceededFault",
@@ -698,7 +698,7 @@ export class DBInstanceNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBInstanceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBInstanceNotReadyFault
   extends /*@__PURE__*/ S.TaggedError<DBInstanceNotReadyFault>()(
     "DBInstanceNotReadyFault",
@@ -725,7 +725,7 @@ export class DBInstanceRoleNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBInstanceRoleNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBInstanceRoleQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBInstanceRoleQuotaExceededFault>()(
     "DBInstanceRoleQuotaExceededFault",
@@ -743,7 +743,7 @@ export class DBLogFileNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBLogFileNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBParameterGroupAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<DBParameterGroupAlreadyExistsFault>()(
     "DBParameterGroupAlreadyExistsFault",
@@ -764,7 +764,7 @@ export class DBParameterGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBParameterGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBParameterGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBParameterGroupQuotaExceededFault>()(
     "DBParameterGroupQuotaExceededFault",
@@ -809,7 +809,7 @@ export class DBProxyEndpointNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBProxyEndpointQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBProxyEndpointQuotaExceededFault>()(
     "DBProxyEndpointQuotaExceededFault",
@@ -830,7 +830,7 @@ export class DBProxyNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBProxyNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBProxyQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBProxyQuotaExceededFault>()(
     "DBProxyQuotaExceededFault",
@@ -863,7 +863,7 @@ export class DBProxyTargetGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBProxyTargetNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<DBProxyTargetNotFoundFault>()(
     "DBProxyTargetNotFoundFault",
@@ -872,7 +872,7 @@ export class DBProxyTargetNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBProxyTargetNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBSecurityGroupAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<DBSecurityGroupAlreadyExistsFault>()(
     "DBSecurityGroupAlreadyExistsFault",
@@ -893,7 +893,7 @@ export class DBSecurityGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBSecurityGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBSecurityGroupNotSupportedFault
   extends /*@__PURE__*/ S.TaggedError<DBSecurityGroupNotSupportedFault>()(
     "DBSecurityGroupNotSupportedFault",
@@ -932,7 +932,7 @@ export class DBShardGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBShardGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBSnapshotAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<DBSnapshotAlreadyExistsFault>()(
     "DBSnapshotAlreadyExistsFault",
@@ -950,7 +950,7 @@ export class DBSnapshotNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBSnapshotNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBSnapshotTenantDatabaseNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<DBSnapshotTenantDatabaseNotFoundFault>()(
     "DBSnapshotTenantDatabaseNotFoundFault",
@@ -962,7 +962,7 @@ export class DBSnapshotTenantDatabaseNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBSubnetGroupAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<DBSubnetGroupAlreadyExistsFault>()(
     "DBSubnetGroupAlreadyExistsFault",
@@ -1004,7 +1004,7 @@ export class DBSubnetGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DBSubnetGroupNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DBSubnetGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<DBSubnetGroupQuotaExceededFault>()(
     "DBSubnetGroupQuotaExceededFault",
@@ -1040,7 +1040,7 @@ export class DomainNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "DomainNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class Ec2ImagePropertiesNotSupportedFault
   extends /*@__PURE__*/ S.TaggedError<Ec2ImagePropertiesNotSupportedFault>()(
     "Ec2ImagePropertiesNotSupportedFault",
@@ -1082,7 +1082,7 @@ export class ExportTaskNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ExportTaskNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class GlobalClusterAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<GlobalClusterAlreadyExistsFault>()(
     "GlobalClusterAlreadyExistsFault",
@@ -1103,7 +1103,7 @@ export class GlobalClusterNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "GlobalClusterNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class GlobalClusterQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<GlobalClusterQuotaExceededFault>()(
     "GlobalClusterQuotaExceededFault",
@@ -1133,7 +1133,7 @@ export class IamRoleNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "IamRoleNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InstanceQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<InstanceQuotaExceededFault>()(
     "InstanceQuotaExceededFault",
@@ -1232,7 +1232,7 @@ export class IntegrationNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "IntegrationNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class IntegrationQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<IntegrationQuotaExceededFault>()(
     "IntegrationQuotaExceededFault",
@@ -1694,7 +1694,7 @@ export class OptionGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "OptionGroupNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class OptionGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<OptionGroupQuotaExceededFault>()(
     "OptionGroupQuotaExceededFault",
@@ -1742,7 +1742,7 @@ export class ReservedDBInstanceAlreadyExistsFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withAlreadyExistsError) {}
+  ).pipe(C.withNotFoundError, C.withAlreadyExistsError) {}
 export class ReservedDBInstanceNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<ReservedDBInstanceNotFoundFault>()(
     "ReservedDBInstanceNotFoundFault",
@@ -1751,7 +1751,7 @@ export class ReservedDBInstanceNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ReservedDBInstanceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReservedDBInstanceQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ReservedDBInstanceQuotaExceededFault>()(
     "ReservedDBInstanceQuotaExceededFault",
@@ -1775,7 +1775,7 @@ export class ReservedDBInstancesOfferingNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<ResourceNotFoundFault>()(
     "ResourceNotFoundFault",
@@ -1784,7 +1784,7 @@ export class ResourceNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SharedSnapshotQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<SharedSnapshotQuotaExceededFault>()(
     "SharedSnapshotQuotaExceededFault",
@@ -1829,7 +1829,7 @@ export class SNSTopicArnNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SNSTopicArnNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SourceClusterNotSupportedFault
   extends /*@__PURE__*/ S.TaggedError<SourceClusterNotSupportedFault>()(
     "SourceClusterNotSupportedFault",
@@ -1862,7 +1862,7 @@ export class SourceNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SourceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StorageQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<StorageQuotaExceededFault>()(
     "StorageQuotaExceededFault",
@@ -1922,7 +1922,7 @@ export class SubscriptionCategoryNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SubscriptionNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<SubscriptionNotFoundFault>()(
     "SubscriptionNotFoundFault",
@@ -1931,7 +1931,7 @@ export class SubscriptionNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SubscriptionNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TenantDatabaseAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<TenantDatabaseAlreadyExistsFault>()(
     "TenantDatabaseAlreadyExistsFault",
@@ -1949,7 +1949,7 @@ export class TenantDatabaseNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "TenantDatabaseNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TenantDatabaseQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<TenantDatabaseQuotaExceededFault>()(
     "TenantDatabaseQuotaExceededFault",

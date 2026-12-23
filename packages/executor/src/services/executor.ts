@@ -162,7 +162,7 @@ export class AccountConnectionNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "AccountConnectionNotFound" } }],
   )
 {
@@ -292,7 +292,7 @@ export class AccountNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/_tag": "AccountNotFound" } },
       { status: 500, body: { "/_tag": "AccountNotFound" } },
@@ -665,7 +665,7 @@ export class AppNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/_tag": "AppNotFound" } },
       { status: 500, body: { "/_tag": "AppNotFound" } },
@@ -753,7 +753,7 @@ export class AppSkillNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "AppSkillNotFound" } }],
   )
 {
@@ -1035,7 +1035,7 @@ export class ConnectedAgentNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6144, __c192, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "ConnectedAgentNotFound" } }],
   )
 {
@@ -1090,7 +1090,7 @@ export class ConnectionNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "ConnectionNotFound" } }],
   )
 {
@@ -1305,7 +1305,7 @@ export class GroupNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6112, __c191, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "GroupNotFound" } }],
   )
 {
@@ -1464,7 +1464,7 @@ export class OAuthClientNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "OAuthClientNotFound" } }],
   )
 {
@@ -1702,7 +1702,7 @@ export class OrganizationIconNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6112, __c191, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "OrganizationIconNotFound" } }],
   )
 {
@@ -1765,7 +1765,7 @@ export class ProviderNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "ProviderNotFound" } }],
   )
 {
@@ -1931,7 +1931,7 @@ export class RunCleanedUp
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410, body: { "/_tag": "RunCleanedUp" } }],
   )
 {
@@ -1965,7 +1965,7 @@ export class RunNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "RunNotFound" } }],
   )
 {
@@ -2019,7 +2019,7 @@ export class ScheduleNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "ScheduleNotFound" } }],
   )
 {
@@ -2372,7 +2372,7 @@ export class ToolNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "ToolNotFound" } }],
   )
 {
@@ -2425,7 +2425,7 @@ export class TraceCleanedUp
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410, body: { "/_tag": "TraceCleanedUp" } }],
   )
 {
@@ -2442,7 +2442,7 @@ export class TraceNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "TraceNotFound" } }],
   )
 {
@@ -2517,7 +2517,7 @@ export class VersionNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/_tag": "VersionNotFound" } },
       { status: 500, body: { "/_tag": "VersionNotFound" } },
@@ -2590,7 +2590,7 @@ export class WebhookNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => S.Unknown), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/_tag": "WebhookNotFound" } }],
   )
 {
