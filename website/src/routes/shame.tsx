@@ -1,5 +1,6 @@
 import shame from "site:shame";
 import { Seo } from "../components/layout/Seo.tsx";
+import { Lights, SantaHat, Seasonal, Snow, SnowCap } from "../components/shame/Festive.tsx";
 import { HonourList, Offenders } from "../components/shame/Offenders.tsx";
 import { Method, Page, SectionHead } from "../components/ui/Section.tsx";
 import { StatRow } from "../components/ui/Stats.tsx";
@@ -18,16 +19,31 @@ export default function Shame() {
         card={shame.card}
         cardAlt={`Distilled Wall of Shame — ${n(totals.fixes)} spec fixes across ${n(totals.patched)} providers.`}
       />
+      <Snow />
+      <Lights />
       <Page glow="rose">
         <section
           class="max-w-[52rem] pt-[clamp(3rem,8vw,6rem)] pb-[clamp(2rem,4vw,3rem)]"
           aria-labelledby="shame-title"
         >
           <h1 id="shame-title" class="mb-5">
-            <em>The Wall of Shame</em>
+            <Seasonal
+              xmas={
+                <>
+                  The{" "}
+                  <span class="relative inline-block">
+                    <SantaHat class="absolute -top-[0.42em] -left-[0.12em] z-1 w-[1.05em] -rotate-[10deg]" />
+                    <em>Naughty</em>
+                  </span>{" "}
+                  &amp; <em class="xmas-nice">Nice</em> List
+                </>
+              }
+              usual={<em>The Wall of Shame</em>}
+            />
           </h1>
           <h2 id="shame-title" class="mb-5">
-            If your api is on this list: <strong>fix your spec</strong>
+            If your api is on <Seasonal xmas="the naughty list" usual="this list" />:{" "}
+            <strong>fix your spec</strong>
           </h2>
           <p class="mb-7 max-w-[34em] text-[clamp(1.05rem,1rem+0.35vw,1.2rem)] text-pretty text-fg-2">
             Every generated SDK: ours, the vendor's, the one you'd write; is only ever as good as
@@ -38,25 +54,35 @@ export default function Shame() {
           </p>
           <p class="mb-7 max-w-[34em] text-base text-pretty text-fg-3 [&_strong]:font-semibold [&_strong]:text-fg-2">
             Ranked by <strong>fixes per 100 operations</strong>, so a huge API isn't punished for
-            being huge. Providers with no patches at all are in the honour roll below; A{" "}
+            being huge. Providers with no patches at all are{" "}
+            <Seasonal xmas="on the nice list" usual="in the honour roll" /> below; A{" "}
             <strong>HUGE</strong> thank you to the providers we don't have to patch. Numbers come
             from <code>packages/*/patches</code> at build time.
           </p>
         </section>
 
-        <StatRow
-          class="mb-[clamp(3rem,7vw,5rem)]"
-          stats={[
-            { n: n(totals.fixes), label: "spec fixes carried" },
-            { n: n(totals.files), label: "patch files" },
-            { n: n(totals.patched), label: "providers patched" },
-            { n: n(totals.clean), label: "on the honour roll" },
-          ]}
-        />
+        <div class="relative mb-[clamp(3rem,7vw,5rem)]">
+          <SnowCap />
+          <StatRow
+            class="xmas-stats"
+            stats={[
+              { n: n(totals.fixes), label: "spec fixes carried" },
+              { n: n(totals.files), label: "patch files" },
+              {
+                n: n(totals.patched),
+                label: <Seasonal xmas="on the naughty list" usual="providers patched" />,
+              },
+              {
+                n: n(totals.clean),
+                label: <Seasonal xmas="on the nice list" usual="on the honour roll" />,
+              },
+            ]}
+          />
+        </div>
 
         <section id="honour" class="pb-[clamp(3rem,7vw,5rem)]" aria-labelledby="honour-title">
           <SectionHead
-            eyebrow="Honour roll"
+            eyebrow={<Seasonal xmas="The nice list" usual="Honour roll" />}
             id="honour-title"
             title={
               <>
@@ -73,22 +99,27 @@ export default function Shame() {
           </SectionHead>
           <HonourList
             items={shame.honour}
+            nice
             empty="Nobody. Every package in use has needed at least one spec fix. The bar is here; nobody has cleared it yet."
           />
         </section>
 
         <section id="board" class="pb-[clamp(3rem,7vw,5rem)]" aria-labelledby="board-title">
           <SectionHead
-            eyebrow="Worst offenders"
+            eyebrow={<Seasonal xmas="The naughty list" usual="Worst offenders" />}
             id="board-title"
-            title="Most patched, per 100 operations."
+            title={
+              <>
+                <Seasonal xmas="Most coal" usual="Most patched" />, per 100 operations.
+              </>
+            }
           />
           <Offenders offenders={shame.offenders} />
         </section>
 
         <section class="pb-[clamp(3rem,7vw,5rem)]" aria-labelledby="unproven-title">
           <SectionHead
-            eyebrow="Not yet exercised"
+            eyebrow={<Seasonal xmas="Still checking it twice" usual="Not yet exercised" />}
             id="unproven-title"
             title={
               <>

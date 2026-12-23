@@ -2,7 +2,7 @@ import { For, type JSX } from "solid-js";
 
 export interface Stat {
   readonly n: string;
-  readonly label: string;
+  readonly label: JSX.Element;
 }
 
 /**

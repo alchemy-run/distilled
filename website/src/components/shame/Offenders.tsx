@@ -5,6 +5,7 @@ import { npmUrl, patchesUrl } from "../../lib/site.ts";
 import { ProviderMark } from "../ui/BrandMark.tsx";
 import { Bar } from "../ui/Stats.tsx";
 import { UsedBadges } from "../ui/UsedBy.tsx";
+import { Coal, SantaHat } from "./Festive.tsx";
 
 const OP_LABELS: Record<string, string> = {
   add: "added",
@@ -60,11 +61,12 @@ const OffenderRow = (props: { s: RankedPackage; rank: number; max: number }) => 
             {props.s.short}
           </a>
           <UsedBadges usedBy={props.s.usedBy} />
+          <Coal share={per100() / props.max} />
           <span class="ml-auto font-mono text-[0.8rem] whitespace-nowrap text-fg-3">
             <b class="text-[1.05rem] text-rose-2 tabular-nums">{rate(per100())}</b> fixes / 100 ops
           </span>
         </div>
-        <Bar width={width()} />
+        <Bar class="xmas-candy" width={width()} />
         <div class="flex flex-wrap gap-x-[1.1rem] gap-y-1.5 font-mono text-[0.76rem] text-fg-3 [&_b]:font-medium [&_b]:text-fg-2 [&_b]:tabular-nums">
           <span>
             <b>{n(props.s.fixes)}</b> fixes
@@ -111,6 +113,7 @@ export const Offenders = (props: { offenders: ReadonlyArray<RankedPackage> }) =>
 export const HonourList = (props: {
   items: ReadonlyArray<RankedPackage>;
   muted?: boolean;
+  nice?: boolean;
   empty?: string;
 }) => (
   <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-[0.45rem] p-0">
@@ -126,11 +129,14 @@ export const HonourList = (props: {
         {(s) => (
           <li>
             <a
-              class="group/h flex items-center gap-[0.6rem] rounded-lg border border-line bg-[color-mix(in_oklab,var(--bg-2)_80%,transparent)] py-[0.45rem] pr-[0.7rem] pl-2 transition-[border-color,opacity] hover:border-[color-mix(in_oklab,var(--accent)_50%,var(--line-2))] hover:no-underline"
+              class="group/h relative flex items-center gap-[0.6rem] rounded-lg border border-line bg-[color-mix(in_oklab,var(--bg-2)_80%,transparent)] py-[0.45rem] pr-[0.7rem] pl-2 transition-[border-color,opacity] hover:border-[color-mix(in_oklab,var(--accent)_50%,var(--line-2))] hover:no-underline"
               classList={{ "opacity-72 hover:opacity-100": props.muted }}
               href={npmUrl(s.name)}
               rel="noopener"
             >
+              <Show when={props.nice}>
+                <SantaHat class="absolute -top-[0.62rem] -left-[0.35rem] z-1 w-[1.75rem] -rotate-[14deg]" />
+              </Show>
               <ProviderMark
                 dir={s.dir}
                 short={s.short}
