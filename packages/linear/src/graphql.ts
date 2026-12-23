@@ -557,6 +557,7 @@ export type UserFlagType =
   | "privateDocumentMentionToastDismissed"
   | "addToChatShortcutUsed"
   | "workbenchConnectDeviceDismissed"
+  | "activityDisplayOptionsToastSeen"
   | "all";
 
 /** Operations that can be applied to UserFlagType. */
@@ -6024,6 +6025,7 @@ export interface Comment {
   readonly resolvingComment: Comment | null;
   readonly resolvingCommentId: string | null;
   readonly resolvingUser: User | null;
+  readonly sourceActor: ActorBot | null;
   readonly syncedWith: ReadonlyArray<ExternalEntityInfo> | null;
   readonly updatedAt: string;
   readonly url: string;
@@ -7922,6 +7924,7 @@ export interface IssueHistory {
   readonly removedFromReleases: ReadonlyArray<Release> | null;
   readonly removedLabelIds: ReadonlyArray<string> | null;
   readonly removedLabels: ReadonlyArray<IssueLabel> | null;
+  readonly sourceActor: ActorBot | null;
   readonly toAssignee: User | null;
   readonly toAssigneeId: string | null;
   readonly toConvertedProject: Project | null;
@@ -15099,6 +15102,7 @@ const CommentFields: TypeMeta["fields"] = {
   resolvingComment: objectField("resolvingComment", Comment, undefined, "Comment"),
   resolvingCommentId: scalarField("resolvingCommentId", { type: "String" }),
   resolvingUser: objectField("resolvingUser", User, undefined, "User"),
+  sourceActor: objectField("sourceActor", ActorBot, undefined, "ActorBot"),
   syncedWith: listField("syncedWith", ExternalEntityInfo, undefined, "[ExternalEntityInfo!]"),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   url: scalarField("url", { type: "String!" }),
@@ -17357,6 +17361,7 @@ const IssueHistoryFields: TypeMeta["fields"] = {
   removedFromReleases: listField("removedFromReleases", Release, undefined, "[Release!]"),
   removedLabelIds: scalarField("removedLabelIds", { type: "[String!]" }),
   removedLabels: listField("removedLabels", IssueLabel, undefined, "[IssueLabel!]"),
+  sourceActor: objectField("sourceActor", ActorBot, undefined, "ActorBot"),
   toAssignee: objectField("toAssignee", User, undefined, "User"),
   toAssigneeId: scalarField("toAssigneeId", { type: "String" }),
   toConvertedProject: objectField("toConvertedProject", Project, undefined, "Project"),
@@ -28787,6 +28792,7 @@ export const Linear = {
       | "privateDocumentMentionToastDismissed"
       | "addToChatShortcutUsed"
       | "workbenchConnectDeviceDismissed"
+      | "activityDisplayOptionsToastSeen"
       | "all";
   }): Query<UserSettingsFlagPayload, LinearGlobalError> =>
     root(
@@ -28893,6 +28899,7 @@ export const Linear = {
           | "privateDocumentMentionToastDismissed"
           | "addToChatShortcutUsed"
           | "workbenchConnectDeviceDismissed"
+          | "activityDisplayOptionsToastSeen"
           | "all"
         >
       | null
