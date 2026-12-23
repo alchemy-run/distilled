@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { mirrorId, repositoryName, SPEC_REPOS } from "./SpecRepos.ts";
+import { mirrorId, repositoryName, sourceDir, SPEC_REPOS } from "./SpecRepos.ts";
 
 describe("mirror identity", () => {
   test("defaults to the package name", () => {
@@ -59,8 +59,18 @@ describe("mirror identity", () => {
     expect(SPEC_REPOS.some((r) => r.package === "microsoft-graph")).toBe(false);
   });
 
+  test("Meta keeps the three mirrors of the packages it replaced", () => {
+    const meta = SPEC_REPOS.filter((r) => r.package === "meta");
+    expect(meta.map(repositoryName)).toEqual([
+      "spec-mirror-meta-business",
+      "spec-mirror-meta-threads",
+      "spec-mirror-whatsapp",
+    ]);
+    expect(meta.map(sourceDir)).toEqual(["meta-business", "meta-threads", "whatsapp"]);
+  });
+
   test("all other providers retain their package-based identity", () => {
-    const renamed = new Set(["prisma", "wechat", "reddit", "expo", "google", "microsoft"]);
+    const renamed = new Set(["prisma", "wechat", "reddit", "expo", "google", "meta", "microsoft"]);
     for (const specRepo of SPEC_REPOS) {
       if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();
@@ -69,8 +79,8 @@ describe("mirror identity", () => {
     }
   });
 
-  test("manifest packages and mirror identities are unique", () => {
-    expect(new Set(SPEC_REPOS.map((r) => r.package)).size).toBe(SPEC_REPOS.length);
+  test("fetch scripts and mirror identities are unique", () => {
+    expect(new Set(SPEC_REPOS.map(sourceDir)).size).toBe(SPEC_REPOS.length);
     expect(new Set(SPEC_REPOS.map(mirrorId)).size).toBe(SPEC_REPOS.length);
   });
 });

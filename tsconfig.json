@@ -286,12 +286,6 @@
     { "path": "./packages/wechat/tsconfig.json" },
     { "path": "./packages/wechat/tsconfig.scripts.json" },
     {
-      "path": "./packages/whatsapp/tsconfig.json"
-    },
-    {
-      "path": "./packages/whatsapp/tsconfig.scripts.json"
-    },
-    {
       "path": "./packages/whop/tsconfig.json"
     },
     {
@@ -606,16 +600,10 @@
       "path": "./packages/mercury/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/meta-business/tsconfig.json"
+      "path": "./packages/meta/tsconfig.json"
     },
     {
-      "path": "./packages/meta-business/tsconfig.scripts.json"
-    },
-    {
-      "path": "./packages/meta-threads/tsconfig.json"
-    },
-    {
-      "path": "./packages/meta-threads/tsconfig.scripts.json"
+      "path": "./packages/meta/tsconfig.scripts.json"
     },
     {
       "path": "./packages/metabase/tsconfig.json"

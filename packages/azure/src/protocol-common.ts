@@ -14,10 +14,12 @@ import {
   InternalServerError,
   isRetryableServerStatus,
 } from "@distilled.cloud/core/errors";
+import { RETRYABLE_HTTP_STATUSES } from "@distilled.cloud/core/errors";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
 import { matchTypedError } from "@distilled.cloud/core/protocol-http";
 import { declaredStatusClass } from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { parseServerRetryHint } from "@distilled.cloud/core/retry-after";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type { Config } from "./credentials-service.ts";
 import { AZURE_ERROR_CODE_MAP, matchAzureErrorMessage, UnknownAzureError } from "./errors.ts";
@@ -175,6 +177,27 @@ export const parseBody = (text: string): ReadBody => {
  * service's errors (`AzureServiceErrors`): this builds one only from the
  * classes in `errors`, the operation's and then its service's.
  */
+/** A non-negative number of milliseconds; anything else is no hint. */
+const parseMs = (value: string | undefined): Duration.Duration | undefined => {
+  const trimmed = value?.trim();
+  if (trimmed === undefined || !/^\d+(?:\.\d+)?$/.test(trimmed)) return undefined;
+  const ms = Number(trimmed);
+  return Number.isFinite(ms) ? Duration.millis(ms) : undefined;
+};
+
+/**
+ * The server's wait before a retry: `retry-after-ms`, then
+ * `x-ms-retry-after-ms` (Cosmos DB), then `Retry-After` / `RateLimit`. This
+ * is the order of Azure's own `throttlingRetryStrategy`
+ * (`@azure/core-rest-pipeline`).
+ */
+export const azureRetryAfter = (
+  headers: Record<string, string | undefined>,
+): Duration.Duration | undefined =>
+  parseMs(headers["retry-after-ms"]) ??
+  parseMs(headers["x-ms-retry-after-ms"]) ??
+  parseServerRetryHint(headers);
+
 export const failResponse = ({
   status,
   headers,
@@ -190,6 +213,8 @@ export const failResponse = ({
 }) =>
   Effect.gen(function* () {
     const body = nonJson ? text : json;
+    // Only classes that declare `retryAfter` keep it (the throttling ones).
+    const retryAfter = azureRetryAfter(headers);
 
     // 0. The operation's own typed errors (hand-written data-plane models
     //    such as Service Bus or Cosmos DB declare them with wire matchers
@@ -205,7 +230,15 @@ export const failResponse = ({
       ],
       { body, headers },
     );
-    if (typed !== undefined) return yield* Effect.fail(typed);
+    if (typed !== undefined) {
+      // Core fills a declared `retryAfter` from `Retry-After` only; Cosmos DB
+      // sends `x-ms-retry-after-ms`.
+      const fields = (typed.constructor as { fields?: Record<string, unknown> }).fields;
+      if (retryAfter !== undefined && fields !== undefined && Object.hasOwn(fields, "retryAfter")) {
+        (typed as { retryAfter?: Duration.Duration }).retryAfter = retryAfter;
+      }
+      return yield* Effect.fail(typed);
+    }
 
     // 1. Match by Azure error code first for richer typed errors.
     const AzureErrorClass = declaredClass(
@@ -218,6 +251,7 @@ export const failResponse = ({
           message: arm!.message,
           code: arm!.code,
           target: arm!.target,
+          retryAfter,
         }),
       );
     }
@@ -232,6 +266,7 @@ export const failResponse = ({
           message: detail.message ?? arm!.message,
           code: detail.code,
           target: arm!.target,
+          retryAfter,
         }),
       );
     }
@@ -245,7 +280,7 @@ export const failResponse = ({
           // Without an ARM error body, the response text is the only
           // explanation (a JSON body in another shape included).
           message: arm?.message ?? text.trim().slice(0, 1_000),
-          retryAfter: parseRetryAfterForStatus(status, headers),
+          retryAfter: RETRYABLE_HTTP_STATUSES.has(status) ? retryAfter : undefined,
         }),
       );
     }
@@ -255,7 +290,7 @@ export const failResponse = ({
       return yield* Effect.fail(
         new InternalServerError({
           message: arm?.message ?? `HTTP ${status}`,
-          retryAfter: parseRetryAfterForStatus(status, headers),
+          retryAfter: RETRYABLE_HTTP_STATUSES.has(status) ? retryAfter : undefined,
         }),
       );
     }

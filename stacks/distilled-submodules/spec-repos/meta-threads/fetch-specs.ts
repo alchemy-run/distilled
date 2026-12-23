@@ -9,7 +9,7 @@
  * of the Threads API (graph.threads.net). Its documentation serves every page
  * as Markdown (`text/markdown`) and lists them in an index,
  * https://developers.facebook.com/documentation/threads/llms.txt. The
- * `@distilled.cloud/meta-threads` generator reads two kinds of page:
+ * `@distilled.cloud/meta` generator reads two kinds of page:
  *
  *   reference/*.md  one `## \`METHOD /path\`` section per endpoint, each
  *                   with a parameter table

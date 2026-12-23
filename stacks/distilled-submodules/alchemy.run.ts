@@ -144,7 +144,7 @@ export default Alchemy.Stack(
             });
           }
 
-          return [pkg, repository.htmlUrl] as const;
+          return [id, repository.htmlUrl] as const;
         }),
       ),
       { concurrency: 5 },

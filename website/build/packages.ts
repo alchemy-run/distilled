@@ -192,14 +192,13 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "mastodon",
       "twitch",
       "x",
-      "meta-threads",
+      "meta",
       "linkedin",
       "tiktok",
       "pinterest",
       "snapchat",
       "line",
       "resend",
-      "whatsapp",
       "wechat",
       "intercom",
       "zendesk",
@@ -246,7 +245,6 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "porkbun",
       "metabase",
       "apache-superset",
-      "meta-business",
       "tiktok-business",
       "reddit",
       "verified",
@@ -275,12 +273,9 @@ export const SEARCH_HINTS: Record<string, string> = {
   verified: "e-signature esign envelopes signing aml kyc compliance bankid",
   "verified-inc":
     "verified.inc identity verification kyc 1-click signup verify phone otp sms health insurance eligibility",
-  whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
   wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
-  "meta-business":
-    "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
-  "meta-threads": "threads social posts replies publishing graph api instagram",
+  meta: "facebook instagram threads whatsapp ads marketing graph api campaigns pages messenger insights audiences messaging posts",
   linkedin:
     "social posts pages organizations community management marketing ads campaigns analytics rest.li",
   tiktok:
