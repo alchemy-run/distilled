@@ -955,6 +955,8 @@ export interface CrbMerchantSettings {
   environment?: CrbEnvironment | undefined;
   mcc?: string | undefined;
   businessType?: CrbBusinessType | undefined;
+  p2cVisaEnabled?: boolean | undefined;
+  p2cMastercardEnabled?: boolean | undefined;
 }
 export interface HighnoteMerchantSettings {
   businessId: string;
