@@ -140,11 +140,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cores: S.String,
-          memory: S.String,
-          disks: S.String,
-          diskSize: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
+          disks: S.String.pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetHostTypeResponse" });
   }
@@ -170,8 +170,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hostTypes: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          hostTypes: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostTypesResponse" });
   }

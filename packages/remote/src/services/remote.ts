@@ -3837,15 +3837,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "peo_service_invoice"
   | "credit_note"
-  | "eor_reserve_credit_note"
-  | "cor_service_invoice"
-  | "contractor_management_invoice"
   | "payroll_service_invoice"
   | "eor_reserve_invoice"
+  | "eor_reserve_credit_note"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
   | "peo_payroll_invoice"
-  | "remote_plan_invoice";
+  | "cor_service_invoice"
+  | "peo_service_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4716,21 +4716,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
-  | "peo_service_invoice"
   | "credit_note"
-  | "eor_reserve_credit_note"
-  | "cor_service_invoice"
-  | "reconciliation_credit_note"
-  | "contractor_management_invoice"
-  | "reconciliation_invoice"
-  | "supplemental_service_invoice"
-  | "payroll_service_invoice"
-  | "prefunding_credit_note"
   | "supplemental_service_credit_note"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice"
+  | "supplemental_service_invoice"
+  | "reconciliation_credit_note"
   | "eor_reserve_invoice"
-  | "peo_payroll_invoice"
   | "prefunding_invoice"
-  | "remote_plan_invoice";
+  | "eor_reserve_credit_note"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "peo_payroll_invoice"
+  | "reconciliation_invoice"
+  | "cor_service_invoice"
+  | "peo_service_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4742,21 +4742,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
-  | "peo_service_invoice"
   | "credit_note"
-  | "eor_reserve_credit_note"
-  | "cor_service_invoice"
-  | "reconciliation_credit_note"
-  | "contractor_management_invoice"
-  | "reconciliation_invoice"
-  | "supplemental_service_invoice"
-  | "payroll_service_invoice"
-  | "prefunding_credit_note"
   | "supplemental_service_credit_note"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice"
+  | "supplemental_service_invoice"
+  | "reconciliation_credit_note"
   | "eor_reserve_invoice"
-  | "peo_payroll_invoice"
   | "prefunding_invoice"
-  | "remote_plan_invoice";
+  | "eor_reserve_credit_note"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "peo_payroll_invoice"
+  | "reconciliation_invoice"
+  | "cor_service_invoice"
+  | "peo_service_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -13120,7 +13120,7 @@ export const createJobTitleScreening: API.OperationMethod<
 }));
 
 export type CreateMagicLinkError = UnprocessableEntity | RemoteOpError;
-/** Magic links generator Generates a magic link for a passwordless authentication. To create a magic link for a company admin, you need to provide the `user_id` parameter. To create a magic link for an employee, you need to provide the `employment_id` parameter. All non-deleted profiles on the user's account must belong to this company. When the account is not eligible, the request returns 422 and the user must sign in normally. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Magic links generator Generates a magic link for a passwordless authentication. To create a magic link for a company admin, you need to provide the `user_id` parameter. To create a magic link for an employee, you need to provide the `employment_id` parameter. All non-deleted profiles on the user's account must belong to this company, unless Remote has enabled multi-company magic links for the person signing in and the password login for this profile's email is active with a password and a confirmed email. Such a link then signs in only after the person passes a second factor (authenticator code, app approval or a code emailed to the sign-in address). When the account is not eligible, the request returns 422 and the user must sign in normally. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createMagicLink: API.OperationMethod<
   CreateMagicLinkRequest,
   MagicLinkResponse,
@@ -16446,7 +16446,7 @@ export const getPayrollCalendars: API.OperationMethod<
 }));
 
 export type GetPayrollRunError = NotFound | UnprocessableEntity | RemoteOpError;
-/** Show Company Payroll Runs Given an ID, shows a payroll run. `employee_details` field is deprecated in favour of the `employee_details` endpoint and will be removed in the future. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Show Company Payroll Runs Given an ID, shows a payroll run. Requires the caller to have employee payroll details read permission. `employee_details` field is deprecated in favour of the `employee_details` endpoint and will be removed in the future. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayrollRun: API.OperationMethod<
   GetPayrollRunRequest,
   PayrollRunResponse,
@@ -16464,7 +16464,7 @@ export const getPayrollRun: API.OperationMethod<
 }));
 
 export type GetPayrollRunEmployeeDetailsError = NotFound | UnprocessableEntity | RemoteOpError;
-/** Get Employee Details for a Payroll Run Gets the employee details for a payroll run ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Get Employee Details for a Payroll Run Gets the employee details for a payroll run. Requires the caller to have employee payroll details read permission. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayrollRunEmployeeDetails: API.OperationMethod<
   GetPayrollRunEmployeeDetailsRequest,
   EmployeeDetailsResponse,
@@ -16499,8 +16499,12 @@ export const getPayrollRunGlReport: API.OperationMethod<
   span: "GetPayrollRunGlReport",
 }));
 
-export type GetPayrollRunGlReportDownloadError = NotFound | RemoteOpError;
-/** Download a GL report Downloads the generated GL report as a CSV file. The report must have `status: completed` before calling this endpoint. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+export type GetPayrollRunGlReportDownloadError =
+  | BadRequest
+  | NotFound
+  | UnprocessableEntity
+  | RemoteOpError;
+/** Download a GL report Downloads the GL report as a CSV file, served from the file generated when the report completed. A report that is not completed yet answers 422: poll `show` until it is completed, then download; a completed report with no stored file also answers 422, to create a new report. A `status: failed` report answers 400 with its recorded messages or 500, and a report whose file was built for another user answers 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayrollRunGlReportDownload: API.OperationMethod<
   GetPayrollRunGlReportDownloadRequest,
   GetPayrollRunGlReportDownloadResponse,
@@ -16509,7 +16513,7 @@ export const getPayrollRunGlReportDownload: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5664, __c177, 0) as any as S.Schema<GetPayrollRunGlReportDownloadRequest>,
   output: __S(11616, __c363, 0) as any as S.Schema<GetPayrollRunGlReportDownloadResponse>,
-  errors: [NotFound],
+  errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,

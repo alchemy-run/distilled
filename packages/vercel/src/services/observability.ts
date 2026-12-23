@@ -31,7 +31,9 @@ export class BadRequest
     /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
@@ -39,7 +41,7 @@ export class BadRequest
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: ObservabilityApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -48,7 +50,9 @@ export class Forbidden
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
@@ -56,7 +60,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: ObservabilityApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -82,7 +86,9 @@ export class PaymentRequired
     /*@__PURE__*/ S.TaggedError<PaymentRequired>()("PaymentRequired", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
@@ -90,7 +96,7 @@ export class PaymentRequired
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: ObservabilityApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -99,7 +105,9 @@ export class UnprocessableEntity
     /*@__PURE__*/ S.TaggedError<UnprocessableEntity>()("UnprocessableEntity", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
@@ -107,41 +115,20 @@ export class UnprocessableEntity
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: ObservabilityApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Dimensions to group results by. JSON dimensions support nested refs, for example event_data/checkout_step. Nested keys containing characters that OData cannot parse as an identifier, such as '-', spaces, quotes, or '/', must be wrapped in single quotes (escape embedded single quotes by doubling them), for example flags/'enable-comments-view' or event_data/'some property''s/value'. */
-export type CreateObservabilityQueryRequestGroupByList = Array<string>;
-/** Direction to order grouped results by. Defaults to desc. */
-export type CreateObservabilityQueryRequestOrderDirection = "asc" | "desc";
-export interface CreateObservabilityQueryRequest {
-  /** Metric id */
+export interface DeleteObservabilityMetricMetadataRequest {
+  /** ID of the team for this request, not its slug. */
+  teamId: string;
+  /** Name of the custom metric. The `vercel.` prefix is reserved for system metrics. */
   metric: string;
-  /** Owner or project scope for the query. For a team: {"type":"owner","ownerId":"team_xxx"}. For one project: {"type":"project","ownerId":"team_xxx","projectIds":["prj_xxx"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request. */
-  scope: unknown;
-  /** Aggregation function to apply. Some aggregations require a dimension: use <agg>/<dimension>, for example unique/visitor_id. */
-  aggregation?: string | undefined;
-  /** Dimensions to group results by. JSON dimensions support nested refs, for example event_data/checkout_step. Nested keys containing characters that OData cannot parse as an identifier, such as '-', spaces, quotes, or '/', must be wrapped in single quotes (escape embedded single quotes by doubling them), for example flags/'enable-comments-view' or event_data/'some property''s/value'. */
-  groupBy?: CreateObservabilityQueryRequestGroupByList | undefined;
-  /** Filter to apply to the query. JSON dimensions support nested refs, for example event_data/checkout_step eq 'payment'. Nested keys containing characters that OData cannot parse as an identifier, such as '-', spaces, quotes, or '/', must be wrapped in single quotes (escape embedded single quotes by doubling them), for example flags/'enable-comments-view' eq true or event_data/'some property''s/value' eq true. */
-  filter?: string | undefined;
-  /** Maximum number of results, from 1 to 500. Defaults to 10. */
-  limit?: number | undefined;
-  /** Rollup column to order grouped results by. Use the generated rollup key for the requested metric and aggregation. Defaults to the query engine count rollup. */
-  orderBy?: string | undefined;
-  /** Direction to order grouped results by. Defaults to desc. */
-  orderDirection?: CreateObservabilityQueryRequestOrderDirection | (string & {}) | undefined;
-  /** Time bucket size */
-  granularity?: unknown | undefined;
-  /** Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z */
-  startTime?: string | undefined;
-  /** End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z */
-  endTime?: string | undefined;
-  /** IANA timezone (e.g. Europe/Paris) used only to align calendar buckets (1d/1mo) to that zone's day/month boundaries. startTime/endTime and all output timestamps are always UTC. No effect on sub-day granularities. */
-  bucketTimezone?: string | undefined;
 }
-export type CreateObservabilityQueryResponse = unknown;
+export interface DeleteObservabilityMetricMetadataResponse {
+  /** Whether this request removed stored metadata. */
+  deleted: boolean;
+}
 export interface GetObservabilityConfigurationProjectsRequest {
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -158,39 +145,466 @@ export type GetObservabilityConfigurationProjectsResponseDisabledProjectsList =
 export interface GetObservabilityConfigurationProjectsResponse {
   disabledProjects: GetObservabilityConfigurationProjectsResponseDisabledProjectsList;
 }
-export interface GetObservabilitySchemaRequest {}
-export interface GetObservabilitySchemaResponseMetricsItem {
-  description: string;
-  id: string;
+export interface GetObservabilityMetricMetadataRequest {
+  /** ID of the team for this request, not its slug. */
+  teamId: string;
+  /** Name of the custom metric. The `vercel.` prefix is reserved for system metrics. */
+  metric: string;
 }
-export type GetObservabilitySchemaResponseMetricsList =
-  Array<GetObservabilitySchemaResponseMetricsItem>;
-export interface GetObservabilitySchemaResponse {
-  metrics: GetObservabilitySchemaResponseMetricsList;
-}
-export interface GetObservabilitySchemaByMetricIdRequest {
-  metricId: string;
-}
-export type GetObservabilitySchemaByMetricIdResponseBodyItemAggregationsList = Array<string>;
-export interface GetObservabilitySchemaByMetricIdResponseBodyItemDimensionsItem {
+/** Display unit for the metric. */
+export type GetObservabilityMetricMetadataResponseMetadataUnit =
+  | "count"
+  | "units"
+  | "bytes"
+  | "kilobytes"
+  | "megabytes"
+  | "gigabytes"
+  | "terabytes"
+  | "petabytes"
+  | "nanoseconds"
+  | "microseconds"
+  | "milliseconds"
+  | "seconds"
+  | "minutes"
+  | "hours"
+  | "days"
+  | "gigabyte_hour"
+  | "percent";
+/** Team-wide metadata for the metric, or null if none is configured. */
+export interface GetObservabilityMetricMetadataResponseMetadata {
+  /** Name of the custom metric. */
+  metric: string;
+  /** Team-defined explanation of what the metric measures. */
   description?: string | undefined;
-  label: string;
+  /** Display unit for the metric. */
+  unit: GetObservabilityMetricMetadataResponseMetadataUnit;
+  /** Time the metadata was first saved. */
+  createdAt: string;
+  /** Time the metadata was last updated. */
+  updatedAt: string;
+}
+export interface GetObservabilityMetricMetadataResponse {
+  /** Team-wide metadata for the metric, or null if none is configured. */
+  metadata: GetObservabilityMetricMetadataResponseMetadata | null;
+}
+export type ListObservabilityMetricAttributesRequestProjectIdList = Array<string>;
+export interface ListObservabilityMetricAttributesRequest {
+  /** ID of the team for this request, not its slug. */
+  teamId: string;
+  /** Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`). */
+  projectId?: ListObservabilityMetricAttributesRequestProjectIdList | undefined;
+  /** Case-insensitive substring to match against attribute keys. */
+  search?: string | undefined;
+  /** Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows. */
+  activeSince?: string | undefined;
+  /** Maximum number of results per page. */
+  limit?: number | undefined;
+  /** Opaque `pagination.nextCursor` from the previous page. It preserves the discovery window and is valid only for the same query, except for `limit`. */
+  cursor?: string | undefined;
+  /** Name of the custom metric. The `vercel.` prefix is reserved for system metrics. */
+  metric: string;
+}
+/** Attribute keys observed for the metric in the selected projects and activity window. */
+export type ListObservabilityMetricAttributesResponseAttributesList = Array<string>;
+/** Pagination details for this page of results. */
+export interface ListObservabilityMetricAttributesResponsePagination {
+  /** Whether more results are available. */
+  hasMore: boolean;
+  /** Value of `cursor` for the next page, or null on the last page. */
+  nextCursor: string | null;
+}
+export interface ListObservabilityMetricAttributesResponse {
+  /** Name of the custom metric. */
+  metric: string;
+  /** Attribute keys observed for the metric in the selected projects and activity window. */
+  attributes: ListObservabilityMetricAttributesResponseAttributesList;
+  /** Pagination details for this page of results. */
+  pagination: ListObservabilityMetricAttributesResponsePagination;
+}
+export type ListObservabilityMetricsRequestProjectIdList = Array<string>;
+export type ListObservabilityMetricsRequestKind = "all" | "system" | "custom";
+export interface ListObservabilityMetricsRequest {
+  /** ID of the team for this request, not its slug. */
+  teamId: string;
+  /** Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`). */
+  projectId?: ListObservabilityMetricsRequestProjectIdList | undefined;
+  /** Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only). */
+  search?: string | undefined;
+  /** Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows. */
+  activeSince?: string | undefined;
+  /** Maximum number of results per page. */
+  limit?: number | undefined;
+  /** Opaque `pagination.nextCursor` from the previous page. It preserves the discovery window and is valid only for the same query, except for `limit`. */
+  cursor?: string | undefined;
+  /** Type of metrics to list. The default `all` includes both system and recently observed custom metrics. `system` skips custom metric discovery. */
+  kind?: ListObservabilityMetricsRequestKind | (string & {}) | undefined;
+}
+/** Whether Vercel provides the metric or the team reports it. */
+export type ListObservabilityMetricsResponseMetricsItemKind = "system" | "custom";
+/** Calculations supported by this metric. */
+export type ListObservabilityMetricsResponseMetricsItemAggregationsList = Array<string>;
+/** Fields available for grouping and filtering. For custom metrics, this list combines built-in dimensions with observed attribute keys. The `/attributes` endpoint lists only the keys. */
+export type ListObservabilityMetricsResponseMetricsItemDimensionsList = Array<string>;
+export interface ListObservabilityMetricsResponseMetricsItem {
+  /** Metric identifier accepted by the `metric` field of a query. */
+  id: string;
+  /** Whether Vercel provides the metric or the team reports it. */
+  kind: ListObservabilityMetricsResponseMetricsItemKind;
+  /** What the metric measures. */
+  description: string;
+  /** Unit of the underlying metric, before aggregation or normalization. */
+  unit: string;
+  /** Calculations supported by this metric. */
+  aggregations: ListObservabilityMetricsResponseMetricsItemAggregationsList;
+  /** Fields available for grouping and filtering. For custom metrics, this list combines built-in dimensions with observed attribute keys. The `/attributes` endpoint lists only the keys. */
+  dimensions: ListObservabilityMetricsResponseMetricsItemDimensionsList;
+}
+/** Metrics matching the filters on this page. */
+export type ListObservabilityMetricsResponseMetricsList =
+  Array<ListObservabilityMetricsResponseMetricsItem>;
+/** Pagination details for this page of results. */
+export type ListObservabilityMetricsResponsePagination =
+  ListObservabilityMetricAttributesResponsePagination;
+export interface ListObservabilityMetricsResponse {
+  /** Metrics matching the filters on this page. */
+  metrics: ListObservabilityMetricsResponseMetricsList;
+  /** Pagination details for this page of results. */
+  pagination: ListObservabilityMetricAttributesResponsePagination;
+}
+/** Calendar unit that defines the bucket boundaries. */
+export type QueryObservabilityMetricsRequestCalendarBucketUnit = "day" | "week" | "month" | "year";
+/** Groups observations into calendar intervals in a specified time zone. Incompatible with `bucketSeconds` and `per: "second"`. */
+export interface QueryObservabilityMetricsRequestCalendarBucket {
+  /** Calendar unit that defines the bucket boundaries. */
+  unit: QueryObservabilityMetricsRequestCalendarBucketUnit | (string & {});
+  /** Number of calendar units per bucket. Maximum: 366 days, 52 weeks, 12 months or 1 year. */
+  count: number;
+  /** IANA time zone that determines local bucket boundaries. */
+  timezone: string;
+}
+/** Dimensions that split results into a row or series per distinct combination. Unsupported dimensions may be ignored per metric, leaving nulls or totals. */
+export type QueryObservabilityMetricsRequestGroupByList = Array<string>;
+/** Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values. */
+export type QueryObservabilityMetricsRequestMetricsValueCase0Aggregation =
+  | "count"
+  | "sum"
+  | "avg"
+  | "min"
+  | "max"
+  | "p50"
+  | "p75"
+  | "p90"
+  | "p95"
+  | "p99"
+  | "stddev";
+/** Converts a count or sum to a per-second rate. Incompatible with `normalize` and `calendarBucket`. */
+export type QueryObservabilityMetricsRequestMetricsValueCase0Per = "second";
+/** Expresses each group as a percentage of the total, separately for each time bucket. Available for count or sum without `per`. */
+export type QueryObservabilityMetricsRequestMetricsValueCase0Normalize = "percent";
+export interface QueryObservabilityMetricsRequestMetricsValueCase0 {
+  /** Catalog ID of the metric to aggregate. */
+  metric: string;
+  /** Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values. */
+  aggregation: QueryObservabilityMetricsRequestMetricsValueCase0Aggregation | (string & {});
+  /** Converts a count or sum to a per-second rate. Incompatible with `normalize` and `calendarBucket`. */
+  per?: QueryObservabilityMetricsRequestMetricsValueCase0Per | (string & {}) | undefined;
+  /** Expresses each group as a percentage of the total, separately for each time bucket. Available for count or sum without `per`. */
+  normalize?:
+    | QueryObservabilityMetricsRequestMetricsValueCase0Normalize
+    | (string & {})
+    | undefined;
+  /** KQL expression that further filters events for this metric only. */
+  filter?: string | undefined;
+}
+/** Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics). */
+export type QueryObservabilityMetricsRequestMetricsValueCase1Aggregation = "unique";
+/** Fields whose combined values identify a distinct tuple, independently of `groupBy`. */
+export type QueryObservabilityMetricsRequestMetricsValueCase1DimensionsList = Array<string>;
+export interface QueryObservabilityMetricsRequestMetricsValueCase1 {
+  /** Catalog ID of the metric to aggregate. */
+  metric: string;
+  /** Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics). */
+  aggregation: QueryObservabilityMetricsRequestMetricsValueCase1Aggregation;
+  /** Fields whose combined values identify a distinct tuple, independently of `groupBy`. */
+  dimensions: QueryObservabilityMetricsRequestMetricsValueCase1DimensionsList;
+  /** KQL expression that further filters events for this metric only. */
+  filter?: string | undefined;
+}
+/** Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics). */
+export type QueryObservabilityMetricsRequestMetricsValueCase2Aggregation = "singleton";
+/** Fields whose combined values identify a distinct tuple, independently of `groupBy`. */
+export type QueryObservabilityMetricsRequestMetricsValueCase2DimensionsList = Array<string>;
+export interface QueryObservabilityMetricsRequestMetricsValueCase2 {
+  /** Catalog ID of the metric to aggregate. */
+  metric: string;
+  /** Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics). */
+  aggregation: QueryObservabilityMetricsRequestMetricsValueCase2Aggregation;
+  /** Fields whose combined values identify a distinct tuple, independently of `groupBy`. */
+  dimensions: QueryObservabilityMetricsRequestMetricsValueCase2DimensionsList;
+  /** KQL expression that further filters events for this metric only. */
+  filter?: string | undefined;
+}
+export type QueryObservabilityMetricsRequestMetricsValue =
+  | QueryObservabilityMetricsRequestMetricsValueCase0
+  | QueryObservabilityMetricsRequestMetricsValueCase1
+  | QueryObservabilityMetricsRequestMetricsValueCase2;
+/** Metrics to calculate, keyed by aliases used in the response. Metric and formula aliases must be unique and match `^[A-Za-z_][A-Za-z0-9_]{0,63}$`. Grouped dimensions, `timestamp`, `__series_remainder` and Object prototype names are reserved. */
+export type QueryObservabilityMetricsRequestMetricsMap = {
+  [key: string]: QueryObservabilityMetricsRequestMetricsValue | undefined;
+};
+/** Calculated outputs keyed by alias. Each expression combines numbers and aliases using `+`, `-`, `*`, `/` and parentheses. Missing inputs or division by zero yield null. */
+export type QueryObservabilityMetricsRequestFormulasMap = { [key: string]: string | undefined };
+/** Metric and formula aliases to return in each row. Defaults to all aliases. */
+export type QueryObservabilityMetricsRequestOutputsList = Array<string>;
+/** Ascending or descending order of the summary values. */
+export type QueryObservabilityMetricsRequestOrderByItemDirection = "asc" | "desc";
+export interface QueryObservabilityMetricsRequestOrderByItem {
+  /** Alias whose values determine the sort order. Formula aliases are supported only without `rowLimitPerGroup`. */
+  metric: string;
+  /** Ascending or descending order of the summary values. */
+  direction: QueryObservabilityMetricsRequestOrderByItemDirection | (string & {});
+}
+/** Sort order for summary rows before applying row limits. Unavailable with buckets, `cursor` or `seriesSelection`. */
+export type QueryObservabilityMetricsRequestOrderByList =
+  Array<QueryObservabilityMetricsRequestOrderByItem>;
+/** Dimensions that define the groups to limit independently. Must include some but not all `groupBy` dimensions. */
+export type QueryObservabilityMetricsRequestRowLimitPerGroupByList = Array<string>;
+/** Limits sorted summary rows per group before `rowLimit`. Requires `orderBy`, one event and the same grouping across metrics. */
+export interface QueryObservabilityMetricsRequestRowLimitPerGroup {
+  /** Dimensions that define the groups to limit independently. Must include some but not all `groupBy` dimensions. */
+  by: QueryObservabilityMetricsRequestRowLimitPerGroupByList;
+  /** Maximum rows per group. */
+  limit: number;
+}
+/** How groups are selected. Exact ranking is the default. Approximate ranking uses less memory but may select different groups and cannot include a remainder. */
+export type QueryObservabilityMetricsRequestSeriesSelectionMode = "exact" | "approximate";
+/** Combines unselected groups into one additional group marked `isRemainder`. Required for selection without a bucket. */
+export type QueryObservabilityMetricsRequestSeriesSelectionRemainder = "aggregate";
+/** Descending selects the largest values first. Ascending selects the smallest. */
+export type QueryObservabilityMetricsRequestSeriesSelectionRankByItemDirection = "asc" | "desc";
+export interface QueryObservabilityMetricsRequestSeriesSelectionRankByItem {
+  /** Metric alias whose full-window value determines rank. Formula aliases are not supported. */
+  metric: string;
+  /** Descending selects the largest values first. Ascending selects the smallest. */
+  direction: QueryObservabilityMetricsRequestSeriesSelectionRankByItemDirection | (string & {});
+}
+/** Ranking criteria in priority order. Each metric alias can appear only once. */
+export type QueryObservabilityMetricsRequestSeriesSelectionRankByList =
+  Array<QueryObservabilityMetricsRequestSeriesSelectionRankByItem>;
+/** Selects the top or bottom groups over the full range, not per bucket. Requires one event and a shared `groupBy`. Incompatible with row limits, `orderBy` and `cursor`. */
+export interface QueryObservabilityMetricsRequestSeriesSelection {
+  /** Maximum number of selected groups, excluding the optional remainder. */
+  limit: number;
+  /** How groups are selected. Exact ranking is the default. Approximate ranking uses less memory but may select different groups and cannot include a remainder. */
+  mode?: QueryObservabilityMetricsRequestSeriesSelectionMode | (string & {}) | undefined;
+  /** Combines unselected groups into one additional group marked `isRemainder`. Required for selection without a bucket. */
+  remainder?: QueryObservabilityMetricsRequestSeriesSelectionRemainder | (string & {}) | undefined;
+  /** Ranking criteria in priority order. Each metric alias can appear only once. */
+  rankBy: QueryObservabilityMetricsRequestSeriesSelectionRankByList;
+}
+/** IDs of the projects included in the query. Custom metrics default to all accessible projects. Some products require a project list, such as Speed Insights, which checks Plus access per project. */
+export type QueryObservabilityMetricsRequestScopeProjectIdsList = Array<string>;
+/** Team and optional projects whose data the query includes. */
+export interface QueryObservabilityMetricsRequestScope {
+  /** ID of the team that owns the data. Must match the `teamId` query parameter. */
+  ownerId: string;
+  /** IDs of the projects included in the query. Custom metrics default to all accessible projects. Some products require a project list, such as Speed Insights, which checks Plus access per project. */
+  projectIds?: QueryObservabilityMetricsRequestScopeProjectIdsList | undefined;
+}
+/** Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. */
+export interface QueryObservabilityMetricsRequestTimeRange {
+  /** Inclusive start, before `end`. RFC 3339 with at most millisecond precision. */
+  start: string;
+  /** Exclusive end of the window. RFC 3339 with at most millisecond precision. */
+  end: string;
+}
+export interface QueryObservabilityMetricsRequest {
+  /** ID of the team for this request, not its slug. */
+  teamId: string;
+  /** Duration of each time bucket in seconds, aligned to the Unix epoch. Mutually exclusive with `calendarBucket`. */
+  bucketSeconds?: number | undefined;
+  /** Groups observations into calendar intervals in a specified time zone. Incompatible with `bucketSeconds` and `per: "second"`. */
+  calendarBucket?: QueryObservabilityMetricsRequestCalendarBucket | undefined;
+  /** Dimensions that split results into a row or series per distinct combination. Unsupported dimensions may be ignored per metric, leaving nulls or totals. */
+  groupBy?: QueryObservabilityMetricsRequestGroupByList | undefined;
+  /** KQL expression that filters events for all metrics. Fields must be shared by all metrics. Values containing colons require quotes. */
+  filter?: string | undefined;
+  /** Metrics to calculate, keyed by aliases used in the response. Metric and formula aliases must be unique and match `^[A-Za-z_][A-Za-z0-9_]{0,63}$`. Grouped dimensions, `timestamp`, `__series_remainder` and Object prototype names are reserved. */
+  metrics: QueryObservabilityMetricsRequestMetricsMap;
+  /** Calculated outputs keyed by alias. Each expression combines numbers and aliases using `+`, `-`, `*`, `/` and parentheses. Missing inputs or division by zero yield null. */
+  formulas?: QueryObservabilityMetricsRequestFormulasMap | undefined;
+  /** Metric and formula aliases to return in each row. Defaults to all aliases. */
+  outputs?: QueryObservabilityMetricsRequestOutputsList | undefined;
+  /** Maximum summary rows per page (default 1,000), not bytes scanned. Unavailable with buckets or `seriesSelection`. */
+  rowLimit?: number | undefined;
+  /** Sort order for summary rows before applying row limits. Unavailable with buckets, `cursor` or `seriesSelection`. */
+  orderBy?: QueryObservabilityMetricsRequestOrderByList | undefined;
+  /** Limits sorted summary rows per group before `rowLimit`. Requires `orderBy`, one event and the same grouping across metrics. */
+  rowLimitPerGroup?: QueryObservabilityMetricsRequestRowLimitPerGroup | undefined;
+  /** Selects the top or bottom groups over the full range, not per bucket. Requires one event and a shared `groupBy`. Incompatible with row limits, `orderBy` and `cursor`. */
+  seriesSelection?: QueryObservabilityMetricsRequestSeriesSelection | undefined;
+  /** Team and optional projects whose data the query includes. */
+  scope: QueryObservabilityMetricsRequestScope;
+  /** Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. */
+  timeRange: QueryObservabilityMetricsRequestTimeRange;
+  /** Opaque `pagination.nextCursor` for the next page of a grouped, single-event summary. Only `rowLimit` may change between pages. */
+  cursor?: string | undefined;
+}
+/** Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null. */
+export type QueryObservabilityMetricsResponseSeriesItemDimensionsMap = {
+  [key: string]: string | null | undefined;
+};
+/** Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined. */
+export type QueryObservabilityMetricsResponseSeriesItemValuesMap = {
+  [key: string]: number | null | undefined;
+};
+export interface QueryObservabilityMetricsResponseSeriesItem {
+  /** Start of the time bucket in UTC. */
+  timestamp: string;
+  /** Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null. */
+  dimensions: QueryObservabilityMetricsResponseSeriesItemDimensionsMap;
+  /** Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined. */
+  values: QueryObservabilityMetricsResponseSeriesItemValuesMap;
+  /** True for the row that combines groups outside the selection. Null dimensions alone do not identify this row. */
+  isRemainder?: boolean | undefined;
+}
+/** Data points per group and time bucket, only for bucketed queries. In complete, fully covered buckets, gaps in `count` and `sum` use zero unless normalized to percentages. Undefined percentiles remain null. Empty buckets that are incomplete or overlap excluded intervals can contain nulls. */
+export type QueryObservabilityMetricsResponseSeriesList =
+  Array<QueryObservabilityMetricsResponseSeriesItem>;
+/** Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null. */
+export type QueryObservabilityMetricsResponseSummaryItemDimensionsMap = {
+  [key: string]: string | null | undefined;
+};
+/** Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined. */
+export type QueryObservabilityMetricsResponseSummaryItemValuesMap = {
+  [key: string]: number | null | undefined;
+};
+export interface QueryObservabilityMetricsResponseSummaryItem {
+  /** Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null. */
+  dimensions: QueryObservabilityMetricsResponseSummaryItemDimensionsMap;
+  /** Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined. */
+  values: QueryObservabilityMetricsResponseSummaryItemValuesMap;
+  /** True for the row that combines groups outside the selection. Null dimensions alone do not identify this row. */
+  isRemainder?: boolean | undefined;
+}
+/** Aggregated values per group over the full time range, independent of the buckets. An ungrouped count with no matches returns `summary: []`, even when `series` contains zero-filled buckets. */
+export type QueryObservabilityMetricsResponseSummaryList =
+  Array<QueryObservabilityMetricsResponseSummaryItem>;
+/** Pagination for summaries without `seriesSelection`. Sorting, per-group limits and percent normalization prevent cursor paging. */
+export interface QueryObservabilityMetricsResponsePagination {
+  /** Whether the row limit excluded additional groups from this page. */
+  hasMore: boolean;
+  /** Opaque cursor for the next page. If `hasMore` is true and this value is null, the result is truncated and cannot be resumed. */
+  nextCursor: string | null;
+}
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase0Kind = "metric";
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase0Aggregation =
+  | "count"
+  | "sum"
+  | "avg"
+  | "min"
+  | "max"
+  | "p50"
+  | "p75"
+  | "p90"
+  | "p95"
+  | "p99"
+  | "stddev"
+  | "unique"
+  | "singleton";
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase0Per = "second";
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase0Normalize = "percent";
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase0SourceKind = "raw" | "aggregate";
+export interface QueryObservabilityMetricsResponseMetaOutputsValueCase0Source {
+  event: string;
+  kind: QueryObservabilityMetricsResponseMetaOutputsValueCase0SourceKind;
+  sampled?: boolean | undefined;
+}
+export interface QueryObservabilityMetricsResponseMetaOutputsValueCase0 {
+  kind: QueryObservabilityMetricsResponseMetaOutputsValueCase0Kind;
+  metric: string;
+  aggregation: QueryObservabilityMetricsResponseMetaOutputsValueCase0Aggregation;
+  per?: QueryObservabilityMetricsResponseMetaOutputsValueCase0Per | undefined;
+  normalize?: QueryObservabilityMetricsResponseMetaOutputsValueCase0Normalize | undefined;
+  unit: string;
+  source: QueryObservabilityMetricsResponseMetaOutputsValueCase0Source;
+}
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase1Kind = "formula";
+export type QueryObservabilityMetricsResponseMetaOutputsValueCase1DependsOnList = Array<string>;
+export interface QueryObservabilityMetricsResponseMetaOutputsValueCase1 {
+  kind: QueryObservabilityMetricsResponseMetaOutputsValueCase1Kind;
+  dependsOn: QueryObservabilityMetricsResponseMetaOutputsValueCase1DependsOnList;
+}
+export type QueryObservabilityMetricsResponseMetaOutputsValue =
+  | QueryObservabilityMetricsResponseMetaOutputsValueCase0
+  | QueryObservabilityMetricsResponseMetaOutputsValueCase1;
+/** Metadata for each output alias, including the unit for a metric or the inputs for a formula. */
+export type QueryObservabilityMetricsResponseMetaOutputsMap = {
+  [key: string]: QueryObservabilityMetricsResponseMetaOutputsValue | undefined;
+};
+export type QueryObservabilityMetricsResponseMetaSourcesItemKind = "raw" | "aggregate";
+export interface QueryObservabilityMetricsResponseMetaSourcesItemStatistics {
+  elapsedMs: number;
+  databaseElapsedMs: number;
+  rowsRead: number;
+  bytesRead: number;
+}
+export interface QueryObservabilityMetricsResponseMetaSourcesItem {
+  event: string;
+  kind: QueryObservabilityMetricsResponseMetaSourcesItemKind;
+  sampled?: boolean | undefined;
+  statistics: QueryObservabilityMetricsResponseMetaSourcesItemStatistics;
+}
+/** Data sources used to calculate the results. A sampled source can produce estimates. */
+export type QueryObservabilityMetricsResponseMetaSourcesList =
+  Array<QueryObservabilityMetricsResponseMetaSourcesItem>;
+/** Query duration and the number of rows and bytes read across all sources. */
+export type QueryObservabilityMetricsResponseMetaStatistics =
+  QueryObservabilityMetricsResponseMetaSourcesItemStatistics;
+export interface QueryObservabilityMetricsResponseMetaProjectsItem {
+  id: string;
   name: string;
 }
-export type GetObservabilitySchemaByMetricIdResponseBodyItemDimensionsList =
-  Array<GetObservabilitySchemaByMetricIdResponseBodyItemDimensionsItem>;
-export interface GetObservabilitySchemaByMetricIdResponseBodyItem {
-  aggregations: GetObservabilitySchemaByMetricIdResponseBodyItemAggregationsList;
-  defaultAggregation: string;
-  description: string;
-  dimensions: GetObservabilitySchemaByMetricIdResponseBodyItemDimensionsList;
-  id: string;
-  unit: string;
+/** IDs and names of projects identified by `projectId` or `reportingProjectId` in the result rows. Omitted if no names resolve. Grouping by `projectId` gives a project breakdown. Filtering by `scope.projectIds` alone does not. */
+export type QueryObservabilityMetricsResponseMetaProjectsList =
+  Array<QueryObservabilityMetricsResponseMetaProjectsItem>;
+export interface QueryObservabilityMetricsResponseMetaExcludedIntervalsItem {
+  start: string;
+  end: string;
 }
-export type GetObservabilitySchemaByMetricIdResponseBodyList =
-  Array<GetObservabilitySchemaByMetricIdResponseBodyItem>;
-export type GetObservabilitySchemaByMetricIdResponse =
-  GetObservabilitySchemaByMetricIdResponseBodyList;
+/** Periods within the query window excluded from the results by access restrictions. */
+export type QueryObservabilityMetricsResponseMetaExcludedIntervalsList =
+  Array<QueryObservabilityMetricsResponseMetaExcludedIntervalsItem>;
+/** Time range used to calculate the results after alignment to bucket boundaries. */
+export type QueryObservabilityMetricsResponseMetaEffectiveTimeRange =
+  QueryObservabilityMetricsResponseMetaExcludedIntervalsItem;
+/** Information about the outputs, data sources and time range covered by the query. */
+export interface QueryObservabilityMetricsResponseMeta {
+  /** Metadata for each output alias, including the unit for a metric or the inputs for a formula. */
+  outputs: QueryObservabilityMetricsResponseMetaOutputsMap;
+  /** Data sources used to calculate the results. A sampled source can produce estimates. */
+  sources: QueryObservabilityMetricsResponseMetaSourcesList;
+  /** Query duration and the number of rows and bytes read across all sources. */
+  statistics?: QueryObservabilityMetricsResponseMetaSourcesItemStatistics | undefined;
+  /** IDs and names of projects identified by `projectId` or `reportingProjectId` in the result rows. Omitted if no names resolve. Grouping by `projectId` gives a project breakdown. Filtering by `scope.projectIds` alone does not. */
+  projects?: QueryObservabilityMetricsResponseMetaProjectsList | undefined;
+  /** Periods within the query window excluded from the results by access restrictions. */
+  excludedIntervals?: QueryObservabilityMetricsResponseMetaExcludedIntervalsList | undefined;
+  /** Time range used to calculate the results after alignment to bucket boundaries. */
+  effectiveTimeRange?: QueryObservabilityMetricsResponseMetaExcludedIntervalsItem | undefined;
+}
+export interface QueryObservabilityMetricsResponse {
+  /** Data points per group and time bucket, only for bucketed queries. In complete, fully covered buckets, gaps in `count` and `sum` use zero unless normalized to percentages. Undefined percentiles remain null. Empty buckets that are incomplete or overlap excluded intervals can contain nulls. */
+  series?: QueryObservabilityMetricsResponseSeriesList | undefined;
+  /** Aggregated values per group over the full time range, independent of the buckets. An ungrouped count with no matches returns `summary: []`, even when `series` contains zero-filled buckets. */
+  summary: QueryObservabilityMetricsResponseSummaryList;
+  /** Pagination for summaries without `seriesSelection`. Sorting, per-group limits and percent normalization prevent cursor paging. */
+  pagination?: QueryObservabilityMetricsResponsePagination | undefined;
+  /** Unique identifier for this query, used for troubleshooting. */
+  queryId: string;
+  /** Information about the outputs, data sources and time range covered by the query. */
+  meta: QueryObservabilityMetricsResponseMeta;
+}
 export interface UpdateObservabilityConfigurationProjectRequest {
   /** The ID or name of the project to update */
   projectIdOrName: string;
@@ -205,27 +619,211 @@ export interface UpdateObservabilityConfigurationProjectResponse {
   disabledAt?: number | undefined;
   id: string;
 }
-export type CreateObservabilityQueryError =
-  | BadRequest
-  | PaymentRequired
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | VercelOpError;
-export const createObservabilityQuery: API.OperationMethod<
-  CreateObservabilityQueryRequest,
-  CreateObservabilityQueryResponse,
-  CreateObservabilityQueryError,
+/** Unit used to display metric values. Changing the unit does not convert existing observations. */
+export type UpdateObservabilityMetricMetadataRequestUnit =
+  | "count"
+  | "units"
+  | "bytes"
+  | "kilobytes"
+  | "megabytes"
+  | "gigabytes"
+  | "terabytes"
+  | "petabytes"
+  | "nanoseconds"
+  | "microseconds"
+  | "milliseconds"
+  | "seconds"
+  | "minutes"
+  | "hours"
+  | "days"
+  | "gigabyte_hour"
+  | "percent";
+export interface UpdateObservabilityMetricMetadataRequest {
+  /** ID of the team for this request, not its slug. */
+  teamId: string;
+  /** Name of the custom metric. The `vercel.` prefix is reserved for system metrics. */
+  metric: string;
+  /** Explanation of what the metric measures. Omitting this field clears the stored description. Text must contain 1-500 characters after trimming. */
+  description?: string | undefined;
+  /** Unit used to display metric values. Changing the unit does not convert existing observations. */
+  unit: UpdateObservabilityMetricMetadataRequestUnit | (string & {});
+}
+/** Display unit for the metric. */
+export type UpdateObservabilityMetricMetadataResponseMetadataUnit =
+  | "count"
+  | "units"
+  | "bytes"
+  | "kilobytes"
+  | "megabytes"
+  | "gigabytes"
+  | "terabytes"
+  | "petabytes"
+  | "nanoseconds"
+  | "microseconds"
+  | "milliseconds"
+  | "seconds"
+  | "minutes"
+  | "hours"
+  | "days"
+  | "gigabyte_hour"
+  | "percent";
+/** Team-wide metadata after the update. */
+export interface UpdateObservabilityMetricMetadataResponseMetadata {
+  /** Name of the custom metric. */
+  metric: string;
+  /** Team-defined explanation of what the metric measures. */
+  description?: string | undefined;
+  /** Display unit for the metric. */
+  unit: UpdateObservabilityMetricMetadataResponseMetadataUnit;
+  /** Time the metadata was first saved. */
+  createdAt: string;
+  /** Time the metadata was last updated. */
+  updatedAt: string;
+}
+export interface UpdateObservabilityMetricMetadataResponse {
+  /** Team-wide metadata after the update. */
+  metadata: UpdateObservabilityMetricMetadataResponseMetadata;
+}
+export type ObservabilityApiErrorResponseErrorCode =
+  | "invalid_request"
+  | "unauthorized"
+  | "payment_required"
+  | "forbidden"
+  | "ip_addresses_hidden"
+  | "payload_too_large"
+  | "result_too_large"
+  | "unsupported_media_type"
+  | "unsupported_query"
+  | "rate_limited"
+  | "internal_error"
+  | "query_failed"
+  | "authorization_unavailable"
+  | "query_concurrency_limit"
+  | "service_not_configured"
+  | "service_unavailable"
+  | "query_timeout";
+export type ObservabilityApiErrorResponseErrorReason =
+  | "timeout"
+  | "observability_plus_required"
+  | "priority_project_required"
+  | "request_rate_limit"
+  | "query_bytes_limit";
+export interface ObservabilityApiErrorResponseErrorLimit {
+  total: number;
+  remaining: number;
+  reset: number;
+}
+export interface ObservabilityApiErrorResponseErrorIssuesItem {
+  path: string;
+  message: string;
+}
+export type ObservabilityApiErrorResponseErrorIssuesList =
+  Array<ObservabilityApiErrorResponseErrorIssuesItem>;
+export interface ObservabilityApiErrorResponseError {
+  code: ObservabilityApiErrorResponseErrorCode;
+  message: string;
+  reason?: ObservabilityApiErrorResponseErrorReason | undefined;
+  availableFrom?: string | undefined;
+  limit?: ObservabilityApiErrorResponseErrorLimit | undefined;
+  issues?: ObservabilityApiErrorResponseErrorIssuesList | undefined;
+  queryId?: string | undefined;
+}
+export type ObservabilityApiErrorResponseMetaOutputsValueCase0Kind = "metric";
+export type ObservabilityApiErrorResponseMetaOutputsValueCase0Aggregation =
+  | "count"
+  | "sum"
+  | "avg"
+  | "min"
+  | "max"
+  | "p50"
+  | "p75"
+  | "p90"
+  | "p95"
+  | "p99"
+  | "stddev"
+  | "unique"
+  | "singleton";
+export type ObservabilityApiErrorResponseMetaOutputsValueCase0Per = "second";
+export type ObservabilityApiErrorResponseMetaOutputsValueCase0Normalize = "percent";
+export type ObservabilityApiErrorResponseMetaOutputsValueCase0SourceKind = "raw" | "aggregate";
+export interface ObservabilityApiErrorResponseMetaOutputsValueCase0Source {
+  event: string;
+  kind: ObservabilityApiErrorResponseMetaOutputsValueCase0SourceKind;
+  sampled?: boolean | undefined;
+}
+export interface ObservabilityApiErrorResponseMetaOutputsValueCase0 {
+  kind: ObservabilityApiErrorResponseMetaOutputsValueCase0Kind;
+  metric: string;
+  aggregation: ObservabilityApiErrorResponseMetaOutputsValueCase0Aggregation;
+  per?: ObservabilityApiErrorResponseMetaOutputsValueCase0Per | undefined;
+  normalize?: ObservabilityApiErrorResponseMetaOutputsValueCase0Normalize | undefined;
+  unit: string;
+  source: ObservabilityApiErrorResponseMetaOutputsValueCase0Source;
+}
+export type ObservabilityApiErrorResponseMetaOutputsValueCase1Kind = "formula";
+export type ObservabilityApiErrorResponseMetaOutputsValueCase1DependsOnList = Array<string>;
+export interface ObservabilityApiErrorResponseMetaOutputsValueCase1 {
+  kind: ObservabilityApiErrorResponseMetaOutputsValueCase1Kind;
+  dependsOn: ObservabilityApiErrorResponseMetaOutputsValueCase1DependsOnList;
+}
+export type ObservabilityApiErrorResponseMetaOutputsValue =
+  | ObservabilityApiErrorResponseMetaOutputsValueCase0
+  | ObservabilityApiErrorResponseMetaOutputsValueCase1;
+export type ObservabilityApiErrorResponseMetaOutputsMap = {
+  [key: string]: ObservabilityApiErrorResponseMetaOutputsValue | undefined;
+};
+export type ObservabilityApiErrorResponseMetaSourcesItemKind = "raw" | "aggregate";
+export interface ObservabilityApiErrorResponseMetaSourcesItem {
+  event: string;
+  kind: ObservabilityApiErrorResponseMetaSourcesItemKind;
+  sampled?: boolean | undefined;
+}
+export type ObservabilityApiErrorResponseMetaSourcesList =
+  Array<ObservabilityApiErrorResponseMetaSourcesItem>;
+export interface ObservabilityApiErrorResponseMetaStatistics {
+  elapsedMs: number;
+}
+export type ObservabilityApiErrorResponseMetaTimeoutSourceKind = "raw" | "aggregate";
+export interface ObservabilityApiErrorResponseMetaTimeoutSource {
+  event: string;
+  kind: ObservabilityApiErrorResponseMetaTimeoutSourceKind;
+  sampled?: boolean | undefined;
+}
+export type ObservabilityApiErrorResponseMetaTimeoutResultKind =
+  | "data"
+  | "summary"
+  | "data+summary";
+export interface ObservabilityApiErrorResponseMetaTimeout {
+  queryId: string;
+  source: ObservabilityApiErrorResponseMetaTimeoutSource;
+  resultKind: ObservabilityApiErrorResponseMetaTimeoutResultKind;
+}
+export interface ObservabilityApiErrorResponseMeta {
+  outputs: ObservabilityApiErrorResponseMetaOutputsMap;
+  sources: ObservabilityApiErrorResponseMetaSourcesList;
+  statistics: ObservabilityApiErrorResponseMetaStatistics;
+  timeout?: ObservabilityApiErrorResponseMetaTimeout | undefined;
+}
+export interface ObservabilityApiErrorResponse {
+  error: ObservabilityApiErrorResponseError;
+  meta?: ObservabilityApiErrorResponseMeta | undefined;
+}
+export type DeleteObservabilityMetricMetadataError = BadRequest | Forbidden | VercelOpError;
+/** Delete custom metric metadata Removes the description and unit configured for a custom metric across all projects in the team. The metric and its recorded observations are not deleted. Requires permission to update Observability notebooks. */
+export const deleteObservabilityMetricMetadata: API.OperationMethod<
+  DeleteObservabilityMetricMetadataRequest,
+  DeleteObservabilityMetricMetadataResponse,
+  DeleteObservabilityMetricMetadataError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateObservabilityQueryRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateObservabilityQueryResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteObservabilityMetricMetadataRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeleteObservabilityMetricMetadataResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateObservabilityQuery",
+  span: "DeleteObservabilityMetricMetadata",
 }));
 
 export type GetObservabilityConfigurationProjectsError =
@@ -240,8 +838,8 @@ export const getObservabilityConfigurationProjects: API.OperationMethod<
   GetObservabilityConfigurationProjectsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetObservabilityConfigurationProjectsRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<GetObservabilityConfigurationProjectsResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetObservabilityConfigurationProjectsRequest>,
+  output: __S(163, __c5, 3) as any as S.Schema<GetObservabilityConfigurationProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -250,42 +848,89 @@ export const getObservabilityConfigurationProjects: API.OperationMethod<
   span: "GetObservabilityConfigurationProjects",
 }));
 
-export type GetObservabilitySchemaError = BadRequest | Forbidden | NotFound | VercelOpError;
-export const getObservabilitySchema: API.OperationMethod<
-  GetObservabilitySchemaRequest,
-  GetObservabilitySchemaResponse,
-  GetObservabilitySchemaError,
+export type GetObservabilityMetricMetadataError = BadRequest | Forbidden | VercelOpError;
+/** Get custom metric metadata Returns the description and unit configured for a custom metric across the team. A null `metadata` field means no metadata is configured, not that the metric is unknown. Requires permission to read Observability data. */
+export const getObservabilityMetricMetadata: API.OperationMethod<
+  GetObservabilityMetricMetadataRequest,
+  GetObservabilityMetricMetadataResponse,
+  GetObservabilityMetricMetadataError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetObservabilitySchemaRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<GetObservabilitySchemaResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(192, __c6, 0) as any as S.Schema<GetObservabilityMetricMetadataRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetObservabilityMetricMetadataResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetObservabilitySchema",
+  span: "GetObservabilityMetricMetadata",
 }));
 
-export type GetObservabilitySchemaByMetricIdError =
+export type ListObservabilityMetricAttributesError =
   | BadRequest
+  | PaymentRequired
   | Forbidden
-  | NotFound
   | VercelOpError;
-export const getObservabilitySchemaByMetricId: API.OperationMethod<
-  GetObservabilitySchemaByMetricIdRequest,
-  GetObservabilitySchemaByMetricIdResponse,
-  GetObservabilitySchemaByMetricIdError,
+/** List custom metric attributes Returns the attribute keys recently observed for a custom metric. `GET /v1/observability/metrics/schema` already includes these keys in `dimensions` for grouping and filtering. This endpoint searches just the attribute keys. For example, a `checkout.latency` metric might have `region`, `plan` and `paymentMethod` attributes. Results are paginated and include keys, not values. */
+export const listObservabilityMetricAttributes: API.OperationMethod<
+  ListObservabilityMetricAttributesRequest,
+  ListObservabilityMetricAttributesResponse,
+  ListObservabilityMetricAttributesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetObservabilitySchemaByMetricIdRequest>,
-  output: __S(37, __c4, 5) as any as S.Schema<GetObservabilitySchemaByMetricIdResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(256, __c8, 0) as any as S.Schema<ListObservabilityMetricAttributesRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<ListObservabilityMetricAttributesResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetObservabilitySchemaByMetricId",
+  span: "ListObservabilityMetricAttributes",
+}));
+
+export type ListObservabilityMetricsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | VercelOpError;
+/** List metrics Returns the system metrics available to a team and the custom metrics recently observed for its projects. Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately. Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity. */
+export const listObservabilityMetrics: API.OperationMethod<
+  ListObservabilityMetricsRequest,
+  ListObservabilityMetricsResponse,
+  ListObservabilityMetricsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c10, 0) as any as S.Schema<ListObservabilityMetricsRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<ListObservabilityMetricsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListObservabilityMetrics",
+}));
+
+export type QueryObservabilityMetricsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | UnprocessableEntity
+  | VercelOpError;
+/** Query metrics Calculates one or more system or custom metrics over a time range for a team or selected projects. Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route. The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range. When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute. See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. */
+export const queryObservabilityMetrics: API.OperationMethod<
+  QueryObservabilityMetricsRequest,
+  QueryObservabilityMetricsResponse,
+  QueryObservabilityMetricsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(41, __c1, 9) as any as S.Schema<QueryObservabilityMetricsRequest>,
+  output: __S(56, __c1, 24) as any as S.Schema<QueryObservabilityMetricsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "QueryObservabilityMetrics",
 }));
 
 export type UpdateObservabilityConfigurationProjectError =
@@ -300,8 +945,8 @@ export const updateObservabilityConfigurationProject: API.OperationMethod<
   UpdateObservabilityConfigurationProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<UpdateObservabilityConfigurationProjectRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<UpdateObservabilityConfigurationProjectResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<UpdateObservabilityConfigurationProjectRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<UpdateObservabilityConfigurationProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -310,39 +955,317 @@ export const updateObservabilityConfigurationProject: API.OperationMethod<
   span: "UpdateObservabilityConfigurationProject",
 }));
 
+export type UpdateObservabilityMetricMetadataError = BadRequest | Forbidden | VercelOpError;
+/** Set custom metric metadata Creates or replaces the description and unit of a custom metric for the team without changing recorded observations. Omitting `description` removes the previous description. Requires permission to update Observability notebooks. */
+export const updateObservabilityMetricMetadata: API.OperationMethod<
+  UpdateObservabilityMetricMetadataRequest,
+  UpdateObservabilityMetricMetadataResponse,
+  UpdateObservabilityMetricMetadataError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<UpdateObservabilityMetricMetadataRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<UpdateObservabilityMetricMetadataResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateObservabilityMetricMetadata",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metric: S.String,
-          scope: S.Unknown,
-          aggregation: S.optional(S.String),
-          groupBy: S.optional(__S(8, __c1, 0)),
-          filter: S.optional(S.String),
-          limit: S.optional(S.Number),
-          orderBy: S.optional(S.String),
-          orderDirection: S.optional(S.String),
-          granularity: S.optional(S.Unknown),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          bucketTimezone: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/observability/query", code: 200 })),
-      ).annotate({ identifier: "CreateObservabilityQueryRequest" });
+          event: S.String,
+          kind: S.String,
+          sampled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaOutputsValueCase0Source" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateObservabilityQueryResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          total: S.Number,
+          remaining: S.Number,
+          reset: S.Number,
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponseErrorLimit" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponseErrorIssuesItem" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+          reason: S.optional(S.String),
+          availableFrom: S.optional(S.String),
+          limit: S.optional(__S(1, __c0, 1)),
+          issues: S.optional(__S(3, __c0, 3)),
+          queryId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponseError" });
+    case 5:
+      return S.Record(S.String, S.Unknown);
+    case 6:
+      return S.Array(__S(0, __c0, 0));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          elapsedMs: S.Number,
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponseMetaStatistics" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          queryId: S.String,
+          source: __S(0, __c0, 0),
+          resultKind: S.String,
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponseMetaTimeout" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          outputs: __S(5, __c0, 5),
+          sources: __S(6, __c0, 6),
+          statistics: __S(7, __c0, 7),
+          timeout: S.optional(__S(8, __c0, 8)),
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponseMeta" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(4, __c0, 4),
+          meta: S.optional(__S(9, __c0, 9)),
+        }),
+      ).annotate({ identifier: "ObservabilityApiErrorResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.String,
+          count: S.Number,
+          timezone: S.String,
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestCalendarBucket" });
+    case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.Record(S.String, S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metric: S.String,
+          direction: S.String,
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestOrderByItem" });
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          by: __S(288, __c9, 0),
+          limit: S.Number,
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestRowLimitPerGroup" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          mode: S.optional(S.String),
+          remainder: S.optional(S.String),
+          rankBy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestSeriesSelection" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ownerId: S.String,
+          projectIds: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestScope" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.String,
+          end: S.String,
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestTimeRange" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.String.pipe(T.Query()),
+          bucketSeconds: S.optional(S.Number),
+          calendarBucket: S.optional(__S(32, __c1, 0)),
+          groupBy: S.optional(__S(288, __c9, 0)),
+          filter: S.optional(S.String),
+          metrics: __S(33, __c1, 1),
+          formulas: S.optional(__S(34, __c1, 2)),
+          outputs: S.optional(__S(288, __c9, 0)),
+          rowLimit: S.optional(S.Number),
+          orderBy: S.optional(__S(36, __c1, 4)),
+          rowLimitPerGroup: S.optional(__S(37, __c1, 5)),
+          seriesSelection: S.optional(__S(38, __c1, 6)),
+          scope: __S(39, __c1, 7),
+          timeRange: __S(40, __c1, 8),
+          cursor: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/observability/metrics", code: 200 })),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequest" });
+    case 10:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 11:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.String,
+          dimensions: __S(42, __c1, 10),
+          values: __S(43, __c1, 11),
+          isRemainder: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseSeriesItem" });
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: __S(42, __c1, 10),
+          values: __S(43, __c1, 11),
+          isRemainder: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseSummaryItem" });
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
+      return S.Record(S.String, S.Unknown);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          elapsedMs: S.Number,
+          databaseElapsedMs: S.Number,
+          rowsRead: S.Number,
+          bytesRead: S.Number,
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaSourcesItemStatistics" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          event: S.String,
+          kind: S.String,
+          sampled: S.optional(S.Boolean),
+          statistics: __S(49, __c1, 17),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaSourcesItem" });
+    case 19:
+      return S.Array(__S(50, __c1, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaProjectsItem" });
+    case 21:
+      return S.Array(__S(52, __c1, 20));
+    case 22:
+      return S.Array(__S(40, __c1, 8));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          outputs: __S(48, __c1, 16),
+          sources: __S(51, __c1, 19),
+          statistics: S.optional(__S(49, __c1, 17)),
+          projects: S.optional(__S(53, __c1, 21)),
+          excludedIntervals: S.optional(__S(54, __c1, 22)),
+          effectiveTimeRange: S.optional(__S(40, __c1, 8)),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMeta" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          series: S.optional(__S(45, __c1, 13)),
+          summary: __S(47, __c1, 15),
+          pagination: S.optional(__S(289, __c9, 1)),
+          queryId: S.String,
+          meta: __S(55, __c1, 23),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponse" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectIdOrName: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          disabled: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/observability/manage/configuration/projects/{projectIdOrName}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateObservabilityConfigurationProjectRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          disabledAt: S.optional(S.Number),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UpdateObservabilityConfigurationProjectResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.String.pipe(T.Query()),
+          metric: S.String.pipe(T.Query()),
+          description: S.optional(S.String),
+          unit: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/observability/metrics/metadata", code: 200 })),
+      ).annotate({ identifier: "UpdateObservabilityMetricMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: __S(224, __c7, 0),
+        }),
+      ).annotate({ identifier: "UpdateObservabilityMetricMetadataResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.String.pipe(T.Query()),
+          metric: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/observability/metrics/metadata", code: 200 })),
+      ).annotate({ identifier: "DeleteObservabilityMetricMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+        }),
+      ).annotate({ identifier: "DeleteObservabilityMetricMetadataResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -368,99 +1291,117 @@ function __c2(j: number): any {
         identifier: "GetObservabilityConfigurationProjectsResponseDisabledProjectsItem",
       });
     case 2:
-      return S.Array(__S(17, __c2, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          disabledProjects: __S(18, __c2, 2),
+          disabledProjects: __S(162, __c5, 2),
         }),
       ).annotate({ identifier: "GetObservabilityConfigurationProjectsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/observability/schema", code: 200 })),
-      ).annotate({ identifier: "GetObservabilitySchemaRequest" });
+        S.Struct({
+          teamId: S.String.pipe(T.Query()),
+          metric: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/observability/metrics/metadata", code: 200 })),
+      ).annotate({ identifier: "GetObservabilityMetricMetadataRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.String,
-          id: S.String,
+          metadata: S.NullOr(__S(224, __c7, 0)),
         }),
-      ).annotate({ identifier: "GetObservabilitySchemaResponseMetricsItem" });
-    case 2:
-      return S.Array(__S(25, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          metrics: __S(26, __c3, 2),
-        }),
-      ).annotate({ identifier: "GetObservabilitySchemaResponse" });
+      ).annotate({ identifier: "GetObservabilityMetricMetadataResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metricId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/observability/schema/{metricId}", code: 200 })),
-      ).annotate({ identifier: "GetObservabilitySchemaByMetricIdRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          metric: S.String,
           description: S.optional(S.String),
-          label: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetObservabilitySchemaByMetricIdResponseBodyItemDimensionsItem" });
-    case 2:
-      return S.Array(__S(33, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          aggregations: __S(8, __c1, 0),
-          defaultAggregation: S.String,
-          description: S.String,
-          dimensions: __S(34, __c4, 2),
-          id: S.String,
           unit: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
         }),
-      ).annotate({ identifier: "GetObservabilitySchemaByMetricIdResponseBodyItem" });
-    case 4:
-      return S.Array(__S(35, __c4, 3));
-    case 5:
-      return S.suspend(() => __S(36, __c4, 4).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetObservabilitySchemaByMetricIdResponse",
-      });
+      ).annotate({ identifier: "GetObservabilityMetricMetadataResponseMetadata" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectIdOrName: S.String.pipe(T.Label()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          disabled: S.Boolean,
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/observability/manage/configuration/projects/{projectIdOrName}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateObservabilityConfigurationProjectRequest" });
+          teamId: S.String.pipe(T.Query()),
+          projectId: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          activeSince: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          metric: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/observability/metrics/attributes", code: 200 })),
+      ).annotate({ identifier: "ListObservabilityMetricAttributesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          disabledAt: S.optional(S.Number),
-          id: S.String,
+          metric: S.String,
+          attributes: __S(288, __c9, 0),
+          pagination: __S(289, __c9, 1),
         }),
-      ).annotate({ identifier: "UpdateObservabilityConfigurationProjectResponse" });
+      ).annotate({ identifier: "ListObservabilityMetricAttributesResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hasMore: S.Boolean,
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListObservabilityMetricAttributesResponsePagination" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.String.pipe(T.Query()),
+          projectId: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          activeSince: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/observability/metrics/schema", code: 200 })),
+      ).annotate({ identifier: "ListObservabilityMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          description: S.String,
+          unit: S.String,
+          aggregations: __S(288, __c9, 0),
+          dimensions: __S(288, __c9, 0),
+        }),
+      ).annotate({ identifier: "ListObservabilityMetricsResponseMetricsItem" });
+    case 2:
+      return S.Array(__S(321, __c10, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metrics: __S(322, __c10, 2),
+          pagination: __S(289, __c9, 1),
+        }),
+      ).annotate({ identifier: "ListObservabilityMetricsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -698,9 +698,9 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           folderId: S.optional(S.String),
-          vpcInfo: S.optional(__S(19, __c2, 3)),
-          cicPrivateConnectionInfo: S.optional(__S(21, __c2, 5)),
-          labels: S.optional(__S(22, __c2, 6)),
+          vpcInfo: S.optional(__S(20, __c2, 4)),
+          cicPrivateConnectionInfo: S.optional(__S(22, __c2, 6)),
+          labels: S.optional(__S(23, __c2, 7)),
           deletionProtection: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -720,20 +720,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -746,29 +746,36 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          manualInfo: S.optional(__S(25, __c3, 1)),
+          azId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefixes: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "RoutingInstanceVpcManualInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          manualInfo: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "RoutingInstanceVpcAzInfo" });
-    case 1:
-      return S.Array(__S(16, __c2, 0));
     case 2:
+      return S.Array(__S(17, __c2, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          vpcNetworkId: S.optional(S.String),
-          azInfos: S.optional(__S(17, __c2, 1)),
+          vpcNetworkId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          azInfos: S.optional(__S(18, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "RoutingInstanceVpcInfo" });
-    case 3:
-      return S.Array(__S(18, __c2, 2));
     case 4:
+      return S.Array(__S(19, __c2, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          cicPrivateConnectionId: S.optional(S.String),
+          cicPrivateConnectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RoutingInstanceCicPrivateConnectionInfo" });
-    case 5:
-      return S.Array(__S(20, __c2, 4));
     case 6:
+      return S.Array(__S(21, __c2, 5));
+    case 7:
       return S.Record(S.String, S.String);
   }
 }
@@ -776,13 +783,6 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          azId: S.optional(S.String),
-          prefixes: S.optional(__S(24, __c3, 0)),
-        }),
-      ).annotate({ identifier: "RoutingInstanceVpcManualInfo" });
   }
 }
 function __c4(j: number): any {
@@ -811,9 +811,9 @@ function __c5(j: number): any {
           updateMask: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          vpcInfo: S.optional(__S(19, __c2, 3)),
-          cicPrivateConnectionInfo: S.optional(__S(21, __c2, 5)),
-          labels: S.optional(__S(22, __c2, 6)),
+          vpcInfo: S.optional(__S(20, __c2, 4)),
+          cicPrivateConnectionInfo: S.optional(__S(22, __c2, 6)),
+          labels: S.optional(__S(23, __c2, 7)),
           deletionProtection: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -833,7 +833,7 @@ function __c6(j: number): any {
         S.Struct({
           routingInstanceId: S.String.pipe(T.Label()),
           vpcNetworkId: S.optional(S.String),
-          vpcAzInfoPrefixes: S.optional(__S(120, __c15, 0)),
+          vpcAzInfoPrefixes: S.optional(__S(121, __c15, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -867,17 +867,17 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          folderId: S.String,
-          regionId: S.String,
-          vpcInfo: __S(19, __c2, 3),
-          cicPrivateConnectionInfo: __S(21, __c2, 5),
-          status: S.String,
-          deletionProtection: S.Boolean,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          regionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          vpcInfo: __S(20, __c2, 4).pipe(S.withDecodingDefaultKey([])),
+          cicPrivateConnectionInfo: __S(22, __c2, 6).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           createdAt: S.optional(S.String),
-          labels: __S(22, __c2, 6),
+          labels: __S(23, __c2, 7).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetByCicPrivateConnectionIdResponse" });
   }
@@ -938,8 +938,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(89, __c11, 1),
-          nextPageToken: S.String,
+          operations: __S(89, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -967,8 +967,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          routingInstances: __S(97, __c12, 1),
-          nextPageToken: S.String,
+          routingInstances: __S(97, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRoutingInstancesResponse" });
   }
@@ -998,7 +998,7 @@ function __c14(j: number): any {
         S.Struct({
           routingInstanceId: S.String.pipe(T.Label()),
           vpcNetworkId: S.optional(S.String),
-          vpcAzInfoPrefixes: S.optional(__S(120, __c15, 0)),
+          vpcAzInfoPrefixes: S.optional(__S(121, __c15, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1013,7 +1013,14 @@ function __c14(j: number): any {
 function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(25, __c3, 1));
+      return S.suspend(() =>
+        S.Struct({
+          azId: S.optional(S.String),
+          prefixes: S.optional(__S(24, __c3, 0)),
+        }),
+      ).annotate({ identifier: "VpcAzInfoPrefixes" });
+    case 1:
+      return S.Array(__S(120, __c15, 0));
   }
 }
 function __c16(j: number): any {
@@ -1022,7 +1029,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vpcNetworkId: S.optional(S.String),
-          vpcAzInfoPrefixes: S.optional(__S(120, __c15, 0)),
+          vpcAzInfoPrefixes: S.optional(__S(121, __c15, 1)),
         }),
       ).annotate({ identifier: "VpcInfo" });
     case 1:

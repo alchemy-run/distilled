@@ -1975,10 +1975,9 @@ export interface InviteApplicationResponse {
   primary_sku_id?: string | undefined;
   flags: number;
   flags_new: string;
+  conjure_project_id?: string | undefined;
   bot?: UserResponse | undefined;
   slug?: string | undefined;
-  conjure_project_id?: string | undefined;
-  vibegrations_project_id?: string | undefined;
   guild_id?: string | undefined;
   rpc_origins?: InviteApplicationResponseRpcOriginsList | undefined;
   bot_public?: boolean | undefined;
@@ -3440,10 +3439,9 @@ export interface ApplicationResponse {
   primary_sku_id?: string | undefined;
   flags: number;
   flags_new: string;
+  conjure_project_id?: string | undefined;
   bot?: UserResponse | undefined;
   slug?: string | undefined;
-  conjure_project_id?: string | undefined;
-  vibegrations_project_id?: string | undefined;
   guild_id?: string | undefined;
   rpc_origins?: ApplicationResponseRpcOriginsList | undefined;
   bot_public?: boolean | undefined;
@@ -3791,6 +3789,7 @@ export interface BasicApplicationResponseWithBot {
   primary_sku_id?: string | undefined;
   flags: number;
   flags_new: string;
+  conjure_project_id?: string | undefined;
   bot?: UserResponse | undefined;
 }
 export interface MessageInteractionResponse {
@@ -5038,10 +5037,9 @@ export interface PrivateApplicationResponse {
   primary_sku_id?: string | undefined;
   flags: number;
   flags_new: string;
+  conjure_project_id?: string | undefined;
   bot?: UserResponse | undefined;
   slug?: string | undefined;
-  conjure_project_id?: string | undefined;
-  vibegrations_project_id?: string | undefined;
   guild_id?: string | undefined;
   rpc_origins?: PrivateApplicationResponseRpcOriginsList | undefined;
   bot_public?: boolean | undefined;
@@ -12514,10 +12512,9 @@ function __c19(j: number): any {
           primary_sku_id: S.optional(S.String),
           flags: S.Number,
           flags_new: S.String,
+          conjure_project_id: S.optional(S.String),
           bot: S.optional(__S(4960, __c155, 0)),
           slug: S.optional(S.String),
-          conjure_project_id: S.optional(S.String),
-          vibegrations_project_id: S.optional(S.String),
           guild_id: S.optional(S.String),
           rpc_origins: S.optional(__S(4896, __c153, 0)),
           bot_public: S.optional(S.Boolean),
@@ -20320,10 +20317,9 @@ function __c289(j: number): any {
           primary_sku_id: S.optional(S.String),
           flags: S.Number,
           flags_new: S.String,
+          conjure_project_id: S.optional(S.String),
           bot: S.optional(__S(4960, __c155, 0)),
           slug: S.optional(S.String),
-          conjure_project_id: S.optional(S.String),
-          vibegrations_project_id: S.optional(S.String),
           guild_id: S.optional(S.String),
           rpc_origins: S.optional(__S(4896, __c153, 0)),
           bot_public: S.optional(S.Boolean),
@@ -20486,6 +20482,7 @@ function __c290(j: number): any {
           primary_sku_id: S.optional(S.String),
           flags: S.Number,
           flags_new: S.String,
+          conjure_project_id: S.optional(S.String),
           bot: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "BasicApplicationResponseWithBot" });

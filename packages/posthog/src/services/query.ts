@@ -4409,6 +4409,7 @@ export type ExperimentVariantResultFrequentistValidationFailuresList = Array<
   ExperimentStatsValidationFailure | (string & {})
 >;
 export interface ExperimentVariantResultFrequentist {
+  /** The two-sided confidence interval of the variant's difference from the baseline at the response's `interval_level`, as [lower, upper]. The difference is relative (0.05 is +5%) unless the experiment sets an absolute difference. With sequential testing, it is the confidence sequence at the current sample. */
   confidence_interval?: ExperimentVariantResultFrequentistConfidenceIntervalList | null | undefined;
   covariate_sum?: number | null | undefined;
   covariate_sum_product?: number | null | undefined;
@@ -4419,9 +4420,11 @@ export interface ExperimentVariantResultFrequentist {
   method?: string | undefined;
   number_of_samples?: number | undefined;
   numerator_denominator_sum_product?: number | null | undefined;
+  /** The two-sided p-value of the variant's difference from the baseline. With sequential testing, it is the always-valid p-value. */
   p_value?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
   quantile_grid?: ExperimentVariantResultFrequentistQuantileGridList | null | undefined;
+  /** Whether `p_value` is below the experiment's alpha, which is 1 minus the response's `interval_level`. */
   significant?: boolean | null | undefined;
   step_counts?: ExperimentVariantResultFrequentistStepCountsList | null | undefined;
   step_sessions?: ExperimentVariantResultFrequentistStepSessionsList | null | undefined;
@@ -4440,10 +4443,12 @@ export type ExperimentVariantResultBayesianValidationFailuresList = Array<
   ExperimentStatsValidationFailure | (string & {})
 >;
 export interface ExperimentVariantResultBayesian {
+  /** The probability that the variant's true value is above the baseline's, from 0 to 1. It does not use the metric's goal, so for a metric with a decrease goal, a low value favors the variant. */
   chance_to_win?: number | null | undefined;
   covariate_sum?: number | null | undefined;
   covariate_sum_product?: number | null | undefined;
   covariate_sum_squares?: number | null | undefined;
+  /** The equal-tailed credible interval of the variant's difference from the baseline at the response's `interval_level`, as [lower, upper]. The difference is relative (0.05 is +5%) unless the experiment sets an absolute difference. */
   credible_interval?: ExperimentVariantResultBayesianCredibleIntervalList | null | undefined;
   denominator_sum?: number | null | undefined;
   denominator_sum_squares?: number | null | undefined;
@@ -4453,6 +4458,7 @@ export interface ExperimentVariantResultBayesian {
   numerator_denominator_sum_product?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
   quantile_grid?: ExperimentVariantResultBayesianQuantileGridList | null | undefined;
+  /** Whether `chance_to_win` is above the response's `chance_to_win_threshold` or below one minus it. */
   significant?: boolean | null | undefined;
   step_counts?: ExperimentVariantResultBayesianStepCountsList | null | undefined;
   step_sessions?: ExperimentVariantResultBayesianStepSessionsList | null | undefined;
@@ -4504,8 +4510,12 @@ export interface ExperimentQueryResponse {
   baseline?: ExperimentStatsBaseValidated | null | undefined;
   /** Results grouped by breakdown value. When present, baseline and variant_results contain aggregated data. */
   breakdown_results?: ExperimentQueryResponseBreakdownResultsList | null | undefined;
+  /** The chance-to-win threshold that the Bayesian method decides `significant` against, as a fraction such as 0.95. It can differ from `interval_level`. Left out for the frequentist method, and for results stored before responses carried it. */
+  chance_to_win_threshold?: number | null | undefined;
   clickhouse_sql?: string | null | undefined;
   hogql?: string | null | undefined;
+  /** The central coverage of the intervals that this response returns, as a fraction such as 0.95: of the credible intervals for the Bayesian method, and of the confidence intervals, or the confidence sequences with sequential testing, for the frequentist method. The breakdown results use the same level. Null for a Bayesian result stored before responses carried the level, when that level can't be established. Servers older than this field leave it out. */
+  interval_level?: number | null | undefined;
   /** Whether exposures were served from the precomputation system */
   is_precomputed?: boolean | null | undefined;
   kind?: string | undefined;
@@ -4831,6 +4841,8 @@ export interface ActorsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Currently only person filters supported. No filters for querying groups. See `filter_conditions()` in actor_strategies.py. */
   fixedProperties?: ActorsQueryFixedPropertiesList | null | undefined;
+  /** Automatically include event distinct IDs for actors from a trends query. Defaults to true. */
+  includeEventDistinctIds?: boolean | null | undefined;
   kind?: string | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -6115,7 +6127,11 @@ export interface MarketingAnalyticsSearchConversionGoal {
 }
 export type MarketingAnalyticsSearchQueryResponsePosthogConversionGoalsList =
   Array<MarketingAnalyticsSearchConversionGoal>;
-export type Platform = "GoogleAds" | "BingAds" | "GoogleSearchConsole";
+export type MarketingAnalyticsSearchPlatform =
+  | "GoogleAds"
+  | "BingAds"
+  | "GoogleSearchConsole"
+  | "BingWebmasterTools";
 export interface MarketingAnalyticsSearchConversion {
   conversions?: number | null | undefined;
   costPerConversion?: number | null | undefined;
@@ -6154,7 +6170,7 @@ export interface MarketingAnalyticsSearchRow {
   keyword?: string | null | undefined;
   matchType?: string | null | undefined;
   page?: string | null | undefined;
-  platform: Platform | (string & {});
+  platform: MarketingAnalyticsSearchPlatform | (string & {});
   position?: number | null | undefined;
   posthogConversions?: MarketingAnalyticsSearchRowPosthogConversionsList | null | undefined;
   previous?: MarketingAnalyticsSearchMetrics | null | undefined;
@@ -6209,7 +6225,6 @@ export interface MarketingAnalyticsSearchQueryResponse {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: MarketingAnalyticsSearchQueryResponseWarningsList | null | undefined;
 }
-export type SourceType = "GoogleAds" | "BingAds" | "GoogleSearchConsole";
 export interface MarketingAnalyticsSearchSource {
   keywordTable?: string | null | undefined;
   /** Google Ads search terms from Performance Max campaigns. */
@@ -6218,7 +6233,7 @@ export interface MarketingAnalyticsSearchSource {
   queryPageTable?: boolean | null | undefined;
   /** Google Ads search terms from Search campaigns. */
   searchTermTable?: string | null | undefined;
-  sourceType: SourceType | (string & {});
+  sourceType: MarketingAnalyticsSearchPlatform | (string & {});
   /** For the Google Ads search term breakdown, the campaign table, which carries the account currency. */
   statsTable: string;
 }
@@ -6257,7 +6272,9 @@ export type MarketingAnalyticsRecommendationsDataGapKind =
   | "posthog_conversion_goals_unusable"
   | "posthog_campaigns_unmatched"
   | "posthog_conversions_failed"
-  | "hidden_search_spend";
+  | "hidden_search_spend"
+  | "existing_customers_failed"
+  | "existing_customer_goals_unusable";
 export interface MarketingAnalyticsRecommendationsDataGap {
   /** Google Ads campaign table of the ad account the gap applies to. */
   campaignTable?: string | null | undefined;
@@ -6304,7 +6321,8 @@ export type MarketingAnalyticsRecommendationRule =
   | "auto_apply"
   | "ad_assets"
   | "review_ad_group"
-  | "blocked_keywords";
+  | "blocked_keywords"
+  | "existing_customers";
 export type MarketingAnalyticsRecommendationIdentitySourceType = "google_ads";
 export interface MarketingAnalyticsRecommendationIdentity {
   /** The Google Ads campaign id. Empty when the recommendation is not about one campaign. */
@@ -6501,7 +6519,7 @@ export interface MarketingAnalyticsRecommendationsQuery {
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: MarketingAnalyticsRecommendationsQueryResponse | null | undefined;
-  /** Tables to read. Omit to read every synced Google Ads and Google Search Console source in the project. */
+  /** Sources to read. A table left out of a source is read when the project syncs it. Omit to read every synced Google Ads and Google Search Console source in the project. */
   sources?: MarketingAnalyticsRecommendationsQuerySourcesList | null | undefined;
   tags?: QueryLogTags | null | undefined;
   /** version of the node, used for schema migrations */
@@ -16021,8 +16039,12 @@ export interface QueryResponseAlternative19 {
   baseline?: ExperimentStatsBaseValidated | null | undefined;
   /** Results grouped by breakdown value. When present, baseline and variant_results contain aggregated data. */
   breakdown_results?: QueryResponseAlternative19BreakdownResultsList | null | undefined;
+  /** The chance-to-win threshold that the Bayesian method decides `significant` against, as a fraction such as 0.95. It can differ from `interval_level`. Left out for the frequentist method, and for results stored before responses carried it. */
+  chance_to_win_threshold?: number | null | undefined;
   clickhouse_sql?: string | null | undefined;
   hogql?: string | null | undefined;
+  /** The central coverage of the intervals that this response returns, as a fraction such as 0.95: of the credible intervals for the Bayesian method, and of the confidence intervals, or the confidence sequences with sequential testing, for the frequentist method. The breakdown results use the same level. Null for a Bayesian result stored before responses carried the level, when that level can't be established. Servers older than this field leave it out. */
+  interval_level?: number | null | undefined;
   /** Whether exposures were served from the precomputation system */
   is_precomputed?: boolean | null | undefined;
   kind?: string | undefined;

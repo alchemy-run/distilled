@@ -1154,9 +1154,6 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.2.0(effect@4.2.0)(redis@6.2.1)
-      effect:
-        specifier: 'catalog:'
-        version: 4.2.0
       rolldown:
         specifier: 'catalog:'
         version: 1.2.13
@@ -1164,6 +1161,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
       vitest:
         specifier: 'catalog:'
         version: 5.0.4(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
@@ -2929,6 +2929,25 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/surrealdb-cloud:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
+
   packages/tailscale:
     dependencies:
       '@distilled.cloud/core':
@@ -3371,22 +3390,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
-
-  packages/x-ads:
-    dependencies:
-      '@distilled.cloud/core':
-        specifier: workspace:*
-        version: link:../core
-      effect:
+      yaml:
         specifier: 'catalog:'
-        version: 4.2.0
-    devDependencies:
-      '@distilled.cloud/dev':
-        specifier: workspace:*
-        version: link:../dev
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.5
+        version: 2.9.1
 
   packages/xata:
     dependencies:

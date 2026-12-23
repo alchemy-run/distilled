@@ -261,12 +261,16 @@ export interface MemberUser {
   country: string | null;
   /** User ID, prefixed `user_`. */
   id: string;
+  /** The user's saved Whop language code, such as `es`. `null` when unset. Omitted in webhooks and without `member:basic:read` on the account. */
+  locale?: string | null | undefined;
   /** Display name. */
   name: string | null;
   /** Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture. */
   profile_picture: UserProfilePicture;
   /** The user's state or region code, like `CA`, derived from their IP address. `null` when unknown or the user turned off location sharing. */
   state: string | null;
+  /** The user's IP-based IANA time zone, such as `America/Costa_Rica`. `null` when unknown or the user hides their location. Omitted in webhooks and without `member:basic:read` on the account. */
+  time_zone?: string | null | undefined;
   /** Public username. */
   username: string;
 }
@@ -435,6 +439,9 @@ export interface ListMemberNotesResponse {
 export type ListMembersRequestAccessLevel = "no_access" | "admin" | "customer";
 export type ListMembersRequestStatus = "joined" | "left";
 export type ListMembersRequestUserIdsList = Array<string>;
+export type ListMembersRequestCountriesList = Array<string>;
+export type ListMembersRequestStatesList = Array<string>;
+export type ListMembersRequestCitiesList = Array<string>;
 export type ListMembersRequestMostRecentActionsItem =
   | "canceling"
   | "churned"
@@ -476,6 +483,22 @@ export interface ListMembersRequest {
   status?: ListMembersRequestStatus | (string & {}) | undefined;
   /** Only return members whose users match these `user_` identifiers. */
   user_ids?: ListMembersRequestUserIdsList | undefined;
+  /** Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico. */
+  countries?: ListMembersRequestCountriesList | undefined;
+  /** Match any of these state or region codes. Use `countries` to narrow the match. */
+  states?: ListMembersRequestStatesList | undefined;
+  /** Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name. */
+  cities?: ListMembersRequestCitiesList | undefined;
+  /** Match the user's stored IANA time zone, such as `America/Costa_Rica`. */
+  time_zone?: string | undefined;
+  /** Match the user's saved Whop language code, such as `es` for Spanish. */
+  locale?: string | undefined;
+  /** Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds. */
+  usd_total_spent?: number | undefined;
+  /** Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`. */
+  usd_total_spent_min?: number | undefined;
+  /** Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`. */
+  usd_total_spent_max?: number | undefined;
   /** Only return members whose `most_recent_action` is one of these values. */
   most_recent_actions?: ListMembersRequestMostRecentActionsList | undefined;
   /** `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them. */
@@ -731,7 +754,7 @@ export const listMemberNotes: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListMembersError = BadRequest | Forbidden | WhopOpError;
-/** List Members Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold. */
+/** List Members Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds. */
 export const listMembers: API.PaginatedOperationMethod<
   ListMembersRequest,
   ListMembersResponse,
@@ -883,6 +906,14 @@ function __c3(j: number): any {
           access_level: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           user_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          countries: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          states: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          cities: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          time_zone: S.optional(S.String.pipe(T.Query())),
+          locale: S.optional(S.String.pipe(T.Query())),
+          usd_total_spent: S.optional(S.Number.pipe(T.Query())),
+          usd_total_spent_min: S.optional(S.Number.pipe(T.Query())),
+          usd_total_spent_max: S.optional(S.Number.pipe(T.Query())),
           most_recent_actions: S.optional(__S(24, __c3, 0).pipe(T.Query())),
           membership_status: S.optional(S.String.pipe(T.Query())),
           product_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
@@ -1048,9 +1079,11 @@ function __c9(j: number): any {
           city: S.NullOr(S.String),
           country: S.NullOr(S.String),
           id: S.String,
+          locale: S.optional(S.NullOr(S.String)),
           name: S.NullOr(S.String),
           profile_picture: __S(66, __c8, 2),
           state: S.NullOr(S.String),
+          time_zone: S.optional(S.NullOr(S.String)),
           username: S.String,
         }),
       ).annotate({ identifier: "MemberUser" });

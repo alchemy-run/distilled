@@ -291,6 +291,7 @@ export type AppState =
   | "APP_STATE_DISABLED"
   | "APP_STATE_DETACHED_DISCONNECTED"
   | "APP_STATE_DERIVED"
+  | "APP_STATE_UNDEPLOYED"
   | (string & {});
 export type EndpointProvisioningStatus =
   | "ENDPOINT_PROVISIONING_STATUS_UNSPECIFIED"

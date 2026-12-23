@@ -3883,8 +3883,48 @@ export interface SkillScanQueryData {
   FailedAt?: string | undefined;
   Message?: string | undefined;
 }
+export interface SkillAppSecResult {
+  Status?: string | undefined;
+  ResultCode?: number | undefined;
+  SkillName?: string | undefined;
+  SkillDescription?: string | undefined;
+  ContentHash?: string | undefined;
+  RiskLevel?: string | undefined;
+  RiskDescription?: string | undefined;
+  Mitigation?: string | undefined;
+  SecurityScore?: number | undefined;
+  EngineVersion?: number | undefined;
+  CapabilityTags?: SkillScanCapabilityTagList | undefined;
+  RuleCatalog?: SkillRuleCatalogItemList | undefined;
+  ScanItems?: SkillScanItemList | undefined;
+  ReportUrl?: string | undefined;
+  ScannedAt?: string | undefined;
+  CreatedAt?: string | undefined;
+  FailedAt?: string | undefined;
+  Message?: string | undefined;
+}
+export interface SkillContentSecResult {
+  ResultCode?: number | undefined;
+  ResultLabel?: string | undefined;
+}
+export interface SkillLinkSecResult {
+  ResultCode?: number | undefined;
+  ResultType?: number | undefined;
+  Url?: string | undefined;
+}
+export type SkillLinkSecResultList = Array<SkillLinkSecResult>;
+export interface SkillVirusDetectionResult {
+  ResultCode?: number | undefined;
+  VirusName?: string | undefined;
+}
+export type SkillVirusDetectionResultList = Array<SkillVirusDetectionResult>;
 export interface DescribeSkillSecScanResultResponse {
+  ResultCode?: number | undefined;
   Data?: SkillScanQueryData | undefined;
+  AppSecResult?: SkillAppSecResult | undefined;
+  ContentSecResult?: SkillContentSecResult | undefined;
+  LinkSecResult?: SkillLinkSecResultList | undefined;
+  VirusDetectionResult?: SkillVirusDetectionResultList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSpartaProtectionInfoRequest {
@@ -5673,7 +5713,8 @@ export interface UpdateRateLimitV2Response {
 }
 export interface UploadSkillSecScanRequest {
   ServiceId: string;
-  FileData: string;
+  FileData?: string | undefined;
+  FileUrl?: string | undefined;
   FileName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -8108,7 +8149,7 @@ export const describeSkillSecScanResult: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DescribeSkillSecScanResultRequest>,
-  output: __S(1638, __c51, 6) as any as S.Schema<DescribeSkillSecScanResultResponse>,
+  output: __S(1644, __c51, 12) as any as S.Schema<DescribeSkillSecScanResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11892,7 +11933,61 @@ function __c51(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          Status: S.optional(S.String),
+          ResultCode: S.optional(S.Number),
+          SkillName: S.optional(S.String),
+          SkillDescription: S.optional(S.String),
+          ContentHash: S.optional(S.String),
+          RiskLevel: S.optional(S.String),
+          RiskDescription: S.optional(S.String),
+          Mitigation: S.optional(S.String),
+          SecurityScore: S.optional(S.Number),
+          EngineVersion: S.optional(S.Number),
+          CapabilityTags: S.optional(__S(577, __c18, 1)),
+          RuleCatalog: S.optional(__S(9089, __c284, 1)),
+          ScanItems: S.optional(__S(1636, __c51, 4)),
+          ReportUrl: S.optional(S.String),
+          ScannedAt: S.optional(S.String),
+          CreatedAt: S.optional(S.String),
+          FailedAt: S.optional(S.String),
+          Message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkillAppSecResult" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ResultCode: S.optional(S.Number),
+          ResultLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkillContentSecResult" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          ResultCode: S.optional(S.Number),
+          ResultType: S.optional(S.Number),
+          Url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkillLinkSecResult" });
+    case 9:
+      return S.Array(__S(1640, __c51, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          ResultCode: S.optional(S.Number),
+          VirusName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkillVirusDetectionResult" });
+    case 11:
+      return S.Array(__S(1642, __c51, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          ResultCode: S.optional(S.Number),
           Data: S.optional(__S(1637, __c51, 5)),
+          AppSecResult: S.optional(__S(1638, __c51, 6)),
+          ContentSecResult: S.optional(__S(1639, __c51, 7)),
+          LinkSecResult: S.optional(__S(1641, __c51, 9)),
+          VirusDetectionResult: S.optional(__S(1643, __c51, 11)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSkillSecScanResultResponse" });
@@ -15100,7 +15195,8 @@ function __c192(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ServiceId: S.String,
-          FileData: S.String,
+          FileData: S.optional(S.String),
+          FileUrl: S.optional(S.String),
           FileName: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "waf", version: "2018-01-25", action: "UploadSkillSecScan" })),

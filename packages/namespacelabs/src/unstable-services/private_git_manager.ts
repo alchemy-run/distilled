@@ -256,14 +256,14 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(__S(8, __c1, 0)),
+          repositories: S.optional(__S(8, __c1, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GitSnapshotsConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repositoryUrl: S.String,
-          status: S.String,
+          repositoryUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GitSnapshotRepositoryStatus" });
     case 3:
@@ -271,9 +271,9 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadataVersion: S.String,
+          metadataVersion: S.String.pipe(S.withDecodingDefaultKey("0")),
           configuration: S.optional(__S(9, __c1, 1)),
-          repositoryStatuses: __S(11, __c1, 3),
+          repositoryStatuses: __S(11, __c1, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetGitSnapshotsConfigurationResponse" });
   }

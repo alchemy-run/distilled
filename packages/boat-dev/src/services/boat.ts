@@ -1551,6 +1551,8 @@ export type SandboxState =
 export type SandboxLabelsMap = { [key: string]: string | undefined };
 /** `degraded` when the machine is alive but Boat cannot fully reach it (for example a firewall rule inside the sandbox blocks the tunnel). The sandbox keeps running. */
 export type SandboxHealth = "ok" | "degraded";
+/** Only when the request has `include=healthCode`. Structured code for why the sandbox is degraded (`host_disk_full`, `tunnel_blocked`, `agent_silent`, `restoring`), or null when `health` is `ok`. */
+export type SandboxHealthCode = "host_disk_full" | "tunnel_blocked" | "agent_silent" | "restoring";
 export interface SandboxHydration {
   /** Restore step: `dvol` (docker volumes), `sysdelta` (system files), `images` (saved docker images), `hydrating` (the home directory), `reconciling` (the last check). `degraded` and `stuck` mean a step failed and is retried. */
   phase: string;
@@ -1677,6 +1679,8 @@ export interface Sandbox {
   health?: SandboxHealth | undefined;
   /** Why the sandbox is degraded, or null. */
   healthReason?: string | null | undefined;
+  /** Only when the request has `include=healthCode`. Structured code for why the sandbox is degraded (`host_disk_full`, `tunnel_blocked`, `agent_silent`, `restoring`), or null when `health` is `ok`. */
+  healthCode?: SandboxHealthCode | null | undefined;
   /** When the sandbox became degraded, or null. */
   degradedSince?: string | null | undefined;
   /** True once every file of the sandbox's snapshot is on its disk. A resumed or forked sandbox is usable before that: its files keep copying in the background, and its docker volumes move onto the real disk near the end. Its docker containers start earlier; at that point their volume mounts move onto the real disk in place, without a restart. The `sandbox.hydrated` webhook fires at the same moment this turns true. A sandbox that restored nothing is hydrated from the start. Information only: never wait for it. Run commands at `ready`. If your work needs `hydrated`, report it: the problem is on our side. */
@@ -12118,6 +12122,7 @@ function __c139(j: number): any {
           labels: S.optional(__S(4320, __c135, 0)),
           health: S.optional(S.String),
           healthReason: S.optional(S.NullOr(S.String)),
+          healthCode: S.optional(S.NullOr(S.String)),
           degradedSince: S.optional(S.NullOr(S.String)),
           hydrated: S.optional(S.Boolean),
           hydratedAt: S.optional(S.NullOr(S.String)),

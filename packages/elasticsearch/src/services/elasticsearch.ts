@@ -21926,7 +21926,7 @@ export interface IndicesResolveIndexRequest {
   ignore_unavailable?: boolean | undefined;
   /** A setting that does two separate checks on the index expression. If `false`, the request returns an error (1) if any wildcard expression (including `_all` and `*`) resolves to zero matching indices or (2) if the complete set of resolved indices, aliases or data streams is empty after all expressions are evaluated. If `true`, index expressions that resolve to no indices are allowed and the request returns an empty result. */
   allow_no_indices?: boolean | undefined;
-  /** Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter. */
+  /** Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering. When an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field. On Elastic Stack, this behavior starts in 9.7.0. */
   mode?: IndicesResolveIndexRequestMode | undefined;
 }
 export type IndicesResolveIndexResolveIndexItemAliasesList = Array<string>;
@@ -21952,10 +21952,14 @@ export interface IndicesResolveIndexResolveIndexDataStreamsItem {
 }
 export type IndicesResolveIndexResponseDataStreamsList =
   Array<IndicesResolveIndexResolveIndexDataStreamsItem>;
+/** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+export type IndicesResolveIndexResponseSkippedClustersList = Array<string>;
 export interface IndicesResolveIndexResponse {
   indices: IndicesResolveIndexResponseIndicesList;
   aliases: IndicesResolveIndexResponseAliasesList;
   data_streams: IndicesResolveIndexResponseDataStreamsList;
+  /** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+  skipped_clusters?: IndicesResolveIndexResponseSkippedClustersList | undefined;
 }
 export type IndicesResolveIndex1RequestModeCase1List = Array<IndicesTypesIndexMode | (string & {})>;
 export type IndicesResolveIndex1RequestMode =
@@ -21970,7 +21974,7 @@ export interface IndicesResolveIndex1Request {
   ignore_unavailable?: boolean | undefined;
   /** A setting that does two separate checks on the index expression. If `false`, the request returns an error (1) if any wildcard expression (including `_all` and `*`) resolves to zero matching indices or (2) if the complete set of resolved indices, aliases or data streams is empty after all expressions are evaluated. If `true`, index expressions that resolve to no indices are allowed and the request returns an empty result. */
   allow_no_indices?: boolean | undefined;
-  /** Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter. */
+  /** Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering. When an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field. On Elastic Stack, this behavior starts in 9.7.0. */
   mode?: IndicesResolveIndex1RequestMode | undefined;
 }
 export type IndicesResolveIndex1ResponseIndicesList = Array<IndicesResolveIndexResolveIndexItem>;
@@ -21978,10 +21982,14 @@ export type IndicesResolveIndex1ResponseAliasesList =
   Array<IndicesResolveIndexResolveIndexAliasItem>;
 export type IndicesResolveIndex1ResponseDataStreamsList =
   Array<IndicesResolveIndexResolveIndexDataStreamsItem>;
+/** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+export type IndicesResolveIndex1ResponseSkippedClustersList = Array<string>;
 export interface IndicesResolveIndex1Response {
   indices: IndicesResolveIndex1ResponseIndicesList;
   aliases: IndicesResolveIndex1ResponseAliasesList;
   data_streams: IndicesResolveIndex1ResponseDataStreamsList;
+  /** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+  skipped_clusters?: IndicesResolveIndex1ResponseSkippedClustersList | undefined;
 }
 /** Aliases for the target index. Data streams do not support this parameter. */
 export type IndicesRolloverRequestAliasesMap = { [key: string]: IndicesTypesAlias | undefined };
@@ -64868,6 +64876,7 @@ function __c273(j: number): any {
           indices: __S(8737, __c273, 1),
           aliases: __S(8739, __c273, 3),
           data_streams: __S(8741, __c273, 5),
+          skipped_clusters: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "IndicesResolveIndexResponse" });
   }

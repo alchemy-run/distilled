@@ -128,6 +128,8 @@ export interface ConnectIntegrationResourceToProjectRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   projectId: string;
+  /** Custom prefix for this connection's environment variables. For example, `MY_APP` produces `MY_APP_DATABASE_URL`. Use uppercase letters, digits and single underscores between words. Start with a letter. Omit the field or pass `null` or an empty string to keep provider defaults. If a name is reserved, retry with a different prefix on the same resource. */
+  envVarPrefix?: string | null | undefined;
   /** The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default. */
   envVarEnvironments?: ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsList | undefined;
   /** When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`. */
@@ -227,6 +229,7 @@ export type CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemEnviron
   Array<string>;
 export type CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -1838,6 +1841,9 @@ export interface CreateIntegrationStoreDirectResponseStoreProductIntegrationCapa
   v0Flavors?: boolean | undefined;
 }
 export type CreateIntegrationStoreDirectResponseStoreProductIntegrationFlagsList = Array<string>;
+export interface CreateIntegrationStoreDirectResponseStoreProductIntegrationOidcResourceTokens {
+  beta: boolean;
+}
 export interface CreateIntegrationStoreDirectResponseStoreProductIntegration {
   capabilities?:
     | CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilities
@@ -1846,6 +1852,9 @@ export interface CreateIntegrationStoreDirectResponseStoreProductIntegration {
   icon: string;
   id: string;
   name: string;
+  oidcResourceTokens?:
+    | CreateIntegrationStoreDirectResponseStoreProductIntegrationOidcResourceTokens
+    | undefined;
   slug: string;
   supportsInstallationBillingPlans?: boolean | undefined;
 }
@@ -3859,6 +3868,30 @@ export interface GitNamespacesResponseBodyItem {
 }
 export type GitNamespacesResponseBodyList = Array<GitNamespacesResponseBodyItem>;
 export type GitNamespacesResponse = GitNamespacesResponseBodyList;
+/** Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set. */
+export type MintIntegrationResourceTokenRequestClaimsMap = { [key: string]: string | undefined };
+export interface MintIntegrationResourceTokenRequest {
+  /** A resource id, or the URL-encoded `{product-alias}[/{prefix}]` of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}` of a resource of that product, instead. */
+  resource: string;
+  /** One of the roles the resource defines. Defaults to the resource's default role. */
+  role?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set. */
+  claims?: MintIntegrationResourceTokenRequestClaimsMap | undefined;
+}
+export type MintIntegrationResourceTokenResponseTokenType = "bearer";
+export interface MintIntegrationResourceTokenResponse {
+  /** When the token expires, in milliseconds since the Unix epoch. */
+  expiresAt: number;
+  /** Seconds until the token expires. */
+  expiresIn: number;
+  /** The signed JWT to send to the resource's provider. */
+  token: Redacted.Redacted<string>;
+  tokenType: MintIntegrationResourceTokenResponseTokenType;
+}
 export interface ResolveConfigurationRequest {
   client_id: string;
   client_secret: Redacted.Redacted<string>;
@@ -4027,8 +4060,8 @@ export const connectIntegrationResourceToProject: API.OperationMethod<
   ConnectIntegrationResourceToProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ConnectIntegrationResourceToProjectRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<ConnectIntegrationResourceToProjectResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<ConnectIntegrationResourceToProjectRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<ConnectIntegrationResourceToProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4051,8 +4084,8 @@ export const createIntegrationStoreDirect: API.OperationMethod<
   CreateIntegrationStoreDirectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(258, __c8, 2) as any as S.Schema<CreateIntegrationStoreDirectRequest>,
-  output: __S(294, __c9, 6) as any as S.Schema<CreateIntegrationStoreDirectResponse>,
+  input: __S(322, __c10, 2) as any as S.Schema<CreateIntegrationStoreDirectRequest>,
+  output: __S(359, __c11, 7) as any as S.Schema<CreateIntegrationStoreDirectResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4069,8 +4102,8 @@ export const deleteConfiguration: API.OperationMethod<
   DeleteConfigurationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteConfigurationRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<DeleteConfigurationResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteConfigurationRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4087,8 +4120,8 @@ export const getBillingPlans: API.OperationMethod<
   GetBillingPlansError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetBillingPlansRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<GetBillingPlansResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetBillingPlansRequest>,
+  output: __S(482, __c15, 2) as any as S.Schema<GetBillingPlansResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4105,8 +4138,8 @@ export const getConfiguration: API.OperationMethod<
   GetConfigurationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetConfigurationRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<GetConfigurationResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetConfigurationRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<GetConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4124,7 +4157,7 @@ export const getConfigurationProducts: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetConfigurationProductsRequest>,
-  output: __S(14, __c0, 14) as any as S.Schema<GetConfigurationProductsResponse>,
+  output: __S(13, __c0, 13) as any as S.Schema<GetConfigurationProductsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4141,8 +4174,8 @@ export const getConfigurations: API.OperationMethod<
   GetConfigurationsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetConfigurationsRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetConfigurationsResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetConfigurationsRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<GetConfigurationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4159,14 +4192,37 @@ export const gitNamespaces: API.OperationMethod<
   GitNamespacesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GitNamespacesRequest>,
-  output: __S(68, __c2, 4) as any as S.Schema<GitNamespacesResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GitNamespacesRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<GitNamespacesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GitNamespaces",
+}));
+
+export type MintIntegrationResourceTokenError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Mint an integration resource token Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. A member may also set the claims the resource lets callers set, such as one that narrows the token to part of the resource. Tokens expire after 15 minutes. */
+export const mintIntegrationResourceToken: API.OperationMethod<
+  MintIntegrationResourceTokenRequest,
+  MintIntegrationResourceTokenResponse,
+  MintIntegrationResourceTokenError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<MintIntegrationResourceTokenRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<MintIntegrationResourceTokenResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MintIntegrationResourceToken",
 }));
 
 export type ResolveConfigurationError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -4177,8 +4233,8 @@ export const resolveConfiguration: API.OperationMethod<
   ResolveConfigurationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<ResolveConfigurationRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<ResolveConfigurationResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<ResolveConfigurationRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<ResolveConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4195,8 +4251,8 @@ export const searchRepo: API.OperationMethod<
   SearchRepoError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<SearchRepoRequest>,
-  output: __S(129, __c4, 1) as any as S.Schema<SearchRepoResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<SearchRepoRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<SearchRepoResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4238,9 +4294,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           properties: __S(3, __c0, 3),
-          required: S.optional(__S(320, __c10, 0)),
+          required: S.optional(__S(384, __c12, 0)),
           type: S.String,
-          ui_order: S.optional(__S(320, __c10, 0).pipe(T.Body("ui:order"))),
+          ui_order: S.optional(__S(384, __c12, 0).pipe(T.Body("ui:order"))),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemMetadataSchema" });
     case 5:
@@ -4268,64 +4324,68 @@ function __c0(j: number): any {
         identifier: "GetConfigurationProductsResponseProductsItemProtocolsExperimentation",
       });
     case 8:
-      return S.Record(S.String, S.String);
-    case 9:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           endpoint: S.String,
-          headers: S.optional(__S(8, __c0, 8)),
+          headers: S.optional(__S(32, __c1, 0)),
           format: S.String,
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocolsLogDrain" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          repl: S.optional(__S(321, __c10, 1)),
+          repl: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocolsStorage" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           ai: S.optional(__S(5, __c0, 5)),
           authentication: S.optional(__S(6, __c0, 6)),
           checks: S.optional(__S(5, __c0, 5)),
           experimentation: S.optional(__S(7, __c0, 7)),
-          logDrain: S.optional(__S(9, __c0, 9)),
+          logDrain: S.optional(__S(8, __c0, 8)),
           messaging: S.optional(__S(5, __c0, 5)),
           observability: S.optional(__S(5, __c0, 5)),
           other: S.optional(__S(5, __c0, 5)),
-          storage: S.optional(__S(10, __c0, 10)),
-          traceDrain: S.optional(__S(9, __c0, 9)),
+          storage: S.optional(__S(9, __c0, 9)),
+          traceDrain: S.optional(__S(8, __c0, 8)),
           video: S.optional(__S(5, __c0, 5)),
           workflow: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocols" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           metadataSchema: __S(4, __c0, 4),
           name: S.String,
           primaryProtocol: S.optional(S.String),
-          protocols: __S(11, __c0, 11),
+          protocols: __S(10, __c0, 10),
           slug: S.String,
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItem" });
+    case 12:
+      return S.Array(__S(11, __c0, 11));
     case 13:
-      return S.Array(__S(12, __c0, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           configuration: __S(1, __c0, 1),
           integration: __S(2, __c0, 2),
-          products: __S(13, __c0, 13),
+          products: __S(12, __c0, 12),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponse" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4343,7 +4403,7 @@ function __c1(j: number): any {
       });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4371,18 +4431,43 @@ function __c2(j: number): any {
           provider: S.String,
           requireReauth: S.optional(S.Boolean),
           slug: S.String,
-          viewer: S.optional(__S(65, __c2, 1)),
+          viewer: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "GitNamespacesResponseBodyItem" });
     case 3:
-      return S.Array(__S(66, __c2, 2));
+      return S.Array(__S(98, __c3, 2));
     case 4:
-      return S.suspend(() => __S(67, __c2, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(99, __c3, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GitNamespacesResponse",
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String.pipe(T.Label()),
+          role: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          claims: S.optional(__S(32, __c1, 0)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/integrations/resources/{resource}/token", code: 200 }),
+        ),
+      ).annotate({ identifier: "MintIntegrationResourceTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.Number,
+          expiresIn: S.Number,
+          token: S.String.pipe(T.SensitiveValue({})),
+          tokenType: S.String,
+        }),
+      ).annotate({ identifier: "MintIntegrationResourceTokenResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4401,7 +4486,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ResolveConfigurationResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4421,7 +4506,7 @@ function __c4(j: number): any {
       });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4431,7 +4516,8 @@ function __c5(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           projectId: S.String,
-          envVarEnvironments: S.optional(__S(192, __c6, 0)),
+          envVarPrefix: S.optional(S.NullOr(S.String)),
+          envVarEnvironments: S.optional(__S(256, __c8, 0)),
           makeEnvVarsSensitive: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -4443,13 +4529,13 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ConnectIntegrationResourceToProjectRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4457,7 +4543,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -4471,9 +4557,9 @@ function __c8(j: number): any {
           name: S.String,
           integrationConfigurationId: S.String,
           integrationProductIdOrSlug: S.Unknown,
-          metadata: S.optional(__S(256, __c8, 0)),
+          metadata: S.optional(__S(320, __c10, 0)),
           externalId: S.optional(S.String),
-          protocolSettings: S.optional(__S(257, __c8, 1)),
+          protocolSettings: S.optional(__S(321, __c10, 1)),
           source: S.optional(S.String),
           billingPlanId: S.optional(S.String),
           paymentMethodId: S.optional(S.String),
@@ -4485,21 +4571,21 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          owners: S.optional(__S(320, __c10, 0)),
+          owners: S.optional(__S(384, __c12, 0)),
           providers: S.Unknown,
-          repos: S.optional(__S(320, __c10, 0)),
+          repos: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectFilterGit" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          git: S.optional(__S(259, __c8, 3)),
+          git: S.optional(__S(323, __c10, 3)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectFilter" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(320, __c10, 0),
+          environments: __S(384, __c12, 0),
           slug: S.String,
         }),
       ).annotate({
@@ -4507,11 +4593,11 @@ function __c8(j: number): any {
           "CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeploymentsActionsItem",
       });
     case 6:
-      return S.Array(__S(261, __c8, 5));
+      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(262, __c8, 6),
+          actions: __S(326, __c10, 6),
           required: S.Boolean,
         }),
       ).annotate({
@@ -4520,9 +4606,9 @@ function __c8(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          deployments: S.optional(__S(263, __c8, 7)),
-          environments: __S(320, __c10, 0),
-          environmentVariables: __S(320, __c10, 0),
+          deployments: S.optional(__S(327, __c10, 7)),
+          environments: __S(384, __c12, 0),
+          environmentVariables: __S(384, __c12, 0),
           envVarPrefix: S.NullOr(S.String),
           framework: S.optional(S.NullOr(S.String)),
           id: S.String,
@@ -4534,17 +4620,17 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectsMetadataItem" });
     case 9:
-      return S.Array(__S(264, __c8, 8));
+      return S.Array(__S(328, __c10, 8));
     case 10:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(256, __c8, 0));
     case 11:
       return S.suspend(() =>
         S.Struct({
           agentTools: S.optional(S.Boolean),
           autoSensitive: S.optional(S.Boolean),
-          availableCredentialTypes: S.optional(__S(192, __c6, 0)),
+          availableCredentialTypes: S.optional(__S(256, __c8, 0)),
           billable: S.optional(S.Boolean),
-          credentialTypesTransitions: S.optional(__S(266, __c8, 10)),
+          credentialTypesTransitions: S.optional(__S(330, __c10, 10)),
           mcp: S.optional(S.Boolean),
           mcpReadonly: S.optional(S.Boolean),
           projects: S.optional(S.Boolean),
@@ -4560,7 +4646,7 @@ function __c8(j: number): any {
         S.Struct({
           completedAt: S.optional(S.Number),
           requestedAt: S.Number,
-          to: __S(192, __c6, 0),
+          to: __S(256, __c8, 0),
         }),
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreCredentialTypesTransition",
@@ -4604,10 +4690,10 @@ function __c8(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(272, __c8, 16),
-          required: S.optional(__S(320, __c10, 0)),
+          properties: __S(336, __c10, 16),
+          required: S.optional(__S(384, __c12, 0)),
           type: S.String,
-          ui_order: S.optional(__S(320, __c10, 0).pipe(T.Body("ui:order"))),
+          ui_order: S.optional(__S(384, __c12, 0).pipe(T.Body("ui:order"))),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductMetadataSchema" });
     case 18:
@@ -4620,7 +4706,7 @@ function __c8(j: number): any {
         identifier: "CreateIntegrationStoreDirectResponseStoreProductResourceLinksItem",
       });
     case 19:
-      return S.Array(__S(274, __c8, 18));
+      return S.Array(__S(338, __c10, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -4631,11 +4717,11 @@ function __c8(j: number): any {
           "CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItem",
       });
     case 21:
-      return S.Array(__S(276, __c8, 20));
+      return S.Array(__S(340, __c10, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(277, __c8, 21)),
+          actions: S.optional(__S(341, __c10, 21)),
           content: S.String,
           title: S.String,
         }),
@@ -4643,18 +4729,18 @@ function __c8(j: number): any {
         identifier: "CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItem",
       });
     case 23:
-      return S.Array(__S(278, __c8, 22));
+      return S.Array(__S(342, __c10, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          credentialTypes: S.optional(__S(266, __c8, 10)),
+          credentialTypes: S.optional(__S(330, __c10, 10)),
           framework: S.String,
-          steps: __S(279, __c8, 23),
+          steps: __S(343, __c10, 23),
           title: S.String,
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductGuidesItem" });
     case 25:
-      return S.Array(__S(280, __c8, 24));
+      return S.Array(__S(344, __c10, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
@@ -4662,7 +4748,7 @@ function __c8(j: number): any {
           checks: S.optional(S.Boolean),
           connectedImportResource: S.optional(S.Boolean),
           connectedProvisioning: S.optional(S.Boolean),
-          credentialTypesCreate: S.optional(__S(266, __c8, 10)),
+          credentialTypesCreate: S.optional(__S(330, __c10, 10)),
           flexCommitEligible: S.optional(S.Boolean),
           importResource: S.optional(S.Boolean),
           maxAllowedTeams: S.optional(S.Number),
@@ -4686,43 +4772,52 @@ function __c8(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          capabilities: S.optional(__S(282, __c8, 26)),
-          flags: S.optional(__S(320, __c10, 0)),
+          beta: S.Boolean,
+        }),
+      ).annotate({
+        identifier: "CreateIntegrationStoreDirectResponseStoreProductIntegrationOidcResourceTokens",
+      });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          capabilities: S.optional(__S(346, __c10, 26)),
+          flags: S.optional(__S(384, __c12, 0)),
           icon: S.String,
           id: S.String,
           name: S.String,
+          oidcResourceTokens: S.optional(__S(347, __c10, 27)),
           slug: S.String,
           supportsInstallationBillingPlans: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductIntegration" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          agentSkills: S.optional(__S(320, __c10, 0)),
-          capabilities: S.optional(__S(271, __c8, 15)),
+          agentSkills: S.optional(__S(384, __c12, 0)),
+          capabilities: S.optional(__S(335, __c10, 15)),
           disableResourceRenaming: S.optional(S.Boolean),
           iconUrl: S.optional(S.String),
           id: S.optional(S.String),
-          metadataSchema: S.optional(__S(273, __c8, 17)),
+          metadataSchema: S.optional(__S(337, __c10, 17)),
           name: S.optional(S.String),
-          projectConnectionScopes: S.optional(__S(192, __c6, 0)),
-          resourceLinks: S.optional(__S(275, __c8, 19)),
+          projectConnectionScopes: S.optional(__S(256, __c8, 0)),
+          resourceLinks: S.optional(__S(339, __c10, 19)),
           resourceTitle: S.optional(S.String),
           shortDescription: S.optional(S.String),
           showSSOLinkOnProjectConnection: S.optional(S.Boolean),
           slug: S.optional(S.String),
-          tags: S.optional(__S(192, __c6, 0)),
-          repl: S.optional(__S(321, __c10, 1)),
-          guides: S.optional(__S(281, __c8, 25)),
-          aliases: S.optional(__S(320, __c10, 0)),
-          integration: __S(283, __c8, 27),
+          tags: S.optional(__S(256, __c8, 0)),
+          repl: S.optional(__S(385, __c12, 1)),
+          guides: S.optional(__S(345, __c10, 25)),
+          aliases: S.optional(__S(384, __c12, 0)),
+          integration: __S(348, __c10, 28),
           integrationConfigurationId: S.String,
           logDrainStatus: S.optional(S.String),
           primaryProtocol: S.optional(S.String),
-          supportedProtocols: __S(192, __c6, 0),
+          supportedProtocols: __S(256, __c8, 0),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProduct" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           target: S.String,
@@ -4732,21 +4827,21 @@ function __c8(j: number): any {
         identifier:
           "CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItem",
       });
-    case 30:
-      return S.Array(__S(285, __c8, 29));
     case 31:
+      return S.Array(__S(350, __c10, 30));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          appUrls: S.optional(__S(286, __c8, 30)),
+          appUrls: S.optional(__S(351, __c10, 31)),
         }),
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthentication",
       });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.optional(S.String),
@@ -4758,21 +4853,21 @@ function __c9(j: number): any {
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettingsExperimentation",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          authentication: S.optional(__S(287, __c8, 31)),
-          experimentation: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          authentication: S.optional(__S(352, __c11, 0)),
+          experimentation: S.optional(__S(353, __c11, 1)),
+        }),
+      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           defaultRole: S.optional(S.String),
-          roles: S.optional(__S(320, __c10, 0)),
+          roles: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreResourceTokenMetadata" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           frameworkPublishable: S.optional(S.Boolean),
@@ -4782,48 +4877,48 @@ function __c9(j: number): any {
           tokenSetKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreSecretsItem" });
-    case 4:
-      return S.Array(__S(291, __c9, 3));
     case 5:
+      return S.Array(__S(356, __c11, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          projectFilter: S.optional(__S(260, __c8, 4)),
-          projectsMetadata: __S(265, __c8, 9),
+          projectFilter: S.optional(__S(324, __c10, 4)),
+          projectsMetadata: __S(329, __c10, 9),
           status: S.NullOr(S.String),
           totalConnectedProjects: S.optional(S.Number),
           usageQuotaExceeded: S.Boolean,
-          billingPlan: S.optional(__S(356, __c11, 4)),
-          capabilities: S.optional(__S(267, __c8, 11)),
-          credentialTypes: S.optional(__S(192, __c6, 0)),
-          credentialTypesTransition: S.optional(__S(268, __c8, 12)),
+          billingPlan: S.optional(__S(420, __c13, 4)),
+          capabilities: S.optional(__S(331, __c10, 11)),
+          credentialTypes: S.optional(__S(256, __c8, 0)),
+          credentialTypesTransition: S.optional(__S(332, __c10, 12)),
           directPartnerConsoleUrl: S.optional(S.String),
           externalResourceId: S.String,
           externalResourceStatus: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(269, __c8, 13)),
-          notification: S.optional(__S(270, __c8, 14)),
+          metadata: S.optional(__S(333, __c10, 13)),
+          notification: S.optional(__S(334, __c10, 14)),
           ownership: S.optional(S.String),
           parentId: S.optional(S.String),
-          product: __S(284, __c8, 28),
-          protocolSettings: S.optional(__S(289, __c9, 1)),
-          resourceTokenMetadata: S.optional(__S(290, __c9, 2)),
+          product: __S(349, __c10, 29),
+          protocolSettings: S.optional(__S(354, __c11, 2)),
+          resourceTokenMetadata: S.optional(__S(355, __c11, 3)),
           secretRotationCompletedAt: S.optional(S.Number),
           secretRotationRequestedAt: S.optional(S.Number),
           secretRotationRequestedBy: S.optional(S.String),
           secretRotationRequestedReason: S.optional(S.String),
-          secrets: __S(292, __c9, 4),
+          secrets: __S(357, __c11, 5),
           secretsAppliedAt: S.optional(S.Number),
-          targets: S.optional(__S(192, __c6, 0)),
+          targets: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStore" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          store: S.NullOr(__S(293, __c9, 5)),
+          store: S.NullOr(__S(358, __c11, 6)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -4837,7 +4932,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductRepl" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4847,7 +4942,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreBillingPlanDetailsItem" });
     case 1:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4856,17 +4951,17 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreBillingPlanQuoteItem" });
     case 3:
-      return S.Array(__S(354, __c11, 2));
+      return S.Array(__S(418, __c13, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           cost: S.optional(S.String),
           description: S.String,
-          details: S.optional(__S(353, __c11, 1)),
+          details: S.optional(__S(417, __c13, 1)),
           disabled: S.optional(S.Boolean),
           disabledReason: S.optional(S.String),
           effectiveDate: S.optional(S.String),
-          highlightedDetails: S.optional(__S(353, __c11, 1)),
+          highlightedDetails: S.optional(__S(417, __c13, 1)),
           id: S.String,
           initialCharge: S.optional(S.String),
           maximumAmount: S.optional(S.String),
@@ -4875,14 +4970,14 @@ function __c11(j: number): any {
           name: S.String,
           paymentMethodRequired: S.Boolean,
           preauthorizationAmount: S.optional(S.Number),
-          quote: S.optional(__S(355, __c11, 3)),
+          quote: S.optional(__S(419, __c13, 3)),
           scope: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreBillingPlan" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4896,7 +4991,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4917,16 +5012,16 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "GetBillingPlansRequest" });
     case 1:
-      return S.Array(__S(356, __c11, 4));
+      return S.Array(__S(420, __c13, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          plans: __S(417, __c13, 1),
+          plans: __S(481, __c15, 1),
         }),
       ).annotate({ identifier: "GetBillingPlansResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

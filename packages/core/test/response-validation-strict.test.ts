@@ -258,6 +258,21 @@ describe("strict checker", () => {
     expect(ok({ id: "a", title: "x" })).toBe(false);
   });
 
+  test("a member with a decoding default must be present: the decode fills it before the check", () => {
+    const lite = L.Struct({
+      id: L.String,
+      name: L.String.pipe(L.withDecodingDefaultKey("")),
+      tags: L.Array(L.String).pipe(L.withDecodingDefaultKey([])),
+    });
+    for (const exact of [false, true]) {
+      const ok = accepts(lite, exact);
+      expect(ok({ id: "a", name: "", tags: [] })).toBe(true);
+      expect(ok({ id: "a", tags: [] })).toBe(false);
+      expect(ok({ id: "a", name: null, tags: [] })).toBe(false);
+      expect(ok({ id: "a", name: "" })).toBe(false);
+    }
+  });
+
   test("recursive schemas", () => {
     const Tree: L.Lite = L.suspend(() =>
       L.Struct({ v: L.Number, kids: L.optional(L.Array(Tree)) }),

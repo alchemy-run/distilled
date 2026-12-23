@@ -34,6 +34,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -163,7 +164,7 @@ const send = (
   request: HttpClientRequest.HttpClientRequest,
   timeoutMs: number,
 ): Effect.Effect<TokenResponse, Unreachable> =>
-  HttpClient.execute(request).pipe(
+  Effect.flatMap(HttpClient.HttpClient, (client) => Send.execute(client, request)).pipe(
     Effect.flatMap((response) =>
       Effect.map(response.text, (text) => ({ status: response.status, body: parseJson(text) })),
     ),
@@ -737,7 +738,7 @@ export const fromWorkloadIdentity = (
               options.subscriptionId !== undefined
                 ? Effect.succeed(options.subscriptionId)
                 : subscriptionFromEnv,
-            tenantId: options.tenantId,
+            tenantId: options.tenantId ?? resolved?.tenantId,
             apiBaseUrl: options.apiBaseUrl,
           },
         );
@@ -843,7 +844,7 @@ const managedIdentityConfig = (options: ManagedIdentityOptions) =>
         options.subscriptionId !== undefined
           ? Effect.succeed(options.subscriptionId)
           : subscriptionFromEnv,
-      tenantId: options.tenantId,
+      tenantId: options.tenantId ?? host.workload?.tenantId,
       apiBaseUrl: options.apiBaseUrl,
     }),
   );

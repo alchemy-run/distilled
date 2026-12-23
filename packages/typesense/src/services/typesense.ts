@@ -695,6 +695,8 @@ export interface ExportDocumentsRequestExportDocumentsParameters {
   include_fields?: string | undefined;
   /** List of fields from the document to exclude in the search result */
   exclude_fields?: string | undefined;
+  /** Number of documents the server reads and sends per chunk of the response. A larger value speeds up the export, but the server holds each chunk in memory. The default is 100. */
+  batch_size?: number | undefined;
 }
 export interface ExportDocumentsRequest {
   /** The name of the collection */
@@ -4449,6 +4451,7 @@ function __c23(j: number): any {
           filter_by: S.optional(S.String),
           include_fields: S.optional(S.String),
           exclude_fields: S.optional(S.String),
+          batch_size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExportDocumentsRequestExportDocumentsParameters" });
     case 1:

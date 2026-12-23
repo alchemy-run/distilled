@@ -1725,7 +1725,8 @@
           "text": {
             "target": "smithy.api#String",
             "traits": {
-              "smithy.api#required": {}
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
             }
           },
           "type": {
@@ -2093,10 +2094,16 @@
             }
           },
           "key_base64": {
-            "target": "smithy.api#String"
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
           },
           "key_jwk": {
-            "target": "smithy.api#Document"
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
           },
           "type": {
             "target": "com.cloudflare.workers#PutScriptBindingSecretKeyType",

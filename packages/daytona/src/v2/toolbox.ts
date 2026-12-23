@@ -27,6 +27,7 @@ import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -271,18 +272,17 @@ const openEventStream = (
     const client = yield* HttpClient.HttpClient;
     const transport = (cause: HttpClientError.HttpClientError) =>
       new ToolboxStreamError({ message: `Daytona event stream ${path} failed: ${cause.message}` });
-    const response = yield* client
-      .execute(
-        HttpClientRequest.get(`${root}${path}`).pipe(
-          HttpClientRequest.setUrlParams(queryOf(query)),
-          HttpClientRequest.setHeaders({
-            ...requestHeaders(creds),
-            ...queryOf(headers),
-            Accept: "text/event-stream",
-          }),
-        ),
-      )
-      .pipe(Effect.mapError(transport));
+    const response = yield* Send.execute(
+      client,
+      HttpClientRequest.get(`${root}${path}`).pipe(
+        HttpClientRequest.setUrlParams(queryOf(query)),
+        HttpClientRequest.setHeaders({
+          ...requestHeaders(creds),
+          ...queryOf(headers),
+          Accept: "text/event-stream",
+        }),
+      ),
+    ).pipe(Effect.mapError(transport));
     if (!isOk(response.status)) {
       return yield* new ToolboxStreamError(yield* failureOf(response));
     }
@@ -817,7 +817,8 @@ const bulkRequest = (
     const creds = yield* credentialsFor(sandboxId);
     const root = yield* toolboxRoot(creds);
     const client = yield* HttpClient.HttpClient;
-    const response = yield* client.execute(
+    const response = yield* Send.execute(
+      client,
       HttpClientRequest.post(`${root}${path}`).pipe(
         HttpClientRequest.setUrlParams(queryOf(query)),
         HttpClientRequest.setHeaders(requestHeaders(creds)),

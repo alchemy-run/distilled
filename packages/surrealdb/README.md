@@ -31,3 +31,13 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 ## Auth
 
 Required: `SURREALDB_API_KEY`. Optional: `SURREALDB_API_BASE_URL`. Sent as `Authorization: Bearer`.
+
+## Namespace and database
+
+Pass `nS` and `dB` to an operation to select them:
+
+```ts
+yield* Surrealdb.createSql({ nS: "app", dB: "main", body: "SELECT * FROM person;" });
+```
+
+They are sent as the `Surreal-NS` and `Surreal-DB` headers, which SurrealDB 1.1 and later reads. SurrealDB 1.0 reads only `NS` and `DB`, so it ignores this selection.

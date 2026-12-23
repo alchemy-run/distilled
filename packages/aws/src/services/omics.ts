@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -1156,6 +1158,7 @@ export interface ConfigurationDetails {
 }
 export type RunOutputUriPrefixMode = string;
 export type RunParametersUriOrPresignedUrl = string;
+export type RunResourceDigestsPresignedUrl = redacted.Redacted<string>;
 export interface GetRunResponse {
   arn?: string | undefined;
   id?: string | undefined;
@@ -1203,6 +1206,7 @@ export interface GetRunResponse {
   outputUriPrefixMode?: string | undefined;
   requesterPaysEnabled?: boolean | undefined;
   parametersUri?: string | undefined;
+  resourceDigestsUri?: redacted.Redacted<string> | undefined;
 }
 export interface GetRunCacheRequest {
   id: string;
@@ -2260,6 +2264,7 @@ export interface InlineSetting {
   outputBucketOwnerId?: string | undefined;
   runTags?: { [key: string]: string | undefined } | undefined;
   engineSettings?: any | undefined;
+  parametersUri?: string | undefined;
 }
 export type InlineSettings = InlineSetting[];
 export type S3UriSettings = string;
@@ -7076,6 +7081,7 @@ function __c6(j: number): any {
           outputBucketOwnerId: S.optional(S.String),
           runTags: S.optional(__S(256, __c32, 0)),
           engineSettings: S.optional(S.Any),
+          parametersUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "InlineSetting" });
     case 1:
@@ -9120,6 +9126,7 @@ function __c93(j: number): any {
           outputUriPrefixMode: S.optional(S.String),
           requesterPaysEnabled: S.optional(S.Boolean),
           parametersUri: S.optional(S.String),
+          resourceDigestsUri: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "GetRunResponse" });
   }

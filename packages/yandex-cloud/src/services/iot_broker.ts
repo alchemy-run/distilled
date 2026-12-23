@@ -665,20 +665,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -722,8 +722,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          brokerId: S.String,
-          id: S.String,
+          brokerId: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "BrokerPassword" });
@@ -732,7 +732,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passwords: __S(14, __c3, 2).pipe(T.SensitiveValue({})),
+          passwords: __S(14, __c3, 2).pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListPasswordsResponse" });
   }
@@ -799,8 +799,8 @@ function __c6(j: number): any {
         S.Struct({
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          minLevel: S.optional(S.String),
+          disabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LogOptions" });
   }
@@ -880,13 +880,13 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(24, __c6, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           logOptions: S.optional(__S(25, __c6, 1)),
         }),
       ).annotate({ identifier: "GetBrokerResponse" });
@@ -914,8 +914,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          brokers: __S(49, __c12, 1),
-          nextPageToken: S.String,
+          brokers: __S(49, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBrokersResponse" });
   }
@@ -938,9 +938,9 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          brokerId: S.String,
-          fingerprint: S.String,
-          certificateData: S.String,
+          brokerId: S.String.pipe(S.withDecodingDefaultKey("")),
+          fingerprint: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateData: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "BrokerCertificate" });
@@ -949,7 +949,7 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(54, __c13, 2),
+          certificates: __S(54, __c13, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
@@ -977,8 +977,8 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(57, __c14, 1),
-          nextPageToken: S.String,
+          operations: __S(57, __c14, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

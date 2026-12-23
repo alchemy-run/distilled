@@ -22,7 +22,12 @@
  * JSON at the gRPC method path — Connect-JSON / grpc-JSON transcoding shape.
  */
 
-import { DEFAULT_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import {
+  DEFAULT_TRAIT,
+  OPEN_ENUM_TRAIT,
+  PROTO3_JSON_METADATA,
+  SERVER_STREAMING_TRAIT,
+} from "./members.ts";
 import {
   ERROR_MATCHERS_TRAIT,
   isSensitiveMemberName,
@@ -199,6 +204,12 @@ export interface ProtoConvertOptions {
    */
   readonly httpRules?: boolean;
   readonly skipDeprecated?: boolean;
+  /**
+   * The SDK sends binary protobuf ({@link protoDescriptors}). Its codec fills
+   * a missing field's default from the descriptors, so the generated schemas
+   * leave the defaults out.
+   */
+  readonly binary?: boolean;
   /**
    * Error shapes declared on every operation, matched by HTTP status and,
    * when `code` is given, by the `code` member of the error body.
@@ -1343,6 +1354,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     model: {
       smithy: "2.0",
       metadata: {
+        ...(options.binary ? {} : { [PROTO3_JSON_METADATA]: true }),
         suppressions: [
           { id: "HttpUriConflict", namespace: "*" },
           { id: "HttpMethodSemantics", namespace: "*" },

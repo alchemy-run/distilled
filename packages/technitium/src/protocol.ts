@@ -11,10 +11,6 @@
  *             validation and `Redacted` wrapping of sensitive members, as in core's REST protocol.
  *             The classes a failure maps to are the service's errors (`TechnitiumServiceErrors`):
  *             the protocol builds one only from the classes the operation lists.
- *
- * HTTP client errors keep the request they failed for. The protocol replaces it with one that
- * has only the method and URL, so neither the token nor a form body with a password can reach
- * a log or a crash report.
  */
 
 import {
@@ -41,14 +37,8 @@ import {
 import * as Send from "@distilled.cloud/core/send";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Headers from "effect/http/Headers";
-import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
-import * as Request from "effect/http/HttpClientRequest";
 import * as Response from "effect/http/HttpClientResponse";
-import * as UrlParams from "effect/http/UrlParams";
-import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
 import { type Config, Credentials } from "./credentials.ts";
@@ -188,56 +178,7 @@ const declaredError = <Props>(
   return Declared === undefined ? undefined : new Declared(props);
 };
 
-/**
- * Rebuilds an HTTP client error around a request with only the method and URL. The original
- * request carries the Authorization header and the form body, which can hold passwords.
- * Responses keep only their status and headers, because they hold the request too.
- */
-export function withoutCredentials(
-  error: HttpClientError.HttpClientError,
-): HttpClientError.HttpClientError {
-  const { reason } = error;
-  const request = Request.makeWith(
-    reason.request.method,
-    reason.request.url,
-    UrlParams.empty,
-    Option.none(),
-    Headers.empty,
-    HttpBody.empty,
-  );
-  const fields = { request, cause: reason.cause, description: reason.description };
-  const statusOnly = (response: Response.HttpClientResponse) =>
-    Response.fromWeb(
-      request,
-      new globalThis.Response(null, { status: response.status, headers: response.headers }),
-    );
-  const rebuilt = (): HttpClientError.HttpClientErrorReason => {
-    switch (reason._tag) {
-      case "TransportError":
-        return new HttpClientError.TransportError(fields);
-      case "EncodeError":
-        return new HttpClientError.EncodeError(fields);
-      case "InvalidUrlError":
-        return new HttpClientError.InvalidUrlError(fields);
-      case "StatusCodeError":
-        return new HttpClientError.StatusCodeError({
-          ...fields,
-          response: statusOnly(reason.response),
-        });
-      case "DecodeError":
-        return new HttpClientError.DecodeError({
-          ...fields,
-          response: statusOnly(reason.response),
-        });
-      case "EmptyBodyError":
-        return new HttpClientError.EmptyBodyError({
-          ...fields,
-          response: statusOnly(reason.response),
-        });
-    }
-  };
-  return new HttpClientError.HttpClientError({ reason: rebuilt() });
-}
+export const withoutCredentials = Send.withoutCredentials;
 
 const encode = (context: Context.Context<never>, input: unknown, inputAst: AST.AST) =>
   Effect.flatMap(Context.getUnsafe(context, Credentials), (config: Config) =>
@@ -290,14 +231,12 @@ const technitiumProtocolMethods = {
   encode: ({ input, inputAst }) =>
     Effect.withFiber((fiber) => encode(fiber.context, input, inputAst)),
   decode: ({ response, outputAst, errors }) => decode(response, outputAst, errors),
-  // Core's encode -> execute -> decode path (with its telemetry), with credentials removed
-  // from client errors.
+  // Core's encode -> execute -> decode path (with its telemetry).
   call: (operation: Operation, input) =>
     Effect.withFiber((fiber) => {
       const context = fiber.context as Context.Context<any>;
       return Effect.flatMap(encode(context, input, operation.inputAst), (request) =>
         Send.send(context, Context.getUnsafe(context, HttpClient.HttpClient), request).pipe(
-          Effect.catch((error) => Effect.fail(withoutCredentials(error))),
           Effect.flatMap((response) => decode(response, operation.outputAst, operation.errors)),
         ),
       );

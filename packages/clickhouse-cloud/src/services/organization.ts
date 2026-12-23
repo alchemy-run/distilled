@@ -345,7 +345,7 @@ export interface Organization {
   privateEndpoints?: OrganizationPrivateEndpointsList | undefined;
   /** BYOC configuration for the organization */
   byocConfig?: OrganizationByocConfigList | undefined;
-  /** Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports. */
+  /** Whether crash reports (core dumps) collection is enabled by default for new services in the organization. Each service can still turn crash reports on or off. */
   enableCoreDumps?: boolean | undefined;
   /** Whether PCI compliance is turned on for the organization. Creating a service with `complianceType` `pci` requires it, along with the Enterprise tier and a region that supports PCI. */
   isPciEnabled?: boolean | undefined;
@@ -461,7 +461,7 @@ export interface UpdateOrganizationRequest {
   /** Name of the organization. */
   name?: string | undefined;
   privateEndpoints?: OrganizationPrivateEndpointsPatch | undefined;
-  /** Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports. */
+  /** Sets whether services in the organization collect crash reports (core dumps). Every request applies the value to all existing services and sets the default for new services. Regulated (HIPAA/PCI) and BYOC services are never turned on. */
   enableCoreDumps?: boolean | undefined;
   /** Turns PCI compliance on or off for the organization. Sending the current value changes nothing. Turning it on requires the Enterprise tier. Turning it off is always allowed, and existing PCI services keep running. */
   isPciEnabled?: boolean | undefined;

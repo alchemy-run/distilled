@@ -1716,6 +1716,7 @@ export type EnvironmentConfig = {
               }>
             | null
             | undefined;
+          readonly groupId?: string | null | undefined;
         };
       }
     | null

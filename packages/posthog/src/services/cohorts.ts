@@ -215,6 +215,7 @@ export interface CreateCohortRequest {
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
   query?: unknown | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: CreateCohortRequestCohortType | null | undefined;
@@ -332,6 +333,7 @@ export interface CohortOutput {
   last_import_total_count?: number | null | undefined;
   /** How many of the IDs in the most recent static cohort import matched no person, and so were not added to the cohort. */
   last_import_unmatched_count?: number | null | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: CohortOutputCohortType | null | undefined;
@@ -741,6 +743,7 @@ export interface UpdateCohortRequest {
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
   query?: unknown | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: UpdateCohortRequestCohortType | null | undefined;
@@ -766,6 +769,7 @@ export interface UpdateCohortsPartialRequest {
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
   query?: unknown | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: UpdateCohortsPartialRequestCohortType | null | undefined;

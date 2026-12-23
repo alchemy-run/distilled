@@ -468,6 +468,8 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase0 {
   type: string;
   /** The access token of the user delegating to the agent. The token identifies the user and organization; effective permissions are resolved server-side. */
   user_access_token: Redacted.Redacted<string>;
+  /** Optional target resource URI for the minted token's `aud` claim (RFC 8707 resource indicator). When omitted, the token's audience defaults to your application's `client_id`. */
+  resource?: string | undefined;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -476,6 +478,8 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase1 {
   type: string;
   /** The organization the agent acts within when operating as itself. */
   organization_id: string;
+  /** Optional target resource URI for the minted token's `aud` claim (RFC 8707 resource indicator). When omitted, the token's audience defaults to your application's `client_id`. */
+  resource?: string | undefined;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -490,7 +494,7 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase2 {
 export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase3 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
-  /** The refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it. */
+  /** The opaque refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it. */
   refresh_token: Redacted.Redacted<string>;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
@@ -515,7 +519,7 @@ export interface AgentToken {
   token_type: string;
   /** Number of seconds until the access token expires. */
   expires_in: number;
-  /** Single-use refresh token for rotating the access token within the session lifetime. */
+  /** Single-use, opaque refresh token for rotating the access token within the session lifetime. */
   refresh_token: Redacted.Redacted<string>;
   /** The agent instance the session belongs to. */
   agent_instance_id: string;
@@ -2780,7 +2784,7 @@ export interface RedirectUri {
 export interface CreateSamlIdpSigningCertificatesControllerRequest {
   /** Unique identifier for the Connection. */
   connectionId: string;
-  /** The PEM-encoded X.509 certificate. */
+  /** The PEM-encoded X.509 certificate. Must use an RSA key of at least 2048 bits or an ECDSA key on P-384 or P-521. */
   value: string;
 }
 export interface SamlIdpSigningCertificate {
@@ -3212,6 +3216,7 @@ export type CreateWebhookEndpointsControllerRequestEventsItem =
   | "connection.saml_certificate_renewal_required"
   | "connection.saml_certificate_renewed"
   | "connection.saml_certificate_replaced"
+  | "connection.saml_certificate_retired"
   | "connection.deleted"
   | "dsync.activated"
   | "dsync.deleted"
@@ -6222,13 +6227,17 @@ export interface EventSchemaDataApplicationAuthorization {
   /** The agent registration presented; `null` unless `kind` is `agent_registration`. Absent from events recorded before agent registrations could authorize grants. */
   agent_registration_id?: string | null | undefined;
 }
-/** Whether the resource is customer-registered, the environment itself, or an unregistered audience. */
-export type EventSchemaDataAuthkitOauthResourceKind = "registered" | "environment" | "unregistered";
+/** Whether the resource is customer-registered, the environment itself, a userland application, or an unregistered audience. */
+export type EventSchemaDataAuthkitOauthResourceKind =
+  | "registered"
+  | "environment"
+  | "application"
+  | "unregistered";
 /** The OAuth resource that tokens issued under the grant are for. */
 export interface EventSchemaDataAuthkitOauthResource {
   /** Unique identifier of the OAuth resource. */
   id: string;
-  /** Whether the resource is customer-registered, the environment itself, or an unregistered audience. */
+  /** Whether the resource is customer-registered, the environment itself, a userland application, or an unregistered audience. */
   kind: EventSchemaDataAuthkitOauthResourceKind;
   /** The URI of the resource. */
   uri: string;
@@ -6644,6 +6653,8 @@ export interface EventSchemaData {
   renewed_at?: string | undefined;
   /** An ISO 8601 timestamp. */
   replaced_at?: string | undefined;
+  /** An ISO 8601 timestamp. */
+  retired_at?: string | undefined;
   /** Unique identifier for the group, assigned by the Directory Provider. Different Directory Providers use different ID formats. */
   idp_id?: string | undefined;
   /** The identifier of the Directory the Directory Group belongs to. */
@@ -9671,6 +9682,7 @@ export type UpdateWebhookEndpointsControllerRequestEventsItem =
   | "connection.saml_certificate_renewal_required"
   | "connection.saml_certificate_renewed"
   | "connection.saml_certificate_replaced"
+  | "connection.saml_certificate_retired"
   | "connection.deleted"
   | "dsync.activated"
   | "dsync.deleted"
@@ -10648,7 +10660,7 @@ export interface AgentTokenValidation {
   agent_instance_id: string;
   /** The agent instance session backing the token. */
   agent_instance_session_id: string;
-  /** The application grant backing the token, or `null` when the token is backed by an agent instance session. */
+  /** The ID of the application grant the token was issued under, or `null` if not applicable. */
   application_grant_id?: string | null | undefined;
   /** The organization the agent acts within. */
   organization_id: string;
@@ -10892,6 +10904,7 @@ export type ErrorBodyCode =
   | "authentication_method_not_allowed"
   | "authorization_resource_external_id_conflict"
   | "bad_request"
+  | "blueprint_not_linked"
   | "both_saml_and_oidc_options_provided"
   | "cannot_deactivate_pending_organization_membership"
   | "cannot_delete_last_certificate"
@@ -10984,6 +10997,7 @@ export type ErrorBodyCode =
   | "invalid_refresh_token"
   | "invalid_request"
   | "invalid_request_parameters"
+  | "invalid_resource"
   | "invalid_role"
   | "invalid_state"
   | "invalid_url"
@@ -11042,6 +11056,7 @@ export type ErrorBodyCode =
   | "radar_sms_challenge"
   | "radar_sms_sign_in_challenge"
   | "rate_limit_exceeded"
+  | "refresh_too_early"
   | "resource_has_dependents"
   | "resource_limit_exceeded"
   | "resource_type_update_in_progress"
@@ -11074,6 +11089,7 @@ export type ErrorBodyCode =
   | "user_not_member_of_organization"
   | "user_session_ended"
   | "verification_id_required"
+  | "weak_certificate_key"
   | "wildcard_default_redirect_uri_not_allowed"
   | "wrong_account";
 /** The list of validation errors. */
@@ -11599,7 +11615,7 @@ export type AgentBlueprintsTokenControllerMintTokenError =
   | Forbidden
   | NotFound
   | WorkosOpError;
-/** Mint an agent token Mint an agent access token (and backing session) from an agent blueprint. The session can be user-delegated (exchanging a user access token), autonomous (the agent acting as itself in an organization), agent-delegated (the agent exchanging its own access token for a new session on the same instance), or a refresh of a previously issued refresh token. */
+/** Mint an agent token Mint an agent access token (and backing session) from an agent blueprint. The session can be user-delegated (exchanging a user access token), autonomous (the agent acting as itself in an organization), agent-delegated (the agent exchanging its own access token for a new session on the same instance), or a refresh of a previously issued refresh token. Pass an optional `resource` URI to target a specific audience; when omitted, the token's audience defaults to your application's `client_id`. */
 export const AgentBlueprintsTokenControllerMintToken: API.OperationMethod<
   AgentBlueprintsTokenControllerMintTokenRequest,
   AgentToken,
@@ -16648,7 +16664,7 @@ export const RevokeAgentAdminControllerRegistration: API.OperationMethod<
 }));
 
 export type RevokeAgentInstanceSessionsControllerError = NotFound | WorkosOpError;
-/** Revoke an agent instance session Revokes an agent instance session, invalidating its refresh token and every access token minted under it. Revocation is idempotent: revoking an already-revoked session keeps the original `revoked_at`, and revoking an already-expired session returns the session with `status: expired` and a null `revoked_at`. */
+/** Revoke an agent instance session Revokes an agent instance session along with its application grant and every other session issued under that grant, invalidating their refresh tokens and access tokens. Revocation is idempotent: revoking an already-revoked session keeps the original `revoked_at`, and revoking an already-expired session returns the session with `status: expired` and a null `revoked_at`. */
 export const RevokeAgentInstanceSessionsController: API.OperationMethod<
   RevokeAgentInstanceSessionsControllerRequest,
   AgentInstanceSession,
@@ -17974,7 +17990,7 @@ export type ValidateAgentBlueprintsTokenControllerTokenError =
   | BadRequest
   | NotFound
   | WorkosOpError;
-/** Validate an agent token Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session is live (not revoked or expired, and -- for delegated sessions -- that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes. */
+/** Validate an agent token Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session and application grant are live (not revoked or expired, and -- for delegated sessions -- that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes. */
 export const ValidateAgentBlueprintsTokenControllerToken: API.OperationMethod<
   ValidateAgentBlueprintsTokenControllerTokenRequest,
   AgentTokenValidation,
@@ -21064,6 +21080,7 @@ function __c154(j: number): any {
             days_until_expiry: S.optional(S.Number),
             renewed_at: S.optional(S.String),
             replaced_at: S.optional(S.String),
+            retired_at: S.optional(S.String),
             idp_id: S.optional(S.String),
             directory_id: S.optional(S.String),
             raw_attributes: S.optional(__S(4320, __c135, 0)),
@@ -23002,10 +23019,10 @@ function __c236(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.String.pipe(T.Query()),
-          client_secret: S.String.pipe(T.Query(), T.SensitiveValue({})),
-          code: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          grant_type: S.String.pipe(T.Query()),
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          code: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          grant_type: S.String,
           code_verifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subject_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subject_token_type: S.optional(S.String),

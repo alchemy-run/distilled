@@ -161,6 +161,7 @@ export * as task_channels from "./task_channels.ts";
 export * as task_mentions from "./task_mentions.ts";
 export * as task_runs from "./task_runs.ts";
 export * as tasks from "./tasks.ts";
+export * as taxonomy_suggestions from "./taxonomy_suggestions.ts";
 export * as terminal_ai from "./terminal_ai.ts";
 export * as today from "./today.ts";
 export * as tracing from "./tracing.ts";

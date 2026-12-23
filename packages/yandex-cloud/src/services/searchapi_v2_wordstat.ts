@@ -245,8 +245,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.optional(S.String),
-          count: S.String,
-          share: S.Number,
+          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          share: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "GetDynamicsResponseDynamicsInfo" });
     case 2:
@@ -254,7 +254,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2, __c0, 2),
+          results: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetDynamicsResponse" });
   }
@@ -292,10 +292,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          region: S.String,
-          count: S.String,
-          share: S.Number,
-          affinityIndex: S.Number,
+          region: S.String.pipe(S.withDecodingDefaultKey("")),
+          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          share: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          affinityIndex: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "GetRegionsDistributionResponseRegionInfo" });
     case 2:
@@ -303,7 +303,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(14, __c3, 2),
+          results: __S(14, __c3, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRegionsDistributionResponse" });
   }
@@ -326,9 +326,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          label: S.String,
-          children: S.suspend(() => __S(18, __c4, 2)),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          label: S.String.pipe(S.withDecodingDefaultKey("")),
+          children: S.suspend(() => __S(18, __c4, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRegionsTreeResponseRegionInfo" });
     case 2:
@@ -336,7 +336,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regions: __S(18, __c4, 2),
+          regions: __S(18, __c4, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRegionsTreeResponse" });
   }
@@ -363,8 +363,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          phrase: S.String,
-          count: S.String,
+          phrase: S.String.pipe(S.withDecodingDefaultKey("")),
+          count: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetTopResponsePhraseInfo" });
     case 2:
@@ -372,9 +372,9 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalCount: S.String,
-          results: __S(22, __c5, 2),
-          associations: __S(22, __c5, 2),
+          totalCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          results: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
+          associations: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetTopResponse" });
   }

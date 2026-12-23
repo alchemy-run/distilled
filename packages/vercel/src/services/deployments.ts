@@ -961,6 +961,8 @@ export type CancelDeploymentResponseIntegrationsStatus =
 export interface CancelDeploymentResponseIntegrations {
   claimedAt?: number | undefined;
   completedAt?: number | undefined;
+  /** Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values. */
+  envVarWarning?: string | undefined;
   skippedAt?: number | undefined;
   skippedBy?: string | undefined;
   startedAt: number;
@@ -1106,6 +1108,7 @@ export interface CancelDeploymentResponseProject {
 }
 export type CancelDeploymentResponseProjectSettingsFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -1246,6 +1249,10 @@ export type CancelDeploymentResponseResourceConfigBuildMachineCase0PurchaseType 
   | "enhanced"
   | "standard"
   | "turbo";
+/** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+export type CancelDeploymentResponseResourceConfigBuildMachineCase0Architecture =
+  | "arm64"
+  | "x86_64";
 /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
 export type CancelDeploymentResponseResourceConfigBuildMachineCase0DefaultPurchaseType =
   | "basic"
@@ -1265,6 +1272,8 @@ export interface CancelDeploymentResponseResourceConfigBuildMachineCase0 {
   machineSelectionType: CancelDeploymentResponseResourceConfigBuildMachineCase0MachineSelectionType;
   /** Machine type purchased for this build. `basic` is the 2vCPU tier, recorded so the build pipeline can detect a basic build without consulting the project. */
   purchaseType?: CancelDeploymentResponseResourceConfigBuildMachineCase0PurchaseType | undefined;
+  /** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+  architecture?: CancelDeploymentResponseResourceConfigBuildMachineCase0Architecture | undefined;
   /** Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing. */
   cores?: number | undefined;
   /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
@@ -1286,6 +1295,10 @@ export type CancelDeploymentResponseResourceConfigBuildMachineCase1PurchaseType 
   | "enhanced"
   | "standard"
   | "turbo";
+/** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+export type CancelDeploymentResponseResourceConfigBuildMachineCase1Architecture =
+  | "arm64"
+  | "x86_64";
 /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
 export type CancelDeploymentResponseResourceConfigBuildMachineCase1DefaultPurchaseType =
   | "basic"
@@ -1307,6 +1320,8 @@ export interface CancelDeploymentResponseResourceConfigBuildMachineCase1 {
     | undefined;
   /** Machine type purchased for this build. */
   purchaseType?: CancelDeploymentResponseResourceConfigBuildMachineCase1PurchaseType | undefined;
+  /** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+  architecture?: CancelDeploymentResponseResourceConfigBuildMachineCase1Architecture | undefined;
   /** Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing. */
   cores?: number | undefined;
   /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
@@ -3827,6 +3842,7 @@ export type CreateDeploymentRequestProjectSettingsFramework =
   | "h3"
   | "koa"
   | "nestjs"
+  | "adonisjs"
   | "elysia"
   | "fastify"
   | "xmcp"
@@ -4732,6 +4748,8 @@ export type CreateDeploymentResponseBodyCase1IntegrationsStatus =
 export interface CreateDeploymentResponseBodyCase1Integrations {
   claimedAt?: number | undefined;
   completedAt?: number | undefined;
+  /** Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values. */
+  envVarWarning?: string | undefined;
   skippedAt?: number | undefined;
   skippedBy?: string | undefined;
   startedAt: number;
@@ -4871,6 +4889,7 @@ export interface CreateDeploymentResponseBodyCase1Platform {
 export type CreateDeploymentResponseBodyCase1Project = CancelDeploymentResponseProject;
 export type CreateDeploymentResponseBodyCase1ProjectSettingsFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -4998,6 +5017,10 @@ export type CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0Purc
   | "enhanced"
   | "standard"
   | "turbo";
+/** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+export type CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0Architecture =
+  | "arm64"
+  | "x86_64";
 /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
 export type CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0DefaultPurchaseType =
   | "basic"
@@ -5018,6 +5041,10 @@ export interface CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase
   /** Machine type purchased for this build. `basic` is the 2vCPU tier, recorded so the build pipeline can detect a basic build without consulting the project. */
   purchaseType?:
     | CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0PurchaseType
+    | undefined;
+  /** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+  architecture?:
+    | CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0Architecture
     | undefined;
   /** Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing. */
   cores?: number | undefined;
@@ -5041,6 +5068,10 @@ export type CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1Purc
   | "enhanced"
   | "standard"
   | "turbo";
+/** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+export type CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1Architecture =
+  | "arm64"
+  | "x86_64";
 /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
 export type CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1DefaultPurchaseType =
   | "basic"
@@ -5063,6 +5094,10 @@ export interface CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase
   /** Machine type purchased for this build. */
   purchaseType?:
     | CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1PurchaseType
+    | undefined;
+  /** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+  architecture?:
+    | CreateDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1Architecture
     | undefined;
   /** Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing. */
   cores?: number | undefined;
@@ -8338,6 +8373,8 @@ export type GetDeploymentResponseBodyCase1IntegrationsStatus =
 export interface GetDeploymentResponseBodyCase1Integrations {
   claimedAt?: number | undefined;
   completedAt?: number | undefined;
+  /** Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values. */
+  envVarWarning?: string | undefined;
   skippedAt?: number | undefined;
   skippedBy?: string | undefined;
   startedAt: number;
@@ -8473,6 +8510,7 @@ export interface GetDeploymentResponseBodyCase1Platform {
 export type GetDeploymentResponseBodyCase1Project = CancelDeploymentResponseProject;
 export type GetDeploymentResponseBodyCase1ProjectSettingsFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -8600,6 +8638,10 @@ export type GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0Purchas
   | "enhanced"
   | "standard"
   | "turbo";
+/** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+export type GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0Architecture =
+  | "arm64"
+  | "x86_64";
 /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
 export type GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0DefaultPurchaseType =
   | "basic"
@@ -8620,6 +8662,10 @@ export interface GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0 {
   /** Machine type purchased for this build. `basic` is the 2vCPU tier, recorded so the build pipeline can detect a basic build without consulting the project. */
   purchaseType?:
     | GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0PurchaseType
+    | undefined;
+  /** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+  architecture?:
+    | GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase0Architecture
     | undefined;
   /** Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing. */
   cores?: number | undefined;
@@ -8643,6 +8689,10 @@ export type GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1Purchas
   | "enhanced"
   | "standard"
   | "turbo";
+/** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+export type GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1Architecture =
+  | "arm64"
+  | "x86_64";
 /** The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type. */
 export type GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1DefaultPurchaseType =
   | "basic"
@@ -8665,6 +8715,10 @@ export interface GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1 {
   /** Machine type purchased for this build. */
   purchaseType?:
     | GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1PurchaseType
+    | undefined;
+  /** Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64. */
+  architecture?:
+    | GetDeploymentResponseBodyCase1ResourceConfigBuildMachineCase1Architecture
     | undefined;
   /** Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing. */
   cores?: number | undefined;
@@ -12331,6 +12385,7 @@ export interface GetDeploymentsResponseDeploymentsItemPlatform {
 }
 export type GetDeploymentsResponseDeploymentsItemProjectSettingsFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -12663,6 +12718,14 @@ export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesI
 /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
 export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenEnvironmentList =
   Array<string>;
+export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleItem =
+  | "ADMIN"
+  | "USER";
+export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleList =
+  Array<
+    | UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleItem
+    | (string & {})
+  >;
 export interface UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhen {
   /** Applies only when the token is minted for one of these roles. */
   role?:
@@ -12671,6 +12734,9 @@ export interface UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimR
   /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
   environment?:
     | UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenEnvironmentList
+    | undefined;
+  user_role?:
+    | UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleList
     | undefined;
 }
 export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemClaimsValueCase0 =
@@ -13426,6 +13492,7 @@ function __c7(j: number): any {
         S.Struct({
           claimedAt: S.optional(S.Number),
           completedAt: S.optional(S.Number),
+          envVarWarning: S.optional(S.String),
           skippedAt: S.optional(S.Number),
           skippedBy: S.optional(S.String),
           startedAt: S.Number,

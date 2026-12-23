@@ -46,6 +46,26 @@ export type AgentCreatedBy = AgentArchivedBy;
 export type AgentDependencyRepositoryIdsList = Array<string>;
 /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentMode = "review" | "write";
+/** level only: the levels, lowest first. */
+export type WorkflowOutputFieldLevelsList = Array<string>;
+/** Only on the score, the one field the Change shows as the step's reading: which values are good. */
+export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
+/** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+export type WorkflowOutputFieldType = "boolean" | "level" | "text";
+export interface WorkflowOutputField {
+  /** What the field means, as the file writes it; the model is given it. */
+  description: string;
+  /** level only: the levels, lowest first. */
+  levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  /** Unique field name in the agent's declared output. */
+  name: string;
+  /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
+  polarity?: WorkflowOutputFieldPolarity | (string & {}) | undefined;
+  /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+  type: WorkflowOutputFieldType | (string & {});
+}
+/** Declared write report fields; absent for reviews and presets. */
+export type AgentOutputList = Array<WorkflowOutputField>;
 export type AgentPausedBy = AgentArchivedBy;
 /** Desired Core grants for this Agent on its selected run repositories. [] grants no extra Trail access; trails:write allows reading, creating and editing Trails. Dependency repositories are excluded. */
 export type AgentPermissionsList = Array<string>;
@@ -132,6 +152,8 @@ export interface Agent {
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
+  /** Declared write report fields; absent for reviews and presets. */
+  output?: AgentOutputList | null | undefined;
   /** When the agent was paused; null while is_enabled is true. Kept through archive and restore. */
   paused_at: string | null;
   paused_by?: AgentArchivedBy | undefined;
@@ -248,6 +270,8 @@ export interface CreateProjectAgentRequestEnvironment {
 export type CreateProjectAgentRequestHarness = "claude" | "codex" | "pi";
 /** review (the default on a create; a replace that omits it keeps the agent's mode): the agent reviews. write: each run changes files for a launcher that names an objective (POST .../runs with write), and pushes them to the Change's agent branch; it takes no signal, no trigger and no preset, and runs only where Entire runs it. */
 export type CreateProjectAgentRequestMode = "review" | "write";
+/** Custom write report fields. Omission on replace clears them; polarity is not allowed. */
+export type CreateProjectAgentRequestOutputList = Array<WorkflowOutputField>;
 export type CreateProjectAgentRequestPermissionsItem = "trails:write";
 /** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
 export type CreateProjectAgentRequestPermissionsList = Array<
@@ -334,6 +358,8 @@ export interface CreateProjectAgentRequest {
   model?: string | null | undefined;
   /** Display name, without surrounding whitespace, unique among the project's active agents (ignoring case). Required without a preset. */
   name?: string | undefined;
+  /** Custom write report fields. Omission on replace clears them; polarity is not allowed. */
+  output?: CreateProjectAgentRequestOutputList | null | undefined;
   /** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
   permissions?: CreateProjectAgentRequestPermissionsList | undefined;
   /** Run an Entire preset (GET /agents/presets) as it is now: its name, description, model, instructions and signal are the preset's, on every read and run. Send null or omit it for a custom agent. One active agent per preset per project. */
@@ -374,6 +400,8 @@ export interface GetAgentPresetRequest {
 }
 /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentPresetAgentMode = "review" | "write";
+/** Declared write report fields; absent for reviews and presets. */
+export type AgentPresetAgentOutputList = Array<WorkflowOutputField>;
 /** level only: the levels, lowest first. */
 export type AgentPresetAgentSignalLevelsList = Array<string>;
 /** Which readings are good. */
@@ -401,6 +429,8 @@ export interface AgentPresetAgent {
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
+  /** Declared write report fields; absent for reviews and presets. */
+  output?: AgentPresetAgentOutputList | null | undefined;
   /** Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
   provider: string | null;
   /** Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
@@ -447,6 +477,8 @@ export interface GetProjectAgentVersionRequest {
 export type AgentVersionCreatedBy = AgentArchivedBy;
 /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentVersionMode = "review" | "write";
+/** Declared write report fields; absent for reviews and presets. */
+export type AgentVersionOutputList = Array<WorkflowOutputField>;
 export type AgentVersionPreset = AgentPreset2;
 /** level only: the levels, lowest first. */
 export type AgentVersionSignalLevelsList = Array<string>;
@@ -510,6 +542,8 @@ export interface AgentVersion {
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
+  /** Declared write report fields; absent for reviews and presets. */
+  output?: AgentVersionOutputList | null | undefined;
   preset: AgentPreset2;
   /** Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
   provider: string | null;
@@ -715,6 +749,8 @@ export interface ListProjectAgentPresetsRequest {
 }
 /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type ProjectAgentPresetAgentMode = "review" | "write";
+/** Declared write report fields; absent for reviews and presets. */
+export type ProjectAgentPresetAgentOutputList = Array<WorkflowOutputField>;
 /** level only: the levels, lowest first. */
 export type ProjectAgentPresetAgentSignalLevelsList = Array<string>;
 /** Which readings are good. */
@@ -745,6 +781,8 @@ export interface ProjectAgentPresetAgent {
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
+  /** Declared write report fields; absent for reviews and presets. */
+  output?: ProjectAgentPresetAgentOutputList | null | undefined;
   /** Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
   provider: string | null;
   /** Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
@@ -796,6 +834,8 @@ export type AgentListItemArchivedBy = AgentArchivedBy;
 export type AgentListItemCreatedBy = AgentArchivedBy;
 /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentListItemMode = "review" | "write";
+/** Declared write report fields; absent for reviews and presets. */
+export type AgentListItemOutputList = Array<WorkflowOutputField>;
 export type AgentListItemPausedBy = AgentArchivedBy;
 export type AgentListItemPreset = AgentPreset2;
 /** Whose machines run the agent: its environment's runs_on at the environment's current version. self_hosted: a runner the project operates claims each run. */
@@ -869,6 +909,8 @@ export interface AgentListItem {
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
+  /** Declared write report fields; absent for reviews and presets. */
+  output?: AgentListItemOutputList | null | undefined;
   /** When the agent was paused; null while is_enabled is true. Kept through archive and restore. */
   paused_at: string | null;
   paused_by?: AgentArchivedBy | undefined;
@@ -962,7 +1004,7 @@ export interface RepositoryAgentLatestReading {
   verdicts: RepositoryAgentLatestReadingVerdicts;
 }
 export interface RepositoryAgentLatestRunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); failed or timed-out write runs also carry an execution code such as sandbox_prepare_failed, sandbox_unavailable, timeout, harness_crashed, model_unavailable, write_result_unavailable or platform_error. This is an open vocabulary; older runs may have null codes. */
   code: string | null;
   message: string;
 }
@@ -1098,6 +1140,8 @@ export type ReplaceProjectAgentRequestDependencyRepositoryIdsList = Array<string
 export type ReplaceProjectAgentRequestHarness = "claude" | "codex" | "pi";
 /** review (the default on a create; a replace that omits it keeps the agent's mode): the agent reviews. write: each run changes files for a launcher that names an objective (POST .../runs with write), and pushes them to the Change's agent branch; it takes no signal, no trigger and no preset, and runs only where Entire runs it. */
 export type ReplaceProjectAgentRequestMode = "review" | "write";
+/** Custom write report fields. Omission on replace clears them; polarity is not allowed. */
+export type ReplaceProjectAgentRequestOutputList = Array<WorkflowOutputField>;
 export type ReplaceProjectAgentRequestPermissionsItem = "trails:write";
 /** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
 export type ReplaceProjectAgentRequestPermissionsList = Array<
@@ -1161,6 +1205,8 @@ export interface ReplaceProjectAgentRequest {
   model?: string | null | undefined;
   /** Display name, without surrounding whitespace, unique among the project's active agents (ignoring case). Required without a preset. */
   name?: string | undefined;
+  /** Custom write report fields. Omission on replace clears them; polarity is not allowed. */
+  output?: ReplaceProjectAgentRequestOutputList | null | undefined;
   /** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
   permissions?: ReplaceProjectAgentRequestPermissionsList | undefined;
   /** Run an Entire preset (GET /agents/presets) as it is now: its name, description, model, instructions and signal are the preset's, on every read and run. Send null or omit it for a custom agent. One active agent per preset per project. */
@@ -1178,6 +1224,18 @@ export interface ReplaceProjectAgentRequest {
   timeout_ms?: number | undefined;
   /** At most one trigger. Omit or send [] for an agent that only runs when asked to. */
   triggers?: ReplaceProjectAgentRequestTriggersList | null | undefined;
+}
+export interface RepoAgentEligibilityRequest {
+  repo_id: string;
+  agent_id: string;
+}
+export interface RepositoryAgentEligibilityOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Whether shared repository and current agent checks permit a new manual run for this caller. */
+  eligible: boolean;
+  /** Null exactly when eligible. Open refusal vocabulary: repository_not_selected, agent_paused, write_agents_not_available, repository_not_native, model_unavailable, agent_configuration_invalid, runners_disabled_by_operator; billing_* is the existing BillingRefusal.Code() family, including billing_trial_ended. Unknown future codes remain ineligible. */
+  reason: string | null;
 }
 export interface RestoreProjectAgentRequest {
   /** Project host slug (gh or et). */
@@ -1208,7 +1266,7 @@ export const archiveProjectAgent: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1225,8 +1283,8 @@ export const claimSelfHostedRunner: API.OperationMethod<
   ClaimSelfHostedRunnerError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ClaimSelfHostedRunnerRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<SelfHostedRunClaim>,
+  input: __S(112, __c7, 0) as any as S.Schema<ClaimSelfHostedRunnerRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<SelfHostedRunClaim>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1243,8 +1301,8 @@ export const completeSelfHostedRunner: API.OperationMethod<
   CompleteSelfHostedRunnerError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CompleteSelfHostedRunnerRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<SelfHostedRunCompleted>,
+  input: __S(288, __c18, 0) as any as S.Schema<CompleteSelfHostedRunnerRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<SelfHostedRunCompleted>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1261,8 +1319,8 @@ export const createProjectAgent: API.OperationMethod<
   CreateProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(305, __c19, 1) as any as S.Schema<CreateProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  input: __S(337, __c21, 1) as any as S.Schema<CreateProjectAgentRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1279,8 +1337,8 @@ export const failSelfHostedRunner: API.OperationMethod<
   FailSelfHostedRunnerError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<FailSelfHostedRunnerRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<SelfHostedRunFailed>,
+  input: __S(368, __c23, 0) as any as S.Schema<FailSelfHostedRunnerRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<SelfHostedRunFailed>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1297,8 +1355,8 @@ export const getAgentPreset: API.OperationMethod<
   GetAgentPresetError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetAgentPresetRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<AgentPreset>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetAgentPresetRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<AgentPreset>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1315,8 +1373,8 @@ export const getProjectAgent: API.OperationMethod<
   GetProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetProjectAgentRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1333,8 +1391,8 @@ export const getProjectAgentVersion: API.OperationMethod<
   GetProjectAgentVersionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetProjectAgentVersionRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<AgentVersion>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetProjectAgentVersionRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<AgentVersion>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1351,8 +1409,8 @@ export const listAgentModelPrices: API.OperationMethod<
   ListAgentModelPricesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListAgentModelPricesRequest>,
-  output: __S(457, __c28, 9) as any as S.Schema<AgentModelPrices>,
+  input: __S(480, __c30, 0) as any as S.Schema<ListAgentModelPricesRequest>,
+  output: __S(489, __c30, 9) as any as S.Schema<AgentModelPrices>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1369,8 +1427,8 @@ export const listAgentModels: API.OperationMethod<
   ListAgentModelsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ListAgentModelsRequest>,
-  output: __S(470, __c29, 6) as any as S.Schema<AgentModels>,
+  input: __S(496, __c31, 0) as any as S.Schema<ListAgentModelsRequest>,
+  output: __S(502, __c31, 6) as any as S.Schema<AgentModels>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1387,8 +1445,8 @@ export const listAgentPresets: API.OperationMethod<
   ListAgentPresetsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListAgentPresetsRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<ConfigPageAgentPreset>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListAgentPresetsRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<ConfigPageAgentPreset>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1407,8 +1465,8 @@ export const listProjectAgentEvents: API.PaginatedOperationMethod<
   AgentEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListProjectAgentEventsRequest>,
-    output: __S(131, __c8, 3) as any as S.Schema<ConfigPageAgentEvent>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListProjectAgentEventsRequest>,
+    output: __S(147, __c9, 3) as any as S.Schema<ConfigPageAgentEvent>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1433,8 +1491,8 @@ export const listProjectAgentPresets: API.OperationMethod<
   ListProjectAgentPresetsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListProjectAgentPresetsRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<ProjectAgentPresets>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListProjectAgentPresetsRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<ProjectAgentPresets>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1453,8 +1511,8 @@ export const listProjectAgents: API.PaginatedOperationMethod<
   AgentListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListProjectAgentsRequest>,
-    output: __S(163, __c10, 3) as any as S.Schema<ConfigPageAgentListItem>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListProjectAgentsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ConfigPageAgentListItem>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1481,8 +1539,8 @@ export const listProjectAgentVersions: API.PaginatedOperationMethod<
   AgentVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListProjectAgentVersionsRequest>,
-    output: __S(178, __c11, 2) as any as S.Schema<ConfigPageAgentVersion>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListProjectAgentVersionsRequest>,
+    output: __S(194, __c12, 2) as any as S.Schema<ConfigPageAgentVersion>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1507,8 +1565,8 @@ export const listRepoAgents: API.OperationMethod<
   ListRepoAgentsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListRepoAgentsRequest>,
-  output: __S(201, __c12, 9) as any as S.Schema<RepositoryAgentsOutputBody>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListRepoAgentsRequest>,
+  output: __S(217, __c13, 9) as any as S.Schema<RepositoryAgentsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1527,8 +1585,8 @@ export const listSelfHostedRunnerJobs: API.PaginatedOperationMethod<
   SelfHostedJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListSelfHostedRunnerJobsRequest>,
-    output: __S(211, __c13, 3) as any as S.Schema<ConfigPageSelfHostedJob>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListSelfHostedRunnerJobsRequest>,
+    output: __S(227, __c14, 3) as any as S.Schema<ConfigPageSelfHostedJob>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1553,8 +1611,8 @@ export const pauseProjectAgent: API.OperationMethod<
   PauseProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<PauseProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  input: __S(240, __c15, 0) as any as S.Schema<PauseProjectAgentRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1571,14 +1629,32 @@ export const replaceProjectAgent: API.OperationMethod<
   ReplaceProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ReplaceProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  input: __S(256, __c16, 0) as any as S.Schema<ReplaceProjectAgentRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceProjectAgent",
+}));
+
+export type RepoAgentEligibilityError = EntireOpError;
+/** Check a repository agent's eligibility */
+export const repoAgentEligibility: API.OperationMethod<
+  RepoAgentEligibilityRequest,
+  RepositoryAgentEligibilityOutputBody,
+  RepoAgentEligibilityError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c17, 0) as any as S.Schema<RepoAgentEligibilityRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<RepositoryAgentEligibilityOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RepoAgentEligibility",
 }));
 
 export type RestoreProjectAgentError = EntireOpError;
@@ -1589,8 +1665,8 @@ export const restoreProjectAgent: API.OperationMethod<
   RestoreProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<RestoreProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  input: __S(304, __c19, 0) as any as S.Schema<RestoreProjectAgentRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1607,8 +1683,8 @@ export const resumeProjectAgent: API.OperationMethod<
   ResumeProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<ResumeProjectAgentRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
+  input: __S(320, __c20, 0) as any as S.Schema<ResumeProjectAgentRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1642,7 +1718,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          levels: S.optional(S.NullOr(__S(32, __c2, 0))),
+          levels: S.optional(S.NullOr(__S(48, __c3, 0))),
           polarity: S.String,
           value_type: S.String,
         }),
@@ -1652,20 +1728,36 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          levels: S.optional(S.NullOr(__S(48, __c3, 0))),
+          name: S.String,
+          polarity: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowOutputField" });
+    case 1:
+      return S.Array(__S(32, __c2, 0));
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           archived_at: S.NullOr(S.String),
-          archived_by: S.optional(__S(64, __c4, 0)),
+          archived_by: S.optional(__S(80, __c5, 0)),
           created_at: S.String,
-          created_by: __S(64, __c4, 0),
-          dependency_repository_ids: S.NullOr(__S(32, __c2, 0)),
+          created_by: __S(80, __c5, 0),
+          dependency_repository_ids: S.NullOr(__S(48, __c3, 0)),
           description: S.String,
           environment_id: S.String,
           etag: S.String,
@@ -1676,28 +1768,29 @@ function __c3(j: number): any {
           mode: S.String,
           model: S.NullOr(S.String),
           name: S.String,
+          output: S.optional(S.NullOr(__S(33, __c2, 1))),
           paused_at: S.NullOr(S.String),
-          paused_by: S.optional(__S(64, __c4, 0)),
-          permissions: S.NullOr(__S(32, __c2, 0)),
-          preset: __S(80, __c5, 0),
+          paused_by: S.optional(__S(80, __c5, 0)),
+          permissions: S.NullOr(__S(48, __c3, 0)),
+          preset: __S(96, __c6, 0),
           project_id: S.String,
           provider: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
           repository_count: S.Number,
-          repository_ids: S.NullOr(__S(32, __c2, 0)),
+          repository_ids: S.NullOr(__S(48, __c3, 0)),
           runs_on: S.String,
           signal: __S(16, __c1, 0),
-          stale_repository_ids: S.NullOr(__S(32, __c2, 0)),
+          stale_repository_ids: S.NullOr(__S(48, __c3, 0)),
           timeout: S.String,
           timeout_ms: S.Number,
-          triggers: S.NullOr(__S(82, __c5, 2)),
+          triggers: S.NullOr(__S(98, __c6, 2)),
           updated_at: S.String,
           version: S.Number,
         }),
       ).annotate({ identifier: "Agent" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1708,7 +1801,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "AgentArchivedBy" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1720,19 +1813,19 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          branches: S.NullOr(__S(32, __c2, 0)),
+          branches: S.NullOr(__S(48, __c3, 0)),
           id: S.String,
           kind: S.String,
-          paths: S.NullOr(__S(32, __c2, 0)),
+          paths: S.NullOr(__S(48, __c3, 0)),
           readiness: S.String,
           when: S.String,
         }),
       ).annotate({ identifier: "AgentTriggersItem" });
     case 2:
-      return S.Array(__S(81, __c5, 1));
+      return S.Array(__S(97, __c6, 1));
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1771,25 +1864,25 @@ function __c6(j: number): any {
       ).annotate({ identifier: "SelfHostedRunClaim" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/agents/presets", code: 200 })),
       ).annotate({ identifier: "ListAgentPresetsRequest" });
     case 1:
-      return S.Array(__S(368, __c23, 0));
+      return S.Array(__S(400, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(113, __c7, 1)),
+          items: S.NullOr(__S(129, __c8, 1)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentPreset" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1806,8 +1899,8 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actor: __S(64, __c4, 0),
-          changed: S.NullOr(__S(32, __c2, 0)),
+          actor: __S(80, __c5, 0),
+          changed: S.NullOr(__S(48, __c3, 0)),
           created_at: S.String,
           id: S.String,
           kind: S.String,
@@ -1817,18 +1910,18 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "AgentEvent" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(130, __c8, 2)),
+          items: S.NullOr(__S(146, __c9, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentEvent" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1843,7 +1936,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          agent: __S(384, __c24, 0),
+          agent: __S(416, __c26, 0),
           description: S.String,
           id: S.String,
           included: S.Boolean,
@@ -1853,17 +1946,17 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ProjectAgentPreset" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(146, __c9, 2)),
+          items: S.NullOr(__S(162, __c10, 2)),
         }),
       ).annotate({ identifier: "ProjectAgentPresets" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1880,9 +1973,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           archived_at: S.NullOr(S.String),
-          archived_by: S.optional(__S(64, __c4, 0)),
+          archived_by: S.optional(__S(80, __c5, 0)),
           created_at: S.String,
-          created_by: __S(64, __c4, 0),
+          created_by: __S(80, __c5, 0),
           description: S.String,
           environment_id: S.String,
           etag: S.String,
@@ -1893,36 +1986,37 @@ function __c10(j: number): any {
           mode: S.String,
           model: S.NullOr(S.String),
           name: S.String,
+          output: S.optional(S.NullOr(__S(33, __c2, 1))),
           paused_at: S.NullOr(S.String),
-          paused_by: S.optional(__S(64, __c4, 0)),
-          preset: __S(80, __c5, 0),
+          paused_by: S.optional(__S(80, __c5, 0)),
+          preset: __S(96, __c6, 0),
           project_id: S.String,
           provider: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
           repository_count: S.Number,
           runs_on: S.String,
           signal: __S(16, __c1, 0),
-          stale_repository_ids: S.NullOr(__S(32, __c2, 0)),
+          stale_repository_ids: S.NullOr(__S(48, __c3, 0)),
           timeout: S.String,
           timeout_ms: S.Number,
-          triggers: S.NullOr(__S(82, __c5, 2)),
+          triggers: S.NullOr(__S(98, __c6, 2)),
           updated_at: S.String,
           version: S.Number,
         }),
       ).annotate({ identifier: "AgentListItem" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(162, __c10, 2)),
+          items: S.NullOr(__S(178, __c11, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentListItem" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1941,18 +2035,18 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectAgentVersionsRequest" });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(464, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(177, __c11, 1)),
+          items: S.NullOr(__S(193, __c12, 1)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentVersion" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1975,7 +2069,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boolean_value: S.NullOr(S.Boolean),
-          fields: S.optional(__S(193, __c12, 1)),
+          fields: S.optional(__S(209, __c13, 1)),
           head_sha: S.NullOr(S.String),
           level_value: S.NullOr(S.String),
           percent_value: S.NullOr(S.Number),
@@ -1984,7 +2078,7 @@ function __c12(j: number): any {
           size_value: S.NullOr(S.String),
           summary: S.NullOr(S.String),
           updated_at: S.String,
-          verdicts: __S(194, __c12, 2),
+          verdicts: __S(210, __c13, 2),
         }),
       ).annotate({ identifier: "RepositoryAgentLatestReading" });
     case 4:
@@ -2006,12 +2100,12 @@ function __c12(j: number): any {
         S.Struct({
           change_id: S.String,
           created_at: S.String,
-          error: __S(196, __c12, 4),
+          error: __S(212, __c13, 4),
           head_sha: S.NullOr(S.String),
           id: S.String,
           status: S.String,
           trail_id: S.String,
-          trigger: __S(197, __c12, 5),
+          trigger: __S(213, __c13, 5),
         }),
       ).annotate({ identifier: "RepositoryAgentLatestRun" });
     case 7:
@@ -2021,27 +2115,27 @@ function __c12(j: number): any {
           harness: S.String,
           id: S.String,
           is_enabled: S.Boolean,
-          latest_reading: __S(195, __c12, 3),
-          latest_run: __S(198, __c12, 6),
+          latest_reading: __S(211, __c13, 3),
+          latest_run: __S(214, __c13, 6),
           model: S.NullOr(S.String),
           name: S.String,
-          preset: __S(80, __c5, 0),
+          preset: __S(96, __c6, 0),
           signal: __S(16, __c1, 0),
-          triggers: S.NullOr(__S(82, __c5, 2)),
+          triggers: S.NullOr(__S(98, __c6, 2)),
         }),
       ).annotate({ identifier: "RepositoryAgent" });
     case 8:
-      return S.Array(__S(199, __c12, 7));
+      return S.Array(__S(215, __c13, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(200, __c12, 8)),
+          items: S.NullOr(__S(216, __c13, 8)),
         }),
       ).annotate({ identifier: "RepositoryAgentsOutputBody" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2069,18 +2163,18 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "SelfHostedJob" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(210, __c13, 2)),
+          items: S.NullOr(__S(226, __c14, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageSelfHostedJob" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2095,37 +2189,6 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PauseProjectAgentRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-          dependency_repository_ids: S.optional(S.NullOr(__S(32, __c2, 0))),
-          description: S.optional(S.String),
-          environment_id: S.optional(S.String),
-          harness: S.optional(S.String),
-          instructions: S.optional(S.String),
-          is_enabled: S.optional(S.Boolean),
-          mode: S.optional(S.String),
-          model: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.String),
-          permissions: S.optional(__S(320, __c20, 0)),
-          preset: S.optional(S.NullOr(S.String)),
-          provider: S.optional(S.NullOr(S.String)),
-          reasoning_effort: S.optional(S.NullOr(S.String)),
-          repository_ids: S.NullOr(__S(32, __c2, 0)),
-          runs_on: S.optional(S.String),
-          signal: S.optional(__S(321, __c20, 1)),
-          timeout_ms: S.optional(S.Number),
-          triggers: S.optional(S.NullOr(__S(323, __c20, 3))),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/v1/{host}/{project}/agents/{id}", code: 200 })),
-      ).annotate({ identifier: "ReplaceProjectAgentRequest" });
-  }
-}
 function __c16(j: number): any {
   switch (j) {
     case 0:
@@ -2135,17 +2198,55 @@ function __c16(j: number): any {
           project: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/{host}/{project}/agents/{id}/restore",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RestoreProjectAgentRequest" });
+          dependency_repository_ids: S.optional(S.NullOr(__S(48, __c3, 0))),
+          description: S.optional(S.String),
+          environment_id: S.optional(S.String),
+          harness: S.optional(S.String),
+          instructions: S.optional(S.String),
+          is_enabled: S.optional(S.Boolean),
+          mode: S.optional(S.String),
+          model: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.String),
+          output: S.optional(S.NullOr(__S(33, __c2, 1))),
+          permissions: S.optional(__S(352, __c22, 0)),
+          preset: S.optional(S.NullOr(S.String)),
+          provider: S.optional(S.NullOr(S.String)),
+          reasoning_effort: S.optional(S.NullOr(S.String)),
+          repository_ids: S.NullOr(__S(48, __c3, 0)),
+          runs_on: S.optional(S.String),
+          signal: S.optional(__S(353, __c22, 1)),
+          timeout_ms: S.optional(S.Number),
+          triggers: S.optional(S.NullOr(__S(355, __c22, 3))),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v1/{host}/{project}/agents/{id}", code: 200 })),
+      ).annotate({ identifier: "ReplaceProjectAgentRequest" });
   }
 }
 function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
+          agent_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/repos/{repo_id}/agents/{agent_id}/eligibility",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RepoAgentEligibilityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          eligible: S.Boolean,
+          reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "RepositoryAgentEligibilityOutputBody" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2173,7 +2274,26 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SelfHostedRunCompleted" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/agents/{id}/restore",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestoreProjectAgentRequest" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2188,7 +2308,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ResumeProjectAgentRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2208,9 +2328,9 @@ function __c19(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          dependency_repository_ids: S.optional(S.NullOr(__S(32, __c2, 0))),
+          dependency_repository_ids: S.optional(S.NullOr(__S(48, __c3, 0))),
           description: S.optional(S.String),
-          environment: S.optional(__S(304, __c19, 0)),
+          environment: S.optional(__S(336, __c21, 0)),
           environment_id: S.optional(S.String),
           harness: S.optional(S.String),
           instructions: S.optional(S.String),
@@ -2218,20 +2338,21 @@ function __c19(j: number): any {
           mode: S.optional(S.String),
           model: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
-          permissions: S.optional(__S(320, __c20, 0)),
+          output: S.optional(S.NullOr(__S(33, __c2, 1))),
+          permissions: S.optional(__S(352, __c22, 0)),
           preset: S.optional(S.NullOr(S.String)),
           provider: S.optional(S.NullOr(S.String)),
           reasoning_effort: S.optional(S.NullOr(S.String)),
-          repository_ids: S.NullOr(__S(32, __c2, 0)),
+          repository_ids: S.NullOr(__S(48, __c3, 0)),
           runs_on: S.optional(S.String),
-          signal: S.optional(__S(321, __c20, 1)),
+          signal: S.optional(__S(353, __c22, 1)),
           timeout_ms: S.optional(S.Number),
-          triggers: S.optional(S.NullOr(__S(323, __c20, 3))),
+          triggers: S.optional(S.NullOr(__S(355, __c22, 3))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/{host}/{project}/agents", code: 200 })),
       ).annotate({ identifier: "CreateProjectAgentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2245,19 +2366,19 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          branches: S.optional(S.NullOr(__S(32, __c2, 0))),
+          branches: S.optional(S.NullOr(__S(48, __c3, 0))),
           id: S.optional(S.String),
           kind: S.String,
-          paths: S.optional(S.NullOr(__S(32, __c2, 0))),
+          paths: S.optional(S.NullOr(__S(48, __c3, 0))),
           readiness: S.optional(S.String),
           when: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentTriggerInput" });
     case 3:
-      return S.Array(__S(322, __c20, 2));
+      return S.Array(__S(354, __c22, 2));
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2282,7 +2403,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SelfHostedRunFailed" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2292,13 +2413,13 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetAgentPresetRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agent: __S(384, __c24, 0),
+          agent: __S(416, __c26, 0),
           description: S.String,
           id: S.String,
           name: S.String,
@@ -2308,7 +2429,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "AgentPreset" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2319,6 +2440,7 @@ function __c24(j: number): any {
           mode: S.String,
           model: S.NullOr(S.String),
           name: S.String,
+          output: S.optional(S.NullOr(__S(33, __c2, 1))),
           provider: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
           signal: __S(16, __c1, 0),
@@ -2328,7 +2450,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "AgentPresetAgent" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2340,7 +2462,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetProjectAgentRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2359,7 +2481,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetProjectAgentVersionRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2367,7 +2489,7 @@ function __c27(j: number): any {
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           agent_id: S.String,
           created_at: S.String,
-          created_by: __S(64, __c4, 0),
+          created_by: __S(80, __c5, 0),
           description: S.String,
           environment_id: S.String,
           harness: S.String,
@@ -2375,19 +2497,20 @@ function __c27(j: number): any {
           mode: S.String,
           model: S.NullOr(S.String),
           name: S.String,
-          preset: __S(80, __c5, 0),
+          output: S.optional(S.NullOr(__S(33, __c2, 1))),
+          preset: __S(96, __c6, 0),
           provider: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
           signal: __S(16, __c1, 0),
           timeout: S.String,
           timeout_ms: S.Number,
-          triggers: S.NullOr(__S(82, __c5, 2)),
+          triggers: S.NullOr(__S(98, __c6, 2)),
           version: S.Number,
         }),
       ).annotate({ identifier: "AgentVersion" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2409,31 +2532,31 @@ function __c28(j: number): any {
         S.Struct({
           end_utc: S.String,
           start_utc: S.String,
-          usd_per_million_tokens: __S(449, __c28, 1),
+          usd_per_million_tokens: __S(481, __c30, 1),
         }),
       ).annotate({ identifier: "AgentModelPricePeak" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          peak: __S(450, __c28, 2),
+          peak: __S(482, __c30, 2),
           provider: S.String,
           provider_id: S.NullOr(S.String),
-          usd_per_million_tokens: __S(449, __c28, 1),
+          usd_per_million_tokens: __S(481, __c30, 1),
         }),
       ).annotate({ identifier: "AgentModelPrice" });
     case 4:
-      return S.Array(__S(451, __c28, 3));
+      return S.Array(__S(483, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           harness: S.String,
-          models: S.NullOr(__S(452, __c28, 4)),
+          models: S.NullOr(__S(484, __c30, 4)),
           provider: S.String,
         }),
       ).annotate({ identifier: "AgentHarnessPrices" });
     case 6:
-      return S.Array(__S(453, __c28, 5));
+      return S.Array(__S(485, __c30, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2442,20 +2565,20 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "AgentModelOtherRate" });
     case 8:
-      return S.Array(__S(455, __c28, 7));
+      return S.Array(__S(487, __c30, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agents: S.NullOr(__S(454, __c28, 6)),
+          agents: S.NullOr(__S(486, __c30, 6)),
           fetched_at: S.String,
-          other_rates: S.NullOr(__S(456, __c28, 8)),
+          other_rates: S.NullOr(__S(488, __c30, 8)),
           rate_card_updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AgentModelPrices" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2478,31 +2601,31 @@ function __c29(j: number): any {
           preview: S.Boolean,
           provider: S.NullOr(S.String),
           publisher: S.String,
-          reasoning_efforts: S.NullOr(__S(32, __c2, 0)),
-          region: __S(465, __c29, 1),
+          reasoning_efforts: S.NullOr(__S(48, __c3, 0)),
+          region: __S(497, __c31, 1),
           visibility: S.String,
         }),
       ).annotate({ identifier: "AgentModel" });
     case 3:
-      return S.Array(__S(466, __c29, 2));
+      return S.Array(__S(498, __c31, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           default_model: S.String,
           default_reasoning_effort: S.NullOr(S.String),
           harness: S.String,
-          models: S.NullOr(__S(467, __c29, 3)),
+          models: S.NullOr(__S(499, __c31, 3)),
           name: S.String,
-          reasoning_efforts: S.NullOr(__S(32, __c2, 0)),
+          reasoning_efforts: S.NullOr(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "AgentHarnessModels" });
     case 5:
-      return S.Array(__S(468, __c29, 4));
+      return S.Array(__S(500, __c31, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agents: S.NullOr(__S(469, __c29, 5)),
+          agents: S.NullOr(__S(501, __c31, 5)),
         }),
       ).annotate({ identifier: "AgentModels" });
   }

@@ -231,6 +231,7 @@ export interface BulkUpdateFunctionBodyItem {
   entrypoint_path?: string | undefined;
   import_map_path?: string | undefined;
   ezbr_sha256?: string | undefined;
+  source_sha256?: string | undefined;
 }
 export type BulkUpdateFunctionBody = Array<BulkUpdateFunctionBodyItem>;
 export interface V1BulkUpdateFunctionsRequest {
@@ -9882,6 +9883,7 @@ function __c147(j: number): any {
           entrypoint_path: S.optional(S.String),
           import_map_path: S.optional(S.String),
           ezbr_sha256: S.optional(S.String),
+          source_sha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkUpdateFunctionBodyItem" });
     case 1:

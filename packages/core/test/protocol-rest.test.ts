@@ -659,6 +659,42 @@ describe("restProtocol success decoding", () => {
     ).toBeNull();
   });
 
+  describe("an output with no members (the spec declares no body)", () => {
+    const bodylessOp = API.make(() => ({
+      input: ThingInput,
+      output: L.Struct({}),
+      errors: [],
+      serviceErrors: API_ERRORS as any,
+      protocol: DefaultProtocol,
+    }));
+
+    test.each([
+      [null, () => json(null)],
+      ["OK", () => new Response("OK", { status: 200 })],
+      [[1], () => json([1])],
+      [{}, () => new Response(null, { status: 200 })],
+    ])("strict validation passes the body %j through unchecked", async (expected, body) => {
+      expect(
+        await succeed(
+          bodylessOp({ id: "t1" }),
+          fakeClient(body),
+          creds(),
+          ResponseValidation.strict,
+        ),
+      ).toEqual(expected);
+    });
+
+    test("a 4xx still fails with its error", async () => {
+      const error = await failWith(
+        bodylessOp({ id: "t1" }),
+        fakeClient(() => json(null, 404)),
+        creds(),
+        ResponseValidation.strict,
+      );
+      expect(error).toBeInstanceOf(NotFound);
+    });
+  });
+
   test("an empty 200 body decodes to an empty string when the output is a string", async () => {
     const getText = API.make(() => ({
       input: S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
@@ -934,6 +970,143 @@ describe("restProtocol JSON header members", () => {
       ResponseValidation.strict,
     );
     expect(error).toBeInstanceOf(TestParseError);
+  });
+});
+
+describe("restProtocol decoding defaults", () => {
+  // A proto3 message as the generator emits it: fields without presence
+  // carry their default, a message field and an `optional` field do not.
+  const Owner = L.Struct({ id: L.String.pipe(L.withDecodingDefaultKey("")) });
+  const Machine = L.Struct({
+    name: L.String.pipe(L.withDecodingDefaultKey("")),
+    ready: L.Boolean.pipe(L.withDecodingDefaultKey(false)),
+    cpus: L.Number.pipe(L.withDecodingDefaultKey(0)),
+    diskBytes: L.String.pipe(L.withDecodingDefaultKey("0")),
+    state: L.String.pipe(L.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+    tags: L.Array(L.String).pipe(L.withDecodingDefaultKey([])),
+    labels: L.Record(L.String, L.String).pipe(L.withDecodingDefaultKey({})),
+    instanceId: L.String.pipe(T.Body("instance_id"), L.withDecodingDefaultKey("")),
+    token: L.String.pipe(SensitiveValue(), L.withDecodingDefaultKey("")),
+    // Also sent in requests, so its type stays optional.
+    site: L.optional(L.String).pipe(L.withDecodingDefaultKey("")),
+    owner: L.optional(Owner),
+    note: L.optional(L.String),
+    owners: L.Array(Owner).pipe(L.withDecodingDefaultKey([])),
+  });
+  const MachineInput = L.Struct({
+    id: L.String.pipe(T.Label()),
+    site: L.optional(L.String).pipe(L.withDecodingDefaultKey("")),
+  }).pipe(T.Http({ method: "POST", uri: "/machines/{id}" }));
+  const getMachine = API.make(() => ({
+    input: MachineInput,
+    output: Machine,
+    errors: [],
+    serviceErrors: API_ERRORS as any,
+    protocol: DefaultProtocol,
+  })) as unknown as (input: Record<string, unknown>) => Effect.Effect<any, any, any>;
+
+  const defaults = {
+    name: "",
+    ready: false,
+    cpus: 0,
+    diskBytes: "0",
+    state: "STATE_UNSPECIFIED",
+    tags: [],
+    labels: {},
+    instanceId: "",
+    token: Redacted.make(""),
+    site: "",
+    owners: [],
+  };
+
+  test.each([
+    ["lenient", ResponseValidation.lenient],
+    ["strict", ResponseValidation.strict],
+  ])("a member the response leaves out decodes to its default (%s)", async (_, validation) => {
+    const recorded: Recorded = { requests: [] };
+    const out = await succeed(
+      getMachine({ id: "m1" }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+      validation,
+    );
+    expect(out).toEqual(defaults);
+    expect("owner" in out).toBe(false);
+    expect("note" in out).toBe(false);
+    // The request sends no default for `site`, which the caller left out.
+    expect(bodyText(recorded.requests[0]!)).not.toContain("site");
+  });
+
+  test("a null member is not filled: lenient mode keeps it and strict validation reports it", async () => {
+    const respond = fakeClient(() => json({ name: null, tags: null }));
+    const out = await succeed(getMachine({ id: "m1" }), respond, creds());
+    expect(out).toEqual({ ...defaults, name: null, tags: null });
+    const error = await failWith(
+      getMachine({ id: "m1" }),
+      respond,
+      creds(),
+      ResponseValidation.strict,
+    );
+    expect(error).toBeInstanceOf(TestParseError);
+  });
+
+  test.each([
+    ["lenient", ResponseValidation.lenient],
+    ["strict", ResponseValidation.strict],
+  ])("a message that is present gets its own members' defaults (%s)", async (_, validation) => {
+    const out = await succeed(
+      getMachine({ id: "m1" }),
+      fakeClient(() => json({ owner: {}, owners: [{}, { id: "o2" }] })),
+      creds(),
+      validation,
+    );
+    expect(out.owner).toEqual({ id: "" });
+    expect(out.owners).toEqual([{ id: "" }, { id: "o2" }]);
+  });
+
+  test("a value on the wire is kept", async () => {
+    const wire = {
+      name: "m1",
+      ready: true,
+      cpus: 4,
+      diskBytes: "1024",
+      state: "RUNNING",
+      tags: ["a"],
+      labels: { env: "dev" },
+      instance_id: "i-1",
+      token: "t0k",
+      site: "ams",
+      note: "",
+    };
+    const out = await succeed(
+      getMachine({ id: "m1" }),
+      fakeClient(() => json(wire)),
+      creds(),
+    );
+    expect(out).toEqual({
+      name: "m1",
+      ready: true,
+      cpus: 4,
+      diskBytes: "1024",
+      state: "RUNNING",
+      tags: ["a"],
+      labels: { env: "dev" },
+      instanceId: "i-1",
+      token: Redacted.make("t0k"),
+      site: "ams",
+      note: "",
+      owners: [],
+    });
+  });
+
+  test("each response gets its own default list and map", async () => {
+    const respond = fakeClient(() => json({}));
+    const first = await succeed(getMachine({ id: "m1" }), respond, creds());
+    first.tags.push("mutated");
+    first.labels.mutated = "yes";
+    const second = await succeed(getMachine({ id: "m1" }), respond, creds());
+    expect(second.tags).toEqual([]);
+    expect(second.labels).toEqual({});
   });
 });
 

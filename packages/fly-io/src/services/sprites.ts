@@ -1456,8 +1456,9 @@ export type DeleteOAuthConnectionError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
-/** Delete a connector Delete a connector and its encrypted credentials. */
+/** Delete a connector Delete a connector and its encrypted credentials. A managed OpenRouter connector that still holds prepaid credit is kept and answers 409. */
 export const deleteOAuthConnection: API.OperationMethod<
   DeleteOAuthConnectionRequest,
   DeleteOAuthConnectionResponse,
@@ -1466,7 +1467,7 @@ export const deleteOAuthConnection: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<DeleteOAuthConnectionRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<DeleteOAuthConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,

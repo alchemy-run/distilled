@@ -207,6 +207,26 @@ export interface GetIntegrationResourceRequest {
   /** The ID provided by the 3rd party provider for the given resource */
   resourceId: string;
 }
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesItemAllowedClaimsList =
+  Array<string>;
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleItem =
+  | "ADMIN"
+  | "USER";
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleList =
+  Array<GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleItem>;
+export interface GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhen {
+  user_role?: GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleList | undefined;
+}
+export interface GetIntegrationResourceResponseCallerClaimsClaimRulesItem {
+  allowedClaims: GetIntegrationResourceResponseCallerClaimsClaimRulesItemAllowedClaimsList;
+  when?: GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhen | undefined;
+}
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesList =
+  Array<GetIntegrationResourceResponseCallerClaimsClaimRulesItem>;
+/** The rules for the claims a team member may set when minting a resource token for this resource with a user token */
+export interface GetIntegrationResourceResponseCallerClaims {
+  claimRules?: GetIntegrationResourceResponseCallerClaimsClaimRulesList | undefined;
+}
 /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
 export type GetIntegrationResourceResponseCredentialTypesItem = "oidc" | "static";
 /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
@@ -233,11 +253,17 @@ export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsMap = 
 export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenEnvironmentList =
   Array<string>;
 export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenRoleList = Array<string>;
+export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleItem =
+  | "ADMIN"
+  | "USER";
+export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleList =
+  Array<GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleItem>;
 export interface GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen {
   environment?:
     | GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenEnvironmentList
     | undefined;
   role?: GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenRoleList | undefined;
+  user_role?: GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleList | undefined;
 }
 export interface GetIntegrationResourceResponseCustomClaimsClaimRulesItem {
   claims: GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsMap;
@@ -308,6 +334,8 @@ export type GetIntegrationResourceResponseStatus =
 export interface GetIntegrationResourceResponse {
   /** The ID of the billing plan the resource is subscribed to, if applicable */
   billingPlanId?: string | undefined;
+  /** The rules for the claims a team member may set when minting a resource token for this resource with a user token */
+  callerClaims?: GetIntegrationResourceResponseCallerClaims | undefined;
   /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
   credentialTypes: GetIntegrationResourceResponseCredentialTypesList;
   /** Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own. */
@@ -614,11 +642,16 @@ export type ImportResourceRequestCustomClaimsRolesList = Array<string>;
 export type ImportResourceRequestCustomClaimsClaimRulesItemWhenRoleList = Array<string>;
 /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
 export type ImportResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList = Array<string>;
+export type ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList = Array<
+  ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
 export interface ImportResourceRequestCustomClaimsClaimRulesItemWhen {
   /** Applies only when the token is minted for one of these roles. */
   role?: ImportResourceRequestCustomClaimsClaimRulesItemWhenRoleList | undefined;
   /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
   environment?: ImportResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList | undefined;
+  user_role?: ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList | undefined;
 }
 export type ImportResourceRequestCustomClaimsClaimRulesItemClaimsValueCase0 =
   | string
@@ -649,6 +682,28 @@ export interface ImportResourceRequestCustomClaims {
   /** Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones. */
   claimRules?: ImportResourceRequestCustomClaimsClaimRulesList | undefined;
 }
+export type ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList = Array<
+  ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
+export interface ImportResourceRequestCallerClaimsClaimRulesItemWhen {
+  user_role?: ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList | undefined;
+}
+/** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+export type ImportResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList = Array<string>;
+export interface ImportResourceRequestCallerClaimsClaimRulesItem {
+  when?: ImportResourceRequestCallerClaimsClaimRulesItemWhen | undefined;
+  /** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+  allowedClaims: ImportResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList;
+}
+/** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+export type ImportResourceRequestCallerClaimsClaimRulesList =
+  Array<ImportResourceRequestCallerClaimsClaimRulesItem>;
+/** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+export interface ImportResourceRequestCallerClaims {
+  /** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+  claimRules?: ImportResourceRequestCallerClaimsClaimRulesList | undefined;
+}
 export interface ImportResourceRequest {
   integrationConfigurationId: string;
   resourceId: string;
@@ -663,6 +718,8 @@ export interface ImportResourceRequest {
   secrets?: ImportResourceRequestSecretsList | undefined;
   /** Custom claims embedded in the resource tokens Vercel mints for this resource. */
   customClaims?: ImportResourceRequestCustomClaims | undefined;
+  /** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+  callerClaims?: ImportResourceRequestCallerClaims | undefined;
 }
 export interface ImportResourceResponse {
   name: string;
@@ -1043,11 +1100,16 @@ export type UpdateResourceRequestCustomClaimsRolesList = Array<string>;
 export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenRoleList = Array<string>;
 /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
 export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList = Array<string>;
+export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList = Array<
+  UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
 export interface UpdateResourceRequestCustomClaimsClaimRulesItemWhen {
   /** Applies only when the token is minted for one of these roles. */
   role?: UpdateResourceRequestCustomClaimsClaimRulesItemWhenRoleList | undefined;
   /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
   environment?: UpdateResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList | undefined;
+  user_role?: UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList | undefined;
 }
 export type UpdateResourceRequestCustomClaimsClaimRulesItemClaimsValueCase0 =
   | string
@@ -1078,6 +1140,28 @@ export interface UpdateResourceRequestCustomClaims {
   /** Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones. */
   claimRules?: UpdateResourceRequestCustomClaimsClaimRulesList | undefined;
 }
+export type UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList = Array<
+  UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
+export interface UpdateResourceRequestCallerClaimsClaimRulesItemWhen {
+  user_role?: UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList | undefined;
+}
+/** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+export type UpdateResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList = Array<string>;
+export interface UpdateResourceRequestCallerClaimsClaimRulesItem {
+  when?: UpdateResourceRequestCallerClaimsClaimRulesItemWhen | undefined;
+  /** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+  allowedClaims: UpdateResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList;
+}
+/** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+export type UpdateResourceRequestCallerClaimsClaimRulesList =
+  Array<UpdateResourceRequestCallerClaimsClaimRulesItem>;
+/** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+export interface UpdateResourceRequestCallerClaims {
+  /** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+  claimRules?: UpdateResourceRequestCallerClaimsClaimRulesList | undefined;
+}
 export type UpdateResourceRequestCredentialTypesItem = "static" | "oidc";
 /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected. */
 export type UpdateResourceRequestCredentialTypesList = Array<
@@ -1096,6 +1180,8 @@ export interface UpdateResourceRequest {
   secrets?: UpdateResourceRequestSecrets | undefined;
   /** Custom claims embedded in the resource tokens Vercel mints for this resource. */
   customClaims?: UpdateResourceRequestCustomClaims | undefined;
+  /** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+  callerClaims?: UpdateResourceRequestCallerClaims | undefined;
   /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected. */
   credentialTypes?: UpdateResourceRequestCredentialTypesList | undefined;
 }
@@ -1290,7 +1376,7 @@ export const getIntegrationResource: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetIntegrationResourceRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<GetIntegrationResourceResponse>,
+  output: __S(44, __c2, 12) as any as S.Schema<GetIntegrationResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1392,7 +1478,7 @@ export const importResource: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(165, __c10, 5) as any as S.Schema<ImportResourceRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<ImportResourceResponse>,
+  output: __S(212, __c13, 4) as any as S.Schema<ImportResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1607,7 +1693,7 @@ export const updateResource: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(404, __c25, 4) as any as S.Schema<UpdateResourceRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<UpdateResourceResponse>,
+  output: __S(212, __c13, 4) as any as S.Schema<UpdateResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1688,61 +1774,78 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "GetIntegrationResourceRequest" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.suspend(() =>
+        S.Struct({
+          allowedClaims: __S(64, __c4, 0),
+          when: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "GetIntegrationResourceResponseCallerClaimsClaimRulesItem" });
     case 2:
+      return S.Array(__S(33, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          claimRules: S.optional(__S(34, __c2, 2)),
+        }),
+      ).annotate({ identifier: "GetIntegrationResourceResponseCallerClaims" });
+    case 4:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           environment: S.optional(__S(64, __c4, 0)),
           role: S.optional(__S(64, __c4, 0)),
+          user_role: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          claims: __S(33, __c2, 1),
-          when: S.optional(__S(34, __c2, 2)),
+          claims: __S(36, __c2, 4),
+          when: S.optional(__S(37, __c2, 5)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseCustomClaimsClaimRulesItem" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(38, __c2, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          claimRules: S.optional(__S(36, __c2, 4)),
+          claimRules: S.optional(__S(39, __c2, 7)),
           defaultRole: S.optional(S.String),
           roles: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseCustomClaims" });
-    case 6:
+    case 9:
       return S.Record(S.String, S.Unknown);
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.optional(S.String),
           globalConfigId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseProtocolSettingsExperimentation" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           authentication: S.optional(__S(51, __c3, 3)),
-          experimentation: S.optional(__S(39, __c2, 7)),
+          experimentation: S.optional(__S(42, __c2, 10)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseProtocolSettings" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           billingPlanId: S.optional(S.String),
+          callerClaims: S.optional(__S(35, __c2, 3)),
           credentialTypes: __S(80, __c5, 0),
           credentialTypesSource: S.String,
-          customClaims: S.optional(__S(37, __c2, 5)),
+          customClaims: S.optional(__S(40, __c2, 8)),
           id: S.String,
           internalId: S.String,
-          metadata: S.optional(__S(38, __c2, 6)),
+          metadata: S.optional(__S(41, __c2, 9)),
           name: S.String,
           notification: S.optional(__S(48, __c3, 0)),
           productId: S.String,
-          protocolSettings: S.optional(__S(40, __c2, 8)),
+          protocolSettings: S.optional(__S(43, __c2, 11)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponse" });
@@ -1788,6 +1891,12 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user_role: S.optional(__S(80, __c5, 0)),
+        }),
+      ).annotate({ identifier: "GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhen" });
   }
 }
 function __c6(j: number): any {
@@ -2018,6 +2127,7 @@ function __c10(j: number): any {
           extras: S.optional(__S(176, __c11, 0)),
           secrets: S.optional(__S(226, __c14, 2)),
           customClaims: S.optional(__S(164, __c10, 4)),
+          callerClaims: S.optional(__S(211, __c13, 3)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2071,9 +2181,25 @@ function __c13(j: number): any {
         S.Struct({
           role: S.optional(__S(64, __c4, 0)),
           environment: S.optional(__S(64, __c4, 0)),
+          user_role: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "ImportResourceRequestCustomClaimsClaimRulesItemWhen" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          when: S.optional(__S(81, __c5, 1)),
+          allowedClaims: __S(64, __c4, 0),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestCallerClaimsClaimRulesItem" });
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          claimRules: S.optional(__S(210, __c13, 2)),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestCallerClaims" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2433,6 +2559,7 @@ function __c25(j: number): any {
           extras: S.optional(__S(176, __c11, 0)),
           secrets: S.optional(S.Unknown),
           customClaims: S.optional(__S(403, __c25, 3)),
+          callerClaims: S.optional(__S(211, __c13, 3)),
           credentialTypes: S.optional(__S(80, __c5, 0)),
         }).pipe(
           T.Http({

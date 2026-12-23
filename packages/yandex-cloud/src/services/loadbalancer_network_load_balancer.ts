@@ -938,20 +938,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1012,24 +1012,24 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HealthCheckTcpOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String),
-          path: S.optional(S.String),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HealthCheckHttpOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           interval: S.optional(S.String),
           timeout: S.optional(S.String),
-          unhealthyThreshold: S.optional(S.String),
-          healthyThreshold: S.optional(S.String),
+          unhealthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          healthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           tcpOptions: S.optional(__S(32, __c4, 0)),
           httpOptions: S.optional(__S(33, __c4, 1)),
         }),
@@ -1039,8 +1039,8 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          targetGroupId: S.optional(S.String),
-          healthChecks: S.optional(__S(35, __c4, 3)),
+          targetGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          healthChecks: S.optional(__S(35, __c4, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "AttachedTargetGroup" });
   }
@@ -1067,8 +1067,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(41, __c5, 1),
-          nextPageToken: S.String,
+          operations: __S(41, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1290,13 +1290,13 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          address: S.String,
-          port: S.String,
-          protocol: S.String,
-          ipVersion: S.String,
-          targetPort: S.String,
-          subnetId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
+          port: S.String.pipe(S.withDecodingDefaultKey("0")),
+          protocol: S.String.pipe(S.withDecodingDefaultKey("PROTOCOL_UNSPECIFIED")),
+          ipVersion: S.String.pipe(S.withDecodingDefaultKey("IP_VERSION_UNSPECIFIED")),
+          targetPort: S.String.pipe(S.withDecodingDefaultKey("0")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Listener" });
     case 1:
@@ -1304,7 +1304,7 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String,
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           disabledUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisableZoneStatus" });
@@ -1313,21 +1313,21 @@ function __c19(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(96, __c12, 0),
-          regionId: S.String,
-          status: S.String,
-          type: S.String,
-          sessionAffinity: S.String,
-          listeners: __S(153, __c19, 1),
-          attachedTargetGroups: __S(97, __c12, 1),
-          deletionProtection: S.Boolean,
-          allowZonalShift: S.Boolean,
-          disableZoneStatuses: __S(155, __c19, 3),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(96, __c12, 0).pipe(S.withDecodingDefaultKey({})),
+          regionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          sessionAffinity: S.String.pipe(S.withDecodingDefaultKey("SESSION_AFFINITY_UNSPECIFIED")),
+          listeners: __S(153, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          attachedTargetGroups: __S(97, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          allowZonalShift: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          disableZoneStatuses: __S(155, __c19, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetNetworkLoadBalancerResponse" });
   }
@@ -1351,10 +1351,10 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subnetId: S.String,
-          address: S.String,
-          status: S.String,
-          zoneShifted: S.Boolean,
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          zoneShifted: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "TargetState" });
     case 2:
@@ -1362,7 +1362,7 @@ function __c20(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          targetStates: __S(162, __c20, 2),
+          targetStates: __S(162, __c20, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetTargetStatesResponse" });
   }
@@ -1390,8 +1390,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          networkLoadBalancers: __S(169, __c21, 1),
-          nextPageToken: S.String,
+          networkLoadBalancers: __S(169, __c21, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListNetworkLoadBalancersResponse" });
   }

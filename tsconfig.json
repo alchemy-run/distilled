@@ -793,13 +793,7 @@
       "path": "./packages/x/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/x-ads/tsconfig.json"
-    },
-    {
-      "path": "./packages/x-ads/tsconfig.test.json"
-    },
-    {
-      "path": "./packages/x-ads/tsconfig.scripts.json"
+      "path": "./packages/x/tsconfig.test.json"
     },
     { "path": "./packages/multica/tsconfig.json" },
     { "path": "./packages/multica/tsconfig.scripts.json" },
@@ -969,6 +963,9 @@
     { "path": "./packages/starburst-galaxy/tsconfig.scripts.json" },
     { "path": "./packages/clickhouse-cloud/tsconfig.json" },
     { "path": "./packages/clickhouse-cloud/tsconfig.scripts.json" },
+    { "path": "./packages/surrealdb-cloud/tsconfig.json" },
+    { "path": "./packages/surrealdb-cloud/tsconfig.test.json" },
+    { "path": "./packages/surrealdb-cloud/tsconfig.scripts.json" },
     { "path": "./packages/hydradb/tsconfig.json" },
     { "path": "./packages/hydradb/tsconfig.scripts.json" },
     { "path": "./packages/tinybird/tsconfig.json" },

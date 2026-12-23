@@ -1,0 +1,131 @@
+{
+  "description": "Type 18 Fly.io GraphQL JSON fields with live-observed or fly-go/flyctl-verified wire shapes instead of unknown. Live probes on 2026-12-22 against api.fly.io/graphql observed: AddOn.environment as a flat string map (BUCKET_NAME, AWS_* keys on createAddOn; {} on updateAddOn; already sensitive in 20-sensitive.json so it decodes as Redacted<Readonly<Record<string, string>>>), AddOn.options and CreateAddOnInput.options / UpdateAddOnInput.options ({ public: boolean }), AddOn.metadata and UpdateAddOnInput.metadata ({ probe: string }), Organization.settings (15-key object; fly-go Organization.Settings map[string]any), AppConfig.definition, ReleaseUnprocessed.configDefinition, and CreateReleaseInput.definition (validateConfig, app.config, app.parseConfig; fly-go Definition map[string]any), Image.config and Image.manifest (OCI JSON objects), Image.configDigest (plain sha256 string), and Machine.config (fly-go MachineConfig JSON object). Release.metadata, UpdateReleaseInput.metadata (fly-go *ReleaseMetadata), BuildImageOptsInput.buildArgs (flyctl map[string]string), and BuildImageOptsInput.builtInSettings (flyctl map[string]any) follow superfly/fly-go and superfly/flyctl. Direct query arguments App.parseConfig(definition) and Queries.validateConfig(definition) stay JSON! so serialized GraphQL variable headers keep the server scalar name; unprobed or open fields stay unknown.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/types/AddOnEnvironment",
+      "value": {
+        "kind": "SCALAR",
+        "description": "Environment variables provisioned for an add-on, mapping variable name to value.",
+        "scalar": "Readonly<Record<string, string>>"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/BuildArgs",
+      "value": {
+        "kind": "SCALAR",
+        "description": "Docker build arguments mapping argument name to value.",
+        "scalar": "Readonly<Record<string, string>>"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/ImageConfigDigest",
+      "value": {
+        "kind": "SCALAR",
+        "description": "OCI image configuration digest string.",
+        "scalar": "string"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/JsonObject",
+      "value": {
+        "kind": "SCALAR",
+        "description": "JSON object map returned or accepted by Fly.io GraphQL fields.",
+        "scalar": "Readonly<Record<string, unknown>>"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/types/AddOn/fields/environment/type",
+      "value": "AddOnEnvironment"
+    },
+    {
+      "op": "replace",
+      "path": "/types/AddOn/fields/metadata/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/AddOn/fields/options/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/AppConfig/fields/definition/type",
+      "value": "JsonObject!"
+    },
+    {
+      "op": "replace",
+      "path": "/types/BuildImageOptsInput/inputFields/buildArgs/type",
+      "value": "BuildArgs"
+    },
+    {
+      "op": "replace",
+      "path": "/types/BuildImageOptsInput/inputFields/builtInSettings/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/CreateAddOnInput/inputFields/options/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/CreateReleaseInput/inputFields/definition/type",
+      "value": "JsonObject!"
+    },
+    {
+      "op": "replace",
+      "path": "/types/Image/fields/config/type",
+      "value": "JsonObject!"
+    },
+    {
+      "op": "replace",
+      "path": "/types/Image/fields/configDigest/type",
+      "value": "ImageConfigDigest!"
+    },
+    {
+      "op": "replace",
+      "path": "/types/Image/fields/manifest/type",
+      "value": "JsonObject!"
+    },
+    {
+      "op": "replace",
+      "path": "/types/Machine/fields/config/type",
+      "value": "JsonObject!"
+    },
+    {
+      "op": "replace",
+      "path": "/types/Organization/fields/settings/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/Release/fields/metadata/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/ReleaseUnprocessed/fields/configDefinition/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/UpdateAddOnInput/inputFields/metadata/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/UpdateAddOnInput/inputFields/options/type",
+      "value": "JsonObject"
+    },
+    {
+      "op": "replace",
+      "path": "/types/UpdateReleaseInput/inputFields/metadata/type",
+      "value": "JsonObject"
+    }
+  ]
+}

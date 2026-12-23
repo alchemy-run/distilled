@@ -91,9 +91,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          anomalyScore: S.String,
-          paranoiaLevel: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          anomalyScore: S.String.pipe(S.withDecodingDefaultKey("0")),
+          paranoiaLevel: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "RuleSetDescriptorRuleDescription" });
     case 2:
@@ -101,10 +101,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          version: S.String,
-          id: S.String,
-          rules: __S(2, __c0, 2),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          rules: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRuleSetDescriptorResponse" });
   }

@@ -614,20 +614,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -644,7 +644,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          listIds: S.optional(__S(65, __c2, 1)),
+          listIds: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionListsMatcher" });
     case 3:
@@ -674,21 +674,21 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          authorities: S.optional(__S(69, __c2, 5)),
+          authorities: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           authorityMatcher: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionAuthorityMatcher" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          httpMethods: S.optional(__S(69, __c2, 5)),
+          httpMethods: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           httpMethodMatcher: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionHttpMethodMatcher" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionQueryMatcher" });
@@ -698,13 +698,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(__S(68, __c2, 4)),
-          queries: S.optional(__S(73, __c2, 9)),
+          queries: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionRequestUriMatcher" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionHeaderMatcher" });
@@ -713,19 +713,19 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ipRanges: S.optional(__S(65, __c2, 1)),
+          ipRanges: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionIpRangesMatcher" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(65, __c2, 1)),
+          locations: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionGeoIpMatcher" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          asnRanges: S.optional(__S(65, __c2, 1)),
+          asnRanges: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionAsnRangesMatcher" });
     case 16:
@@ -766,7 +766,7 @@ function __c2(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ConditionIntLEMatcher" });
     case 21:
@@ -783,13 +783,13 @@ function __c2(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(86, __c2, 22)),
+          value: S.optional(__S(86, __c2, 22)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionBotScoreMatcher" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(S.Boolean),
+          match: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConditionBoolMatcher" });
     case 25:
@@ -801,8 +801,8 @@ function __c2(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          ja3Ranges: S.optional(__S(69, __c2, 5)),
-          ja4Ranges: S.optional(__S(69, __c2, 5)),
+          ja3Ranges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+          ja4Ranges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           ja3Matcher: S.optional(__S(68, __c2, 4)),
           ja4Matcher: S.optional(__S(68, __c2, 4)),
         }),
@@ -813,10 +813,10 @@ function __c2(j: number): any {
           authority: S.optional(__S(70, __c2, 6)),
           httpMethod: S.optional(__S(71, __c2, 7)),
           requestUri: S.optional(__S(74, __c2, 10)),
-          headers: S.optional(__S(76, __c2, 12)),
+          headers: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           sourceIp: S.optional(__S(80, __c2, 16)),
           body: S.optional(__S(81, __c2, 17)),
-          cookies: S.optional(__S(76, __c2, 12)),
+          cookies: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           botCategory: S.optional(__S(82, __c2, 18)),
           botName: S.optional(__S(83, __c2, 19)),
           botScore: S.optional(__S(87, __c2, 23)),
@@ -827,16 +827,16 @@ function __c2(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
           condition: S.optional(__S(91, __c2, 27)),
-          limit: S.optional(S.String),
-          period: S.optional(S.String),
+          limit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          period: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AdvancedRateLimiterRuleStaticQuota" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
         }),
       ).annotate({
         identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristic",
@@ -844,8 +844,8 @@ function __c2(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          value: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({
         identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristicKeyCharacteristic",
@@ -855,7 +855,7 @@ function __c2(j: number): any {
         S.Struct({
           simpleCharacteristic: S.optional(__S(93, __c2, 29)),
           keyCharacteristic: S.optional(__S(94, __c2, 30)),
-          caseInsensitive: S.optional(S.Boolean),
+          caseInsensitive: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristic" });
   }
@@ -867,12 +867,12 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
           condition: S.optional(__S(91, __c2, 27)),
-          limit: S.optional(S.String),
-          period: S.optional(S.String),
-          characteristics: S.optional(__S(96, __c3, 0)),
-          banPeriod: S.optional(S.String),
+          limit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          period: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          characteristics: S.optional(__S(96, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          banPeriod: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AdvancedRateLimiterRuleDynamicQuota" });
     case 2:
@@ -880,10 +880,10 @@ function __c3(j: number): any {
         S.Struct({
           staticQuota: S.optional(__S(92, __c2, 28)),
           dynamicQuota: S.optional(__S(97, __c3, 1)),
-          name: S.optional(S.String),
-          priority: S.optional(S.String),
-          description: S.optional(S.String),
-          dryRun: S.optional(S.Boolean),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dryRun: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AdvancedRateLimiterRule" });
     case 3:
@@ -929,15 +929,15 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          labels: __S(64, __c2, 0),
-          name: S.String,
-          description: S.String,
-          advancedRateLimiterRules: __S(99, __c3, 3),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          advancedRateLimiterRules: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          cloudId: S.String,
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetAdvancedRateLimiterProfileResponse" });
   }
@@ -962,7 +962,7 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          advancedRateLimiterProfiles: __S(225, __c7, 1),
+          advancedRateLimiterProfiles: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListAdvancedRateLimiterProfilesResponse" });
   }

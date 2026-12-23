@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { CoinbaseServiceErrors } from "../errors.ts";
-import { CoinbaseProtocol, type CoinbaseOpError, type CoinbaseOpContext } from "../protocol.ts";
+import {
+  CoinbaseProtocol,
+  CoinbasePublicProtocol,
+  type CoinbasePublicOpContext,
+  type CoinbaseOpError,
+  type CoinbaseOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -192,6 +198,10 @@ export interface AuthorizeCoinbasePaymentSessionRequest {
   customerDisplay?: OperationCustomerDisplay | undefined;
   /** An optional merchant-provided internal identifier for this Coinbase authorization, from the merchant's own system--not visible to the payer. */
   externalReferenceId?: string | undefined;
+  /** The payer's Coinbase OAuth access token with the `coinbase:stablecoins:payment-create` scope, as `Bearer <access_token>`. A CDP API key JWT is not accepted. */
+  authorization: Redacted.Redacted<string>;
+  /** The `authorizationId` returned from a successful `POST https://login.coinbase.com/api/v1/authorization-challenges` step. Identifies the MFA challenge that gates this authorization. Must be a lowercase UUID v4. */
+  cbAuthzId: string;
 }
 /** The current status of a payment action (authorization, capture, void, or refund). */
 export type PaymentActionStatus = "pending" | "succeeded" | "failed";
@@ -5688,13 +5698,13 @@ export const authorizeCoinbasePaymentSession: API.OperationMethod<
   AuthorizeCoinbasePaymentSessionRequest,
   Authorization,
   AuthorizeCoinbasePaymentSessionError,
-  CoinbaseOpContext
+  CoinbasePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c106, 0) as any as S.Schema<AuthorizeCoinbasePaymentSessionRequest>,
   output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
+  protocol: CoinbasePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeCoinbasePaymentSession",
@@ -10277,6 +10287,8 @@ function __c106(j: number): any {
           metadata: S.optional(__S(1728, __c108, 0)),
           customerDisplay: S.optional(__S(1760, __c110, 0)),
           externalReferenceId: S.optional(S.String),
+          authorization: S.String.pipe(T.Header("Authorization"), T.SensitiveValue({})),
+          cbAuthzId: S.String.pipe(T.Header("cb-authz-id")),
         }).pipe(
           T.Http({
             method: "POST",

@@ -367,16 +367,16 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schedulerEndpoint: S.String,
-          storageEndpoint: S.String,
-          recommendedBazelJobs: S.Number,
-          recommendedBazelRemoteTimeoutSeconds: S.Number,
-          recommendedBazelRemoteLocalFallback: S.Boolean,
-          recommendedBazelRemoteDownloadOutputs: S.String,
-          buildEventEndpoint: S.String,
-          credentialHelperDomains: __S(4, __c1, 0),
-          remoteAssetEndpoint: S.String,
-          buildEventResultsUrl: S.String,
+          schedulerEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          storageEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          recommendedBazelJobs: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          recommendedBazelRemoteTimeoutSeconds: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          recommendedBazelRemoteLocalFallback: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          recommendedBazelRemoteDownloadOutputs: S.String.pipe(S.withDecodingDefaultKey("")),
+          buildEventEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          credentialHelperDomains: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          remoteAssetEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          buildEventResultsUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "EnsureClusterResponse" });
   }
@@ -407,11 +407,11 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          storageEndpoint: S.String,
-          remoteAssetEndpoint: S.String,
-          recommendedBazelRemoteUploadLocalResults: S.Boolean,
-          buildEventEndpoint: S.String,
-          buildEventResultsUrl: S.String,
+          storageEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          remoteAssetEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          recommendedBazelRemoteUploadLocalResults: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          buildEventEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          buildEventResultsUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "EnsureStorageClusterResponse" });
   }
@@ -436,13 +436,13 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          invocationId: S.String,
-          buildId: S.String,
-          projectId: S.String,
+          invocationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          buildId: S.String.pipe(S.withDecodingDefaultKey("")),
+          projectId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
-          command: S.String,
-          targetPatterns: __S(4, __c1, 0),
+          command: S.String.pipe(S.withDecodingDefaultKey("")),
+          targetPatterns: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "InvocationListEntry" });
     case 2:
@@ -450,8 +450,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          invocations: __S(14, __c3, 2),
-          paginationCursor: S.String,
+          invocations: __S(14, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListInvocationsResponse" });
   }

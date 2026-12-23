@@ -47,6 +47,7 @@ import * as Option from "effect/Option";
 import { pipeArguments } from "effect/Pipeable";
 import type * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import { withoutCredentials } from "./send.ts";
 
 /**
  * The `HttpClient` gRPC calls go through. `undefined` (the default) sends
@@ -180,7 +181,7 @@ export const trailersOf = (
   const reply = repliesByRequest.get(response.request);
   return reply === undefined
     ? Effect.succeed({})
-    : Effect.mapError(reply.trailers, (cause) => decodeError(response, cause));
+    : Effect.mapError(reply.trailers, (cause) => withoutCredentials(decodeError(response, cause)));
 };
 
 const decodeError = (response: HttpClientResponse.HttpClientResponse, cause: unknown) =>

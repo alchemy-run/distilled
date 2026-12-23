@@ -1,0 +1,25 @@
+{
+  "description": "Secrets whose names say nothing the converter recognises (https://api.surrealdb.com/openapi/public.yaml read 2026-12-21). The body of `POST /signin` is the account's access token and the body of `POST /refresh` a refresh token, each a bare JSON string; `CloudRefreshTokenInfo.refresh` is the next refresh token; `CloudUserProfile.user_hmac` is an HMAC of the user, a value only the API can produce.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudSignInRequest/members/body/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudRefreshRequest/members/body/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudRefreshTokenInfo/members/refresh/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUserProfile/members/user_hmac/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -776,20 +776,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -810,51 +810,51 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          database: S.optional(S.String),
-          streamName: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          streamName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "YdsTarget" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          queueArn: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          queueArn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "YmqTarget" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          maxCount: S.optional(S.String),
-          maxBytes: S.optional(S.String),
+          maxCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           cutoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          functionId: S.optional(S.String),
-          functionTag: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          functionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          functionTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(36, __c2, 4)),
         }),
       ).annotate({ identifier: "FunctionTarget" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          containerId: S.optional(S.String),
-          containerRevisionId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          containerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          containerRevisionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(36, __c2, 4)),
         }),
       ).annotate({ identifier: "ContainerTarget" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          gatewayId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          gatewayId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(36, __c2, 4)),
         }),
       ).annotate({ identifier: "GatewayWebsocketBroadcastTarget" });
@@ -863,14 +863,14 @@ function __c2(j: number): any {
         S.Struct({
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LoggingTarget" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          workflowId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          workflowId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(36, __c2, 4)),
         }),
       ).annotate({ identifier: "WorkflowTarget" });
@@ -883,7 +883,7 @@ function __c2(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          retryAttempts: S.optional(S.String),
+          retryAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           maximumAge: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetrySettings" });
@@ -900,7 +900,7 @@ function __c2(j: number): any {
           transformer: S.optional(__S(42, __c2, 10)),
           retrySettings: S.optional(__S(43, __c2, 11)),
           deadLetterQueue: S.optional(__S(35, __c2, 3)),
-          status: S.optional(S.String),
+          status: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Target" });
     case 13:
@@ -1004,18 +1004,18 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          busId: S.String,
-          folderId: S.String,
-          cloudId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          busId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(32, __c2, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           filter: S.optional(__S(33, __c2, 1)),
-          targets: __S(45, __c2, 13),
-          deletionProtection: S.Boolean,
-          status: S.String,
+          targets: __S(45, __c2, 13).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetRuleResponse" });
   }
@@ -1040,8 +1040,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(160, __c10, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(160, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1057,16 +1057,16 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(176, __c11, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1094,8 +1094,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(193, __c12, 1),
-          nextPageToken: S.String,
+          operations: __S(193, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1124,8 +1124,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(209, __c13, 1),
-          nextPageToken: S.String,
+          rules: __S(209, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRulesResponse" });
   }

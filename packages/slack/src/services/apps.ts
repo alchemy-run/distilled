@@ -146,7 +146,7 @@ export interface ConnectManagerResponse {
   signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateManifestRequest {
-  /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/app-manifests/configuring-apps-with-app-manifests#fields). */
+  /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/reference/app-manifest). */
   manifest: string;
   /** When called with an org token, which specific team to create app on */
   team_id?: string | undefined;
@@ -585,7 +585,7 @@ export interface UpdateDatastoreResponse {
   item?: UpdateDatastoreResponseItemMap | undefined;
 }
 export interface UpdateManifestRequest {
-  /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/app-manifests/configuring-apps-with-app-manifests#fields). As this method entirely _replaces_ any previous configuration, manifest must contain both unmodified and modified fields. */
+  /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/reference/app-manifest). As this method entirely _replaces_ any previous configuration, manifest must contain both unmodified and modified fields. */
   manifest: string;
   /** The ID of the app whose configuration you want to update. */
   app_id: string;
@@ -609,7 +609,7 @@ export interface UpdateUserConnectionResponse {
   ok: boolean;
 }
 export interface ValidateManifestRequest {
-  /** The manifest to be validated. Will be validated against the [app manifest schema - read our guide](/app-manifests/configuring-apps-with-app-manifests#fields). */
+  /** The manifest to be validated. Will be validated against the [app manifest schema - read our guide](/reference/app-manifest). */
   manifest: string;
   /** The ID of the app whose configuration you want to validate. */
   app_id?: string | undefined;

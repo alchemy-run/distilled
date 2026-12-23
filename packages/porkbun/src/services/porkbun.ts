@@ -7663,7 +7663,7 @@ export const renewDomain: API.OperationMethod<
 }));
 
 export type ResendWebhookError = BadRequest | NotFound | PorkbunOpError;
-/** Resend a delivery Re-queue a past delivery to its endpoint. Clones it into a fresh attempt reusing the ORIGINAL event id (so consumers that dedupe on X-Porkbun-Webhook-Id treat it as the same event). The endpoint must still exist and be ACTIVE. The original delivery row is left intact as history. */
+/** Resend a delivery Re-queue a past delivery to its endpoint. Clones it into a fresh attempt reusing the ORIGINAL event id (so consumers that dedupe on X-Porkbun-Webhook-Id treat it as the same event). The endpoint must still exist and be ACTIVE. The original delivery row is left intact as history. At most 10 tests and resends per endpoint per 10 minutes (`RATE_LIMIT_EXCEEDED`); a connected app with limited access can resend only to webhooks it created (`INSUFFICIENT_SCOPE`). */
 export const resendWebhook: API.OperationMethod<
   ResendWebhookRequest,
   WebhookResendResponse,
@@ -7897,7 +7897,7 @@ export const shareApikey: API.OperationMethod<
 }));
 
 export type TestWebhookError = BadRequest | NotFound | PorkbunOpError;
-/** Send a test event Enqueue a `webhook.test` event to the endpoint so you can confirm reachability and that your signature verification works. The endpoint must be ACTIVE. Delivery is asynchronous (usually within a minute). */
+/** Send a test event Enqueue a `webhook.test` event to the endpoint so you can confirm reachability and that your signature verification works. The endpoint must be ACTIVE. Delivery is asynchronous (usually within a minute). At most 10 tests and resends per endpoint per 10 minutes (`RATE_LIMIT_EXCEEDED`); a connected app with limited access can test only webhooks it created (`INSUFFICIENT_SCOPE`). */
 export const testWebhook: API.OperationMethod<
   TestWebhookRequest,
   WebhookTestResponse,

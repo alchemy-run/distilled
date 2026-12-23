@@ -337,31 +337,31 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          runnerId: S.String,
-          runnerName: S.String,
-          instanceId: S.String,
-          containerName: S.String,
+          runnerId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          runnerName: S.String.pipe(S.withDecodingDefaultKey("")),
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          containerName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RunnerInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tag: S.String,
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProfileRef" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tenantId: S.String,
-          jobId: S.String,
-          repository: S.String,
-          runId: S.String,
-          workflowName: S.String,
-          jobName: S.String,
-          conclusion: S.String,
-          jobUrl: S.String,
-          senderLogin: S.String,
-          ref: S.String,
+          tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          repository: S.String.pipe(S.withDecodingDefaultKey("")),
+          runId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          workflowName: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobName: S.String.pipe(S.withDecodingDefaultKey("")),
+          conclusion: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          senderLogin: S.String.pipe(S.withDecodingDefaultKey("")),
+          ref: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           queuedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
@@ -414,8 +414,8 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(20, __c2, 4),
-          paginationCursor: S.String,
+          jobs: __S(20, __c2, 4).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }

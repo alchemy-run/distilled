@@ -89,8 +89,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          embedding: __S(1, __c0, 1),
-          numTokens: S.String,
+          embedding: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
+          numTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "EmbeddingEmbeddingsResponse" });
   }
