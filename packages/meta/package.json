@@ -1,0 +1,198 @@
+{
+  "name": "@distilled.cloud/meta",
+  "version": "1.0.0-rc.24",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alchemy-run/distilled",
+    "directory": "packages/meta"
+  },
+  "files": [
+    "lib",
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "module": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "bun": "./src/index.ts",
+      "worker": "./src/index.ts",
+      "default": "./lib/index.js"
+    },
+    "./Credentials": {
+      "types": "./lib/credentials.d.ts",
+      "bun": "./src/credentials.ts",
+      "worker": "./src/credentials.ts",
+      "default": "./lib/credentials.js"
+    },
+    "./Errors": {
+      "types": "./lib/errors.d.ts",
+      "bun": "./src/errors.ts",
+      "worker": "./src/errors.ts",
+      "default": "./lib/errors.js"
+    },
+    "./Traits": {
+      "types": "./lib/traits.d.ts",
+      "bun": "./src/traits.ts",
+      "worker": "./src/traits.ts",
+      "default": "./lib/traits.js"
+    },
+    "./Pagination": {
+      "types": "./lib/pagination.d.ts",
+      "bun": "./src/pagination.ts",
+      "worker": "./src/pagination.ts",
+      "default": "./lib/pagination.js"
+    },
+    "./Protocol": {
+      "types": "./lib/protocol.d.ts",
+      "bun": "./src/protocol.ts",
+      "worker": "./src/protocol.ts",
+      "default": "./lib/protocol.js"
+    },
+    "./Retry": {
+      "types": "./lib/retry.d.ts",
+      "bun": "./src/retry.ts",
+      "worker": "./src/retry.ts",
+      "default": "./lib/retry.js"
+    },
+    "./Upload": {
+      "types": "./lib/upload.d.ts",
+      "bun": "./src/upload.ts",
+      "worker": "./src/upload.ts",
+      "default": "./lib/upload.js"
+    },
+    "./threads": {
+      "types": "./lib/threads/index.d.ts",
+      "bun": "./src/threads/index.ts",
+      "worker": "./src/threads/index.ts",
+      "distilled-lazy": "./lib/threads/index.lazy.js",
+      "default": "./lib/threads/index.js"
+    },
+    "./threads/Credentials": {
+      "types": "./lib/threads/credentials.d.ts",
+      "bun": "./src/threads/credentials.ts",
+      "worker": "./src/threads/credentials.ts",
+      "default": "./lib/threads/credentials.js"
+    },
+    "./threads/Errors": {
+      "types": "./lib/threads/errors.d.ts",
+      "bun": "./src/threads/errors.ts",
+      "worker": "./src/threads/errors.ts",
+      "default": "./lib/threads/errors.js"
+    },
+    "./threads/Traits": {
+      "types": "./lib/threads/traits.d.ts",
+      "bun": "./src/threads/traits.ts",
+      "worker": "./src/threads/traits.ts",
+      "default": "./lib/threads/traits.js"
+    },
+    "./threads/Pagination": {
+      "types": "./lib/threads/pagination.d.ts",
+      "bun": "./src/threads/pagination.ts",
+      "worker": "./src/threads/pagination.ts",
+      "default": "./lib/threads/pagination.js"
+    },
+    "./threads/Protocol": {
+      "types": "./lib/threads/protocol.d.ts",
+      "bun": "./src/threads/protocol.ts",
+      "worker": "./src/threads/protocol.ts",
+      "default": "./lib/threads/protocol.js"
+    },
+    "./threads/Retry": {
+      "types": "./lib/threads/retry.d.ts",
+      "bun": "./src/threads/retry.ts",
+      "worker": "./src/threads/retry.ts",
+      "default": "./lib/threads/retry.js"
+    },
+    "./threads/*": {
+      "types": "./lib/threads/services/*.d.ts",
+      "bun": "./src/threads/services/*.ts",
+      "worker": "./src/threads/services/*.ts",
+      "distilled-lazy": "./lib/threads/services.lazy/*.js",
+      "default": "./lib/threads/services/*.js"
+    },
+    "./whatsapp": {
+      "types": "./lib/whatsapp/index.d.ts",
+      "bun": "./src/whatsapp/index.ts",
+      "worker": "./src/whatsapp/index.ts",
+      "distilled-lazy": "./lib/whatsapp/index.lazy.js",
+      "default": "./lib/whatsapp/index.js"
+    },
+    "./whatsapp/Credentials": {
+      "types": "./lib/whatsapp/credentials.d.ts",
+      "bun": "./src/whatsapp/credentials.ts",
+      "worker": "./src/whatsapp/credentials.ts",
+      "default": "./lib/whatsapp/credentials.js"
+    },
+    "./whatsapp/Errors": {
+      "types": "./lib/whatsapp/errors.d.ts",
+      "bun": "./src/whatsapp/errors.ts",
+      "worker": "./src/whatsapp/errors.ts",
+      "default": "./lib/whatsapp/errors.js"
+    },
+    "./whatsapp/Traits": {
+      "types": "./lib/whatsapp/traits.d.ts",
+      "bun": "./src/whatsapp/traits.ts",
+      "worker": "./src/whatsapp/traits.ts",
+      "default": "./lib/whatsapp/traits.js"
+    },
+    "./whatsapp/Pagination": {
+      "types": "./lib/whatsapp/pagination.d.ts",
+      "bun": "./src/whatsapp/pagination.ts",
+      "worker": "./src/whatsapp/pagination.ts",
+      "default": "./lib/whatsapp/pagination.js"
+    },
+    "./whatsapp/Protocol": {
+      "types": "./lib/whatsapp/protocol.d.ts",
+      "bun": "./src/whatsapp/protocol.ts",
+      "worker": "./src/whatsapp/protocol.ts",
+      "default": "./lib/whatsapp/protocol.js"
+    },
+    "./whatsapp/Retry": {
+      "types": "./lib/whatsapp/retry.d.ts",
+      "bun": "./src/whatsapp/retry.ts",
+      "worker": "./src/whatsapp/retry.ts",
+      "default": "./lib/whatsapp/retry.js"
+    },
+    "./whatsapp/*": {
+      "types": "./lib/whatsapp/services/*.d.ts",
+      "bun": "./src/whatsapp/services/*.ts",
+      "worker": "./src/whatsapp/services/*.ts",
+      "distilled-lazy": "./lib/whatsapp/services.lazy/*.js",
+      "default": "./lib/whatsapp/services/*.js"
+    },
+    "./*": {
+      "types": "./lib/services/*.d.ts",
+      "bun": "./src/services/*.ts",
+      "worker": "./src/services/*.ts",
+      "distilled-lazy": "./lib/services.lazy/*.js",
+      "default": "./lib/services/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsrs -b",
+    "convert": "node --conditions=bun scripts/graph/convert.ts && node --conditions=bun scripts/threads/convert.ts && node --conditions=bun scripts/whatsapp/convert.ts",
+    "generate": "node --conditions=bun scripts/graph/generate.ts && node --conditions=bun scripts/threads/generate.ts && node --conditions=bun scripts/whatsapp/generate.ts",
+    "typecheck": "tsrs -p tsconfig.json",
+    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-meta-business specs/spec-mirror-meta-threads specs/spec-mirror-whatsapp",
+    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-meta-business specs/spec-mirror-meta-threads specs/spec-mirror-whatsapp"
+  },
+  "dependencies": {
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/upload": "workspace:*"
+  },
+  "devDependencies": {
+    "@distilled.cloud/dev": "workspace:*",
+    "@types/node": "catalog:",
+    "yaml": "catalog:"
+  },
+  "peerDependencies": {
+    "effect": "catalog:"
+  },
+  "distilled": {
+    "generatedAt": "2026-12-23",
+    "specUpdatedAt": "2026-11-30"
+  }
+}

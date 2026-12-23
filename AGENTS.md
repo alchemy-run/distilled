@@ -22,7 +22,7 @@ number.
    it by hand in a new `src/*.ts` module, even with core's `API.make*`
    builders. Hand-written operations are only for SDKs that have no spec and
    write every operation by hand. Example: Meta's `GET /search` and
-   `GET /ads_archive` go in `packages/meta-business/patches/`, like
+   `GET /ads_archive` go in `packages/meta/patches/graph/`, like
    `packages/doppler/patches/cli-auth.patch.json` adds the Doppler CLI login
    operations.
 2. **Do not edit generated files.** `packages/*/src/services/` comes only from
