@@ -2,8 +2,8 @@
 
 Effect-native [X API v2](https://docs.x.com/x-api) SDK, generated from X's own
 OpenAPI description, [`https://api.x.com/2/openapi.json`](https://api.x.com/2/openapi.json).
-The [X Ads API](#x-ads-api) is a service of the same package, at
-`@distilled.cloud/x/ads`.
+The [X Ads API](#x-ads-api) and the [X Money API](#x-money-api) are services
+of the same package, at `@distilled.cloud/x/ads` and `@distilled.cloud/x/money`.
 
 Every operation of the spec is here, exported from the package root: posts,
 users, likes, reposts, bookmarks, lists, media upload, direct messages, Chat,
@@ -254,3 +254,89 @@ map onto typed Effect errors:
 `TooManyRequests`, `ServiceUnavailable`, and `InternalServerError` parse retry
 wait hints from `Retry-After`, `RateLimit`, `x-account-rate-limit-reset`
 (taking precedence per X Ads docs), and `x-rate-limit-reset`.
+
+## X Money API
+
+`@distilled.cloud/x/money` is the [X Money (X Pay) business API](https://api.money.x.com/docs),
+generated from X's own OpenAPI description,
+[`https://api.money.x.com/docs/openapi.yaml`](https://api.money.x.com/docs/openapi.yaml).
+It has its own credentials, errors and retry policy.
+
+It covers all 30 operations: checkout sessions, account exchanges and
+accounts, customers, payments (instant charges, authorizations, captures),
+refunds, payouts, disputes and evidence uploads, and settlements.
+
+### Quick start
+
+Send a customer to a hosted checkout, then refund the newest succeeded
+payment.
+
+```ts
+import { Effect, Layer, Stream } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as XMoney from "@distilled.cloud/x/money";
+
+const program = Effect.gen(function* () {
+  // 1. Send a customer to a hosted checkout for one item.
+  const session = yield* XMoney.createCheckoutSession({
+    line_items: [{ name: "Launch tee", amount: "1999", currency: "USD", quantity: 1 }],
+    success_url: "https://example.com/success",
+    failure_url: "https://example.com/failure",
+    reference: "order-8471",
+  });
+  yield* Effect.log(`Redirect the customer to ${session.url}`);
+
+  // 2. Find the newest succeeded payment, fetching more pages as needed.
+  const [payment] = yield* XMoney.listPayments
+    .items({ status: "SUCCEEDED", limit: 100 })
+    .pipe(Stream.take(1), Stream.runCollect);
+  if (!payment?.id) return;
+
+  // 3. Refund it in full. The SDK sends an Idempotency-Key for you.
+  const refund = yield* XMoney.createRefund({ payment: payment.id, reference: "refund-8471" });
+  yield* Effect.log(`Refund ${refund.id}: ${refund.status}`);
+});
+
+const Live = Layer.mergeAll(FetchHttpClient.layer, XMoney.CredentialsFromEnv);
+
+program.pipe(Effect.provide(Live), Effect.runPromise);
+```
+
+### Auth
+
+`XMONEY_API_KEY` is sent as `Authorization: Bearer`: a secret key from the
+X Money for Business dashboard (Developer settings). A sandbox key
+(`xmsk_test_...`) runs against test data; a live key (`xmsk_prod_...`) moves
+real funds. `XMONEY_BASE_URL` sets another API origin (default
+`https://api.money.x.com`). `XMoney.fromApiKey({ apiKey: Redacted.make(key) })`
+builds the same layer from a value.
+
+### Idempotency and test outcomes
+
+Every POST that takes an `Idempotency-Key` gets a fresh UUID when you pass no
+`idempotencyKey`; the SDK's retries reuse it. With a sandbox key,
+`xmTestOutcome` sets the `Xm-Test-Outcome` header to force a decline, an
+expiry or a dispute.
+
+### Amounts and timestamps
+
+The API sends 64-bit integers (amounts, fees, `created_at` and the other
+epoch-millisecond times) as JSON strings, as the spec declares them, so their
+types are `string`.
+
+### Pagination
+
+The list operations take `limit` and `starting_after`: `.pages(input)` streams
+each response and `.items(input)` streams the entries of `data`, passing the
+last item's `id` on until a page comes back empty or short.
+
+### Errors
+
+A failed call fails with core's status classes (`BadRequest`,
+`Unauthorized`, `NotFound`, `Conflict`, `TooManyRequests`,
+`InternalServerError`, ...). Their `message` is X Money's `message`, and
+`body.code` its stable code (`INVALID_REQUEST`, `INSUFFICIENT_FUNDS`,
+`IDEMPOTENCY_CONFLICT`, ...). A declined create is not an error: it returns the
+payment in `DECLINED` with the cause in `last_error`.
+
+Webhook signature verification (`xm-signature`) is not in this SDK yet.
