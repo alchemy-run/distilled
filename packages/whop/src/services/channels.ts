@@ -155,33 +155,35 @@ export interface ChannelMember {
   /** User ID */
   user_id: string;
 }
-/** Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created. */
+/** Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any. */
 export interface CreateChannelRequestIcon {
   /** File ID, prefixed `file_`. */
   id: string;
 }
-/** Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer. */
+/** Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation. */
 export type CreateChannelRequestKind = "private" | "community" | "support";
 /** Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group. */
 export type CreateChannelRequestParticipantUserIdsList = Array<string>;
 export interface CreateChannelRequest {
   /** Owning account ID, prefixed `biz_`. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context. */
   account_id?: string | undefined;
+  /** Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied. */
+  create_experience?: boolean | undefined;
   /** Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation. */
   customer_user_id?: string | undefined;
   /** Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`. */
   external_id?: string | undefined;
-  /** Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created. */
+  /** Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any. */
   icon?: CreateChannelRequestIcon | undefined;
-  /** Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer. */
+  /** Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation. */
   kind: CreateChannelRequestKind | (string & {});
-  /** Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name. */
+  /** Display name for a new channel and its Chat experience, if any. */
   name?: string | undefined;
   /** Whether app notifications are on for any channel kind. Webhooks fire either way. Defaults to `true`. Used only when a channel is created; change an existing channel with `PATCH /channels/:id`. */
   notifications_enabled?: boolean | undefined;
   /** Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group. */
   participant_user_ids?: CreateChannelRequestParticipantUserIdsList | undefined;
-  /** Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached. */
+  /** Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment. */
   product_id?: string | undefined;
   /** Sender ID, prefixed `user_`. Private channels only. Required for account API keys; omit when authenticating as a user. Requires channel management permission on the account. */
   sender_user_id?: string | undefined;
@@ -287,11 +289,11 @@ export interface Channel {
   created_at: string;
   /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
   deleted_at: string | null;
-  /** Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience. */
+  /** Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience. */
   experience_id: string | null;
   /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
   external_id: string | null;
-  /** The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
+  /** The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
   icon: File | null;
   /** Existing public channel ID, preserved across REST and chat clients. */
   id: string;
@@ -302,7 +304,7 @@ export interface Channel {
   membership: ChannelMember | null;
   /** Moderation settings of a community or livestream channel. `null` for private and support channels. */
   moderation: ChannelModeration | null;
-  /** Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
+  /** Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
   name: string | null;
   /** Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks. */
   notifications_enabled: boolean;
@@ -580,11 +582,11 @@ export interface ChannelListItem {
   created_at: string;
   /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
   deleted_at: string | null;
-  /** Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience. */
+  /** Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience. */
   experience_id: string | null;
   /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
   external_id: string | null;
-  /** The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
+  /** The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
   icon: File | null;
   /** Existing public channel ID, preserved across REST and chat clients. */
   id: string;
@@ -598,7 +600,7 @@ export interface ChannelListItem {
   membership: ChannelMember | null;
   /** Moderation settings of a community or livestream channel. `null` for private and support channels. */
   moderation: ChannelModeration | null;
-  /** Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
+  /** Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
   name: string | null;
   /** Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks. */
   notifications_enabled: boolean;
@@ -669,7 +671,7 @@ export interface UnpinChannelRequest {
   idempotency_key?: string | undefined;
 }
 export interface UnpinChannelResponse {}
-/** Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon. */
+/** Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon. */
 export type UpdateChannelRequestIcon = CreateChannelRequestIcon;
 /** Words blocked in the channel. An empty list clears the blocklist. */
 export type UpdateChannelRequestModerationBannedWordsList = Array<string>;
@@ -697,11 +699,11 @@ export interface UpdateChannelRequest {
   id: string;
   /** Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it. */
   external_id?: string | null | undefined;
-  /** Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon. */
+  /** Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon. */
   icon?: CreateChannelRequestIcon | null | undefined;
   /** Moderation settings, accepted only for community channels. Requires chat moderation permission. Omitted settings are preserved. */
   moderation?: UpdateChannelRequestModeration | undefined;
-  /** Replacement display name for any channel kind. Send `null` to clear a private or support channel name. Community channels require a name and also rename the experience. */
+  /** Display name for any channel kind. Also renames the experience, if any. Use `null` to clear. Experience-backed channels require a name. */
   name?: string | null | undefined;
   /** Whether app notifications are on for any channel kind. Webhooks fire either way. Omit to preserve the current setting. */
   notifications_enabled?: boolean | undefined;
@@ -754,7 +756,7 @@ export const createChannel: API.OperationMethod<
 }));
 
 export type DeleteChannelError = Forbidden | NotFound | WhopOpError;
-/** Delete Channel Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels delete their backing experience and accept account API keys with the `experience:delete` permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant. */
+/** Delete Channel Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed channels delete their backing experience and require `experience:delete`. Deleting a support channel requires `support_chat:create` on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission. */
 export const deleteChannel: API.OperationMethod<
   DeleteChannelRequest,
   DeleteChannelResponse,
@@ -946,7 +948,7 @@ export const unpinChannel: API.OperationMethod<
 }));
 
 export type UpdateChannelError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Channel Update a channel. Community icon changes update the experience logo and require `experience:update`. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only. */
+/** Update Channel Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update the experience logo and require `experience:update`. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity. Account API keys can update community channels only. */
 export const updateChannel: API.OperationMethod<
   UpdateChannelRequest,
   Channel,
@@ -1153,6 +1155,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
+          create_experience: S.optional(S.Boolean),
           customer_user_id: S.optional(S.String),
           external_id: S.optional(S.String),
           icon: S.optional(__S(352, __c11, 0)),

@@ -156,6 +156,22 @@ export interface UserSummary {
   /** Public username. */
   username: string;
 }
+/** The setup step. `kyc` is identity or business verification. `checkout_limit` is a higher checkout price limit. */
+export type PartnerReferralRequestLeadSetupStepAction =
+  | "kyc"
+  | "checkout_limit"
+  | "financing"
+  | "card"
+  | "ads";
+/** `incomplete` until Whop approves the step for the business. `completed` when Whop approved it and the partner is not credited for it. `activated` when Whop approved it and the partner helped with it. */
+export type PartnerReferralRequestLeadSetupStepStatus = "incomplete" | "completed" | "activated";
+export interface PartnerReferralRequestLeadSetupStep {
+  /** The setup step. `kyc` is identity or business verification. `checkout_limit` is a higher checkout price limit. */
+  action: PartnerReferralRequestLeadSetupStepAction;
+  /** `incomplete` until Whop approves the step for the business. `completed` when Whop approved it and the partner is not credited for it. `activated` when Whop approved it and the partner helped with it. */
+  status: PartnerReferralRequestLeadSetupStepStatus;
+}
+export type PartnerReferralRequestLeadSetupStepsList = Array<PartnerReferralRequestLeadSetupStep>;
 export interface PartnerReferralRequestLead {
   /** The business type Whop classified the business into, the same value as the account's `business_type`, such as `education`. `null` until the business is classified. */
   business_type: string | null;
@@ -173,6 +189,7 @@ export interface PartnerReferralRequestLead {
   owner_phone: string | null;
   /** The revenue range the owner picked at signup, such as `0-50k` or `50-250k`. `null` when they skipped it. */
   revenue_band: string | null;
+  setup_steps: PartnerReferralRequestLeadSetupStepsList;
   /** When the business was created, as an ISO 8601 timestamp. */
   signed_up_at: string;
   /** The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither. */
@@ -215,8 +232,13 @@ export interface PartnerReferralReward {
   reward_amount: Money;
 }
 export type PartnerReferralRequestRewardsList = Array<PartnerReferralReward>;
-/** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. */
-export type PartnerReferralRequestStatus = "pending" | "accepted" | "denied" | "cancelled";
+/** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales. */
+export type PartnerReferralRequestStatus =
+  | "not_started"
+  | "pending"
+  | "accepted"
+  | "denied"
+  | "cancelled";
 /** Why the request reached its status. `expired` means a lead offer got no answer before `expires_at`. `passed` means the partner turned down a lead offer. `withdrawn` means the partner cancelled their own request. `null` for any other status. */
 export type PartnerReferralRequestStatusReason = "expired" | "passed" | "withdrawn";
 export interface PartnerReferralRequest {
@@ -232,7 +254,7 @@ export interface PartnerReferralRequest {
   expires_at: string | null;
   /** Partner referral request ID, prefixed `prfr_`. */
   id: string;
-  /** The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types. */
+  /** The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types. */
   lead: PartnerReferralRequestLead | null;
   /** Maximum permitted redemptions, when limited. */
   max_redemptions: number | null;
@@ -249,7 +271,7 @@ export interface PartnerReferralRequest {
   /** How the referral request was initiated. */
   request_type: PartnerReferralRequestRequestType;
   rewards: PartnerReferralRequestRewardsList;
-  /** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. */
+  /** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales. */
   status: PartnerReferralRequestStatus | null;
   /** Why the request reached its status. `expired` means a lead offer got no answer before `expires_at`. `passed` means the partner turned down a lead offer. `withdrawn` means the partner cancelled their own request. `null` for any other status. */
   status_reason: PartnerReferralRequestStatusReason | null;
@@ -350,6 +372,7 @@ export interface GetPartnerReferralRequestRequest {
   id: string;
 }
 export type ListPartnerReferralRequestsRequestStatus =
+  | "not_started"
   | "pending"
   | "accepted"
   | "denied"
@@ -430,7 +453,7 @@ export const acceptPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<AcceptPartnerReferralRequestRequest>,
-  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(62, __c3, 14) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -448,7 +471,7 @@ export const cancelPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<CancelPartnerReferralRequestRequest>,
-  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(62, __c3, 14) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -471,7 +494,7 @@ export const createPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreatePartnerReferralRequestRequest>,
-  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(62, __c3, 14) as any as S.Schema<PartnerReferralRequest>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -489,7 +512,7 @@ export const declinePartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<DeclinePartnerReferralRequestRequest>,
-  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(62, __c3, 14) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -507,7 +530,7 @@ export const getPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetPartnerReferralRequestRequest>,
-  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(62, __c3, 14) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -555,7 +578,7 @@ export const updatePartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<UpdatePartnerReferralRequestRequest>,
-  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(62, __c3, 14) as any as S.Schema<PartnerReferralRequest>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -663,6 +686,15 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          action: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "PartnerReferralRequestLeadSetupStep" });
+    case 8:
+      return S.Array(__S(55, __c3, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           business_type: S.NullOr(S.String),
           country: S.NullOr(S.String),
           industry_type: S.NullOr(__S(50, __c3, 2)),
@@ -671,18 +703,19 @@ function __c3(j: number): any {
           owner_email: S.NullOr(S.String),
           owner_phone: S.NullOr(S.String),
           revenue_band: S.NullOr(S.String),
+          setup_steps: __S(56, __c3, 8),
           signed_up_at: S.String,
           website: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PartnerReferralRequestLead" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "AccountSummary" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -691,20 +724,20 @@ function __c3(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           bot_qualification_type: S.NullOr(S.String),
           id: S.String,
-          qualification_amount: __S(57, __c3, 9),
+          qualification_amount: __S(59, __c3, 11),
           recipient: S.NullOr(S.String),
           recipient_id: S.NullOr(S.String),
-          reward_amount: __S(57, __c3, 9),
+          reward_amount: __S(59, __c3, 11),
         }),
       ).annotate({ identifier: "PartnerReferralReward" });
-    case 11:
-      return S.Array(__S(58, __c3, 10));
-    case 12:
+    case 13:
+      return S.Array(__S(60, __c3, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(__S(48, __c3, 0)),
@@ -713,15 +746,15 @@ function __c3(j: number): any {
           created_at: S.String,
           expires_at: S.NullOr(S.String),
           id: S.String,
-          lead: S.NullOr(__S(55, __c3, 7)),
+          lead: S.NullOr(__S(57, __c3, 9)),
           max_redemptions: S.NullOr(S.Number),
           member_id: S.NullOr(S.String),
           message: S.NullOr(S.String),
           name: S.NullOr(S.String),
           partner: __S(54, __c3, 6),
-          referring_account: S.NullOr(__S(56, __c3, 8)),
+          referring_account: S.NullOr(__S(58, __c3, 10)),
           request_type: S.String,
-          rewards: __S(59, __c3, 11),
+          rewards: __S(61, __c3, 13),
           status: S.NullOr(S.String),
           status_reason: S.NullOr(S.String),
           updated_at: S.String,
@@ -806,7 +839,7 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/partner_referral_requests", code: 200 })),
       ).annotate({ identifier: "ListPartnerReferralRequestsRequest" });
     case 1:
-      return S.Array(__S(60, __c3, 12));
+      return S.Array(__S(62, __c3, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({

@@ -222,7 +222,7 @@ export interface CreateWebhookRequest {
   enabled?: boolean | undefined;
   /** The events to send the webhook for, in dot form (for example `payment.succeeded`). */
   events?: CreateWebhookRequestEventsList | undefined;
-  /** The account or app to create the webhook for. Defaults to the current account. */
+  /** The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default. */
   resource_id?: string | null | undefined;
   /** A label for the webhook, shown in the dashboard. Up to 255 characters. */
   title?: string | null | undefined;
@@ -485,8 +485,10 @@ export interface Webhook {
   id: string;
   /** When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed. */
   last_failure_at: string | null;
-  /** ID of the resource (account or app) this webhook is attached to. */
+  /** ID of the resource (account, app or user) this webhook is attached to. */
   resource_id: string;
+  /** When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`. */
+  test_passed_at: string | null;
   testable_events: WebhookTestableEventsList;
   /** A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set. */
   title: string | null;
@@ -680,7 +682,7 @@ export interface ListWebhookDeliveriesResponse {
   page_info: ListWebhookDeliveriesResponsePageInfo;
 }
 export interface ListWebhooksRequest {
-  /** The unique identifier of the account to list webhooks for. */
+  /** The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key. */
   account_id?: string | undefined;
   /** Only return webhooks attached to this app. Omit to list the account's own webhooks. */
   app_id?: string | undefined;
@@ -838,8 +840,10 @@ export interface WebhookListItem {
   id: string;
   /** When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed. */
   last_failure_at: string | null;
-  /** ID of the resource (account or app) this webhook is attached to. */
+  /** ID of the resource (account, app or user) this webhook is attached to. */
   resource_id: string;
+  /** When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`. */
+  test_passed_at: string | null;
   /** A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set. */
   title: string | null;
   /** Destination URL where webhook payloads are delivered via HTTP POST. */
@@ -1355,6 +1359,7 @@ function __c5(j: number): any {
           id: S.String,
           last_failure_at: S.NullOr(S.String),
           resource_id: S.String,
+          test_passed_at: S.NullOr(S.String),
           testable_events: __S(24, __c6, 0),
           title: S.NullOr(S.String),
           url: S.String,
@@ -1482,6 +1487,7 @@ function __c11(j: number): any {
           id: S.String,
           last_failure_at: S.NullOr(S.String),
           resource_id: S.String,
+          test_passed_at: S.NullOr(S.String),
           title: S.NullOr(S.String),
           url: S.String,
           webhook_secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
