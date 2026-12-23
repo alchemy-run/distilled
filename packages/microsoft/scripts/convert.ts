@@ -427,4 +427,11 @@ console.log(
   `✅ ${written} Smithy models (${totalOps} operations, ${totalPaginated} paginated) → ${outDir}`,
 );
 
-await finalizeConvert({ root: rootDir });
+await finalizeConvert({
+  root: rootDir,
+  telemetry: {
+    system: "microsoft-graph-api",
+    prefix: "MicrosoftGraph",
+    labelNamespace: "microsoft_graph",
+  },
+});

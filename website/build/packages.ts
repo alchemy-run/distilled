@@ -140,10 +140,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "archil",
     ],
   ],
-  [
-    "Identity",
-    ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph", "verified-inc"],
-  ],
+  ["Identity", ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft", "verified-inc"]],
   ["Secrets & certificates", ["onepassword", "doppler", "infisical", "unkey", "acme", "zerossl"]],
   [
     "Payments",
@@ -337,7 +334,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   attio: "crm records companies people deals lists pipelines notes tasks",
   workos: "auth sso",
   okta: "auth sso",
-  "microsoft-graph": "entra azure ad active directory microsoft 365 office",
+  microsoft: "graph entra azure ad active directory microsoft 365 office",
   "better-auth": "auth sessions self-hosted",
   onepassword: "secrets 1password connect events audit users partnership",
   doppler: "secrets env",

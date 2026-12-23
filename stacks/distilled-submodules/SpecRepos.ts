@@ -148,7 +148,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "meta", mirror: "meta-threads", source: "meta-threads" },
   { package: "meta", mirror: "whatsapp", source: "whatsapp" },
   { package: "metabase" },
-  { package: "microsoft-graph" },
+  { package: "microsoft", mirror: "microsoft-graph" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },

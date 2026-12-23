@@ -52,6 +52,13 @@ describe("mirror identity", () => {
     expect(SPEC_REPOS.some((r) => r.package === "gcp")).toBe(false);
   });
 
+  test("Microsoft keeps its existing mirror and logical IDs", () => {
+    const microsoft = SPEC_REPOS.find((r) => r.package === "microsoft")!;
+    expect(microsoft).toEqual({ package: "microsoft", mirror: "microsoft-graph" });
+    expect(repositoryName(microsoft)).toBe("spec-mirror-microsoft-graph");
+    expect(SPEC_REPOS.some((r) => r.package === "microsoft-graph")).toBe(false);
+  });
+
   test("Meta keeps the three mirrors of the packages it replaced", () => {
     const meta = SPEC_REPOS.filter((r) => r.package === "meta");
     expect(meta.map(repositoryName)).toEqual([
@@ -63,7 +70,7 @@ describe("mirror identity", () => {
   });
 
   test("all other providers retain their package-based identity", () => {
-    const renamed = new Set(["prisma", "wechat", "reddit", "expo", "google", "meta"]);
+    const renamed = new Set(["prisma", "wechat", "reddit", "expo", "google", "meta", "microsoft"]);
     for (const specRepo of SPEC_REPOS) {
       if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();

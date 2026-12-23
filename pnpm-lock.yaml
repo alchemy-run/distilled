@@ -1956,7 +1956,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
-  packages/microsoft-graph:
+  packages/microsoft:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*
@@ -1974,6 +1974,19 @@ importers:
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
+
+  packages/microsoft-graph:
+    dependencies:
+      '@distilled.cloud/microsoft':
+        specifier: workspace:*
+        version: link:../microsoft
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
 
   packages/modal:
     dependencies:
