@@ -244,6 +244,8 @@ export interface TaskExecStartRequest {
   env?: StringMap | undefined;
   /** Applied in order. Cannot be combined with secret_ids or env. */
   secretSources?: SecretSourceList | undefined;
+  /** Whether to wait for the Sandbox to become ready (e.g. for its readiness probe to pass) before starting the command. When unset, the command waits on persistent Sandboxes only. */
+  awaitReadiness?: boolean | undefined;
 }
 export interface TaskExecStartResponse {}
 export interface TaskExecStdinStatusRequest {
@@ -1487,6 +1489,7 @@ function __c31(j: number): any {
           containerId: S.optional(S.String),
           env: S.optional(__S(16, __c4, 0)),
           secretSources: S.optional(__S(11, __c2, 3)),
+          awaitReadiness: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
