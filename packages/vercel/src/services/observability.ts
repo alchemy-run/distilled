@@ -228,7 +228,7 @@ export interface ListObservabilityMetricsRequest {
   teamId: string;
   /** Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`). */
   projectId?: ListObservabilityMetricsRequestProjectIdList | undefined;
-  /** Case-insensitive substring of the metric ID, not its description. */
+  /** Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only). */
   search?: string | undefined;
   /** Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows. */
   activeSince?: string | undefined;
@@ -893,7 +893,7 @@ export type ListObservabilityMetricsError =
   | PaymentRequired
   | Forbidden
   | VercelOpError;
-/** List metrics Returns the system metrics available to a team and the custom metrics recently observed for its projects. Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately. Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity. */
+/** List metrics Returns the system metrics available to a team and the custom metrics recently observed for its projects. Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately. Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity. */
 export const listObservabilityMetrics: API.OperationMethod<
   ListObservabilityMetricsRequest,
   ListObservabilityMetricsResponse,

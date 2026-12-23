@@ -12718,6 +12718,14 @@ export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesI
 /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
 export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenEnvironmentList =
   Array<string>;
+export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleItem =
+  | "ADMIN"
+  | "USER";
+export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleList =
+  Array<
+    | UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleItem
+    | (string & {})
+  >;
 export interface UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhen {
   /** Applies only when the token is minted for one of these roles. */
   role?:
@@ -12726,6 +12734,9 @@ export interface UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimR
   /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
   environment?:
     | UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenEnvironmentList
+    | undefined;
+  user_role?:
+    | UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhenUserRoleList
     | undefined;
 }
 export type UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemClaimsValueCase0 =
