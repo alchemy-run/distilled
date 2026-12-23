@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/dev",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "description": "Dev-time internals of the distilled SDKs: the code generator and test helpers.",
   "license": "Apache-2.0",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/agent37",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "description": "Effect-native Agent37 SDK for the Sandbox API and the Agent API, generated from a description hand-authored from Agent37's public docs.",
   "license": "Apache-2.0",
   "repository": {

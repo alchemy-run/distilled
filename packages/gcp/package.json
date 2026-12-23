@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/gcp",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "description": "The old name of @distilled.cloud/google. Re-exports every module of it.",
   "license": "Apache-2.0",
   "repository": {
