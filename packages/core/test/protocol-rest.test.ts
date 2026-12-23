@@ -659,6 +659,42 @@ describe("restProtocol success decoding", () => {
     ).toBeNull();
   });
 
+  describe("an output with no members (the spec declares no body)", () => {
+    const bodylessOp = API.make(() => ({
+      input: ThingInput,
+      output: L.Struct({}),
+      errors: [],
+      serviceErrors: API_ERRORS as any,
+      protocol: DefaultProtocol,
+    }));
+
+    test.each([
+      [null, () => json(null)],
+      ["OK", () => new Response("OK", { status: 200 })],
+      [[1], () => json([1])],
+      [{}, () => new Response(null, { status: 200 })],
+    ])("strict validation passes the body %j through unchecked", async (expected, body) => {
+      expect(
+        await succeed(
+          bodylessOp({ id: "t1" }),
+          fakeClient(body),
+          creds(),
+          ResponseValidation.strict,
+        ),
+      ).toEqual(expected);
+    });
+
+    test("a 4xx still fails with its error", async () => {
+      const error = await failWith(
+        bodylessOp({ id: "t1" }),
+        fakeClient(() => json(null, 404)),
+        creds(),
+        ResponseValidation.strict,
+      );
+      expect(error).toBeInstanceOf(NotFound);
+    });
+  });
+
   test("an empty 200 body decodes to an empty string when the output is a string", async () => {
     const getText = API.make(() => ({
       input: S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
