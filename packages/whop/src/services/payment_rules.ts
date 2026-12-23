@@ -110,7 +110,7 @@ export interface ActivatePaymentRuleRequest {
 }
 /** What this account's rule requests when every condition matches. One applicable account-rule action wins, in this order: `allow`, `block`, `review`, `enforce_3ds`. An `allow` overrides this account's other rules, never Whop's own fraud controls. A `review` requests authorization without capture for an eligible card payment through Whop Payments. Off-session renewals require `off_session_payment_rules` to be enabled. Automatic capture is scheduled for 48 hours after authorization. Capture or void the payment before then to decide sooner. Capture may complete later or fail. Review is skipped for unsupported methods, numbered invoice payments, and payments already configured for manual capture. An `enforce_3ds` is skipped when the account rule cannot apply a challenge. Other 3DS requirements still apply. A rule on `avs_check` or `cvv_check` accepts `block` or `review`. Whop authorizes a freshly entered card first. When the rule matches the bank's result, `block` voids and declines the payment. A `review` holds it for you to capture or void, with the same automatic capture. */
 export type PaymentRuleAction = "allow" | "block" | "review" | "enforce_3ds";
-/** The payment attribute this condition reads. */
+/** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
 export type PaymentRuleConditionField =
   | "risk_score"
   | "amount_in_usd"
@@ -121,8 +121,10 @@ export type PaymentRuleConditionField =
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
+  | "billing_street"
   | "customer_email"
   | "email_domain"
+  | "user_age_hours"
   | "ip_address"
   | "ip_country"
   | "avs_check"
@@ -145,7 +147,7 @@ export type PaymentRuleConditionValueCase2List = Array<string>;
 /** The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results. */
 export type PaymentRuleConditionValue = number | string | PaymentRuleConditionValueCase2List;
 export interface PaymentRuleCondition {
-  /** The payment attribute this condition reads. */
+  /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
   field: PaymentRuleConditionField;
   /** How the payment attribute is compared to the value. */
   operator: PaymentRuleConditionOperator;
@@ -182,7 +184,7 @@ export interface PaymentRule {
 }
 /** What this account's rule requests when every condition matches. One applicable account-rule action wins, in this order: `allow`, `block`, `review`, `enforce_3ds`. An `allow` overrides this account's other rules, never Whop's own fraud controls. A `review` requests authorization without capture for an eligible card payment through Whop Payments. Off-session renewals require `off_session_payment_rules` to be enabled. Automatic capture is scheduled for 48 hours after authorization. Capture or void the payment before then to decide sooner. Capture may complete later or fail. Review is skipped for unsupported methods, numbered invoice payments, and payments already configured for manual capture. An `enforce_3ds` is skipped when the account rule cannot apply a challenge. Other 3DS requirements still apply. A rule on `avs_check` or `cvv_check` accepts `block` or `review`. Whop authorizes a freshly entered card first. When the rule matches the bank's result, `block` voids and declines the payment. A `review` holds it for you to capture or void, with the same automatic capture. */
 export type CreatePaymentRuleRequestAction = "allow" | "block" | "review" | "enforce_3ds";
-/** The payment attribute this condition reads. */
+/** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
 export type CreatePaymentRuleRequestConditionsAllItemField =
   | "risk_score"
   | "amount_in_usd"
@@ -193,8 +195,10 @@ export type CreatePaymentRuleRequestConditionsAllItemField =
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
+  | "billing_street"
   | "customer_email"
   | "email_domain"
+  | "user_age_hours"
   | "ip_address"
   | "ip_country"
   | "avs_check"
@@ -214,7 +218,7 @@ export type CreatePaymentRuleRequestConditionsAllItemOperator =
   | "ends_with"
   | "in_cidr";
 export interface CreatePaymentRuleRequestConditionsAllItem {
-  /** The payment attribute this condition reads. */
+  /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
   field: CreatePaymentRuleRequestConditionsAllItemField | (string & {});
   /** How the payment attribute is compared to the value. */
   operator: CreatePaymentRuleRequestConditionsAllItemOperator | (string & {});
@@ -257,6 +261,24 @@ export interface GetPaymentRuleRequest {
   /** The payment rule ID. */
   id: string;
 }
+export interface GetPaymentRuleCheckSharesRequest {
+  /** The account to read. Defaults to the account the request is acting for. */
+  account_id?: string | undefined;
+}
+export interface PaymentRuleCheckShare {
+  /** How many payments in this sample had a result for this check. At most 1,000. */
+  count: number;
+  /** How many of those payments had a Not available result. */
+  unavailable_count: number;
+  /** The fraction of this sample whose bank result is Not available. A number from 0 to 1. `null` when `count` is under 50. */
+  unavailable_share: number | null;
+}
+export interface PaymentRuleCheckShares {
+  /** The billing address result for this sample. */
+  avs: PaymentRuleCheckShare;
+  /** The card security code result for this sample. */
+  cvv: PaymentRuleCheckShare;
+}
 export interface ListPaymentRuleFieldsRequest {
   /** The account to list fields for. Defaults to the account the request is acting for. */
   account_id?: string | undefined;
@@ -264,7 +286,7 @@ export interface ListPaymentRuleFieldsRequest {
 /** The actions a rule that reads this field can take. */
 export type PaymentRuleFieldActionsItem = "allow" | "block" | "review" | "enforce_3ds";
 export type PaymentRuleFieldActionsList = Array<PaymentRuleFieldActionsItem>;
-/** The payment attribute this condition reads. */
+/** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
 export type PaymentRuleFieldField =
   | "risk_score"
   | "amount_in_usd"
@@ -275,8 +297,10 @@ export type PaymentRuleFieldField =
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
+  | "billing_street"
   | "customer_email"
   | "email_domain"
+  | "user_age_hours"
   | "ip_address"
   | "ip_country"
   | "avs_check"
@@ -309,7 +333,7 @@ export type PaymentRuleFieldStage = "before_authorization" | "after_authorizatio
 export type PaymentRuleFieldType = "integer" | "number" | "string";
 export interface PaymentRuleField {
   actions: PaymentRuleFieldActionsList;
-  /** The payment attribute this condition reads. */
+  /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
   field: PaymentRuleFieldField;
   /** The largest value this field accepts, or `null` when the field is not numeric. */
   maximum: number | null;
@@ -365,7 +389,7 @@ export interface ListPaymentRulesResponse {
 }
 /** What this account's rule requests when every condition matches. One applicable account-rule action wins, in this order: `allow`, `block`, `review`, `enforce_3ds`. An `allow` overrides this account's other rules, never Whop's own fraud controls. A `review` requests authorization without capture for an eligible card payment through Whop Payments. Off-session renewals require `off_session_payment_rules` to be enabled. Automatic capture is scheduled for 48 hours after authorization. Capture or void the payment before then to decide sooner. Capture may complete later or fail. Review is skipped for unsupported methods, numbered invoice payments, and payments already configured for manual capture. An `enforce_3ds` is skipped when the account rule cannot apply a challenge. Other 3DS requirements still apply. A rule on `avs_check` or `cvv_check` accepts `block` or `review`. Whop authorizes a freshly entered card first. When the rule matches the bank's result, `block` voids and declines the payment. A `review` holds it for you to capture or void, with the same automatic capture. */
 export type ReplacePaymentRuleRequestAction = "allow" | "block" | "review" | "enforce_3ds";
-/** The payment attribute this condition reads. */
+/** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
 export type ReplacePaymentRuleRequestConditionsAllItemField =
   | "risk_score"
   | "amount_in_usd"
@@ -376,8 +400,10 @@ export type ReplacePaymentRuleRequestConditionsAllItemField =
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
+  | "billing_street"
   | "customer_email"
   | "email_domain"
+  | "user_age_hours"
   | "ip_address"
   | "ip_country"
   | "avs_check"
@@ -397,7 +423,7 @@ export type ReplacePaymentRuleRequestConditionsAllItemOperator =
   | "ends_with"
   | "in_cidr";
 export interface ReplacePaymentRuleRequestConditionsAllItem {
-  /** The payment attribute this condition reads. */
+  /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
   field: ReplacePaymentRuleRequestConditionsAllItemField | (string & {});
   /** How the payment attribute is compared to the value. */
   operator: ReplacePaymentRuleRequestConditionsAllItemOperator | (string & {});
@@ -448,8 +474,8 @@ export const activatePaymentRule: API.OperationMethod<
   ActivatePaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ActivatePaymentRuleRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<PaymentRule>,
+  input: __S(48, __c6, 0) as any as S.Schema<ActivatePaymentRuleRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<PaymentRule>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -466,8 +492,8 @@ export const createPaymentRule: API.OperationMethod<
   CreatePaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreatePaymentRuleRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<PaymentRule>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreatePaymentRuleRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<PaymentRule>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -484,8 +510,8 @@ export const deactivatePaymentRule: API.OperationMethod<
   DeactivatePaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeactivatePaymentRuleRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<PaymentRule>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeactivatePaymentRuleRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<PaymentRule>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -502,8 +528,8 @@ export const deletePaymentRule: API.OperationMethod<
   DeletePaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeletePaymentRuleRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DeletePaymentRuleResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<DeletePaymentRuleRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<DeletePaymentRuleResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -520,14 +546,32 @@ export const getPaymentRule: API.OperationMethod<
   GetPaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetPaymentRuleRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<PaymentRule>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetPaymentRuleRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<PaymentRule>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPaymentRule",
+}));
+
+export type GetPaymentRuleCheckSharesError = WhopOpError;
+/** Retrieve check shares Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments. */
+export const getPaymentRuleCheckShares: API.OperationMethod<
+  GetPaymentRuleCheckSharesRequest,
+  PaymentRuleCheckShares,
+  GetPaymentRuleCheckSharesError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c13, 0) as any as S.Schema<GetPaymentRuleCheckSharesRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<PaymentRuleCheckShares>,
+  errors: [],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPaymentRuleCheckShares",
 }));
 
 export type ListPaymentRuleFieldsError = WhopOpError;
@@ -538,8 +582,8 @@ export const listPaymentRuleFields: API.OperationMethod<
   ListPaymentRuleFieldsError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListPaymentRuleFieldsRequest>,
-  output: __S(94, __c11, 6) as any as S.Schema<ListPaymentRuleFieldsResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListPaymentRuleFieldsRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<ListPaymentRuleFieldsResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -558,8 +602,8 @@ export const listPaymentRules: API.PaginatedOperationMethod<
   PaymentRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListPaymentRulesRequest>,
-    output: __S(10, __c1, 2) as any as S.Schema<ListPaymentRulesResponse>,
+    input: __S(24, __c3, 0) as any as S.Schema<ListPaymentRulesRequest>,
+    output: __S(26, __c3, 2) as any as S.Schema<ListPaymentRulesResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -586,8 +630,8 @@ export const replacePaymentRule: API.OperationMethod<
   ReplacePaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<ReplacePaymentRuleRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<PaymentRule>,
+  input: __S(32, __c4, 0) as any as S.Schema<ReplacePaymentRuleRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<PaymentRule>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -604,8 +648,8 @@ export const updatePaymentRule: API.OperationMethod<
   UpdatePaymentRuleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<UpdatePaymentRuleRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<PaymentRule>,
+  input: __S(40, __c5, 0) as any as S.Schema<UpdatePaymentRuleRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<PaymentRule>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -639,166 +683,6 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          action: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          first: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          last: S.optional(S.Number.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/payment_rules", code: 200 })),
-      ).annotate({ identifier: "ListPaymentRulesRequest" });
-    case 1:
-      return S.Array(__S(43, __c5, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(9, __c1, 1),
-          page_info: __S(96, __c12, 0),
-        }),
-      ).annotate({ identifier: "ListPaymentRulesResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          action: S.String,
-          conditions: __S(42, __c5, 2),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/payment_rules/{id}/replace", code: 200 })),
-      ).annotate({ identifier: "ReplacePaymentRuleRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          metadata: S.optional(__S(56, __c7, 0)),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/payment_rules/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdatePaymentRuleRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/payment_rules/{id}/activate", code: 200 })),
-      ).annotate({ identifier: "ActivatePaymentRuleRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          operator: S.String,
-          value: S.Unknown,
-        }),
-      ).annotate({ identifier: "PaymentRuleCondition" });
-    case 1:
-      return S.Array(__S(40, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          all: __S(41, __c5, 1),
-        }),
-      ).annotate({ identifier: "PaymentRuleConditions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.String,
-          action: S.String,
-          conditions: __S(42, __c5, 2),
-          created_at: S.String,
-          deleted_at: S.NullOr(S.String),
-          id: S.String,
-          metadata: S.Unknown,
-          name: S.String,
-          status: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "PaymentRule" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.optional(S.String),
-          action: S.String,
-          conditions: __S(42, __c5, 2),
-          metadata: S.optional(__S(56, __c7, 0)),
-          name: S.String,
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/payment_rules", code: 200 })),
-      ).annotate({ identifier: "CreatePaymentRuleRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/payment_rules/{id}/deactivate", code: 200 })),
-      ).annotate({ identifier: "DeactivatePaymentRuleRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/payment_rules/{id}", code: 200 })),
-      ).annotate({ identifier: "DeletePaymentRuleRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeletePaymentRuleResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/payment_rules/{id}", code: 200 })),
-      ).annotate({ identifier: "GetPaymentRuleRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/payment_rules/fields", code: 200 })),
       ).annotate({ identifier: "ListPaymentRuleFieldsRequest" });
     case 1:
@@ -811,32 +695,32 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "PaymentRuleFieldOption" });
     case 3:
-      return S.Array(__S(90, __c11, 2));
+      return S.Array(__S(10, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(89, __c11, 1),
+          actions: __S(9, __c1, 1),
           field: S.String,
           maximum: S.NullOr(S.Number),
           minimum: S.NullOr(S.Number),
-          operators: __S(89, __c11, 1),
-          options: S.NullOr(__S(91, __c11, 3)),
+          operators: __S(9, __c1, 1),
+          options: S.NullOr(__S(11, __c1, 3)),
           stage: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "PaymentRuleField" });
     case 5:
-      return S.Array(__S(92, __c11, 4));
+      return S.Array(__S(12, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(93, __c11, 5),
-          page_info: __S(96, __c12, 0),
+          data: __S(13, __c1, 5),
+          page_info: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "ListPaymentRuleFieldsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -847,6 +731,191 @@ function __c12(j: number): any {
           start_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListPaymentRuleFieldsResponsePageInfo" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          action: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          last: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/payment_rules", code: 200 })),
+      ).annotate({ identifier: "ListPaymentRulesRequest" });
+    case 1:
+      return S.Array(__S(59, __c7, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(25, __c3, 1),
+          page_info: __S(16, __c2, 0),
+        }),
+      ).annotate({ identifier: "ListPaymentRulesResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          action: S.String,
+          conditions: __S(58, __c7, 2),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/payment_rules/{id}/replace", code: 200 })),
+      ).annotate({ identifier: "ReplacePaymentRuleRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          metadata: S.optional(__S(72, __c9, 0)),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/payment_rules/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdatePaymentRuleRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/payment_rules/{id}/activate", code: 200 })),
+      ).annotate({ identifier: "ActivatePaymentRuleRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          operator: S.String,
+          value: S.Unknown,
+        }),
+      ).annotate({ identifier: "PaymentRuleCondition" });
+    case 1:
+      return S.Array(__S(56, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          all: __S(57, __c7, 1),
+        }),
+      ).annotate({ identifier: "PaymentRuleConditions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String,
+          action: S.String,
+          conditions: __S(58, __c7, 2),
+          created_at: S.String,
+          deleted_at: S.NullOr(S.String),
+          id: S.String,
+          metadata: S.Unknown,
+          name: S.String,
+          status: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "PaymentRule" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.optional(S.String),
+          action: S.String,
+          conditions: __S(58, __c7, 2),
+          metadata: S.optional(__S(72, __c9, 0)),
+          name: S.String,
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/payment_rules", code: 200 })),
+      ).annotate({ identifier: "CreatePaymentRuleRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/payment_rules/{id}/deactivate", code: 200 })),
+      ).annotate({ identifier: "DeactivatePaymentRuleRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/payment_rules/{id}", code: 200 })),
+      ).annotate({ identifier: "DeletePaymentRuleRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeletePaymentRuleResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/payment_rules/{id}", code: 200 })),
+      ).annotate({ identifier: "GetPaymentRuleRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/payment_rules/check_shares", code: 200 })),
+      ).annotate({ identifier: "GetPaymentRuleCheckSharesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          unavailable_count: S.Number,
+          unavailable_share: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "PaymentRuleCheckShare" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          avs: __S(105, __c13, 1),
+          cvv: __S(105, __c13, 1),
+        }),
+      ).annotate({ identifier: "PaymentRuleCheckShares" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
