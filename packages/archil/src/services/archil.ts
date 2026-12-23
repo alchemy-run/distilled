@@ -705,6 +705,8 @@ export interface ApiResponseImage {
 export type CreateSandboxRequestPortsList = Array<number>;
 /** Environment variables applied to every process */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
+/** Key-value labels for finding the sandbox later. Keys and values are 1-63 letters, numbers, `.`, `_`, or `-`. Keys that start with `archil.` are reserved. */
+export type CreateSandboxRequestLabelsMap = { [key: string]: string | undefined };
 export type SandboxNetworkAction = "allow" | "deny";
 /** Outbound HTTPS request headers to set, overwriting values supplied by the sandbox. Values are write-only; responses return each header name with the value `[REDACTED]`. To change a value, replace the policy with the new value. */
 export type SandboxEgressTransformHeadersMap = { [key: string]: string | undefined };
@@ -721,23 +723,23 @@ export interface SandboxEgressRule {
   forward_url?: string | undefined;
 }
 export type SandboxEgressPolicyAllowItem = string | SandboxEgressRule;
-/** Allowed IPv4 addresses, CIDR ranges, exact domains, wildcard domains beginning with `*.`, or target objects with optional outbound HTTPS request transformations. A wildcard matches subdomains but not the apex domain, including when applying transformations. */
+/** Allowed IPv4 addresses, CIDR ranges, lowercase domain patterns using `*` wildcards, or target objects with optional outbound request transformations. The first matching domain rule wins, including its transformations and forwarding. `*` matches zero or more characters, including dots. A leading `*.` matches subdomains but not the apex domain, including when applying transformations. For IP ranges, use a CIDR range; wildcards such as `10.0.0.*` are rejected. */
 export type SandboxEgressPolicyAllowList = Array<SandboxEgressPolicyAllowItem>;
-/** Denied IPv4 addresses, CIDR ranges, exact domains, or wildcard domains beginning with `*.`. A wildcard matches subdomains but not the apex domain. */
+/** Denied IPv4 addresses, CIDR ranges, or lowercase domain patterns using `*` wildcards. `*` matches zero or more characters, including dots. A leading `*.` matches subdomains but not the apex domain. For IP ranges, use a CIDR range; wildcards such as `10.0.0.*` are rejected. */
 export type SandboxEgressPolicyDenyList = Array<string>;
-/** Optional hosts whose HTTP(S) requests should finish before pausing, regardless of URL path. Pausing gates new matching requests and waits up to ten minutes by default for active responses, including streams, before taking a snapshot. Errors stop counting, and expiry proceeds with the snapshot. This does not limit requests during normal operation. Selectors do not grant network access. Matching uses the original request host before transformations or forwarding. Only TCP ports 80 and 443 are supported. Connections may need to be retried after resume. */
+/** Optional hosts whose HTTP(S) requests should finish before pausing, regardless of URL path. Pausing gates new matching requests and waits up to ten minutes by default for active responses, including streams, before taking a snapshot. Errors stop counting, and expiry proceeds with the snapshot. This does not limit requests during normal operation. Selectors do not grant network access. Matching uses the original request host before transformations or forwarding. Policies with domain rules apply selectors on any port; policies with only selectors apply them on TCP ports 80 and 443. Connections may need to be retried after resume. */
 export type SandboxEgressPolicyDrainOnPauseList = Array<string>;
-/** Deny targets take precedence when an address or domain matches both lists. When domain rules or drain selectors are present, TCP ports 80 and 443 are restricted to HTTP/1.1 or HTTP/2. Plaintext HTTP authority is enforced on port 80, but requests matching a transformation rule are rejected unless the rule also forwards. Port 443 is TLS-terminated; both TLS SNI and HTTP authority are evaluated, and the HTTP authority selects the upstream, any request transformations, and any request forwarding. DNS to the sandbox's configured resolvers is allowed and UDP port 443 is denied. */
+/** Denied addresses block all traffic to them, and allowed addresses admit all traffic to them regardless of domain rules. Other connections are matched by TLS SNI, or HTTP Host on any port, against domain denies, then domain allows, then the default. When domain rules are present, TCP connections without a hostname are denied; UDP follows the address rules and the default, except that UDP port 443 is denied. Header transforms, forwarding, and drain selectors apply to plaintext HTTP on any port, and to TLS on any port whose handshake offers HTTP through ALPN (or, on port 443, offers no ALPN). */
 export interface SandboxEgressPolicy {
   default: SandboxNetworkAction | (string & {});
-  /** Allowed IPv4 addresses, CIDR ranges, exact domains, wildcard domains beginning with `*.`, or target objects with optional outbound HTTPS request transformations. A wildcard matches subdomains but not the apex domain, including when applying transformations. */
+  /** Allowed IPv4 addresses, CIDR ranges, lowercase domain patterns using `*` wildcards, or target objects with optional outbound request transformations. The first matching domain rule wins, including its transformations and forwarding. `*` matches zero or more characters, including dots. A leading `*.` matches subdomains but not the apex domain, including when applying transformations. For IP ranges, use a CIDR range; wildcards such as `10.0.0.*` are rejected. */
   allow?: SandboxEgressPolicyAllowList | undefined;
-  /** Denied IPv4 addresses, CIDR ranges, exact domains, or wildcard domains beginning with `*.`. A wildcard matches subdomains but not the apex domain. */
+  /** Denied IPv4 addresses, CIDR ranges, or lowercase domain patterns using `*` wildcards. `*` matches zero or more characters, including dots. A leading `*.` matches subdomains but not the apex domain. For IP ranges, use a CIDR range; wildcards such as `10.0.0.*` are rejected. */
   deny?: SandboxEgressPolicyDenyList | undefined;
-  /** Optional hosts whose HTTP(S) requests should finish before pausing, regardless of URL path. Pausing gates new matching requests and waits up to ten minutes by default for active responses, including streams, before taking a snapshot. Errors stop counting, and expiry proceeds with the snapshot. This does not limit requests during normal operation. Selectors do not grant network access. Matching uses the original request host before transformations or forwarding. Only TCP ports 80 and 443 are supported. Connections may need to be retried after resume. */
+  /** Optional hosts whose HTTP(S) requests should finish before pausing, regardless of URL path. Pausing gates new matching requests and waits up to ten minutes by default for active responses, including streams, before taking a snapshot. Errors stop counting, and expiry proceeds with the snapshot. This does not limit requests during normal operation. Selectors do not grant network access. Matching uses the original request host before transformations or forwarding. Policies with domain rules apply selectors on any port; policies with only selectors apply them on TCP ports 80 and 443. Connections may need to be retried after resume. */
   drain_on_pause?: SandboxEgressPolicyDrainOnPauseList | undefined;
 }
-/** Sandbox network policy. New sandboxes on free plans receive deny-all egress with no allowlist exceptions. Start/resume and forks retain the stored policy. For paid accounts, egress is unrestricted when omitted. */
+/** Sandbox network policy. New sandboxes on the Free plan use a [managed allowlist](/compute/sandboxes/firewall#free-plan-allowlist). Start/resume and forks retain the stored policy. For paid accounts, egress is unrestricted when omitted. */
 export interface SandboxNetwork {
   egress?: SandboxEgressPolicy | undefined;
 }
@@ -756,6 +758,8 @@ export interface SandboxMount {
 }
 /** Archil disks mounted inside the guest for the first session; `start` can replace them for later sessions. Inherited by forks. A sandbox with mounts must be stopped before it can be forked. */
 export type CreateSandboxRequestMountsList = Array<SandboxMount>;
+/** What happens when `max_ttl_seconds` or `idle_ttl_seconds` runs out. `pause` preserves memory and processes for resume. `delete` deletes the sandbox with its root filesystem; a sandbox that has forks is stopped instead. Inherited by forks. */
+export type CreateSandboxRequestOnTimeout = "pause" | "delete";
 export interface CreateSandboxRequest {
   /** Hold the request for a completed sandbox lifecycle transition */
   wait?: boolean | undefined;
@@ -763,7 +767,7 @@ export interface CreateSandboxRequest {
   name?: string | undefined;
   vcpu_count?: number | undefined;
   mem_size_mib?: number | undefined;
-  /** Public Linux OCI image reference with a linux/amd64 manifest for Archil's public sandbox service. Docker shorthand and tags are accepted; the deployment's platform manifest is pinned at creation. Defaults to `node:24-bookworm` (Debian with Node.js, Python, git, and a C toolchain) when neither this nor `image_id` is set. Mutually exclusive with `image_id`. */
+  /** Public Linux OCI image reference with a linux/amd64 manifest for Archil's public sandbox service. Docker shorthand and tags are accepted; the deployment's platform manifest is pinned at creation. Defaults to `ghcr.io/archil-data/sandbox` (Debian with Node.js, Python, Go, Rust, Java, Docker, git, a C toolchain, and the Claude Code, Codex, and opencode CLIs) when neither this nor `image_id` is set. Mutually exclusive with `image_id`. */
   base_image?: string | undefined;
   /** ID from [Build Image](/api-reference/images/build-image), for a public or private image. For private images, build with `registry_auth` first, then pass the returned ID here. The sandbox boots the image's current `digest`. Mutually exclusive with `base_image`. */
   image_id?: string | undefined;
@@ -773,13 +777,17 @@ export interface CreateSandboxRequest {
   enable_service_ingress?: boolean | undefined;
   /** Environment variables applied to every process */
   env?: CreateSandboxRequestEnvMap | undefined;
+  /** Key-value labels for finding the sandbox later. Keys and values are 1-63 letters, numbers, `.`, `_`, or `-`. Keys that start with `archil.` are reserved. */
+  labels?: CreateSandboxRequestLabelsMap | undefined;
   network?: SandboxNetwork | undefined;
   /** Archil disks mounted inside the guest for the first session; `start` can replace them for later sessions. Inherited by forks. A sandbox with mounts must be stopped before it can be forked. */
   mounts?: CreateSandboxRequestMountsList | undefined;
-  /** Lifetime budget applied independently to each powered-on session. Expiry pauses the sandbox, preserving memory and processes for resume. Timeout resets cannot extend a session beyond 24 hours. */
+  /** Lifetime budget applied independently to each powered-on session. When it runs out, `on_timeout` applies. Timeout resets cannot extend a session beyond 36 hours. */
   max_ttl_seconds?: number | undefined;
-  /** Pause after this many seconds without a direct process connection, preserving memory and processes for resume. Defaults to 1800 (30 minutes) when omitted. Zero disables idle expiry. */
+  /** Seconds without a direct process connection before `on_timeout` applies. Defaults to 1800 (30 minutes) when omitted. Zero disables idle expiry. */
   idle_ttl_seconds?: number | undefined;
+  /** What happens when `max_ttl_seconds` or `idle_ttl_seconds` runs out. `pause` preserves memory and processes for resume. `delete` deletes the sandbox with its root filesystem; a sandbox that has forks is stopped instead. Inherited by forks. */
+  on_timeout?: CreateSandboxRequestOnTimeout | (string & {}) | undefined;
   /** Maximum number of concurrently attached process sessions. Detached processes and one-shot process controls do not count. */
   max_concurrent_execs?: number | undefined;
 }
@@ -796,6 +804,10 @@ export type SandboxState =
   | "deleted";
 /** Sandbox CPU architecture. Archil's public sandbox service runs on amd64. This response field is not a creation option; callers cannot select an architecture per sandbox. */
 export type SandboxPlatform = "amd64";
+/** Labels set when the sandbox was created or forked. */
+export type SandboxLabelsMap = { [key: string]: string | undefined };
+/** What happens when either timeout runs out. */
+export type SandboxOnTimeout = "pause" | "delete";
 export interface SandboxEndpoint {
   port: number;
   hostname: string;
@@ -810,7 +822,7 @@ export interface Sandbox {
   status: SandboxState;
   vcpu_count: number;
   mem_size_mib: number;
-  /** Lifetime budget applied independently to each powered-on session. Expiry pauses the sandbox, preserving memory and processes for resume. Defaults to 24 hours. Timeout resets cannot extend a session beyond 24 hours. */
+  /** Lifetime budget applied independently to each powered-on session. Expiry pauses the sandbox, preserving memory and processes for resume. Defaults to 36 hours. Timeout resets cannot extend a session beyond 36 hours. */
   max_ttl_seconds: number;
   /** Seconds without a direct process connection before the sandbox pauses, preserving memory and processes for resume. Zero disables idle expiry. */
   idle_ttl_seconds: number;
@@ -822,6 +834,10 @@ export interface Sandbox {
   image_digest?: string | undefined;
   /** Sandbox CPU architecture. Archil's public sandbox service runs on amd64. This response field is not a creation option; callers cannot select an architecture per sandbox. */
   platform?: SandboxPlatform | undefined;
+  /** Labels set when the sandbox was created or forked. */
+  labels?: SandboxLabelsMap | undefined;
+  /** What happens when either timeout runs out. */
+  on_timeout?: SandboxOnTimeout | undefined;
   /** Public hostnames published by enabled sandbox services. */
   endpoints?: SandboxEndpointsList | undefined;
   /** Whether services inside the sandbox can expose ingress. Explicit API port exposure remains available regardless of this setting. */
@@ -941,13 +957,13 @@ export interface ExecMount {
   readOnly?: boolean | undefined;
 }
 export type ExecRequestDisksValue = string | ExecMount;
-/** Map of relative path under `/mnt/archil` to the disk to mount there. At least one entry is required. Relative paths must be non-empty, non-absolute, and contain no `.` or `..` segments. Each value is either a plain disk ID string (mounts the disk's root, read-write) or an object that additionally selects a subdirectory of the disk and/or marks the mount as read-only. */
+/** Map of relative path under `/mnt/archil` to the disk to mount there. Omit it to run without disks. Relative paths must be non-empty, non-absolute, and contain no `.` or `..` segments. Each value is either a plain disk ID string (mounts the disk's root, read-write) or an object that additionally selects a subdirectory of the disk and/or marks the mount as read-only. */
 export type ExecRequestDisksMap = { [key: string]: ExecRequestDisksValue | undefined };
-/** Network policy for the command's microVM, using the [sandbox firewall](/compute/sandboxes/firewall) egress rules. Egress is unrestricted when omitted. The Free plan cannot set one; a request with one is rejected with 403 `network_plan_required`. */
+/** Network policy for the command's microVM, using the [sandbox firewall](/compute/sandboxes/firewall) egress rules. When omitted, egress is unrestricted on paid plans and limited to the [managed allowlist](/compute/sandboxes/firewall#free-plan-allowlist) on the Free plan. The Free plan cannot set one; a request with one is rejected with 403 `network_plan_required`. */
 export type ExecNetwork = SandboxNetwork;
 export interface ExecRequest {
-  /** Map of relative path under `/mnt/archil` to the disk to mount there. At least one entry is required. Relative paths must be non-empty, non-absolute, and contain no `.` or `..` segments. Each value is either a plain disk ID string (mounts the disk's root, read-write) or an object that additionally selects a subdirectory of the disk and/or marks the mount as read-only. */
-  disks: ExecRequestDisksMap;
+  /** Map of relative path under `/mnt/archil` to the disk to mount there. Omit it to run without disks. Relative paths must be non-empty, non-absolute, and contain no `.` or `..` segments. Each value is either a plain disk ID string (mounts the disk's root, read-write) or an object that additionally selects a subdirectory of the disk and/or marks the mount as read-only. */
+  disks?: ExecRequestDisksMap | undefined;
   /** Shell command to execute inside the microVM */
   command: string;
   /** Public Linux OCI image reference to run the command in, such as `python:3.13`. Docker Hub shorthand, tags, and digests are accepted. The first exec with an image waits while Archil prepares it; later execs reuse it. Defaults to Archil's exec image when neither this nor `imageId` is set. Mutually exclusive with `imageId`. */
@@ -959,6 +975,10 @@ export interface ExecRequest {
   /** Memory in MiB for the command's microVM. Defaults to 4096. Billed as described for `vcpuCount`. */
   memSizeMib?: number | undefined;
   network?: SandboxNetwork | undefined;
+  /** How long the command may run. A request waits up to 4.5 minutes for the result, then returns `202` with the exec's ID. */
+  timeoutSeconds?: number | undefined;
+  /** Return `202` with the exec's ID instead of waiting for the result. */
+  async?: boolean | undefined;
 }
 /** Server-measured timings for an exec request. */
 export interface ExecTiming {
@@ -996,6 +1016,10 @@ export interface ExecDiskRequest {
   /** Memory in MiB for the command's microVM. Defaults to 4096. Billed as described for `vcpuCount`. */
   memSizeMib?: number | undefined;
   network?: SandboxNetwork | undefined;
+  /** How long the command may run. A request waits up to 4.5 minutes for the result, then returns `202` with the exec's ID. */
+  timeoutSeconds?: number | undefined;
+  /** Return `202` with the exec's ID instead of waiting for the result. */
+  async?: boolean | undefined;
 }
 export interface ApiResponseExecDisk {
   success: boolean;
@@ -1348,7 +1372,13 @@ export interface GetDiskRequest {
 /** Disk status */
 export type DiskResponseStatus = "available" | "creating" | "deleting" | "deleted" | "failed";
 /** Storage backend type */
-export type MountResponseType = "s3" | "gcs" | "r2" | "s3-compatible" | "azure-blob";
+export type MountResponseType =
+  | "s3"
+  | "gcs"
+  | "r2"
+  | "s3-compatible"
+  | "hugging-face"
+  | "azure-blob";
 /** Access mode */
 export type MountResponseAccessMode = "rw" | "ro";
 /** Mount configuration details (secrets omitted) */
@@ -1418,20 +1448,18 @@ export interface DiskResponse {
   region: string;
   /** Creation timestamp */
   createdAt: string;
-  /** Last access timestamp */
-  lastAccessed?: string | undefined;
-  /** Total data size in bytes */
-  dataSize?: number | undefined;
+  /** When a client last mounted the disk */
+  lastMountedAt?: string | null | undefined;
+  /** Active data size in bytes */
+  activeDataBytes?: number | undefined;
+  /** Total logical data written to the disk in bytes */
+  totalDataBytes?: number | undefined;
   /** Monthly usage amount formatted as a currency string (e.g., "$1.23") */
   monthlyUsage?: string | undefined;
   mounts?: DiskResponseMountsList | undefined;
   metrics?: DiskMetrics | undefined;
   connectedClients?: DiskResponseConnectedClientsList | undefined;
   authorizedUsers?: DiskResponseAuthorizedUsersList | undefined;
-  /** Active data size in bytes (data in the high-speed cache). Absent until the disk holds data. */
-  activeDataBytes?: number | undefined;
-  /** Total logical data written to the disk, in bytes. Absent until the disk holds data. */
-  totalDataBytes?: number | undefined;
 }
 export interface ApiResponseDisk {
   success: boolean;
@@ -1586,7 +1614,7 @@ export interface GrepDiskResult {
   filesScanned: number;
   /** Number of grep microVMs started for this request. */
   containersDispatched: number;
-  /** Sum of per-microVM execution time in seconds, measured by the runtime. Diagnostic only; each search request is billed as one serverless tool call regardless of this value. */
+  /** Sum of per-microVM execution time in seconds, measured by the runtime. Diagnostic only; each worker counts as one serverless tool call regardless of this value. */
   computeSecondsUsed: number;
   /** End-to-end wall clock measured by the server. */
   durationMs: number;
@@ -1600,7 +1628,7 @@ export interface ApiResponseGrepDisk {
   data: GrepDiskResult;
 }
 export interface ListApiTokensRequest {
-  /** Maximum number of items to return */
+  /** Maximum number of items to return. Omit to return all items. When set, the response may include a `nextCursor` for fetching the next page. */
   limit?: number | undefined;
   /** Pagination cursor from a previous response */
   cursor?: string | undefined;
@@ -1703,7 +1731,7 @@ export interface ApiResponseDelegations {
   data: ApiResponseDelegationsData;
 }
 export interface ListDisksRequest {
-  /** Maximum number of items to return */
+  /** Maximum number of items to return. Omit to return all items. When set, the response may include a `nextCursor` for fetching the next page. */
   limit?: number | undefined;
   /** Pagination cursor from a previous response */
   cursor?: string | undefined;
@@ -1718,9 +1746,20 @@ export interface ApiResponseDiskList {
   /** Set when more disks remain. Pass it as `cursor` to read the next page. */
   nextCursor?: string | undefined;
 }
+export type ListSandboxesRequestLabelList = Array<string>;
 export interface ListSandboxesRequest {
   /** Only sandboxes that mount this disk */
   filesystem?: string | undefined;
+  /** Only sandboxes with this label, given as `key=value`. Repeat to require several. */
+  label?: ListSandboxesRequestLabelList | undefined;
+  /** Only the sandbox with this name. */
+  name?: string | undefined;
+  /** Only sandboxes whose name starts with this. */
+  name_prefix?: string | undefined;
+  /** Maximum number of items to return. Omit to return all items. When set, the response may include a `nextCursor` for fetching the next page. */
+  limit?: number | undefined;
+  /** Pagination cursor from a previous response */
+  cursor?: string | undefined;
 }
 export type ApiResponseSandboxListDataSandboxesList = Array<Sandbox>;
 export interface ApiResponseSandboxListData {
@@ -1729,6 +1768,8 @@ export interface ApiResponseSandboxListData {
 export interface ApiResponseSandboxList {
   success: boolean;
   data: ApiResponseSandboxListData;
+  /** Set when more sandboxes may remain. */
+  nextCursor?: string | undefined;
 }
 export interface ListSandboxPortsRequest {
   /** Sandbox UUID */
@@ -1745,7 +1786,7 @@ export interface ApiResponseSandboxPortList {
 export interface ListSandboxPortTokensRequest {
   /** Sandbox UUID */
   sid: string;
-  /** Maximum number of items to return */
+  /** Maximum number of items to return. Omit to return all items. When set, the response may include a `nextCursor` for fetching the next page. */
   limit?: number | undefined;
   /** Pagination cursor from a previous response */
   cursor?: string | undefined;
@@ -1844,7 +1885,7 @@ export interface SetSandboxMountRequest {
 export interface SetSandboxTimeoutRequest {
   /** Sandbox UUID */
   sid: string;
-  /** Seconds from now until a running sandbox pauses, capped at 24 hours after its current session started. Also sets the lifetime budget for its next powered-on session. */
+  /** Seconds from now until a running sandbox pauses, capped at 36 hours after its current session started. Also sets the lifetime budget for its next powered-on session. */
   timeout?: number | undefined;
   /** Seconds without a direct process connection before the sandbox pauses. Zero disables idle expiry. */
   idle_ttl_seconds?: number | undefined;
@@ -1995,7 +2036,7 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c14, 2) as any as S.Schema<CreateSandboxRequest>,
+  input: __S(225, __c14, 1) as any as S.Schema<CreateSandboxRequest>,
   output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, ImageNotReady, SandboxNameConflict],
   serviceErrors: ArchilServiceErrors,
@@ -2006,7 +2047,7 @@ export const createSandbox: API.OperationMethod<
 }));
 
 export type CreateSandboxConnectionError = NotFound | SandboxTerminated | ArchilOpError;
-/** Create a sandbox process connection Returns a short-lived WebSocket URL used by the sandbox process API. The URL contains a signed token that expires at `expires_at`; an open WebSocket can remain connected after the token expires. */
+/** Create a sandbox process connection Resumes the sandbox if it is paused, or starts it from its disk if it is stopped, and waits for it to be running. Returns a short-lived WebSocket URL used by the sandbox process API. The URL contains a signed token that expires at `expires_at`; an open WebSocket can remain connected after the token expires. */
 export const createSandboxConnection: API.OperationMethod<
   CreateSandboxConnectionRequest,
   ApiResponseSandboxConnection,
@@ -2096,7 +2137,7 @@ export const deleteDisk: API.OperationMethod<
 }));
 
 export type DeleteSandboxError = NotFound | SandboxNotDeletable | SandboxHasForks | ArchilOpError;
-/** Delete a sandbox Permanently deletes a stopped, exited, or failed sandbox and its backing disk. A sandbox with child forks cannot be deleted until those children are deleted, starting with the deepest ones. */
+/** Delete a sandbox Permanently deletes a sandbox and its backing disk. A running sandbox is shut down without saving its state. A sandbox with child forks cannot be deleted until those children are deleted, starting with the deepest ones. */
 export const deleteSandbox: API.OperationMethod<
   DeleteSandboxRequest,
   DeleteSandboxResponse,
@@ -2646,7 +2687,7 @@ export const listDisks: API.OperationMethod<
 }));
 
 export type ListSandboxesError = BadRequest | ArchilOpError;
-/** List sandboxes All the account's sandboxes, oldest first. */
+/** List sandboxes The account's sandboxes, oldest first, keeping only those that match every filter given. */
 export const listSandboxes: API.OperationMethod<
   ListSandboxesRequest,
   ApiResponseSandboxList,
@@ -2826,7 +2867,7 @@ export const setSandboxMount: API.OperationMethod<
 }));
 
 export type SetSandboxTimeoutError = BadRequest | NotFound | ArchilOpError;
-/** Set a sandbox's timeouts Replaces one or both sandbox timeout settings. Updating `timeout` while the sandbox is running resets its hard expiration deadline to that many seconds from now, capped at 24 hours after the current session started. Updating `idle_ttl_seconds` resets the idle countdown when no direct process connection is active; zero disables idle expiry. Omitted settings remain unchanged. Updates are retained across later stops and starts. For an inactive sandbox, they apply to the next powered-on session. Sandboxes that are starting or shutting down, or whose timeout changes concurrently, return 409. */
+/** Set a sandbox's timeouts Replaces one or both sandbox timeout settings. Updating `timeout` while the sandbox is running resets its hard expiration deadline to that many seconds from now, capped at 36 hours after the current session started. Updating `idle_ttl_seconds` resets the idle countdown when no direct process connection is active; zero disables idle expiry. Omitted settings remain unchanged. Updates are retained across later stops and starts. For an inactive sandbox, they apply to the next powered-on session. Sandboxes that are starting or shutting down, or whose timeout changes concurrently, return 409. */
 export const setSandboxTimeout: API.OperationMethod<
   SetSandboxTimeoutRequest,
   ApiResponseSandbox,
@@ -3163,8 +3204,6 @@ function __c14(j: number): any {
     case 0:
       return S.Array(S.Number);
     case 1:
-      return S.Record(S.String, S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           wait: S.optional(S.Boolean.pipe(T.Query())),
@@ -3175,11 +3214,13 @@ function __c14(j: number): any {
           image_id: S.optional(S.String),
           ports: S.optional(__S(224, __c14, 0)),
           enable_service_ingress: S.optional(S.Boolean),
-          env: S.optional(__S(225, __c14, 1)),
+          env: S.optional(__S(304, __c19, 0)),
+          labels: S.optional(__S(304, __c19, 0)),
           network: S.optional(__S(258, __c16, 2)),
-          mounts: S.optional(__S(305, __c19, 1)),
+          mounts: S.optional(__S(306, __c19, 2)),
           max_ttl_seconds: S.optional(S.Number),
           idle_ttl_seconds: S.optional(S.Number),
+          on_timeout: S.optional(S.String),
           max_concurrent_execs: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/api/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxRequest" });
@@ -3232,6 +3273,8 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           disk_id: S.String,
@@ -3242,9 +3285,9 @@ function __c19(j: number): any {
           queue_ms: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SandboxMount" });
-    case 1:
-      return S.Array(__S(304, __c19, 0));
     case 2:
+      return S.Array(__S(305, __c19, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String,
@@ -3258,9 +3301,11 @@ function __c19(j: number): any {
           base_image: S.String,
           image_digest: S.optional(S.String),
           platform: S.optional(S.String),
+          labels: S.optional(__S(304, __c19, 0)),
+          on_timeout: S.optional(S.String),
           endpoints: S.optional(__S(288, __c18, 0)),
           enable_service_ingress: S.optional(S.Boolean),
-          mounts: S.optional(__S(305, __c19, 1)),
+          mounts: S.optional(__S(306, __c19, 2)),
           created_at: S.String,
           running_at: S.optional(S.String),
           finished_at: S.optional(S.String),
@@ -3277,7 +3322,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(306, __c19, 2),
+          data: __S(307, __c19, 3),
         }),
       ).annotate({ identifier: "ApiResponseSandbox" });
   }
@@ -3466,13 +3511,15 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          disks: __S(512, __c32, 0),
+          disks: S.optional(__S(512, __c32, 0)),
           command: S.String,
           baseImage: S.optional(S.String),
           imageId: S.optional(S.String),
           vcpuCount: S.optional(S.Number),
           memSizeMib: S.optional(S.Number),
           network: S.optional(__S(258, __c16, 2)),
+          timeoutSeconds: S.optional(S.Number),
+          async: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/exec", code: 200 })),
       ).annotate({ identifier: "ExecRequest" });
   }
@@ -3517,6 +3564,8 @@ function __c34(j: number): any {
           vcpuCount: S.optional(S.Number),
           memSizeMib: S.optional(S.Number),
           network: S.optional(__S(258, __c16, 2)),
+          timeoutSeconds: S.optional(S.Number),
+          async: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/exec", code: 200 })),
       ).annotate({ identifier: "ExecDiskRequest" });
   }
@@ -3953,15 +4002,14 @@ function __c47(j: number): any {
           provider: S.String,
           region: S.String,
           createdAt: S.String,
-          lastAccessed: S.optional(S.String),
-          dataSize: S.optional(S.Number),
+          lastMountedAt: S.optional(S.NullOr(S.String)),
+          activeDataBytes: S.optional(S.Number),
+          totalDataBytes: S.optional(S.Number),
           monthlyUsage: S.optional(S.String),
           mounts: S.optional(__S(754, __c47, 2)),
           metrics: S.optional(__S(755, __c47, 3)),
           connectedClients: S.optional(__S(757, __c47, 5)),
           authorizedUsers: S.optional(__S(176, __c11, 0)),
-          activeDataBytes: S.optional(S.Number),
-          totalDataBytes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DiskResponse" });
   }
@@ -4379,10 +4427,15 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filesystem: S.optional(S.String.pipe(T.Query())),
+          label: S.optional(__S(240, __c15, 0).pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          name_prefix: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/sandboxes", code: 200 })),
       ).annotate({ identifier: "ListSandboxesRequest" });
     case 1:
-      return S.Array(__S(306, __c19, 2));
+      return S.Array(__S(307, __c19, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4394,6 +4447,7 @@ function __c66(j: number): any {
         S.Struct({
           success: S.Boolean,
           data: __S(1058, __c66, 2),
+          nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiResponseSandboxList" });
   }
@@ -4581,7 +4635,7 @@ function __c77(j: number): any {
         S.Struct({
           sid: S.String.pipe(T.Label()),
           wait: S.optional(S.Boolean.pipe(T.Query())),
-          mounts: S.optional(__S(305, __c19, 1)),
+          mounts: S.optional(__S(306, __c19, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/api/sandboxes/{sid}/start", code: 200 })),
       ).annotate({ identifier: "StartSandboxRequest" });
   }
