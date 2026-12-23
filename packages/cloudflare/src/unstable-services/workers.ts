@@ -844,7 +844,7 @@ export interface BindingKindSecretKey {
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
   keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
-  keyJwk?: unknown | undefined;
+  keyJwk?: Redacted.Redacted<unknown> | undefined;
   /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
@@ -3220,7 +3220,7 @@ function __c13(j: number): any {
           algorithm: S.Unknown,
           format: S.String,
           keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"), T.SensitiveValue({}))),
           name: S.String,
           type: S.String,
           usages: __S(510, __c15, 30),
