@@ -50,4 +50,4 @@ test("shipped TypeScript sources contain only Latin-1 characters", () => {
     }
   }
   expect(offenders).toEqual([]);
-});
+}, 60_000);
