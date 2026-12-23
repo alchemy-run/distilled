@@ -50,6 +50,7 @@ import {
 } from "@distilled.cloud/core/response-validation";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import type { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
 import { httpSymbol, labelSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpBody from "effect/http/HttpBody";
@@ -121,7 +122,7 @@ const fetchDirectory = (directoryUrl: string) =>
     const cached = directories.get(directoryUrl);
     if (cached) return cached;
     const client = yield* HttpClient.HttpClient;
-    const response = yield* client.get(directoryUrl);
+    const response = yield* Send.execute(client, HttpClientRequest.get(directoryUrl));
     rememberNonce(directoryUrl, response);
     if (response.status >= 400) {
       const text = yield* response.text;
@@ -161,7 +162,7 @@ const takeNonce = (directoryUrl: string, directory: Directory) =>
       return cached;
     }
     const client = yield* HttpClient.HttpClient;
-    const response = yield* client.execute(HttpClientRequest.head(directory.newNonce));
+    const response = yield* Send.execute(client, HttpClientRequest.head(directory.newNonce));
     const nonce = response.headers["replay-nonce"];
     if (typeof nonce !== "string" || nonce.length === 0) {
       return yield* Effect.fail(
@@ -380,7 +381,7 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
         // Rejection nonces belong only to this request, never to the shared cache.
         if (signing && nonce && retries < 2) {
           const client = yield* HttpClient.HttpClient;
-          response = yield* client.execute(yield* signedRequest(signing, nonce));
+          response = yield* Send.execute(client, yield* signedRequest(signing, nonce));
           continue;
         }
       } else {
