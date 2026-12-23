@@ -223,7 +223,7 @@ const usersEnvConfig = /*@__PURE__*/ EffectConfig.all({
 export const OAuthCredentialsFromEnv: Layer.Layer<OAuthCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(
     OAuthCredentials,
-    /*@__PURE__*/ Effect.map(/*@__PURE__*/ usersEnvConfig, (config) => Effect.succeed(config)),
+    /*@__PURE__*/ Effect.map(usersEnvConfig, (config) => Effect.succeed(config)),
   );
 
 // ---------------------------------------------------------------------------
