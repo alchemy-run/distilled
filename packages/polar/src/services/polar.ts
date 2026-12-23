@@ -960,7 +960,7 @@ export type BenefitSlackSharedChannelPropertiesTeamInviteesList = Array<string>;
 export interface BenefitSlackSharedChannelProperties {
   /** Polar Slack integration linked to this benefit. */
   slack_integration_id: string;
-  /** Template for the channel name. Supports placeholders: {customer_name}, {customer_email_local}, and {metadata.<key>} for any value stored in customer user metadata. */
+  /** The channel name template supports {customer_name}, {customer_email_local}, {customer_email_domain} (acme for admin@acme.com), and {metadata.<key>} for any value stored in customer user metadata. */
   channel_name_template: string;
   /** Create the channel as private (recommended). */
   private?: boolean | undefined;
@@ -5452,6 +5452,17 @@ export interface CustomerPortalOrdersGetRequest {
   /** The order ID. */
   id: string;
 }
+export type PaymentRecoveryOrderPaymentProcessorMetadataMap = { [key: string]: string | undefined };
+/** Unpaid order details available with a payment recovery token. */
+export interface PaymentRecoveryOrder {
+  type: string;
+  due_amount: number;
+  currency: string;
+  status: OrderStatus;
+  payment_processor_metadata: PaymentRecoveryOrderPaymentProcessorMetadataMap;
+}
+export type CustomerPortalOrdersGetResponseBody = CustomerOrder | PaymentRecoveryOrder;
+export type CustomerPortalOrdersGetResponse = CustomerPortalOrdersGetResponseBody;
 export interface CustomerPortalOrdersInvoiceRequest {
   /** The order ID. */
   id: string;
@@ -12279,7 +12290,6 @@ export interface OrganizationFeatureSettings {
   config_as_code_enabled?: boolean | undefined;
   /** If changes to this organization's products, benefits and meters create new versions, published as catalogs. Config as code implies it. */
   catalog_versioning_enabled?: boolean | undefined;
-  reducer_billing_enabled?: boolean | undefined;
   /** If this organization can use unique aggregation meters with reducer billing. */
   reducer_unique_meters_enabled?: boolean | undefined;
 }
@@ -15985,15 +15995,15 @@ export const customerPortalOrdersGenerateInvoice: API.OperationMethod<
 }));
 
 export type CustomerPortalOrdersGetError = NotFound | UnprocessableEntity | PolarOpError;
-/** Get Order Get an order by ID for the authenticated customer. */
+/** Get Order Get an order. Payment recovery tokens return only the amount, currency and payment status. */
 export const customerPortalOrdersGet: API.OperationMethod<
   CustomerPortalOrdersGetRequest,
-  CustomerOrder,
+  CustomerPortalOrdersGetResponse,
   CustomerPortalOrdersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1840, __c230, 0) as any as S.Schema<CustomerPortalOrdersGetRequest>,
-  output: __S(1802, __c225, 2) as any as S.Schema<CustomerOrder>,
+  output: __S(1841, __c230, 1) as any as S.Schema<CustomerPortalOrdersGetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16055,7 +16065,7 @@ export type CustomerPortalOrdersPayError =
   | Conflict
   | UnprocessableEntity
   | PolarOpError;
-/** Pay Order Submit payment for an order for asynchronous settlement. */
+/** Pay Order Submit payment for asynchronous settlement. A payment recovery token accepts only a replacement shared_payment_token_id and returns the same limited fields as the recovery order lookup. */
 export const customerPortalOrdersPay: API.OperationMethod<
   CustomerPortalOrdersPayRequest,
   CustomerPortalOrdersPayResponse,
@@ -21158,7 +21168,6 @@ function __c95(j: number): any {
           merchant_migration_enabled: S.optional(S.Boolean),
           config_as_code_enabled: S.optional(S.Boolean),
           catalog_versioning_enabled: S.optional(S.Boolean),
-          reducer_billing_enabled: S.optional(S.Boolean),
           reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettings" });
@@ -24067,6 +24076,10 @@ function __c230(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/orders/{id}", code: 200 })),
       ).annotate({ identifier: "CustomerPortalOrdersGetRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CustomerPortalOrdersGetResponse",
+      });
   }
 }
 function __c231(j: number): any {

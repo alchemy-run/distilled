@@ -267,7 +267,7 @@ describe("gRPC over HTTP/2 on cloudflare:sockets", () => {
   });
 
   test("streams messages split across frames", async () => {
-    const result = await run(Stream.runCollect(count.stream({ count: 4 })));
+    const result = await run(Stream.runCollect(count({ count: 4 })));
     expect(result._tag).toBe("Success");
     expect(Array.from(result.success as Iterable<Reply>).map((r) => r.index)).toEqual([1, 2, 3, 4]);
   });
@@ -279,7 +279,7 @@ describe("gRPC over HTTP/2 on cloudflare:sockets", () => {
   });
 
   test("reads replies larger than the flow-control window", async () => {
-    const result = await run(Stream.runCollect(count.stream({ count: 3 })));
+    const result = await run(Stream.runCollect(count({ count: 3 })));
     expect(result._tag).toBe("Success");
     const replies = Array.from(result.success as Iterable<Reply>);
     expect(replies.map((r) => r.index)).toEqual([1, 2, 3]);

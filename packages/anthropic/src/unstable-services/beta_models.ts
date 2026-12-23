@@ -81,10 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetModelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetModelRequest {
   /** Model identifier or alias. */
@@ -220,9 +220,7 @@ export interface BetaModelInfo {
   type: string;
 }
 export type ListModelsRequestLifecycleItem = "active" | "deprecated" | "retired";
-/** Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly. */
 export type ListModelsRequestLifecycleList = Array<ListModelsRequestLifecycleItem | (string & {})>;
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListModelsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListModelsRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */

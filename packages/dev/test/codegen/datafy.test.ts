@@ -224,7 +224,7 @@ describe("server-streaming operations", () => {
   );
   const { code } = datafyOperations(streaming);
 
-  test("become data operations that keep .stream", () => {
+  test("become data operations whose call is the stream", () => {
     expect(code).toContain(`API.opStreaming((i: any): any => i === API.D ? ['`);
     // The call of a server-streaming operation returns its stream.
     expect(code).toContain(`API.callStreaming(getThing, i)`);
@@ -234,7 +234,7 @@ describe("server-streaming operations", () => {
     const { code } = datafyOperations(
       streaming.replace("API.makeStreaming(() => ({", "API.makeStreamable(() => ({"),
     );
-    expect(code).toContain(`API.opStreaming((i: any): any => i === API.D ? ['`);
+    expect(code).toContain(`API.opStreamable((i: any): any => i === API.D ? ['`);
     expect(code).toContain(`API.call(getThing, i)`);
     const { getThing, listThings } = run(code);
     expect(typeof getThing.stream).toBe("function");
