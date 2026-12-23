@@ -42,7 +42,7 @@
 
 import * as crypto from "node:crypto";
 import { toBase64Url } from "@distilled.cloud/core/base64";
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
   DeclaredErrorClass,
@@ -254,8 +254,8 @@ const matchError = (
     return Effect.fail(new CoinbaseErrorClass(errorProps));
   }
 
-  // 5. Unmapped 5xx -> retryable server error, as in core's REST protocol.
-  if (status >= 500) {
+  // 5. Unmapped retryable 5xx -> retryable server error, as in core's REST protocol.
+  if (isRetryableServerStatus(status)) {
     return Effect.fail(
       new InternalServerError({
         message: message || `HTTP ${status}`,

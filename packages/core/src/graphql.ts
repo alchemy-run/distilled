@@ -59,6 +59,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schedule from "effect/Schedule";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
+import { isRetryableServerStatus } from "./errors.ts";
 import { unwrapRedactedDeep } from "./plain-values.ts";
 import { isValidating } from "./response-validation.ts";
 import * as Telemetry from "./telemetry.ts";
@@ -1717,7 +1718,9 @@ type ExecuteError = GraphQLIssue | GraphQLFailure | GraphQLTransportError | Grap
 
 const isRetryable = (compiled: Compiled, error: ExecuteError): boolean => {
   if (error instanceof GraphQLTransportError) {
-    return error.status === undefined || error.status === 429 || error.status >= 500;
+    return (
+      error.status === undefined || error.status === 429 || isRetryableServerStatus(error.status)
+    );
   }
   const retryable = new Set(
     [...compiled.rootErrors.values()].flatMap((root) =>

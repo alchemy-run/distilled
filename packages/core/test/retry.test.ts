@@ -316,6 +316,17 @@ describe("makeDefault schedule", () => {
     }
   });
 
+  test("does not retry 501 or 505, which no retry can fix", async () => {
+    for (const code of [501, 505]) {
+      Retry.defaultBudget.reset();
+      const http = scripted(() => status(code));
+      const result = await runVirtual(getThing({}), http.layer);
+      expect(result._tag).toBe("Failure");
+      expect(result.failure).toBeInstanceOf(UnknownTestError);
+      expect(http.attempts).toHaveLength(1);
+    }
+  });
+
   test("does not distinguish mutations from reads", async () => {
     const reads = scripted(failTimes(2, () => status(503)));
     const writes = scripted(failTimes(2, () => status(503)));

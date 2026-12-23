@@ -27,7 +27,7 @@
  * status, which the service declares (`AcmeServiceErrors`).
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
   EncodeArgs,
@@ -421,7 +421,7 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
             }),
           );
         }
-        if (status >= 500) {
+        if (isRetryableServerStatus(status)) {
           return yield* Effect.fail(
             new InternalServerError({
               message,

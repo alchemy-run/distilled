@@ -21,7 +21,7 @@
  *             from the classes the operation lists.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
   DeclaredErrorClass,
@@ -233,7 +233,7 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
           }),
         );
       }
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,

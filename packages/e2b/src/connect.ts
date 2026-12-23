@@ -25,7 +25,7 @@
  */
 
 import { fromBase64 } from "@distilled.cloud/core/base64";
-import { ConfigError } from "@distilled.cloud/core/errors";
+import { ConfigError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import * as MaxMessageBytes from "@distilled.cloud/core/max-message-bytes";
 import * as Send from "@distilled.cloud/core/send";
 import * as Effect from "effect/Effect";
@@ -378,9 +378,9 @@ export const serverStream = (
             }),
           );
         }
-        // An unmapped 5xx is a server fault worth a retry, as in core's REST
+        // An unmapped retryable 5xx is a server fault worth a retry, as in core's REST
         // protocol.
-        if (response.status >= 500 && error.code === undefined) {
+        if (isRetryableServerStatus(response.status) && error.code === undefined) {
           return yield* Effect.fail(
             new InternalServerError({
               message: error.message ?? messageOf(body) ?? `HTTP ${response.status}`,
