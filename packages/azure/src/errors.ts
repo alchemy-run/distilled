@@ -34,7 +34,7 @@ export {
 export type { DefaultErrors } from "@distilled.cloud/core/errors";
 
 import * as Category from "@distilled.cloud/core/category";
-import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, DurationSchema, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 
 // ---------------------------------------------------------------------------
@@ -45,6 +45,16 @@ const AzureErrorFields = {
   message: /*@__PURE__*/ Schema.optional(Schema.String),
   code: /*@__PURE__*/ Schema.optional(Schema.String),
   target: /*@__PURE__*/ Schema.optional(Schema.String),
+};
+
+/**
+ * Fields of a throttling Azure error: `retryAfter` is the server's wait
+ * (`retry-after-ms`, `x-ms-retry-after-ms` or `Retry-After`), which the retry
+ * policy waits at least.
+ */
+const AzureThrottledErrorFields = {
+  ...AzureErrorFields,
+  retryAfter: /*@__PURE__*/ Schema.optional(DurationSchema),
 };
 
 const AzureAuthErrorFields = {
@@ -312,7 +322,7 @@ export class QuotaExceeded
 export class RequestRateLimitExceeded
   extends /*@__PURE__*/ Schema.TaggedError<RequestRateLimitExceeded>()(
     "RequestRateLimitExceeded",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 // ---------------------------------------------------------------------------
@@ -1747,7 +1757,7 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
 export class AppServicePlanCreateThrottled
   extends /*@__PURE__*/ Schema.TaggedError<AppServicePlanCreateThrottled>()(
     "AppServicePlanCreateThrottled",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 /**
@@ -1759,7 +1769,7 @@ export class AppServicePlanCreateThrottled
 export class ServerFarmLocked
   extends /*@__PURE__*/ Schema.TaggedError<ServerFarmLocked>()(
     "ServerFarmLocked",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 /**
@@ -1806,7 +1816,7 @@ export class SynapseClientIpNotAllowed
 export class WebOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<WebOperationInProgress>()(
     "WebOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 /**
@@ -1818,7 +1828,7 @@ export class WebOperationInProgress
 export class ContainerAppsOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<ContainerAppsOperationInProgress>()(
     "ContainerAppsOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -1831,7 +1841,7 @@ export class ContainerAppsOperationInProgress
 export class CosmosDBOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<CosmosDBOperationInProgress>()(
     "CosmosDBOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -1843,7 +1853,7 @@ export class CosmosDBOperationInProgress
 export class IotOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<IotOperationInProgress>()(
     "IotOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -1855,7 +1865,7 @@ export class IotOperationInProgress
 export class WebCapacityUnavailable
   extends /*@__PURE__*/ Schema.TaggedError<WebCapacityUnavailable>()(
     "WebCapacityUnavailable",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -2193,7 +2203,7 @@ export class CustomLocationClusterExtensionNotFound
 export class HybridNetworkOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<HybridNetworkOperationInProgress>()(
     "HybridNetworkOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
