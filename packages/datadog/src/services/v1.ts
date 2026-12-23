@@ -5695,6 +5695,8 @@ export interface MonitorFormulaAndFunctionDataQualityModelConfiguration {
     | MonitorFormulaAndFunctionDataQualityModelBoundsOverride
     | (string & {})
     | undefined;
+  /** Monitor-specific context and instructions that tell the anomaly alert judge which patterns or conditions should not trigger alerts. Values longer than 2,000 bytes are truncated on a UTF-8 character boundary. */
+  model_instructions?: string | undefined;
 }
 /** Override for the model type used in anomaly detection. */
 export type MonitorFormulaAndFunctionDataQualityModelTypeOverride =
@@ -11265,7 +11267,7 @@ export interface SearchSLOResponse {
   meta?: SearchSLOResponseMeta | undefined;
 }
 export interface SearchTestsRequest {
-  /** Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:<name>`, `<key>:<value>`, or `tag:<key>:<value>`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - Free text, for example `checkout`: test names. `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting. */
+  /** Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:<name>`, `<key>:<value>`, or `tag:<key>:<value>`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - `domain:<hostname>`, for example `domain:example.com`: test domain. - Free text, for example `checkout`: test names. `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting. */
   text?: string | undefined;
   /** If true, include the full configuration, including assertions and multistep API steps. If false or omitted, `config` contains only a reduced request summary. In TypeScript, multistep steps are in `test.config?.additionalProperties?.steps`. */
   include_full_config?: boolean | undefined;
@@ -14055,7 +14057,7 @@ export const listSLOs: API.OperationMethod<
 }));
 
 export type ListTestsError = Forbidden | NotFound | DatadogOpError;
-/** Get the list of all Synthetic tests Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use the Search Synthetic tests with filters endpoint. */
+/** Get the list of all Synthetic tests Get the list of all Synthetic tests. Set `page_size` and `page_number` to request a bounded page. To filter tests or retrieve monitor status, use the Search Synthetic tests with filters endpoint. `total` counts matches before pagination and per-test access filtering. The length of `tests` is the number of entries returned on the requested page. Access filtering can leave a page short or empty even when later pages contain tests. */
 export const listTests: API.OperationMethod<
   ListTestsRequest,
   SyntheticsListTestsResponse,
@@ -14235,7 +14237,7 @@ export const searchSLO: API.OperationMethod<
 }));
 
 export type SearchTestsError = Forbidden | NotFound | DatadogOpError;
-/** Search Synthetic tests with filters Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts, and pagination metadata. `total` can report 10,000 even when more tests match. Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none. Increase `start` by `count` for each page. In TypeScript, response-level `total` and `facets`, and test-level `monitor_status` (known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`. */
+/** Search Synthetic tests with filters Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts, and pagination metadata. `total` is calculated before access filtering and is capped at 10,000. To page through results, increase `start` by `count` for each request, even when a page is empty, until `start` reaches `total`. When `total` is 10,000, more tests might match than `total` reports. Results can change between requests. In TypeScript, response-level `total` and `facets`, and test-level `monitor_status` (known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`. */
 export const searchTests: API.OperationMethod<
   SearchTestsRequest,
   SyntheticsListTestsResponse,

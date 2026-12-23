@@ -9,7 +9,11 @@
  */
 
 import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError, InternalServerError } from "@distilled.cloud/core/errors";
+import {
+  ConfigError,
+  InternalServerError,
+  isRetryableServerStatus,
+} from "@distilled.cloud/core/errors";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
 import { matchTypedError } from "@distilled.cloud/core/protocol-http";
 import { declaredStatusClass } from "@distilled.cloud/core/protocol-rest";
@@ -246,8 +250,8 @@ export const failResponse = ({
       );
     }
 
-    // 3. Any other 5xx -> retryable server error.
-    if (status >= 500) {
+    // 3. Any other retryable 5xx -> retryable server error.
+    if (isRetryableServerStatus(status)) {
       return yield* Effect.fail(
         new InternalServerError({
           message: arm?.message ?? `HTTP ${status}`,

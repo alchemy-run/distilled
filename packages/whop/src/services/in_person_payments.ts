@@ -112,7 +112,14 @@ export type CardPresentOnboardingIosStatus =
   | "pending"
   | "active";
 export type CardPresentOnboardingIosSupportedCountriesList = Array<string>;
+/** Why the status is `unsupported`. `country_unsupported`: Tap to Pay on iPhone is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`. */
+export type CardPresentOnboardingIosUnsupportedReason =
+  | "country_unsupported"
+  | "business_country_mismatch"
+  | "account_unsupported";
 export interface CardPresentOnboardingIos {
+  /** The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country. */
+  business_country: string | null;
   /** Always `card_present_onboarding`. */
   object: CardPresentOnboardingIosObject;
   /** Always `ios`: this answer is for Tap to Pay on iPhone. */
@@ -120,6 +127,8 @@ export interface CardPresentOnboardingIos {
   /** Whether the account can collect in-person payments. `active`: the account can collect. `needs_onboarding`: the account is eligible but not enabled, so request onboarding. `pending`: onboarding was requested and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it. */
   status: CardPresentOnboardingIosStatus;
   supported_countries: CardPresentOnboardingIosSupportedCountriesList;
+  /** Why the status is `unsupported`. `country_unsupported`: Tap to Pay on iPhone is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`. */
+  unsupported_reason: CardPresentOnboardingIosUnsupportedReason | null;
 }
 /** Always `card_present_onboarding`. */
 export type CardPresentOnboardingAndroidObject = "card_present_onboarding";
@@ -132,7 +141,14 @@ export type CardPresentOnboardingAndroidStatus =
   | "pending"
   | "active";
 export type CardPresentOnboardingAndroidSupportedCountriesList = Array<string>;
+/** Why the status is `unsupported`. `country_unsupported`: Tap to Pay on Android is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`. */
+export type CardPresentOnboardingAndroidUnsupportedReason =
+  | "country_unsupported"
+  | "business_country_mismatch"
+  | "account_unsupported";
 export interface CardPresentOnboardingAndroid {
+  /** The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country. */
+  business_country: string | null;
   /** Always `card_present_onboarding`. */
   object: CardPresentOnboardingAndroidObject;
   /** Always `android`: this answer is for Tap to Pay on Android. */
@@ -140,6 +156,8 @@ export interface CardPresentOnboardingAndroid {
   /** Whether the account can collect in-person payments. `active`: the account can collect. `needs_onboarding`: the account is eligible but not enabled, so request onboarding. `pending`: onboarding was requested and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it. */
   status: CardPresentOnboardingAndroidStatus;
   supported_countries: CardPresentOnboardingAndroidSupportedCountriesList;
+  /** Why the status is `unsupported`. `country_unsupported`: Tap to Pay on Android is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`. */
+  unsupported_reason: CardPresentOnboardingAndroidUnsupportedReason | null;
 }
 /** Where an account stands with in-person collection on one Tap to Pay platform. `platform` picks the variant, so switching on it gives you exactly that platform's answer. */
 export type CardPresentOnboarding = CardPresentOnboardingIos | CardPresentOnboardingAndroid;
@@ -174,7 +192,7 @@ export const createCardPresentPaymentMethodTypeSession: API.OperationMethod<
 }));
 
 export type GetCardPresentOnboardingError = WhopOpError;
-/** Retrieve Card Present onboarding Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform. */
+/** Retrieve Card Present onboarding Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. When it is `unsupported`, `unsupported_reason` tells why. Tap to Pay is offered in different countries on each platform. */
 export const getCardPresentOnboarding: API.OperationMethod<
   GetCardPresentOnboardingRequest,
   GetCardPresentOnboardingResponse,

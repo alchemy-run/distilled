@@ -246,6 +246,7 @@ const backoffDelay = (
   attempt: number,
   error: unknown,
   boundedHintMs: number | undefined,
+  hintOf: RetryHint,
 ): Effect.Effect<number | undefined> => {
   const throttling = isThrottling(error);
   let t: number;
@@ -264,8 +265,8 @@ const backoffDelay = (
   if (boundedHintMs !== undefined) {
     return Effect.succeed(Math.min(Math.max(boundedHintMs, t), t + BOUNDED_HINT_MAX_EXTRA_MS));
   }
-  const hint = (error as { retryAfter?: unknown } | null)?.retryAfter;
-  if (!Duration.isDuration(hint)) return Effect.succeed(t);
+  const hint = hintOf(error);
+  if (hint === undefined) return Effect.succeed(t);
   const hintMs = Duration.toMillis(hint);
   return Effect.map(resolveServerRetryHintCapMs(), (capMs) =>
     hintMs > capMs ? undefined : Math.max(t, hintMs),
@@ -273,6 +274,13 @@ const backoffDelay = (
 };
 
 const NO_BACKOFF: Backoff = { baseMs: 0, factor: 1, capMs: 0 };
+
+export type RetryHint = (error: unknown) => Duration.Duration | undefined;
+
+const retryAfterField: RetryHint = (error) => {
+  const hint = (error as { retryAfter?: unknown } | null)?.retryAfter;
+  return Duration.isDuration(hint) ? hint : undefined;
+};
 
 /**
  * The sleep before retry `attempt` (1-based). The retry is
@@ -308,30 +316,45 @@ const applyRetry = (
   base: Effect.Effect<any, any, any>,
   cfg: OperationConfig<any, any, any, any, any>,
   debug: Telemetry.DebugHooks | undefined,
-): Effect.Effect<any, any, any> => {
-  const retryKey = cfg.retry;
+): Effect.Effect<any, any, any> =>
+  cfg.retry === undefined
+    ? debug === undefined
+      ? base
+      : debug.attempt(base, 1)
+    : withRetry(base, cfg.retry, debug, cfg.retryPolicy);
+
+/**
+ * Run `base` under the policy that `retryKey` holds in the context, or the
+ * default policy (with `override`'s numbers) when the context holds none.
+ */
+export const withRetry = <A, E, R>(
+  base: Effect.Effect<A, E, R>,
+  retryKey: Context.Key<any, RetryPolicy> | undefined,
+  debug: Telemetry.DebugHooks | undefined,
+  override?: RetryOverride,
+  hintOf: RetryHint = retryAfterField,
+): Effect.Effect<A, E, R> => {
   const first = debug === undefined ? base : debug.attempt(base, 1);
-  return retryKey === undefined
-    ? first
-    : Effect.catch(first, (error) =>
-        Effect.flatMap(Effect.serviceOption(retryKey), (opt) => {
-          if (Option.isNone(opt)) {
-            const options =
-              cfg.retryPolicy === undefined ? defaultOptions : defaultWith(cfg.retryPolicy);
-            return retryWith(base, options, error, debug);
-          }
-          const policy = opt.value;
-          if (typeof policy !== "function") return retryWith(base, policy, error, debug);
-          return Effect.flatMap(Ref.make<unknown>(error), (lastError) =>
-            retryWith(
-              Effect.tapError(base, (e) => Ref.set(lastError, e)),
-              policy(lastError),
-              error,
-              debug,
-            ),
-          );
-        }),
-      );
+  const fallback = override === undefined ? defaultOptions : defaultWith(override);
+  return Effect.catch(first, (error) =>
+    Effect.flatMap(
+      retryKey === undefined ? Effect.succeedNone : Effect.serviceOption(retryKey),
+      (opt) => {
+        if (Option.isNone(opt)) return retryWith(base, fallback, error, debug, hintOf);
+        const policy = opt.value;
+        if (typeof policy !== "function") return retryWith(base, policy, error, debug, hintOf);
+        return Effect.flatMap(Ref.make<unknown>(error), (lastError) =>
+          retryWith(
+            Effect.tapError(base, (e) => Ref.set(lastError, e)),
+            policy(lastError),
+            error,
+            debug,
+            hintOf,
+          ),
+        );
+      },
+    ),
+  ) as Effect.Effect<A, E, R>;
 };
 
 const retryWith = (
@@ -339,6 +362,7 @@ const retryWith = (
   opts: RetryOptions,
   error: unknown,
   debug: Telemetry.DebugHooks | undefined,
+  hintOf: RetryHint,
 ): Effect.Effect<any, any, any> => {
   const keepGoing = opts.while;
   if (!keepGoing || !keepGoing(error)) return Effect.fail(error);
@@ -382,7 +406,7 @@ const retryWith = (
     const last = takeLastRequest();
     // Its body could be read only once: a retry would send it empty.
     if (last.oneShot) return Effect.fail(e);
-    return Effect.flatMap(backoffDelay(b, n, e, last.hintMs), (ms) => {
+    return Effect.flatMap(backoffDelay(b, n, e, last.hintMs, hintOf), (ms) => {
       if (ms === undefined) return Effect.fail(e);
       // No host: the request went out without `send` (`./send.ts`), so no
       // success would ever refill a bucket. Such calls are not budgeted.

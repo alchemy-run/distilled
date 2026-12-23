@@ -942,6 +942,9 @@ export interface WorkflowLabel {
   LabelValue?: string | null | undefined;
 }
 export type WorkflowLabelList = Array<WorkflowLabel>;
+export interface WorkflowRetryConfig {
+  Mode?: string | null | undefined;
+}
 export interface CreateTriggerWorkflowRequest {
   ProjectId: string;
   WorkflowName: string;
@@ -958,6 +961,7 @@ export interface CreateTriggerWorkflowRequest {
   TriggerMode?: string | undefined;
   ExecuteUserUin?: string | undefined;
   WorkflowLabels?: WorkflowLabelList | undefined;
+  RetryConfig?: WorkflowRetryConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -981,6 +985,7 @@ export interface CreateTriggerWorkflowRunRequest {
   TaskIds?: StringList | undefined;
   SchedulingResourceGroupId?: string | undefined;
   IntegrationResourceGroupId?: string | undefined;
+  ExecuteType?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2275,6 +2280,9 @@ export interface TriggerTaskRunBrief {
   ScheduleRunType?: string | null | undefined;
   Privilege?: string | null | undefined;
   TriggerTableUpdateRecords?: TriggerTableUpdateRecordList | null | undefined;
+  ServerlessResourceSpec?: string | null | undefined;
+  ServerlessImageId?: string | null | undefined;
+  ServerlessImageName?: string | null | undefined;
 }
 export interface GetTriggerTaskRunResponse {
   Data?: TriggerTaskRunBrief | undefined;
@@ -2324,6 +2332,7 @@ export interface TriggerWorkflowDetail {
   TriggerMode?: string | null | undefined;
   ExecuteUserUin?: string | null | undefined;
   WorkflowLabels?: WorkflowLabelList | null | undefined;
+  RetryConfig?: WorkflowRetryConfig | null | undefined;
 }
 export interface GetTriggerWorkflowResponse {
   Data?: TriggerWorkflowDetail | null | undefined;
@@ -4056,6 +4065,8 @@ export interface ListTriggerWorkflowsRequest {
   ExecuteUserUin?: string | undefined;
   ModifyTime?: StringList | undefined;
   CreateTime?: StringList | undefined;
+  LabelKeyIds?: LongList | undefined;
+  LabelValueIds?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4069,6 +4080,7 @@ export interface TriggerWorkflowInfo {
   WorkflowDesc?: string | null | undefined;
   CreateUserUin?: string | null | undefined;
   ExecuteUserUin?: string | null | undefined;
+  WorkflowLabels?: WorkflowLabelList | undefined;
 }
 export type TriggerWorkflowInfoList = Array<TriggerWorkflowInfo>;
 export interface ListTriggerWorkflowInfo {
@@ -4717,6 +4729,7 @@ export interface UpdateTriggerWorkflowRequest {
   TriggerMode?: string | undefined;
   ExecuteUserUin?: string | undefined;
   WorkflowLabels?: WorkflowLabelList | undefined;
+  RetryConfig?: WorkflowRetryConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4739,6 +4752,7 @@ export interface UpdateTriggerWorkflowPartially {
   TriggerMode?: string | undefined;
   ExecuteUserUin?: string | undefined;
   WorkflowLabels?: WorkflowLabelList | undefined;
+  RetryConfig?: WorkflowRetryConfig | undefined;
 }
 export interface UpdateTriggerWorkflowPartiallyRequest {
   ProjectId: string;
@@ -10388,6 +10402,8 @@ function __c64(j: number): any {
           ExecuteUserUin: S.optional(S.String),
           ModifyTime: S.optional(__S(32, __c2, 0)),
           CreateTime: S.optional(__S(32, __c2, 0)),
+          LabelKeyIds: S.optional(__S(3952, __c247, 0)),
+          LabelValueIds: S.optional(__S(3952, __c247, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "wedata", version: "2025-08-06", action: "ListTriggerWorkflows" }),
@@ -10405,6 +10421,7 @@ function __c64(j: number): any {
           WorkflowDesc: S.optional(S.NullOr(S.String)),
           CreateUserUin: S.optional(S.NullOr(S.String)),
           ExecuteUserUin: S.optional(S.NullOr(S.String)),
+          WorkflowLabels: S.optional(__S(2097, __c131, 1)),
         }),
       ).annotate({ identifier: "TriggerWorkflowInfo" });
     case 2:
@@ -11490,6 +11507,7 @@ function __c112(j: number): any {
           TriggerMode: S.optional(S.String),
           ExecuteUserUin: S.optional(S.String),
           WorkflowLabels: S.optional(__S(2097, __c131, 1)),
+          RetryConfig: S.optional(__S(2084, __c130, 4)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "wedata", version: "2025-08-06", action: "UpdateTriggerWorkflow" }),
@@ -11574,6 +11592,7 @@ function __c116(j: number): any {
           TriggerMode: S.optional(S.String),
           ExecuteUserUin: S.optional(S.String),
           WorkflowLabels: S.optional(__S(2097, __c131, 1)),
+          RetryConfig: S.optional(__S(2084, __c130, 4)),
         }),
       ).annotate({ identifier: "UpdateTriggerWorkflowPartially" });
     case 1:
@@ -11923,6 +11942,7 @@ function __c128(j: number): any {
           TriggerMode: S.optional(S.String),
           ExecuteUserUin: S.optional(S.String),
           WorkflowLabels: S.optional(__S(2097, __c131, 1)),
+          RetryConfig: S.optional(__S(2084, __c130, 4)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "wedata", version: "2025-08-06", action: "CreateTriggerWorkflow" }),
@@ -11991,6 +12011,12 @@ function __c130(j: number): any {
           QueuingMode: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "WorkflowRunConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Mode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WorkflowRetryConfig" });
   }
 }
 function __c131(j: number): any {
@@ -12019,6 +12045,7 @@ function __c132(j: number): any {
           TaskIds: S.optional(__S(32, __c2, 0)),
           SchedulingResourceGroupId: S.optional(S.String),
           IntegrationResourceGroupId: S.optional(S.String),
+          ExecuteType: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -14492,6 +14519,9 @@ function __c238(j: number): any {
           ScheduleRunType: S.optional(S.NullOr(S.String)),
           Privilege: S.optional(S.NullOr(S.String)),
           TriggerTableUpdateRecords: S.optional(S.NullOr(__S(3825, __c239, 1))),
+          ServerlessResourceSpec: S.optional(S.NullOr(S.String)),
+          ServerlessImageId: S.optional(S.NullOr(S.String)),
+          ServerlessImageName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TriggerTaskRunBrief" });
   }
@@ -14577,6 +14607,7 @@ function __c241(j: number): any {
           TriggerMode: S.optional(S.NullOr(S.String)),
           ExecuteUserUin: S.optional(S.NullOr(S.String)),
           WorkflowLabels: S.optional(S.NullOr(__S(2097, __c131, 1))),
+          RetryConfig: S.optional(S.NullOr(__S(2084, __c130, 4))),
         }),
       ).annotate({ identifier: "TriggerWorkflowDetail" });
     case 2:

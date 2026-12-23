@@ -140,7 +140,7 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2528, __c79, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2464, __c77, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -1285,50 +1285,6 @@ export interface SecuritySchemeId {
   id: string;
   [key: string]: unknown;
 }
-/** The ID of an event that is being mapped to notifications. */
-export interface NotificationSchemeEventTypeId {
-  /** The ID of the notification scheme event. */
-  id: string;
-  [key: string]: unknown;
-}
-/** Details of a notification within a notification scheme. */
-export interface NotificationSchemeNotificationDetails {
-  /** The notification type, e.g `CurrentAssignee`, `Group`, `EmailAddress`. */
-  notificationType: string;
-  /** The value corresponding to the specified notification type. */
-  parameter?: string | undefined;
-  [key: string]: unknown;
-}
-/** The list of notifications mapped to a specified event. */
-export type NotificationSchemeEventDetailsNotificationsList =
-  Array<NotificationSchemeNotificationDetails>;
-/** Details of a notification scheme event. */
-export interface NotificationSchemeEventDetails {
-  /** The ID of the event. */
-  event: NotificationSchemeEventTypeId;
-  /** The list of notifications mapped to a specified event. */
-  notifications: NotificationSchemeEventDetailsNotificationsList;
-  [key: string]: unknown;
-}
-/** The list of notifications which should be added to the notification scheme. */
-export type CreateNotificationSchemeRequestNotificationSchemeEventsList =
-  Array<NotificationSchemeEventDetails>;
-export interface CreateNotificationSchemeRequest {
-  /** The description of the notification scheme. */
-  description?: string | undefined;
-  /** The name of the notification scheme. Must be unique (case-insensitive). */
-  name: string;
-  /** The list of notifications which should be added to the notification scheme. */
-  notificationSchemeEvents?:
-    | CreateNotificationSchemeRequestNotificationSchemeEventsList
-    | undefined;
-}
-/** The ID of a notification scheme. */
-export interface NotificationSchemeId {
-  /** The ID of a notification scheme. */
-  id: string;
-  [key: string]: unknown;
-}
 /** The IDs of the releases to include in the cross-project release. */
 export type CreateCrossProjectReleaseRequestReleaseIdsList = Array<number>;
 export interface CreateCrossProjectReleaseRequest {
@@ -1518,11 +1474,6 @@ export interface DeleteFieldAssociationSchemeResponse {
   deleted?: boolean | undefined;
   id?: string | undefined;
 }
-export interface DeleteNotificationSchemeRequest {
-  /** The ID of the notification scheme. */
-  notificationSchemeId: string;
-}
-export type DeleteNotificationSchemeResponse = unknown;
 export interface DeletePlanOnlyTeamRequest {
   /** The ID of the plan. */
   planId: number;
@@ -2727,6 +2678,128 @@ export interface GetRecentRequest {
 }
 export type GetRecentResponseBodyList = Array<ProjectOutput>;
 export type GetRecentResponse = GetRecentResponseBodyList;
+export interface GetRepositoriesRequest {
+  issueIdOrKey: string;
+  conversationId: string;
+  /** a repository name, such as `octo-org/payments-api`, to find among the connected repositories you can read. At most 200 characters. */
+  repositorySearch?: string | undefined;
+  /** the stable ID of a repository returned by a search, to validate before answering. Requires `repositorySearch` with the selected repository's name as a lookup hint. */
+  selectedRepositoryId?: string | undefined;
+}
+/** The agent running the session. */
+export interface AgentSessionRepositoriesAgent {
+  /** Rovo agent ID. */
+  agentId?: string | undefined;
+}
+/** AVAILABLE: the authorized conversation and a complete visible message page were read for the current repository action. NOT\_AVAILABLE: that history could not be projected; no repository lookup ran. */
+export type AgentSessionRepositoriesConversationSnapshot = "AVAILABLE" | "NOT_AVAILABLE";
+export interface AgentSessionModelOption {
+  id?: string | undefined;
+  label?: string | undefined;
+}
+export type AgentSessionModelSelectionOptionsList = Array<AgentSessionModelOption>;
+export interface AgentSessionModelSelection {
+  defaultModelId?: string | undefined;
+  options?: AgentSessionModelSelectionOptionsList | undefined;
+  required?: boolean | undefined;
+}
+export interface AgentSessionQuestionOption {
+  description?: string | undefined;
+  /** Native ask\_question: zero-based option position encoded as a string. A2UI: the runtime's option ID. */
+  id?: string | undefined;
+  label?: string | undefined;
+}
+export type AgentSessionPendingQuestionOptionsList = Array<AgentSessionQuestionOption>;
+export interface AgentSessionPendingQuestion {
+  allowFreeText?: boolean | undefined;
+  /** Whether the input declares multiple selection. Absent for native questions without a declared restriction; false for the single-choice A2UI component. */
+  allowMultiple?: boolean | null | undefined;
+  /** Native ask\_question: zero-based question position encoded as a string. A2UI: the runtime's question ID. */
+  id?: string | undefined;
+  options?: AgentSessionPendingQuestionOptionsList | undefined;
+  prompt?: string | undefined;
+}
+export type AgentSessionPendingInteractionQuestionsList = Array<AgentSessionPendingQuestion>;
+/** The canonical repository. Present only when ACCEPTED. */
+export interface AgentSessionRepositoryChoice {
+  id?: string | undefined;
+  name?: string | undefined;
+  provider?: string | undefined;
+  url?: string | undefined;
+}
+/** Verified repository choices. Empty means none were supplied by a verified repository lookup; it does not describe which repositories are connected. */
+export type AgentSessionPendingInteractionRepositoriesList =
+  Array<AgentSessionRepositoryChoice | null>;
+export type AgentSessionPendingInteractionSupportedRepositoryHostsList = Array<string>;
+export type AgentSessionPendingInteractionType =
+  | "REPOSITORY_CHOICE"
+  | "QUESTION_SET"
+  | "A2UI_ACTION"
+  | "UNSUPPORTED";
+/** A current outstanding question. Identifiers come from the runtime; a write must recheck them before answering. */
+export interface AgentSessionPendingInteraction {
+  actionName?: string | undefined;
+  canSkip?: boolean | undefined;
+  invocationId?: string | undefined;
+  messageId?: string | undefined;
+  modelSelection?: AgentSessionModelSelection | undefined;
+  prompt?: string | undefined;
+  questions?: AgentSessionPendingInteractionQuestionsList | undefined;
+  /** Verified repository choices. Empty means none were supplied by a verified repository lookup; it does not describe which repositories are connected. */
+  repositories?: AgentSessionPendingInteractionRepositoriesList | undefined;
+  /** Whether this known input has an available native response transport. This is not write authorization. */
+  supportedInMcp?: boolean | undefined;
+  supportedRepositoryHosts?: AgentSessionPendingInteractionSupportedRepositoryHostsList | undefined;
+  surfaceId?: string | undefined;
+  type?: AgentSessionPendingInteractionType | undefined;
+}
+/** COMPLETE: all eligible candidates in this bounded DevAI response were checked; this does not mean every connected repository was enumerated. INCOMPLETE: a provider or permission lookup failed, or a known bound was reached; only verified matches are returned, so try a narrower search. NOT\_AVAILABLE: the session has no current repository question that can be answered here; no search ran. */
+export type AgentSessionRepositorySearchStatus = "COMPLETE" | "INCOMPLETE" | "NOT_AVAILABLE";
+/** Outcome of a repository suggestions or name-search lookup on the dedicated repositories resource. Verified matches are returned in pendingInteraction.repositories. A search never selects a repository. */
+export interface AgentSessionRepositorySearch {
+  /** COMPLETE: all eligible candidates in this bounded DevAI response were checked; this does not mean every connected repository was enumerated. INCOMPLETE: a provider or permission lookup failed, or a known bound was reached; only verified matches are returned, so try a narrower search. NOT\_AVAILABLE: the session has no current repository question that can be answered here; no search ran. */
+  status?: AgentSessionRepositorySearchStatus | undefined;
+}
+/** ACCEPTED: the repository is connected to this site, offered by the question and readable by you, and any SCM Write access the question requires was confirmed. DENIED: required SCM access is missing. NOT\_FOUND: the ID is not a connected repository that this question accepts. UNAVAILABLE: access could not be verified; do not answer. NOT\_AVAILABLE: the session has no current repository question that can be answered here. */
+export type AgentSessionRepositorySelectionStatus =
+  | "ACCEPTED"
+  | "DENIED"
+  | "NOT_FOUND"
+  | "UNAVAILABLE"
+  | "NOT_AVAILABLE";
+/** Validation of selectedRepositoryId against the current repository question, site and caller. Answer only when the status is ACCEPTED and the identifiers still match the question being answered. */
+export interface AgentSessionRepositorySelection {
+  /** Runtime invocation ID of the validated question. */
+  invocationId?: string | null | undefined;
+  /** Runtime message ID of the validated question. */
+  messageId?: string | null | undefined;
+  repository?: AgentSessionRepositoryChoice | null | undefined;
+  /** ACCEPTED: the repository is connected to this site, offered by the question and readable by you, and any SCM Write access the question requires was confirmed. DENIED: required SCM access is missing. NOT\_FOUND: the ID is not a connected repository that this question accepts. UNAVAILABLE: access could not be verified; do not answer. NOT\_AVAILABLE: the session has no current repository question that can be answered here. */
+  status?: AgentSessionRepositorySelectionStatus | undefined;
+  /** Whether the question required SCM Write access and it was confirmed for this selection. */
+  writeAccessVerified?: boolean | undefined;
+}
+/** CONVERSATION: state came from the current authorized conversation read. ASSOCIATION: no current conversation state was available, so public association state is shown. */
+export type AgentSessionRepositoriesStateSource = "CONVERSATION" | "ASSOCIATION";
+/** Verified repository choices or selection validation for one current repository action on an agent session. Does not return conversation history or the latest reply. */
+export interface AgentSessionRepositories {
+  agent?: AgentSessionRepositoriesAgent | undefined;
+  /** Canonical conversation ID. */
+  conversationId?: string | undefined;
+  /** AVAILABLE: the authorized conversation and a complete visible message page were read for the current repository action. NOT\_AVAILABLE: that history could not be projected; no repository lookup ran. */
+  conversationSnapshot?: AgentSessionRepositoriesConversationSnapshot | undefined;
+  /** Numeric work item ID. */
+  issueId?: string | undefined;
+  /** Work item key. */
+  issueKey?: string | undefined;
+  pendingInteraction?: AgentSessionPendingInteraction | undefined;
+  repositorySearch?: AgentSessionRepositorySearch | null | undefined;
+  repositorySelection?: AgentSessionRepositorySelection | null | undefined;
+  /** Current conversation state, for example INPUT\_REQUIRED. */
+  state?: string | null | undefined;
+  /** CONVERSATION: state came from the current authorized conversation read. ASSOCIATION: no current conversation state was available, so public association state is shown. */
+  stateSource?: AgentSessionRepositoriesStateSource | undefined;
+}
 export type GetSecurityLevelMembersRequestIdList = Array<string>;
 export type GetSecurityLevelMembersRequestSchemeIdList = Array<string>;
 export type GetSecurityLevelMembersRequestLevelIdList = Array<string>;
@@ -3783,15 +3856,6 @@ export interface UpdateIssueSecuritySchemeRequest {
   name?: string | undefined;
 }
 export type UpdateIssueSecuritySchemeResponse = unknown;
-export interface UpdateNotificationSchemeRequest {
-  /** The ID of the notification scheme. */
-  id: string;
-  /** The description of the notification scheme. */
-  description?: string | undefined;
-  /** The name of the notification scheme. Must be unique. */
-  name?: string | undefined;
-}
-export type UpdateNotificationSchemeResponse = unknown;
 export interface UpdatePlanRequest {
   /** The ID of the plan. */
   planId: number;
@@ -3866,8 +3930,8 @@ export const addAtlassianTeam: API.OperationMethod<
   AddAtlassianTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<AddAtlassianTeamRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<AddAtlassianTeamResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<AddAtlassianTeamRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<AddAtlassianTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -3884,8 +3948,8 @@ export const addGadget: API.OperationMethod<
   AddGadgetError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<AddGadgetRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<DashboardGadgetOutput>,
+  input: __S(3264, __c102, 0) as any as S.Schema<AddGadgetRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<DashboardGadgetOutput>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -3902,7 +3966,7 @@ export const addPolicyToProjects: API.OperationMethod<
   AddPolicyToProjectsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<AddPolicyToProjectsRequest>,
+  input: __S(3744, __c117, 0) as any as S.Schema<AddPolicyToProjectsRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<BulkPolicyOperationResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
@@ -3925,8 +3989,8 @@ export const addSecurityLevel: API.OperationMethod<
   AddSecurityLevelError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<AddSecurityLevelRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<AddSecurityLevelResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<AddSecurityLevelRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<AddSecurityLevelResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -3943,8 +4007,8 @@ export const addSecurityLevelMembers: API.OperationMethod<
   AddSecurityLevelMembersError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<AddSecurityLevelMembersRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<AddSecurityLevelMembersResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<AddSecurityLevelMembersRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<AddSecurityLevelMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -3998,7 +4062,7 @@ export const archivePlan: API.OperationMethod<
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ArchivePlanRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<ArchivePlanResponse>,
+  output: __S(2912, __c91, 0) as any as S.Schema<ArchivePlanResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4015,7 +4079,7 @@ export const associateProjectsToFieldAssociationSchemes: API.OperationMethod<
   AssociateProjectsToFieldAssociationSchemesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1154, __c36, 2) as any as S.Schema<AssociateProjectsToFieldAssociationSchemesRequest>,
+  input: __S(1090, __c34, 2) as any as S.Schema<AssociateProjectsToFieldAssociationSchemesRequest>,
   output: __S(130, __c4, 2) as any as S.Schema<FieldSchemeToProjectsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -4038,7 +4102,7 @@ export const associateSchemesToProjects: API.OperationMethod<
   AssociateSchemesToProjectsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1186, __c37, 2) as any as S.Schema<AssociateSchemesToProjectsRequest>,
+  input: __S(1122, __c35, 2) as any as S.Schema<AssociateSchemesToProjectsRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<AssociateSchemesToProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
@@ -4056,7 +4120,7 @@ export const bulkDeleteWorklogs: API.OperationMethod<
   BulkDeleteWorklogsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<BulkDeleteWorklogsRequest>,
+  input: __S(1152, __c36, 0) as any as S.Schema<BulkDeleteWorklogsRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<BulkDeleteWorklogsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
@@ -4074,8 +4138,8 @@ export const bulkEditDashboards: API.OperationMethod<
   BulkEditDashboardsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1250, __c39, 2) as any as S.Schema<BulkEditDashboardsRequest>,
-  output: __S(1253, __c39, 5) as any as S.Schema<BulkEditShareableEntityResponse>,
+  input: __S(1186, __c37, 2) as any as S.Schema<BulkEditDashboardsRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<BulkEditShareableEntityResponse>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4094,8 +4158,8 @@ export const bulkGetGroups: API.PaginatedOperationMethod<
   GroupDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<BulkGetGroupsRequest>,
-    output: __S(1410, __c44, 2) as any as S.Schema<PageBeanGroupDetails>,
+    input: __S(1344, __c42, 0) as any as S.Schema<BulkGetGroupsRequest>,
+    output: __S(1346, __c42, 2) as any as S.Schema<PageBeanGroupDetails>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -4122,8 +4186,8 @@ export const bulkGetUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1440, __c45, 0) as any as S.Schema<BulkGetUsersRequest>,
-    output: __S(1442, __c45, 2) as any as S.Schema<PageBeanUser>,
+    input: __S(1376, __c43, 0) as any as S.Schema<BulkGetUsersRequest>,
+    output: __S(1378, __c43, 2) as any as S.Schema<PageBeanUser>,
     errors: [BadRequest],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -4148,8 +4212,8 @@ export const bulkGetUsersMigration: API.OperationMethod<
   BulkGetUsersMigrationError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<BulkGetUsersMigrationRequest>,
-  output: __S(1507, __c47, 3) as any as S.Schema<BulkGetUsersMigrationResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<BulkGetUsersMigrationRequest>,
+  output: __S(1443, __c45, 3) as any as S.Schema<BulkGetUsersMigrationResponse>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4166,7 +4230,7 @@ export const bulkMoveWorklogs: API.OperationMethod<
   BulkMoveWorklogsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<BulkMoveWorklogsRequest>,
+  input: __S(1472, __c46, 0) as any as S.Schema<BulkMoveWorklogsRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<BulkMoveWorklogsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
@@ -4184,7 +4248,7 @@ export const cancelTask: API.OperationMethod<
   CancelTaskError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CancelTaskRequest>,
+  input: __S(1504, __c47, 0) as any as S.Schema<CancelTaskRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<CancelTaskResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
@@ -4202,8 +4266,8 @@ export const changeFilterOwner: API.OperationMethod<
   ChangeFilterOwnerError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<ChangeFilterOwnerRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<ChangeFilterOwnerResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ChangeFilterOwnerRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<ChangeFilterOwnerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4220,8 +4284,8 @@ export const cloneFieldAssociationScheme: API.OperationMethod<
   CloneFieldAssociationSchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<CloneFieldAssociationSchemeRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<CreateFieldAssociationSchemeResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CloneFieldAssociationSchemeRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateFieldAssociationSchemeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4238,8 +4302,8 @@ export const copyDashboard: API.OperationMethod<
   CopyDashboardError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<CopyDashboardRequest>,
-  output: __S(1767, __c55, 7) as any as S.Schema<DashboardOutput>,
+  input: __S(1664, __c52, 0) as any as S.Schema<CopyDashboardRequest>,
+  output: __S(1703, __c53, 7) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4256,8 +4320,8 @@ export const createDashboard: API.OperationMethod<
   CreateDashboardError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<CreateDashboardRequest>,
-  output: __S(1767, __c55, 7) as any as S.Schema<DashboardOutput>,
+  input: __S(1824, __c57, 0) as any as S.Schema<CreateDashboardRequest>,
+  output: __S(1703, __c53, 7) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4274,8 +4338,8 @@ export const createFieldAssociationScheme: API.OperationMethod<
   CreateFieldAssociationSchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<CreateFieldAssociationSchemeRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<CreateFieldAssociationSchemeResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<CreateFieldAssociationSchemeRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateFieldAssociationSchemeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4296,32 +4360,14 @@ export const createIssueSecurityScheme: API.OperationMethod<
   CreateIssueSecuritySchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<CreateIssueSecuritySchemeRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<SecuritySchemeId>,
+  input: __S(1888, __c59, 0) as any as S.Schema<CreateIssueSecuritySchemeRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<SecuritySchemeId>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIssueSecurityScheme",
-}));
-
-export type CreateNotificationSchemeError = BadRequest | Forbidden | JiraOpError;
-/** Create notification scheme Creates a notification scheme with notifications. You can create up to 1000 notifications per request. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
-export const createNotificationScheme: API.OperationMethod<
-  CreateNotificationSchemeRequest,
-  NotificationSchemeId,
-  CreateNotificationSchemeError,
-  JiraOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2020, __c63, 4) as any as S.Schema<CreateNotificationSchemeRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<NotificationSchemeId>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: JiraServiceErrors,
-  protocol: JiraProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateNotificationScheme",
 }));
 
 export type CreatePlanError = BadRequest | Forbidden | JiraOpError;
@@ -4332,8 +4378,8 @@ export const createPlan: API.OperationMethod<
   CreatePlanError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2052, __c64, 4) as any as S.Schema<CreatePlanRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<CreatePlanResponse>,
+  input: __S(1956, __c61, 4) as any as S.Schema<CreatePlanRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<CreatePlanResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4350,8 +4396,8 @@ export const createPlanOnlyTeam: API.OperationMethod<
   CreatePlanOnlyTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<CreatePlanOnlyTeamRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<CreatePlanOnlyTeamResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreatePlanOnlyTeamRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<CreatePlanOnlyTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4368,8 +4414,8 @@ export const createResolution: API.OperationMethod<
   CreateResolutionError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CreateResolutionRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<ResolutionId>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CreateResolutionRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<ResolutionId>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4386,8 +4432,8 @@ export const createScreen: API.OperationMethod<
   CreateScreenError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<CreateScreenRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<Screen>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CreateScreenRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<Screen>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4404,7 +4450,7 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<DeleteDashboardRequest>,
+  input: __S(2208, __c69, 0) as any as S.Schema<DeleteDashboardRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<DeleteDashboardResponse>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
@@ -4427,32 +4473,14 @@ export const deleteFieldAssociationScheme: API.OperationMethod<
   DeleteFieldAssociationSchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<DeleteFieldAssociationSchemeRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<DeleteFieldAssociationSchemeResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<DeleteFieldAssociationSchemeRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<DeleteFieldAssociationSchemeResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteFieldAssociationScheme",
-}));
-
-export type DeleteNotificationSchemeError = BadRequest | Forbidden | NotFound | JiraOpError;
-/** Delete notification scheme Deletes a notification scheme. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
-export const deleteNotificationScheme: API.OperationMethod<
-  DeleteNotificationSchemeRequest,
-  DeleteNotificationSchemeResponse,
-  DeleteNotificationSchemeError,
-  JiraOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<DeleteNotificationSchemeRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<DeleteNotificationSchemeResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: JiraServiceErrors,
-  protocol: JiraProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteNotificationScheme",
 }));
 
 export type DeletePlanOnlyTeamError = Forbidden | NotFound | Conflict | JiraOpError;
@@ -4463,8 +4491,8 @@ export const deletePlanOnlyTeam: API.OperationMethod<
   DeletePlanOnlyTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<DeletePlanOnlyTeamRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<DeletePlanOnlyTeamResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<DeletePlanOnlyTeamRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<DeletePlanOnlyTeamResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4481,7 +4509,7 @@ export const deleteProjectAsynchronously: API.OperationMethod<
   DeleteProjectAsynchronouslyError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<DeleteProjectAsynchronouslyRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<DeleteProjectAsynchronouslyRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<DeleteProjectAsynchronouslyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
@@ -4499,7 +4527,7 @@ export const deleteResolution: API.OperationMethod<
   DeleteResolutionError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<DeleteResolutionRequest>,
+  input: __S(2336, __c73, 0) as any as S.Schema<DeleteResolutionRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<DeleteResolutionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
@@ -4517,7 +4545,7 @@ export const deleteScreen: API.OperationMethod<
   DeleteScreenError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<DeleteScreenRequest>,
+  input: __S(2368, __c74, 0) as any as S.Schema<DeleteScreenRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<DeleteScreenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
@@ -4535,8 +4563,8 @@ export const deleteSecurityScheme: API.OperationMethod<
   DeleteSecuritySchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<DeleteSecuritySchemeRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<DeleteSecuritySchemeResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<DeleteSecuritySchemeRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<DeleteSecuritySchemeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4553,8 +4581,8 @@ export const duplicatePlan: API.OperationMethod<
   DuplicatePlanError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DuplicatePlanRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<DuplicatePlanResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<DuplicatePlanRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<DuplicatePlanResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4571,8 +4599,8 @@ export const editTemplate: API.OperationMethod<
   EditTemplateError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<EditTemplateRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<EditTemplateResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<EditTemplateRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<EditTemplateResponse>,
   errors: [],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4589,8 +4617,8 @@ export const expandAttachmentForHumans: API.OperationMethod<
   ExpandAttachmentForHumansError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ExpandAttachmentForHumansRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<AttachmentArchiveMetadataReadable>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ExpandAttachmentForHumansRequest>,
+  output: __S(2563, __c80, 3) as any as S.Schema<AttachmentArchiveMetadataReadable>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4607,8 +4635,8 @@ export const expandAttachmentForMachines: API.OperationMethod<
   ExpandAttachmentForMachinesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ExpandAttachmentForMachinesRequest>,
-  output: __S(2723, __c85, 3) as any as S.Schema<AttachmentArchiveImpl>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ExpandAttachmentForMachinesRequest>,
+  output: __S(2595, __c81, 3) as any as S.Schema<AttachmentArchiveImpl>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4625,7 +4653,7 @@ export const exportArchivedIssues: API.OperationMethod<
   ExportArchivedIssuesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2753, __c86, 1) as any as S.Schema<ExportArchivedIssuesRequest>,
+  input: __S(2625, __c82, 1) as any as S.Schema<ExportArchivedIssuesRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<ExportArchivedIssuesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -4643,8 +4671,8 @@ export const getAllAvailableDashboardGadgets: API.OperationMethod<
   GetAllAvailableDashboardGadgetsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetAllAvailableDashboardGadgetsRequest>,
-  output: __S(2787, __c87, 3) as any as S.Schema<AvailableDashboardGadgetsResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetAllAvailableDashboardGadgetsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<AvailableDashboardGadgetsResponse>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4661,8 +4689,8 @@ export const getAllGadgets: API.OperationMethod<
   GetAllGadgetsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetAllGadgetsRequest>,
-  output: __S(2818, __c88, 2) as any as S.Schema<DashboardGadgetResponseOutput>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetAllGadgetsRequest>,
+  output: __S(2690, __c84, 2) as any as S.Schema<DashboardGadgetResponseOutput>,
   errors: [NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4679,8 +4707,8 @@ export const getAllUserDataClassificationLevels: API.OperationMethod<
   GetAllUserDataClassificationLevelsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2849, __c89, 1) as any as S.Schema<GetAllUserDataClassificationLevelsRequest>,
-  output: __S(2852, __c89, 4) as any as S.Schema<DataClassificationLevelsBean>,
+  input: __S(2721, __c85, 1) as any as S.Schema<GetAllUserDataClassificationLevelsRequest>,
+  output: __S(2724, __c85, 4) as any as S.Schema<DataClassificationLevelsBean>,
   errors: [],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4697,8 +4725,8 @@ export const getApproximateApplicationLicenseCount: API.OperationMethod<
   GetApproximateApplicationLicenseCountError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetApproximateApplicationLicenseCountRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<LicenseMetric>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetApproximateApplicationLicenseCountRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<LicenseMetric>,
   errors: [Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4715,8 +4743,8 @@ export const getApproximateLicenseCount: API.OperationMethod<
   GetApproximateLicenseCountError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetApproximateLicenseCountRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<LicenseMetric>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetApproximateLicenseCountRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<LicenseMetric>,
   errors: [Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4733,8 +4761,8 @@ export const getAtlassianTeam: API.OperationMethod<
   GetAtlassianTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetAtlassianTeamRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<GetAtlassianTeamResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetAtlassianTeamRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<GetAtlassianTeamResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4753,8 +4781,8 @@ export const getAuditEntries: API.PaginatedOperationMethod<
   AuditEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3072, __c96, 0) as any as S.Schema<GetAuditEntriesRequest>,
-    output: __S(3075, __c96, 3) as any as S.Schema<AuditPage>,
+    input: __S(2944, __c92, 0) as any as S.Schema<GetAuditEntriesRequest>,
+    output: __S(2947, __c92, 3) as any as S.Schema<AuditPage>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -4780,7 +4808,7 @@ export const getBulkScreenTabs: API.OperationMethod<
   GetBulkScreenTabsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetBulkScreenTabsRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetBulkScreenTabsRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<GetBulkScreenTabsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -4800,8 +4828,8 @@ export const getContextDefaultValues: API.PaginatedOperationMethod<
   ContextDefaultValues
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3136, __c98, 0) as any as S.Schema<GetContextDefaultValuesRequest>,
-    output: __S(3141, __c98, 5) as any as S.Schema<PageBeanContextDefaultValues>,
+    input: __S(3008, __c94, 0) as any as S.Schema<GetContextDefaultValuesRequest>,
+    output: __S(3013, __c94, 5) as any as S.Schema<PageBeanContextDefaultValues>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -4828,8 +4856,8 @@ export const getCustomFieldsConfigurations: API.PaginatedOperationMethod<
   BulkContextualConfiguration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3168, __c99, 0) as any as S.Schema<GetCustomFieldsConfigurationsRequest>,
-    output: __S(3171, __c99, 3) as any as S.Schema<PageBeanBulkContextualConfiguration>,
+    input: __S(3040, __c95, 0) as any as S.Schema<GetCustomFieldsConfigurationsRequest>,
+    output: __S(3043, __c95, 3) as any as S.Schema<PageBeanBulkContextualConfiguration>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -4854,8 +4882,8 @@ export const getDefaultProjectClassification: API.OperationMethod<
   GetDefaultProjectClassificationError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetDefaultProjectClassificationRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<GetDefaultProjectClassificationResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<GetDefaultProjectClassificationRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<GetDefaultProjectClassificationResponse>,
   errors: [NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4872,8 +4900,8 @@ export const getEvents: API.OperationMethod<
   GetEventsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetEventsRequest>,
-  output: __S(3235, __c101, 3) as any as S.Schema<GetEventsResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetEventsRequest>,
+  output: __S(3107, __c97, 3) as any as S.Schema<GetEventsResponse>,
   errors: [Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4890,8 +4918,8 @@ export const getFailedWebhooks: API.OperationMethod<
   GetFailedWebhooksError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GetFailedWebhooksRequest>,
-  output: __S(3267, __c102, 3) as any as S.Schema<FailedWebhooks>,
+  input: __S(3136, __c98, 0) as any as S.Schema<GetFailedWebhooksRequest>,
+  output: __S(3139, __c98, 3) as any as S.Schema<FailedWebhooks>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4908,8 +4936,8 @@ export const getFieldAssociationSchemeById: API.OperationMethod<
   GetFieldAssociationSchemeByIdError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GetFieldAssociationSchemeByIdRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<GetFieldAssociationSchemeByIdResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<GetFieldAssociationSchemeByIdRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<GetFieldAssociationSchemeByIdResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4926,8 +4954,8 @@ export const getFieldAssociationSchemeItemParameters: API.OperationMethod<
   GetFieldAssociationSchemeItemParametersError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetFieldAssociationSchemeItemParametersRequest>,
-  output: __S(3428, __c107, 4) as any as S.Schema<GetFieldAssociationParametersResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<GetFieldAssociationSchemeItemParametersRequest>,
+  output: __S(3204, __c100, 4) as any as S.Schema<GetFieldAssociationParametersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -4946,8 +4974,8 @@ export const getFieldAssociationSchemes: API.PaginatedOperationMethod<
   GetFieldAssociationSchemeResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3456, __c108, 0) as any as S.Schema<GetFieldAssociationSchemesRequest>,
-    output: __S(3460, __c108, 4) as any as S.Schema<PageBean2GetFieldAssociationSchemeResponse>,
+    input: __S(3232, __c101, 0) as any as S.Schema<GetFieldAssociationSchemesRequest>,
+    output: __S(3236, __c101, 4) as any as S.Schema<PageBean2GetFieldAssociationSchemeResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -4974,8 +5002,8 @@ export const getFieldProjectAssociations: API.PaginatedOperationMethod<
   FieldProjectAssociation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3488, __c109, 0) as any as S.Schema<GetFieldProjectAssociationsRequest>,
-    output: __S(3491, __c109, 3) as any as S.Schema<PageBeanFieldProjectAssociation>,
+    input: __S(3360, __c105, 0) as any as S.Schema<GetFieldProjectAssociationsRequest>,
+    output: __S(3363, __c105, 3) as any as S.Schema<PageBeanFieldProjectAssociation>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5000,8 +5028,8 @@ export const getIssueAdfLimitReport: API.OperationMethod<
   GetIssueAdfLimitReportError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetIssueAdfLimitReportRequest>,
-  output: __S(3556, __c111, 4) as any as S.Schema<IssueLimitReportResponseBean>,
+  input: __S(3392, __c106, 0) as any as S.Schema<GetIssueAdfLimitReportRequest>,
+  output: __S(3428, __c107, 4) as any as S.Schema<IssueLimitReportResponseBean>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5018,8 +5046,8 @@ export const getIssueLimitReport: API.OperationMethod<
   GetIssueLimitReportError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetIssueLimitReportRequest>,
-  output: __S(3556, __c111, 4) as any as S.Schema<IssueLimitReportResponseBean>,
+  input: __S(3456, __c108, 0) as any as S.Schema<GetIssueLimitReportRequest>,
+  output: __S(3428, __c107, 4) as any as S.Schema<IssueLimitReportResponseBean>,
   errors: [Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5036,8 +5064,8 @@ export const getLicense: API.OperationMethod<
   GetLicenseError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetLicenseRequest>,
-  output: __S(3619, __c113, 3) as any as S.Schema<License>,
+  input: __S(3488, __c109, 0) as any as S.Schema<GetLicenseRequest>,
+  output: __S(3491, __c109, 3) as any as S.Schema<License>,
   errors: [],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5054,8 +5082,8 @@ export const getPlan: API.OperationMethod<
   GetPlanError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<GetPlanRequest>,
-  output: __S(3653, __c114, 5) as any as S.Schema<GetPlanResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<GetPlanRequest>,
+  output: __S(3525, __c110, 5) as any as S.Schema<GetPlanResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5072,8 +5100,8 @@ export const getPlanOnlyTeam: API.OperationMethod<
   GetPlanOnlyTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetPlanOnlyTeamRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<GetPlanOnlyTeamResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetPlanOnlyTeamRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<GetPlanOnlyTeamResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5092,8 +5120,8 @@ export const getPlans: API.PaginatedOperationMethod<
   GetPlanResponseForPage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3712, __c116, 0) as any as S.Schema<GetPlansRequest>,
-    output: __S(3715, __c116, 3) as any as S.Schema<PageWithCursorGetPlanResponseForPage>,
+    input: __S(3584, __c112, 0) as any as S.Schema<GetPlansRequest>,
+    output: __S(3587, __c112, 3) as any as S.Schema<PageWithCursorGetPlanResponseForPage>,
     errors: [Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5119,8 +5147,8 @@ export const getPolicyState: API.OperationMethod<
   GetPolicyStateError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetPolicyStateRequest>,
-  output: __S(3748, __c117, 4) as any as S.Schema<GetPolicyStateResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<GetPolicyStateRequest>,
+  output: __S(3620, __c113, 4) as any as S.Schema<GetPolicyStateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5137,8 +5165,8 @@ export const getProjectClassificationConfig: API.OperationMethod<
   GetProjectClassificationConfigError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetProjectClassificationConfigRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<GetProjectClassificationConfigResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<GetProjectClassificationConfigRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<GetProjectClassificationConfigResponse>,
   errors: [NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5157,8 +5185,8 @@ export const getProjectFields: API.PaginatedOperationMethod<
   ProjectFieldBean
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3872, __c121, 0) as any as S.Schema<GetProjectFieldsRequest>,
-    output: __S(3875, __c121, 3) as any as S.Schema<PageBean2ProjectFieldBean>,
+    input: __S(3712, __c116, 0) as any as S.Schema<GetProjectFieldsRequest>,
+    output: __S(3715, __c116, 3) as any as S.Schema<PageBean2ProjectFieldBean>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5183,8 +5211,8 @@ export const getProjectRules: API.OperationMethod<
   GetProjectRulesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetProjectRulesRequest>,
-  output: __S(3905, __c122, 1) as any as S.Schema<GetProjectRulesResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetProjectRulesRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<GetProjectRulesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5203,8 +5231,8 @@ export const getProjectsWithFieldSchemes: API.PaginatedOperationMethod<
   GetProjectsWithFieldSchemesResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3936, __c123, 0) as any as S.Schema<GetProjectsWithFieldSchemesRequest>,
-    output: __S(3939, __c123, 3) as any as S.Schema<PageBean2GetProjectsWithFieldSchemesResponse>,
+    input: __S(3808, __c119, 0) as any as S.Schema<GetProjectsWithFieldSchemesRequest>,
+    output: __S(3811, __c119, 3) as any as S.Schema<PageBean2GetProjectsWithFieldSchemesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5229,14 +5257,32 @@ export const getRecent: API.OperationMethod<
   GetRecentError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3969, __c124, 1) as any as S.Schema<GetRecentRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<GetRecentResponse>,
+  input: __S(3841, __c120, 1) as any as S.Schema<GetRecentRequest>,
+  output: __S(3843, __c120, 3) as any as S.Schema<GetRecentResponse>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRecent",
+}));
+
+export type GetRepositoriesError = BadRequest | Forbidden | NotFound | JiraOpError;
+/** Get agent session repositories Returns verified repository choices or selection validation for the current repository question on one agent session. Use the conversation ID returned when the session was started or listed. Every read checks access to the work item, that the session is associated with this work item, that the agent is supported, that you started it, and that a supported repository action is currently pending. **[Permissions](#permissions) required:** * Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item. * If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item. * You started the agent session. With no query parameters, Jira resolves verified repositories suggested by the current action and preserves their order. It does not enumerate the site catalog. Pass `repositorySearch` to find connected repositories by name among those the question accepts and that you can currently read. Before answering, pass the chosen stable ID as `selectedRepositoryId` together with its canonical name as `repositorySearch`. */
+export const getRepositories: API.OperationMethod<
+  GetRepositoriesRequest,
+  AgentSessionRepositories,
+  GetRepositoriesError,
+  JiraOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3872, __c121, 0) as any as S.Schema<GetRepositoriesRequest>,
+  output: __S(3886, __c121, 14) as any as S.Schema<AgentSessionRepositories>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: JiraServiceErrors,
+  protocol: JiraProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRepositories",
 }));
 
 export type GetSecurityLevelMembersError = BadRequest | Forbidden | JiraOpError;
@@ -5249,8 +5295,8 @@ export const getSecurityLevelMembers: API.PaginatedOperationMethod<
   SecurityLevelMemberOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4000, __c125, 0) as any as S.Schema<GetSecurityLevelMembersRequest>,
-    output: __S(4004, __c125, 4) as any as S.Schema<PageBeanSecurityLevelMemberOutput>,
+    input: __S(3904, __c122, 0) as any as S.Schema<GetSecurityLevelMembersRequest>,
+    output: __S(3908, __c122, 4) as any as S.Schema<PageBeanSecurityLevelMemberOutput>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5277,8 +5323,8 @@ export const getSecurityLevels: API.PaginatedOperationMethod<
   SecurityLevel
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4032, __c126, 0) as any as S.Schema<GetSecurityLevelsRequest>,
-    output: __S(4035, __c126, 3) as any as S.Schema<PageBeanSecurityLevel>,
+    input: __S(3936, __c123, 0) as any as S.Schema<GetSecurityLevelsRequest>,
+    output: __S(3939, __c123, 3) as any as S.Schema<PageBeanSecurityLevel>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5303,8 +5349,8 @@ export const getServiceRegistries: API.OperationMethod<
   GetServiceRegistriesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GetServiceRegistriesRequest>,
-  output: __S(4068, __c127, 4) as any as S.Schema<GetServiceRegistriesResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetServiceRegistriesRequest>,
+  output: __S(3972, __c124, 4) as any as S.Schema<GetServiceRegistriesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5323,8 +5369,8 @@ export const getTeams: API.PaginatedOperationMethod<
   GetTeamResponseForPage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4096, __c128, 0) as any as S.Schema<GetTeamsRequest>,
-    output: __S(4099, __c128, 3) as any as S.Schema<PageWithCursorGetTeamResponseForPage>,
+    input: __S(4000, __c125, 0) as any as S.Schema<GetTeamsRequest>,
+    output: __S(4003, __c125, 3) as any as S.Schema<PageWithCursorGetTeamResponseForPage>,
     errors: [Forbidden, NotFound],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5352,8 +5398,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   PolicySummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4128, __c129, 0) as any as S.Schema<ListPoliciesRequest>,
-    output: __S(4131, __c129, 3) as any as S.Schema<PolicySummaryResponse>,
+    input: __S(4032, __c126, 0) as any as S.Schema<ListPoliciesRequest>,
+    output: __S(4035, __c126, 3) as any as S.Schema<PolicySummaryResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5379,8 +5425,8 @@ export const liveTemplate: API.OperationMethod<
   LiveTemplateError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<LiveTemplateRequest>,
-  output: __S(4258, __c133, 2) as any as S.Schema<ProjectTemplateModel>,
+  input: __S(4064, __c127, 0) as any as S.Schema<LiveTemplateRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<ProjectTemplateModel>,
   errors: [],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5397,8 +5443,8 @@ export const moveResolutions: API.OperationMethod<
   MoveResolutionsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<MoveResolutionsRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<MoveResolutionsResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<MoveResolutionsRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<MoveResolutionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5415,8 +5461,8 @@ export const removeAtlassianTeam: API.OperationMethod<
   RemoveAtlassianTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<RemoveAtlassianTeamRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<RemoveAtlassianTeamResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<RemoveAtlassianTeamRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<RemoveAtlassianTeamResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5433,8 +5479,8 @@ export const removeDefaultProjectClassification: API.OperationMethod<
   RemoveDefaultProjectClassificationError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<RemoveDefaultProjectClassificationRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<RemoveDefaultProjectClassificationResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<RemoveDefaultProjectClassificationRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<RemoveDefaultProjectClassificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5451,7 +5497,7 @@ export const removeFieldAssociationSchemeItemParameters: API.OperationMethod<
   RemoveFieldAssociationSchemeItemParametersError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4419, __c138, 3) as any as S.Schema<RemoveFieldAssociationSchemeItemParametersRequest>,
+  input: __S(4323, __c135, 3) as any as S.Schema<RemoveFieldAssociationSchemeItemParametersRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<RemoveFieldAssociationSchemeItemParametersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -5469,7 +5515,7 @@ export const removeFieldsAssociatedWithSchemes: API.OperationMethod<
   RemoveFieldsAssociatedWithSchemesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4450, __c139, 2) as any as S.Schema<RemoveFieldsAssociatedWithSchemesRequest>,
+  input: __S(4354, __c136, 2) as any as S.Schema<RemoveFieldsAssociatedWithSchemesRequest>,
   output: __S(133, __c4, 5) as any as S.Schema<MinimalFieldSchemeToFieldsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -5487,8 +5533,8 @@ export const removeGadget: API.OperationMethod<
   RemoveGadgetError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<RemoveGadgetRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<RemoveGadgetResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<RemoveGadgetRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<RemoveGadgetResponse>,
   errors: [NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5505,7 +5551,7 @@ export const removeLevel: API.OperationMethod<
   RemoveLevelError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<RemoveLevelRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<RemoveLevelRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<RemoveLevelResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
@@ -5523,8 +5569,8 @@ export const removeMemberFromSecurityLevel: API.OperationMethod<
   RemoveMemberFromSecurityLevelError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<RemoveMemberFromSecurityLevelRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<RemoveMemberFromSecurityLevelResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<RemoveMemberFromSecurityLevelRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<RemoveMemberFromSecurityLevelResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5541,7 +5587,7 @@ export const removePolicyFromProjects: API.OperationMethod<
   RemovePolicyFromProjectsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<RemovePolicyFromProjectsRequest>,
+  input: __S(4480, __c140, 0) as any as S.Schema<RemovePolicyFromProjectsRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<BulkPolicyOperationResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
@@ -5559,8 +5605,8 @@ export const removeTemplate: API.OperationMethod<
   RemoveTemplateError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<RemoveTemplateRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<RemoveTemplateResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<RemoveTemplateRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<RemoveTemplateResponse>,
   errors: [],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5577,8 +5623,8 @@ export const restore: API.OperationMethod<
   RestoreError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<RestoreRequest>,
-  output: __S(1873, __c58, 17) as any as S.Schema<ProjectOutput>,
+  input: __S(4576, __c143, 0) as any as S.Schema<RestoreRequest>,
+  output: __S(1809, __c56, 17) as any as S.Schema<ProjectOutput>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5595,8 +5641,8 @@ export const sanitiseJqlQueries: API.OperationMethod<
   SanitiseJqlQueriesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4706, __c147, 2) as any as S.Schema<SanitiseJqlQueriesRequest>,
-  output: __S(4709, __c147, 5) as any as S.Schema<SanitizedJqlQueries>,
+  input: __S(4610, __c144, 2) as any as S.Schema<SanitiseJqlQueriesRequest>,
+  output: __S(4613, __c144, 5) as any as S.Schema<SanitizedJqlQueries>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5613,8 +5659,8 @@ export const saveTemplate: API.OperationMethod<
   SaveTemplateError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4737, __c148, 1) as any as S.Schema<SaveTemplateRequest>,
-  output: __S(4738, __c148, 2) as any as S.Schema<SaveTemplateResponse>,
+  input: __S(4641, __c145, 1) as any as S.Schema<SaveTemplateRequest>,
+  output: __S(4642, __c145, 2) as any as S.Schema<SaveTemplateResponse>,
   errors: [],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5631,8 +5677,8 @@ export const searchAgentSessions: API.OperationMethod<
   SearchAgentSessionsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4770, __c149, 2) as any as S.Schema<SearchAgentSessionsRequest>,
-  output: __S(4776, __c149, 8) as any as S.Schema<AgentSessionSearchResponse>,
+  input: __S(4674, __c146, 2) as any as S.Schema<SearchAgentSessionsRequest>,
+  output: __S(4680, __c146, 8) as any as S.Schema<AgentSessionSearchResponse>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5655,10 +5701,10 @@ export const searchFieldAssociationSchemeFields: API.PaginatedOperationMethod<
   FieldAssociationSchemeFieldSearchResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4800, __c150, 0) as any as S.Schema<SearchFieldAssociationSchemeFieldsRequest>,
+    input: __S(4704, __c147, 0) as any as S.Schema<SearchFieldAssociationSchemeFieldsRequest>,
     output: __S(
-      4806,
-      __c150,
+      4710,
+      __c147,
       6,
     ) as any as S.Schema<PageBean2FieldAssociationSchemeFieldSearchResult>,
     errors: [BadRequest, Forbidden, NotFound],
@@ -5691,10 +5737,10 @@ export const searchFieldAssociationSchemeProjects: API.PaginatedOperationMethod<
   FieldAssociationSchemeProjectSearchResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4832, __c151, 0) as any as S.Schema<SearchFieldAssociationSchemeProjectsRequest>,
+    input: __S(4736, __c148, 0) as any as S.Schema<SearchFieldAssociationSchemeProjectsRequest>,
     output: __S(
-      4835,
-      __c151,
+      4739,
+      __c148,
       3,
     ) as any as S.Schema<PageBean2FieldAssociationSchemeProjectSearchResult>,
     errors: [BadRequest, Forbidden, NotFound],
@@ -5723,8 +5769,8 @@ export const searchProjectsUsingSecuritySchemes: API.PaginatedOperationMethod<
   IssueSecuritySchemeToProjectMapping
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4864, __c152, 0) as any as S.Schema<SearchProjectsUsingSecuritySchemesRequest>,
-    output: __S(4867, __c152, 3) as any as S.Schema<PageBeanIssueSecuritySchemeToProjectMapping>,
+    input: __S(4768, __c149, 0) as any as S.Schema<SearchProjectsUsingSecuritySchemesRequest>,
+    output: __S(4771, __c149, 3) as any as S.Schema<PageBeanIssueSecuritySchemeToProjectMapping>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5751,8 +5797,8 @@ export const searchResolutions: API.PaginatedOperationMethod<
   ResolutionJsonBean
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4896, __c153, 0) as any as S.Schema<SearchResolutionsRequest>,
-    output: __S(4899, __c153, 3) as any as S.Schema<PageBeanResolutionJsonBean>,
+    input: __S(4800, __c150, 0) as any as S.Schema<SearchResolutionsRequest>,
+    output: __S(4803, __c150, 3) as any as S.Schema<PageBeanResolutionJsonBean>,
     errors: [],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5779,8 +5825,8 @@ export const searchSecuritySchemes: API.PaginatedOperationMethod<
   SecuritySchemeWithProjects
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4928, __c154, 0) as any as S.Schema<SearchSecuritySchemesRequest>,
-    output: __S(4931, __c154, 3) as any as S.Schema<PageBeanSecuritySchemeWithProjects>,
+    input: __S(4832, __c151, 0) as any as S.Schema<SearchSecuritySchemesRequest>,
+    output: __S(4835, __c151, 3) as any as S.Schema<PageBeanSecuritySchemeWithProjects>,
     errors: [BadRequest, Forbidden],
     serviceErrors: JiraServiceErrors,
     protocol: JiraProtocol,
@@ -5805,8 +5851,8 @@ export const setContextDefaultValues: API.OperationMethod<
   SetContextDefaultValuesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(260, __c8, 4) as any as S.Schema<SetContextDefaultValuesRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<SetContextDefaultValuesResponse>,
+  input: __S(4868, __c152, 4) as any as S.Schema<SetContextDefaultValuesRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<SetContextDefaultValuesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5823,8 +5869,8 @@ export const setDefaultLevels: API.OperationMethod<
   SetDefaultLevelsError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(290, __c9, 2) as any as S.Schema<SetDefaultLevelsRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<SetDefaultLevelsResponse>,
+  input: __S(258, __c8, 2) as any as S.Schema<SetDefaultLevelsRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<SetDefaultLevelsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5841,8 +5887,8 @@ export const setDefaultResolution: API.OperationMethod<
   SetDefaultResolutionError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<SetDefaultResolutionRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<SetDefaultResolutionResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<SetDefaultResolutionRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<SetDefaultResolutionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5859,8 +5905,8 @@ export const setProjectPolicies: API.OperationMethod<
   SetProjectPoliciesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<SetProjectPoliciesRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<SetProjectPoliciesResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<SetProjectPoliciesRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<SetProjectPoliciesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5877,8 +5923,8 @@ export const startBatch: API.OperationMethod<
   StartBatchError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c12, 2) as any as S.Schema<StartBatchRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<BulkAgentSessionsResponse>,
+  input: __S(354, __c11, 2) as any as S.Schema<StartBatchRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<BulkAgentSessionsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5895,8 +5941,8 @@ export const startUniform: API.OperationMethod<
   StartUniformError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<StartUniformRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<BulkAgentSessionsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<StartUniformRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<BulkAgentSessionsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5913,7 +5959,7 @@ export const switchWorkflowSchemeForProject: API.OperationMethod<
   SwitchWorkflowSchemeForProjectError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(484, __c15, 4) as any as S.Schema<SwitchWorkflowSchemeForProjectRequest>,
+  input: __S(452, __c14, 4) as any as S.Schema<SwitchWorkflowSchemeForProjectRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<SwitchWorkflowSchemeForProjectResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: JiraServiceErrors,
@@ -5931,8 +5977,8 @@ export const trashPlan: API.OperationMethod<
   TrashPlanError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<TrashPlanRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<TrashPlanResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<TrashPlanRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<TrashPlanResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5949,7 +5995,7 @@ export const unarchiveIssues: API.OperationMethod<
   UnarchiveIssuesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<UnarchiveIssuesRequest>,
+  input: __S(512, __c16, 0) as any as S.Schema<UnarchiveIssuesRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<IssueArchivalSyncResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -5967,8 +6013,8 @@ export const updateAtlassianTeam: API.OperationMethod<
   UpdateAtlassianTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<UpdateAtlassianTeamRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateAtlassianTeamResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateAtlassianTeamRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdateAtlassianTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -5985,8 +6031,8 @@ export const updateDashboard: API.OperationMethod<
   UpdateDashboardError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<UpdateDashboardRequest>,
-  output: __S(1767, __c55, 7) as any as S.Schema<DashboardOutput>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateDashboardRequest>,
+  output: __S(1703, __c53, 7) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6003,8 +6049,8 @@ export const updateDefaultProjectClassification: API.OperationMethod<
   UpdateDefaultProjectClassificationError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<UpdateDefaultProjectClassificationRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateDefaultProjectClassificationResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<UpdateDefaultProjectClassificationRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdateDefaultProjectClassificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6021,8 +6067,8 @@ export const updateFieldAssociationScheme: API.OperationMethod<
   UpdateFieldAssociationSchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<UpdateFieldAssociationSchemeRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<UpdateFieldAssociationSchemeResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<UpdateFieldAssociationSchemeRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateFieldAssociationSchemeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6039,7 +6085,7 @@ export const updateFieldAssociationSchemeItemParameters: API.OperationMethod<
   UpdateFieldAssociationSchemeItemParametersError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(774, __c24, 6) as any as S.Schema<UpdateFieldAssociationSchemeItemParametersRequest>,
+  input: __S(742, __c23, 6) as any as S.Schema<UpdateFieldAssociationSchemeItemParametersRequest>,
   output: __S(136, __c4, 8) as any as S.Schema<UpdateFieldSchemeParametersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -6057,7 +6103,7 @@ export const updateFieldsAssociatedWithSchemes: API.OperationMethod<
   UpdateFieldsAssociatedWithSchemesError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(803, __c25, 3) as any as S.Schema<UpdateFieldsAssociatedWithSchemesRequest>,
+  input: __S(771, __c24, 3) as any as S.Schema<UpdateFieldsAssociatedWithSchemesRequest>,
   output: __S(139, __c4, 11) as any as S.Schema<FieldSchemeToFieldsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: JiraServiceErrors,
@@ -6075,8 +6121,8 @@ export const updateGadget: API.OperationMethod<
   UpdateGadgetError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateGadgetRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateGadgetResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<UpdateGadgetRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdateGadgetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6093,32 +6139,14 @@ export const updateIssueSecurityScheme: API.OperationMethod<
   UpdateIssueSecuritySchemeError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<UpdateIssueSecuritySchemeRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateIssueSecuritySchemeResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<UpdateIssueSecuritySchemeRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdateIssueSecuritySchemeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateIssueSecurityScheme",
-}));
-
-export type UpdateNotificationSchemeError = BadRequest | Forbidden | NotFound | JiraOpError;
-/** Update notification scheme Updates a notification scheme. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
-export const updateNotificationScheme: API.OperationMethod<
-  UpdateNotificationSchemeRequest,
-  UpdateNotificationSchemeResponse,
-  UpdateNotificationSchemeError,
-  JiraOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<UpdateNotificationSchemeRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateNotificationSchemeResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: JiraServiceErrors,
-  protocol: JiraProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateNotificationScheme",
 }));
 
 export type UpdatePlanError = BadRequest | Forbidden | NotFound | Conflict | JiraOpError;
@@ -6129,8 +6157,8 @@ export const updatePlan: API.OperationMethod<
   UpdatePlanError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<UpdatePlanRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdatePlanResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<UpdatePlanRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdatePlanResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6147,8 +6175,8 @@ export const updatePlanOnlyTeam: API.OperationMethod<
   UpdatePlanOnlyTeamError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<UpdatePlanOnlyTeamRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdatePlanOnlyTeamResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<UpdatePlanOnlyTeamRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdatePlanOnlyTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6165,8 +6193,8 @@ export const updateResolution: API.OperationMethod<
   UpdateResolutionError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<UpdateResolutionRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateResolutionResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<UpdateResolutionRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdateResolutionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6183,8 +6211,8 @@ export const updateScreen: API.OperationMethod<
   UpdateScreenError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<UpdateScreenRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<Screen>,
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateScreenRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<Screen>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6201,8 +6229,8 @@ export const updateSecurityLevel: API.OperationMethod<
   UpdateSecurityLevelError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<UpdateSecurityLevelRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<UpdateSecurityLevelResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateSecurityLevelRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UpdateSecurityLevelResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6224,8 +6252,8 @@ export const validatePolicyApplication: API.OperationMethod<
   ValidatePolicyApplicationError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<ValidatePolicyApplicationRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<ValidatePolicyApplicationResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ValidatePolicyApplicationRequest>,
+  output: __S(2912, __c91, 0) as any as S.Schema<ValidatePolicyApplicationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
@@ -6422,44 +6450,6 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          isAnyIssueType: S.optional(S.NullOr(S.Boolean)),
-          issueTypeId: S.optional(S.NullOr(S.String)),
-          operation: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "IssueTypeDefaultValueUpdate" });
-    case 1:
-      return S.Array(__S(256, __c8, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          contextId: S.Number,
-          defaultValues: __S(257, __c8, 1),
-          mode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContextDefaultValueUpdate" });
-    case 3:
-      return S.Array(__S(258, __c8, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          fieldId: S.String.pipe(T.Label()),
-          contexts: __S(259, __c8, 3),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/rest/api/3/field/{fieldId}/context/defaultValues",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SetContextDefaultValuesRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             defaultLevelId: S.String,
@@ -6469,11 +6459,11 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "DefaultLevelValue" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultValues: __S(289, __c9, 1),
+          defaultValues: __S(257, __c8, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -6484,7 +6474,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "SetDefaultLevelsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6494,7 +6484,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "SetDefaultResolutionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6511,7 +6501,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "SetProjectPoliciesRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6523,17 +6513,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "BulkAgentSessionInvocation" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           clientMutationId: S.String,
-          invocations: __S(385, __c12, 1),
+          invocations: __S(353, __c11, 1),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/agents/bulk/invoke/batch", code: 200 })),
       ).annotate({ identifier: "StartBatchRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6548,28 +6538,28 @@ function __c13(j: number): any {
         S.Struct({
           agentId: S.optional(S.String),
           conversationId: S.optional(S.NullOr(S.String)),
-          error: S.optional(S.NullOr(__S(416, __c13, 0))),
+          error: S.optional(S.NullOr(__S(384, __c12, 0))),
           issueId: S.optional(S.String),
           requestId: S.optional(S.String),
           result: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkAgentSessionOutcome" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           alreadyStartedCount: S.optional(S.Number),
           failedCount: S.optional(S.Number),
           rateLimitedCount: S.optional(S.Number),
-          results: S.optional(__S(418, __c13, 2)),
+          results: S.optional(__S(386, __c12, 2)),
           startedCount: S.optional(S.Number),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BulkAgentSessionsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6584,7 +6574,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "StartUniformRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6594,20 +6584,20 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowAssociationStatusMapping" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           issueTypeId: S.optional(S.String),
-          statusMappings: S.optional(__S(481, __c15, 1)),
+          statusMappings: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "MappingsByIssueTypeOverride" });
     case 3:
-      return S.Array(__S(482, __c15, 2));
+      return S.Array(__S(450, __c14, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          mappingsByIssueTypeOverride: S.optional(__S(483, __c15, 3)),
+          mappingsByIssueTypeOverride: S.optional(__S(451, __c14, 3)),
           projectId: S.optional(S.String),
           targetSchemeId: S.optional(S.String),
         }).pipe(
@@ -6616,7 +6606,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "SwitchWorkflowSchemeForProjectRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6626,7 +6616,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "TrashPlanRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6636,7 +6626,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UnarchiveIssuesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6651,6 +6641,21 @@ function __c18(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateAtlassianTeamRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          extendAdminPermissions: S.optional(S.Boolean.pipe(T.Query())),
+          description: S.optional(S.String),
+          editPermissions: __S(1283, __c40, 3),
+          name: S.String,
+          sharePermissions: __S(1283, __c40, 3),
+        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/dashboard/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateDashboardRequest" });
   }
 }
 function __c19(j: number): any {
@@ -6674,21 +6679,6 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          extendAdminPermissions: S.optional(S.Boolean.pipe(T.Query())),
-          description: S.optional(S.String),
-          editPermissions: __S(1347, __c42, 3),
-          name: S.String,
-          sharePermissions: __S(1347, __c42, 3),
-        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/dashboard/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateDashboardRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           projectIdOrKey: S.String.pipe(T.Label()),
           id: S.String,
         }).pipe(
@@ -6701,7 +6691,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "UpdateDefaultProjectClassificationRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6713,7 +6703,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateFieldAssociationSchemeRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6733,23 +6723,23 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "FieldsSchemeItemWorkTypeParameter" });
     case 2:
-      return S.Array(__S(769, __c24, 1));
+      return S.Array(__S(737, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(768, __c24, 0)),
+          parameters: S.optional(__S(736, __c23, 0)),
           schemeIds: S.optional(__S(96, __c3, 0)),
-          workTypeParameters: S.optional(__S(770, __c24, 2)),
+          workTypeParameters: S.optional(__S(738, __c23, 2)),
         }),
       ).annotate({ identifier: "UpdateFieldSchemeParametersRequest" });
     case 4:
-      return S.Array(__S(771, __c24, 3));
+      return S.Array(__S(739, __c23, 3));
     case 5:
-      return S.Record(S.String, __S(772, __c24, 4));
+      return S.Record(S.String, __S(740, __c23, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          body: __S(773, __c24, 5).pipe(T.HttpBody()),
+          body: __S(741, __c23, 5).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -6760,7 +6750,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateFieldAssociationSchemeItemParametersRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6770,20 +6760,20 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "UpdateFieldAssociationsRequestItem" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
-      return S.Record(S.String, __S(801, __c25, 1));
+      return S.Record(S.String, __S(769, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          body: __S(802, __c25, 2).pipe(T.HttpBody()),
+          body: __S(770, __c24, 2).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/rest/api/3/config/fieldschemes/fields", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateFieldsAssociatedWithSchemesRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6791,7 +6781,7 @@ function __c26(j: number): any {
           dashboardId: S.Number.pipe(T.Label()),
           gadgetId: S.Number.pipe(T.Label()),
           color: S.optional(S.String),
-          position: S.optional(__S(3392, __c106, 0)),
+          position: S.optional(__S(3328, __c104, 0)),
           title: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -6803,7 +6793,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateGadgetRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6815,19 +6805,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateIssueSecuritySchemeRequest" });
   }
 }
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/notificationscheme/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateNotificationSchemeRequest" });
-  }
-}
-function __c29(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6838,7 +6816,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdatePlanRequest" });
   }
 }
-function __c30(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6853,6 +6831,30 @@ function __c30(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdatePlanOnlyTeamRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          description: S.optional(S.String),
+          name: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/resolution/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateResolutionRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          screenId: S.Number.pipe(T.Label()),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/screens/{screenId}", code: 200 })),
+      ).annotate({ identifier: "UpdateScreenRequest" });
   }
 }
 function __c31(j: number): any {
@@ -6872,30 +6874,6 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          description: S.optional(S.String),
-          name: S.String,
-        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/resolution/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateResolutionRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          screenId: S.Number.pipe(T.Label()),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/screens/{screenId}", code: 200 })),
-      ).annotate({ identifier: "UpdateScreenRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           schemeId: S.String.pipe(T.Label()),
           levelId: S.String.pipe(T.Label()),
           description: S.optional(S.String),
@@ -6910,7 +6888,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "UpdateSecurityLevelRequest" });
   }
 }
-function __c35(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6927,7 +6905,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ValidatePolicyApplicationRequest" });
   }
 }
-function __c36(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6936,18 +6914,18 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "FieldSchemeToProjectsRequest" });
     case 1:
-      return S.Record(S.String, __S(1152, __c36, 0));
+      return S.Record(S.String, __S(1088, __c34, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: __S(1153, __c36, 1).pipe(T.HttpBody()),
+          body: __S(1089, __c34, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/rest/api/3/config/fieldschemes/projects", code: 200 }),
         ),
       ).annotate({ identifier: "AssociateProjectsToFieldAssociationSchemesRequest" });
   }
 }
-function __c37(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6957,11 +6935,11 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "OldToNewSecurityLevelMappingsBean" });
     case 1:
-      return S.Array(__S(1184, __c37, 0));
+      return S.Array(__S(1120, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          oldToNewSecurityLevelMappings: S.optional(__S(1185, __c37, 1)),
+          oldToNewSecurityLevelMappings: S.optional(__S(1121, __c35, 1)),
           projectId: S.String,
           schemeId: S.String,
         }).pipe(
@@ -6970,7 +6948,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "AssociateSchemesToProjectsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6985,7 +6963,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "BulkDeleteWorklogsRequest" });
   }
 }
-function __c39(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6997,18 +6975,18 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          editPermissions: __S(1347, __c42, 3),
-          sharePermissions: __S(1347, __c42, 3),
+          editPermissions: __S(1283, __c40, 3),
+          sharePermissions: __S(1283, __c40, 3),
         }),
       ).annotate({ identifier: "PermissionDetailsInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          changeOwnerDetails: S.optional(__S(1248, __c39, 0)),
+          changeOwnerDetails: S.optional(__S(1184, __c37, 0)),
           entityIds: __S(96, __c3, 0),
           extendAdminPermissions: S.optional(S.Boolean),
-          permissionDetails: S.optional(__S(1249, __c39, 1)),
+          permissionDetails: S.optional(__S(1185, __c37, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/rest/api/3/dashboard/bulk/edit", code: 200 })),
       ).annotate({ identifier: "BulkEditDashboardsRequest" });
     case 3:
@@ -7019,17 +6997,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "BulkEditActionError" });
     case 4:
-      return S.Record(S.String, __S(1251, __c39, 3));
+      return S.Record(S.String, __S(1187, __c37, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          entityErrors: S.optional(__S(1252, __c39, 4)),
+          entityErrors: S.optional(__S(1188, __c37, 4)),
         }),
       ).annotate({ identifier: "BulkEditShareableEntityResponse" });
   }
 }
-function __c40(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7040,7 +7018,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GroupNameInput" });
   }
 }
-function __c41(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7053,7 +7031,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UserBeanAvatarUrls" });
   }
 }
-function __c42(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7074,25 +7052,25 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(1280, __c40, 0)),
-          project: S.optional(__S(1344, __c42, 0)),
-          role: S.optional(__S(1345, __c42, 1)),
+          group: S.optional(__S(1216, __c38, 0)),
+          project: S.optional(__S(1280, __c40, 0)),
+          role: S.optional(__S(1281, __c40, 1)),
           type: S.String,
-          user: S.optional(__S(1376, __c43, 0)),
+          user: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "SharePermissionInput" });
     case 3:
-      return S.Array(__S(1346, __c42, 2));
+      return S.Array(__S(1282, __c40, 2));
   }
 }
-function __c43(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(S.String),
           active: S.optional(S.Boolean),
-          avatarUrls: S.optional(__S(1312, __c41, 0)),
+          avatarUrls: S.optional(__S(1248, __c39, 0)),
           displayName: S.optional(S.String),
           key: S.optional(S.String),
           name: S.optional(S.String),
@@ -7101,7 +7079,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UserBean" });
   }
 }
-function __c44(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7115,7 +7093,7 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rest/api/3/group/bulk", code: 200 })),
       ).annotate({ identifier: "BulkGetGroupsRequest" });
     case 1:
-      return S.Array(__S(1280, __c40, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7125,12 +7103,12 @@ function __c44(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(1409, __c44, 1),
+          values: __S(1345, __c42, 1),
         }),
       ).annotate({ identifier: "PageBeanGroupDetails" });
   }
 }
-function __c45(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7143,7 +7121,7 @@ function __c45(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rest/api/3/user/bulk", code: 200 })),
       ).annotate({ identifier: "BulkGetUsersRequest" });
     case 1:
-      return S.Array(__S(1478, __c46, 6));
+      return S.Array(__S(1414, __c44, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7153,12 +7131,12 @@ function __c45(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(1441, __c45, 1),
+          values: __S(1377, __c43, 1),
         }),
       ).annotate({ identifier: "PageBeanUser" });
   }
 }
-function __c46(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7169,14 +7147,14 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "GroupName" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           defaultGroups: S.optional(__S(0, __c0, 0)),
-          defaultGroupsDetails: S.optional(__S(1473, __c46, 1)),
+          defaultGroupsDetails: S.optional(__S(1409, __c44, 1)),
           defined: S.optional(S.Boolean),
-          groupDetails: S.optional(__S(1473, __c46, 1)),
+          groupDetails: S.optional(__S(1409, __c44, 1)),
           groups: S.optional(__S(0, __c0, 0)),
           hasUnlimitedSeats: S.optional(S.Boolean),
           key: S.optional(S.String),
@@ -7190,12 +7168,12 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationRole" });
     case 3:
-      return S.Array(__S(1474, __c46, 2));
+      return S.Array(__S(1410, __c44, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           callback: S.optional(S.Unknown),
-          items: S.optional(__S(1475, __c46, 3)),
+          items: S.optional(__S(1411, __c44, 3)),
           max_results: S.optional(S.Number.pipe(T.Body("max-results"))),
           pagingCallback: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -7205,7 +7183,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           callback: S.optional(S.Unknown),
-          items: S.optional(__S(1473, __c46, 1)),
+          items: S.optional(__S(1409, __c44, 1)),
           max_results: S.optional(S.Number.pipe(T.Body("max-results"))),
           pagingCallback: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -7218,12 +7196,12 @@ function __c46(j: number): any {
           accountType: S.optional(S.String),
           active: S.optional(S.Boolean),
           appType: S.optional(S.String),
-          applicationRoles: S.optional(__S(1476, __c46, 4)),
-          avatarUrls: S.optional(__S(1312, __c41, 0)),
+          applicationRoles: S.optional(__S(1412, __c44, 4)),
+          avatarUrls: S.optional(__S(1248, __c39, 0)),
           displayName: S.optional(S.String),
           emailAddress: S.optional(S.String),
           expand: S.optional(S.String),
-          groups: S.optional(__S(1477, __c46, 5)),
+          groups: S.optional(__S(1413, __c44, 5)),
           guest: S.optional(S.Boolean),
           key: S.optional(S.String),
           locale: S.optional(S.String),
@@ -7234,7 +7212,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c47(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7254,14 +7232,14 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "UserMigrationBean" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 3:
-      return S.suspend(() => __S(1506, __c47, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1442, __c45, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "BulkGetUsersMigrationResponse",
       });
   }
 }
-function __c48(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7280,7 +7258,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "BulkMoveWorklogsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7290,7 +7268,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CancelTaskRequest" });
   }
 }
-function __c50(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7301,7 +7279,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ChangeFilterOwnerRequest" });
   }
 }
-function __c51(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7315,20 +7293,20 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CloneFieldAssociationSchemeRequest" });
   }
 }
-function __c52(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           id: S.optional(S.Number),
-          links: S.optional(__S(1696, __c53, 0)),
+          links: S.optional(__S(1632, __c51, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateFieldAssociationSchemeResponse" });
   }
 }
-function __c53(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7339,7 +7317,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateFieldAssociationSchemeLinksBean" });
   }
 }
-function __c54(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7347,14 +7325,14 @@ function __c54(j: number): any {
           id: S.String.pipe(T.Label()),
           extendAdminPermissions: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.String),
-          editPermissions: __S(1347, __c42, 3),
+          editPermissions: __S(1283, __c40, 3),
           name: S.String,
-          sharePermissions: __S(1347, __c42, 3),
+          sharePermissions: __S(1283, __c40, 3),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/dashboard/{id}/copy", code: 200 })),
       ).annotate({ identifier: "CopyDashboardRequest" });
   }
 }
-function __c55(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7373,8 +7351,8 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actorGroup: S.optional(__S(1760, __c55, 0)),
-          actorUser: S.optional(__S(1761, __c55, 1)),
+          actorGroup: S.optional(__S(1696, __c53, 0)),
+          actorUser: S.optional(__S(1697, __c53, 1)),
           avatarUrl: S.optional(S.String),
           displayName: S.optional(S.String),
           id: S.optional(S.Number),
@@ -7383,11 +7361,11 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "RoleActor" });
     case 3:
-      return S.Array(__S(1762, __c55, 2));
+      return S.Array(__S(1698, __c53, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          actors: S.optional(__S(1763, __c55, 3)),
+          actors: S.optional(__S(1699, __c53, 3)),
           admin: S.optional(S.Boolean),
           currentUserRole: S.optional(S.Boolean),
           default: S.optional(S.Boolean),
@@ -7395,7 +7373,7 @@ function __c55(j: number): any {
           id: S.optional(S.Number),
           name: S.optional(S.String),
           roleConfigurable: S.optional(S.Boolean),
-          scope: S.optional(__S(1794, __c56, 2)),
+          scope: S.optional(__S(1730, __c54, 2)),
           self: S.optional(S.String),
           translatedName: S.optional(S.String),
         }),
@@ -7403,38 +7381,38 @@ function __c55(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(1472, __c46, 0)),
+          group: S.optional(__S(1408, __c44, 0)),
           id: S.optional(S.Number),
-          project: S.optional(__S(1873, __c58, 17)),
-          role: S.optional(__S(1764, __c55, 4)),
+          project: S.optional(__S(1809, __c56, 17)),
+          role: S.optional(__S(1700, __c53, 4)),
           type: S.String,
-          user: S.optional(__S(1376, __c43, 0)),
+          user: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "SharePermissionOutput" });
     case 6:
-      return S.Array(__S(1765, __c55, 5));
+      return S.Array(__S(1701, __c53, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           automaticRefreshMs: S.optional(S.Number),
           description: S.optional(S.String),
-          editPermissions: S.optional(__S(1766, __c55, 6)),
+          editPermissions: S.optional(__S(1702, __c53, 6)),
           id: S.optional(S.String),
           isFavourite: S.optional(S.Boolean),
           isWritable: S.optional(S.Boolean),
           name: S.optional(S.String),
-          owner: S.optional(__S(1376, __c43, 0)),
+          owner: S.optional(__S(1312, __c41, 0)),
           popularity: S.optional(S.Number),
           rank: S.optional(S.Number),
           self: S.optional(S.String),
-          sharePermissions: S.optional(__S(1766, __c55, 6)),
+          sharePermissions: S.optional(__S(1702, __c53, 6)),
           systemDashboard: S.optional(S.Boolean),
           view: S.optional(S.String),
         }),
       ).annotate({ identifier: "DashboardOutput" });
   }
 }
-function __c56(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7448,11 +7426,11 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          avatarUrls: S.optional(__S(1312, __c41, 0)),
+          avatarUrls: S.optional(__S(1248, __c39, 0)),
           id: S.optional(S.String),
           key: S.optional(S.String),
           name: S.optional(S.String),
-          projectCategory: S.optional(__S(1792, __c56, 0)),
+          projectCategory: S.optional(__S(1728, __c54, 0)),
           projectTypeKey: S.optional(S.String),
           self: S.optional(S.String),
           simplified: S.optional(S.Boolean),
@@ -7462,7 +7440,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            project: S.optional(__S(1793, __c56, 1)),
+            project: S.optional(__S(1729, __c54, 1)),
             type: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -7470,36 +7448,36 @@ function __c56(j: number): any {
       ).annotate({ identifier: "Scope" });
   }
 }
-function __c57(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c58(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ari: S.optional(S.String),
-          assignee: S.optional(__S(1478, __c46, 6)),
+          assignee: S.optional(__S(1414, __c44, 6)),
           assigneeType: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
           isAssigneeTypeValid: S.optional(S.Boolean),
-          lead: S.optional(__S(1478, __c46, 6)),
+          lead: S.optional(__S(1414, __c44, 6)),
           leadUserName: S.optional(S.String),
           metadata: S.optional(__S(32, __c1, 0)),
           name: S.optional(S.String),
           project: S.optional(S.String),
           projectId: S.optional(S.Number),
-          realAssignee: S.optional(__S(1478, __c46, 6)),
+          realAssignee: S.optional(__S(1414, __c44, 6)),
           realAssigneeType: S.optional(S.String),
           self: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectComponentOutput" });
     case 1:
-      return S.Array(__S(1856, __c58, 0));
+      return S.Array(__S(1792, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7522,12 +7500,12 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "SimplifiedHierarchyLevel" });
     case 4:
-      return S.Array(__S(1859, __c58, 3));
+      return S.Array(__S(1795, __c56, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           baseLevelId: S.optional(S.Number),
-          levels: S.optional(__S(1860, __c58, 4)),
+          levels: S.optional(__S(1796, __c56, 4)),
         }),
       ).annotate({ identifier: "Hierarchy" });
     case 6:
@@ -7540,13 +7518,13 @@ function __c58(j: number): any {
           iconUrl: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          scope: S.optional(__S(1794, __c56, 2)),
+          scope: S.optional(__S(1730, __c54, 2)),
           self: S.optional(S.String),
           subtask: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IssueTypeDetails" });
     case 7:
-      return S.Array(__S(1862, __c58, 6));
+      return S.Array(__S(1798, __c56, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -7582,7 +7560,7 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "VersionApprover" });
     case 11:
-      return S.Array(__S(1866, __c58, 10));
+      return S.Array(__S(1802, __c56, 10));
     case 12:
       return S.suspend(() =>
         S.StructWithRest(
@@ -7608,20 +7586,20 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "SimpleLink" });
     case 14:
-      return S.Array(__S(1869, __c58, 13));
+      return S.Array(__S(1805, __c56, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          approvers: S.optional(__S(1867, __c58, 11)),
+          approvers: S.optional(__S(1803, __c56, 11)),
           archived: S.optional(S.Boolean),
           description: S.optional(S.String),
           driver: S.optional(S.String),
           expand: S.optional(S.String),
           id: S.optional(S.String),
-          issuesStatusForFixVersion: S.optional(__S(1868, __c58, 12)),
+          issuesStatusForFixVersion: S.optional(__S(1804, __c56, 12)),
           moveUnfixedIssuesTo: S.optional(S.String),
           name: S.optional(S.String),
-          operations: S.optional(__S(1870, __c58, 14)),
+          operations: S.optional(__S(1806, __c56, 14)),
           overdue: S.optional(S.Boolean),
           project: S.optional(S.String),
           projectId: S.optional(S.Number),
@@ -7634,36 +7612,36 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "Version" });
     case 16:
-      return S.Array(__S(1871, __c58, 15));
+      return S.Array(__S(1807, __c56, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           archived: S.optional(S.Boolean),
-          archivedBy: S.optional(__S(1478, __c46, 6)),
+          archivedBy: S.optional(__S(1414, __c44, 6)),
           archivedDate: S.optional(S.String),
           assigneeType: S.optional(S.String),
-          avatarUrls: S.optional(__S(1312, __c41, 0)),
-          components: S.optional(__S(1857, __c58, 1)),
+          avatarUrls: S.optional(__S(1248, __c39, 0)),
+          components: S.optional(__S(1793, __c56, 1)),
           deleted: S.optional(S.Boolean),
-          deletedBy: S.optional(__S(1478, __c46, 6)),
+          deletedBy: S.optional(__S(1414, __c44, 6)),
           deletedDate: S.optional(S.String),
           description: S.optional(S.String),
           email: S.optional(S.String),
           expand: S.optional(S.String),
           favourite: S.optional(S.Boolean),
           id: S.optional(S.String),
-          insight: S.optional(__S(1858, __c58, 2)),
+          insight: S.optional(__S(1794, __c56, 2)),
           isPrivate: S.optional(S.Boolean),
-          issueTypeHierarchy: S.optional(__S(1861, __c58, 5)),
-          issueTypes: S.optional(__S(1863, __c58, 7)),
+          issueTypeHierarchy: S.optional(__S(1797, __c56, 5)),
+          issueTypes: S.optional(__S(1799, __c56, 7)),
           key: S.optional(S.String),
-          landingPageInfo: S.optional(__S(1864, __c58, 8)),
-          lead: S.optional(__S(1478, __c46, 6)),
+          landingPageInfo: S.optional(__S(1800, __c56, 8)),
+          lead: S.optional(__S(1414, __c44, 6)),
           name: S.optional(S.String),
-          permissions: S.optional(__S(1865, __c58, 9)),
-          projectCategory: S.optional(__S(1792, __c56, 0)),
+          permissions: S.optional(__S(1801, __c56, 9)),
+          projectCategory: S.optional(__S(1728, __c54, 0)),
           projectTypeKey: S.optional(S.String),
-          properties: S.optional(__S(1824, __c57, 0)),
+          properties: S.optional(__S(1760, __c55, 0)),
           retentionTillDate: S.optional(S.String),
           roles: S.optional(__S(32, __c1, 0)),
           self: S.optional(S.String),
@@ -7671,26 +7649,26 @@ function __c58(j: number): any {
           style: S.optional(S.String),
           url: S.optional(S.String),
           uuid: S.optional(S.String),
-          versions: S.optional(__S(1872, __c58, 16)),
+          versions: S.optional(__S(1808, __c56, 16)),
         }),
       ).annotate({ identifier: "ProjectOutput" });
   }
 }
-function __c59(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           extendAdminPermissions: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.String),
-          editPermissions: __S(1347, __c42, 3),
+          editPermissions: __S(1283, __c40, 3),
           name: S.String,
-          sharePermissions: __S(1347, __c42, 3),
+          sharePermissions: __S(1283, __c40, 3),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/dashboard", code: 200 })),
       ).annotate({ identifier: "CreateDashboardRequest" });
   }
 }
-function __c60(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7701,19 +7679,19 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateFieldAssociationSchemeRequest" });
   }
 }
-function __c61(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          levels: S.optional(__S(4193, __c131, 1)),
+          levels: S.optional(__S(4161, __c130, 1)),
           name: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/issuesecurityschemes", code: 200 })),
       ).annotate({ identifier: "CreateIssueSecuritySchemeRequest" });
   }
 }
-function __c62(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7726,43 +7704,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SecuritySchemeId" });
   }
 }
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            notificationType: S.String,
-            parameter: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "NotificationSchemeNotificationDetails" });
-    case 1:
-      return S.Array(__S(2016, __c63, 0));
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            event: __S(1984, __c62, 0),
-            notifications: __S(2017, __c63, 1),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "NotificationSchemeEventDetails" });
-    case 3:
-      return S.Array(__S(2018, __c63, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          name: S.String,
-          notificationSchemeEvents: S.optional(__S(2019, __c63, 3)),
-        }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/notificationscheme", code: 200 })),
-      ).annotate({ identifier: "CreateNotificationSchemeRequest" });
-  }
-}
-function __c64(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7772,7 +7714,7 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "CreateCrossProjectReleaseRequest" });
     case 1:
-      return S.Array(__S(2048, __c64, 0));
+      return S.Array(__S(1952, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7788,29 +7730,29 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dependencies: S.optional(S.String),
-          endDate: S.optional(__S(2117, __c66, 5)),
+          endDate: S.optional(__S(2021, __c63, 5)),
           estimation: S.String,
           inferredDates: S.optional(S.String),
-          startDate: S.optional(__S(2117, __c66, 5)),
+          startDate: S.optional(__S(2021, __c63, 5)),
         }),
       ).annotate({ identifier: "CreateSchedulingRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           useGroupId: S.optional(S.Boolean.pipe(T.Query())),
-          crossProjectReleases: S.optional(__S(2049, __c64, 1)),
-          customFields: S.optional(__S(2113, __c66, 1)),
-          exclusionRules: S.optional(__S(2050, __c64, 2)),
-          issueSources: __S(2145, __c67, 1),
+          crossProjectReleases: S.optional(__S(1953, __c61, 1)),
+          customFields: S.optional(__S(2017, __c63, 1)),
+          exclusionRules: S.optional(__S(1954, __c61, 2)),
+          issueSources: __S(2049, __c64, 1),
           leadAccountId: S.optional(S.String),
           name: S.String,
-          permissions: S.optional(__S(2116, __c66, 4)),
-          scheduling: __S(2051, __c64, 3),
+          permissions: S.optional(__S(2020, __c63, 4)),
+          scheduling: __S(1955, __c61, 3),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/plans/plan", code: 200 })),
       ).annotate({ identifier: "CreatePlanRequest" });
   }
 }
-function __c65(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Number.pipe(T.RawResponseRoot())).annotate({
@@ -7818,7 +7760,7 @@ function __c65(j: number): any {
       });
   }
 }
-function __c66(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7828,7 +7770,7 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "CreateCustomFieldRequest2" });
     case 1:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(2016, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7839,12 +7781,12 @@ function __c66(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          holder: __S(2114, __c66, 2),
+          holder: __S(2018, __c63, 2),
           type: S.String,
         }),
       ).annotate({ identifier: "CreatePermissionRequest" });
     case 4:
-      return S.Array(__S(2115, __c66, 3));
+      return S.Array(__S(2019, __c63, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -7854,7 +7796,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreateDateFieldRequest" });
   }
 }
-function __c67(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7864,10 +7806,10 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "CreateIssueSourceRequest" });
     case 1:
-      return S.Array(__S(2144, __c67, 0));
+      return S.Array(__S(2048, __c64, 0));
   }
 }
-function __c68(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7889,7 +7831,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreatePlanOnlyTeamRequest" });
   }
 }
-function __c69(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7900,7 +7842,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateResolutionRequest" });
   }
 }
-function __c70(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7911,7 +7853,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateScreenRequest" });
   }
 }
-function __c71(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7919,12 +7861,12 @@ function __c71(j: number): any {
           description: S.optional(S.String),
           id: S.optional(S.Number),
           name: S.optional(S.String),
-          scope: S.optional(__S(1794, __c56, 2)),
+          scope: S.optional(__S(1730, __c54, 2)),
         }),
       ).annotate({ identifier: "Screen" });
   }
 }
-function __c72(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7934,7 +7876,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "DeleteDashboardRequest" });
   }
 }
-function __c73(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7953,23 +7895,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "DeleteFieldAssociationSchemeResponse" });
   }
 }
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          notificationSchemeId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/rest/api/3/notificationscheme/{notificationSchemeId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteNotificationSchemeRequest" });
-  }
-}
-function __c75(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7986,7 +7912,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "DeletePlanOnlyTeamRequest" });
   }
 }
-function __c76(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7998,7 +7924,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "DeleteProjectAsynchronouslyRequest" });
   }
 }
-function __c77(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8009,7 +7935,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DeleteResolutionRequest" });
   }
 }
-function __c78(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8019,23 +7945,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DeleteScreenRequest" });
   }
 }
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          current_count: S.optional(S.Number),
-          entity_type: S.optional(S.String),
-          error_code: S.optional(S.String),
-          limit_type: S.optional(S.String),
-          max_allowed_limit: S.optional(S.Number),
-          message: S.optional(S.String),
-          scope_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LimitExceededResponseBean" });
-  }
-}
-function __c80(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8051,7 +7961,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DeleteSecuritySchemeRequest" });
   }
 }
-function __c81(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8064,13 +7974,29 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DuplicatePlanRequest" });
   }
 }
-function __c82(j: number): any {
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          current_count: S.optional(S.Number),
+          entity_type: S.optional(S.String),
+          error_code: S.optional(S.String),
+          limit_type: S.optional(S.String),
+          max_allowed_limit: S.optional(S.Number),
+          message: S.optional(S.String),
+          scope_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LimitExceededResponseBean" });
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           templateDescription: S.optional(S.String),
-          templateGenerationOptions: S.optional(__S(2656, __c83, 0)),
+          templateGenerationOptions: S.optional(__S(2528, __c79, 0)),
           templateKey: S.optional(S.String),
           templateName: S.optional(S.String),
         }).pipe(
@@ -8079,7 +8005,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "EditTemplateRequest" });
   }
 }
-function __c83(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8090,7 +8016,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CustomTemplateOptions" });
   }
 }
-function __c84(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8111,11 +8037,11 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "AttachmentArchiveItemReadable" });
     case 2:
-      return S.Array(__S(2689, __c84, 1));
+      return S.Array(__S(2561, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2690, __c84, 2)),
+          entries: S.optional(__S(2562, __c80, 2)),
           id: S.optional(S.Number),
           mediaType: S.optional(S.String),
           name: S.optional(S.String),
@@ -8124,7 +8050,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "AttachmentArchiveMetadataReadable" });
   }
 }
-function __c85(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8145,17 +8071,17 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "AttachmentArchiveEntry" });
     case 2:
-      return S.Array(__S(2721, __c85, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2722, __c85, 2)),
+          entries: S.optional(__S(2594, __c81, 2)),
           totalEntryCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AttachmentArchiveImpl" });
   }
 }
-function __c86(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8168,7 +8094,7 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           archivedBy: S.optional(__S(0, __c0, 0)),
-          archivedDateRange: S.optional(__S(2752, __c86, 0)),
+          archivedDateRange: S.optional(__S(2624, __c82, 0)),
           issueTypes: S.optional(__S(0, __c0, 0)),
           projects: S.optional(__S(0, __c0, 0)),
           reporters: S.optional(__S(0, __c0, 0)),
@@ -8176,7 +8102,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "ExportArchivedIssuesRequest" });
   }
 }
-function __c87(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8193,16 +8119,16 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "AvailableDashboardGadget" });
     case 2:
-      return S.Array(__S(2785, __c87, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          gadgets: __S(2786, __c87, 2),
+          gadgets: __S(2658, __c83, 2),
         }),
       ).annotate({ identifier: "AvailableDashboardGadgetsResponse" });
   }
 }
-function __c88(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8216,23 +8142,23 @@ function __c88(j: number): any {
         ),
       ).annotate({ identifier: "GetAllGadgetsRequest" });
     case 1:
-      return S.Array(__S(3360, __c105, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gadgets: __S(2817, __c88, 1),
+          gadgets: __S(2689, __c84, 1),
         }),
       ).annotate({ identifier: "DashboardGadgetResponseOutput" });
   }
 }
-function __c89(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(2848, __c89, 0).pipe(T.Query())),
+          status: S.optional(__S(2720, __c85, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/api/3/classification-levels", code: 200 })),
       ).annotate({ identifier: "GetAllUserDataClassificationLevelsRequest" });
@@ -8250,16 +8176,16 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "DataClassificationTagBean" });
     case 3:
-      return S.Array(__S(2850, __c89, 2));
+      return S.Array(__S(2722, __c85, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          classifications: S.optional(__S(2851, __c89, 3)),
+          classifications: S.optional(__S(2723, __c85, 3)),
         }),
       ).annotate({ identifier: "DataClassificationLevelsBean" });
   }
 }
-function __c90(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8275,7 +8201,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GetApproximateApplicationLicenseCountRequest" });
   }
 }
-function __c91(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8286,36 +8212,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "LicenseMetric" });
   }
 }
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          planId: S.Number.pipe(T.Label()),
-          capacity: S.optional(S.Number),
-          id: S.String,
-          issueSourceId: S.optional(S.Number),
-          planningStyle: S.String,
-          sprintLength: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/rest/api/3/plans/plan/{planId}/team/atlassian",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddAtlassianTeamRequest" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "AddAtlassianTeamResponse",
-      });
-  }
-}
-function __c94(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8325,7 +8222,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetApproximateLicenseCountRequest" });
   }
 }
-function __c95(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8352,7 +8249,36 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetAtlassianTeamResponse" });
   }
 }
-function __c96(j: number): any {
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          planId: S.Number.pipe(T.Label()),
+          capacity: S.optional(S.Number),
+          id: S.String,
+          issueSourceId: S.optional(S.Number),
+          planningStyle: S.String,
+          sprintLength: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/rest/api/3/plans/plan/{planId}/team/atlassian",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddAtlassianTeamRequest" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "AddAtlassianTeamResponse",
+      });
+  }
+}
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8370,17 +8296,17 @@ function __c96(j: number): any {
           filterId: S.optional(S.String),
           jql: S.optional(S.String),
           requestUrl: S.optional(S.String),
-          user: S.optional(__S(1376, __c43, 0)),
+          user: S.optional(__S(1312, __c41, 0)),
           userAgent: S.optional(S.String),
           validationMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditEntry" });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(2945, __c92, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(3074, __c96, 2),
+          entries: __S(2946, __c92, 2),
           isLast: S.optional(S.Boolean),
           nextPageToken: S.optional(S.String),
           nextPageURL: S.optional(S.String),
@@ -8388,7 +8314,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "AuditPage" });
   }
 }
-function __c97(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8401,7 +8327,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetBulkScreenTabsRequest" });
   }
 }
-function __c98(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8428,16 +8354,16 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "IssueTypeDefaultValue" });
     case 2:
-      return S.Array(__S(3137, __c98, 1));
+      return S.Array(__S(3009, __c94, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           contextId: S.Number,
-          defaultValues: S.optional(__S(3138, __c98, 2)),
+          defaultValues: S.optional(__S(3010, __c94, 2)),
         }),
       ).annotate({ identifier: "ContextDefaultValues" });
     case 4:
-      return S.Array(__S(3139, __c98, 3));
+      return S.Array(__S(3011, __c94, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -8447,12 +8373,12 @@ function __c98(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3140, __c98, 4),
+          values: __S(3012, __c94, 4),
         }),
       ).annotate({ identifier: "PageBeanContextDefaultValues" });
   }
 }
-function __c99(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8484,7 +8410,7 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "BulkContextualConfiguration" });
     case 2:
-      return S.Array(__S(3169, __c99, 1));
+      return S.Array(__S(3041, __c95, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8494,12 +8420,12 @@ function __c99(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3170, __c99, 2),
+          values: __S(3042, __c95, 2),
         }),
       ).annotate({ identifier: "PageBeanBulkContextualConfiguration" });
   }
 }
-function __c100(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8515,7 +8441,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetDefaultProjectClassificationRequest" });
   }
 }
-function __c101(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8529,14 +8455,14 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "IssueEvent" });
     case 2:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
-      return S.suspend(() => __S(3234, __c101, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3106, __c97, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEventsResponse",
       });
   }
 }
-function __c102(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8555,18 +8481,18 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "FailedWebhook" });
     case 2:
-      return S.Array(__S(3265, __c102, 1));
+      return S.Array(__S(3137, __c98, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           maxResults: S.Number,
           next: S.optional(S.String),
-          values: __S(3266, __c102, 2),
+          values: __S(3138, __c98, 2),
         }),
       ).annotate({ identifier: "FailedWebhooks" });
   }
 }
-function __c103(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8581,59 +8507,13 @@ function __c103(j: number): any {
           fieldsCount: S.optional(S.Number),
           id: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          links: S.optional(__S(1696, __c53, 0)),
+          links: S.optional(__S(1632, __c51, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetFieldAssociationSchemeByIdResponse" });
   }
 }
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dashboardId: S.Number.pipe(T.Label()),
-          color: S.optional(S.String),
-          ignoreUriAndModuleKeyValidation: S.optional(S.Boolean),
-          moduleKey: S.optional(S.String),
-          position: S.optional(__S(3392, __c106, 0)),
-          title: S.optional(S.String),
-          uri: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/rest/api/3/dashboard/{dashboardId}/gadget", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddGadgetRequest" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          color: S.String,
-          id: S.Number,
-          moduleKey: S.optional(S.String),
-          position: __S(3392, __c106, 0),
-          title: S.String,
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DashboardGadgetOutput" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          The_column_position_of_the_gadget_: S.Number.pipe(
-            T.Body("The column position of the gadget."),
-          ),
-          The_row_position_of_the_gadget_: S.Number.pipe(T.Body("The row position of the gadget.")),
-        }),
-      ).annotate({ identifier: "DashboardGadgetPosition" });
-  }
-}
-function __c107(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8666,18 +8546,18 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "WorkTypeParameters" });
     case 3:
-      return S.Array(__S(3426, __c107, 2));
+      return S.Array(__S(3202, __c100, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          parameters: S.optional(__S(3425, __c107, 1)),
-          workTypeParameters: S.optional(__S(3427, __c107, 3)),
+          parameters: S.optional(__S(3201, __c100, 1)),
+          workTypeParameters: S.optional(__S(3203, __c100, 3)),
         }),
       ).annotate({ identifier: "GetFieldAssociationParametersResponse" });
   }
 }
-function __c108(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8702,13 +8582,13 @@ function __c108(j: number): any {
           fieldsCount: S.optional(S.Number),
           id: S.optional(S.Number),
           isDefault: S.optional(S.Boolean),
-          links: S.optional(__S(1696, __c53, 0)),
-          matchedFilters: S.optional(__S(3457, __c108, 1)),
+          links: S.optional(__S(1632, __c51, 0)),
+          matchedFilters: S.optional(__S(3233, __c101, 1)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetFieldAssociationSchemeResponse" });
     case 3:
-      return S.Array(__S(3458, __c108, 2));
+      return S.Array(__S(3234, __c101, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -8718,12 +8598,58 @@ function __c108(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3459, __c108, 3),
+          values: __S(3235, __c101, 3),
         }),
       ).annotate({ identifier: "PageBean2GetFieldAssociationSchemeResponse" });
   }
 }
-function __c109(j: number): any {
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dashboardId: S.Number.pipe(T.Label()),
+          color: S.optional(S.String),
+          ignoreUriAndModuleKeyValidation: S.optional(S.Boolean),
+          moduleKey: S.optional(S.String),
+          position: S.optional(__S(3328, __c104, 0)),
+          title: S.optional(S.String),
+          uri: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/rest/api/3/dashboard/{dashboardId}/gadget", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddGadgetRequest" });
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          color: S.String,
+          id: S.Number,
+          moduleKey: S.optional(S.String),
+          position: __S(3328, __c104, 0),
+          title: S.String,
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DashboardGadgetOutput" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          The_column_position_of_the_gadget_: S.Number.pipe(
+            T.Body("The column position of the gadget."),
+          ),
+          The_row_position_of_the_gadget_: S.Number.pipe(T.Body("The row position of the gadget.")),
+        }),
+      ).annotate({ identifier: "DashboardGadgetPosition" });
+  }
+}
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8746,7 +8672,7 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "FieldProjectAssociation" });
     case 2:
-      return S.Array(__S(3489, __c109, 1));
+      return S.Array(__S(3361, __c105, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8756,12 +8682,12 @@ function __c109(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3490, __c109, 2),
+          values: __S(3362, __c105, 2),
         }),
       ).annotate({ identifier: "PageBeanFieldProjectAssociation" });
   }
 }
-function __c110(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8772,28 +8698,28 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetIssueAdfLimitReportRequest" });
   }
 }
-function __c111(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, __S(96, __c3, 0));
     case 1:
-      return S.Record(S.String, __S(3552, __c111, 0));
+      return S.Record(S.String, __S(3424, __c107, 0));
     case 2:
       return S.Record(S.String, S.Number);
     case 3:
-      return S.Record(S.String, __S(3554, __c111, 2));
+      return S.Record(S.String, __S(3426, __c107, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          entitiesBreachingLimit: S.optional(__S(3553, __c111, 1)),
-          issuesApproachingLimit: S.optional(__S(3555, __c111, 3)),
-          issuesBreachingLimit: S.optional(__S(3555, __c111, 3)),
-          limits: S.optional(__S(3554, __c111, 2)),
+          entitiesBreachingLimit: S.optional(__S(3425, __c107, 1)),
+          issuesApproachingLimit: S.optional(__S(3427, __c107, 3)),
+          issuesBreachingLimit: S.optional(__S(3427, __c107, 3)),
+          limits: S.optional(__S(3426, __c107, 2)),
         }),
       ).annotate({ identifier: "IssueLimitReportResponseBean" });
   }
 }
-function __c112(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8803,7 +8729,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetIssueLimitReportRequest" });
   }
 }
-function __c113(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8819,16 +8745,16 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "LicensedApplication" });
     case 2:
-      return S.Array(__S(3617, __c113, 1));
+      return S.Array(__S(3489, __c109, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          applications: __S(3618, __c113, 2),
+          applications: __S(3490, __c109, 2),
         }),
       ).annotate({ identifier: "License" });
   }
 }
-function __c114(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8845,7 +8771,7 @@ function __c114(j: number): any {
         }),
       ).annotate({ identifier: "GetCrossProjectReleaseResponse" });
     case 2:
-      return S.Array(__S(3649, __c114, 1));
+      return S.Array(__S(3521, __c110, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8861,31 +8787,31 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dependencies: S.String,
-          endDate: __S(2117, __c66, 5),
+          endDate: __S(2021, __c63, 5),
           estimation: S.String,
           inferredDates: S.String,
-          startDate: __S(2117, __c66, 5),
+          startDate: __S(2021, __c63, 5),
         }),
       ).annotate({ identifier: "GetSchedulingResponse" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          crossProjectReleases: S.optional(__S(3650, __c114, 2)),
-          customFields: S.optional(__S(2113, __c66, 1)),
-          exclusionRules: S.optional(__S(3651, __c114, 3)),
+          crossProjectReleases: S.optional(__S(3522, __c110, 2)),
+          customFields: S.optional(__S(2017, __c63, 1)),
+          exclusionRules: S.optional(__S(3523, __c110, 3)),
           id: S.Number,
-          issueSources: S.optional(__S(2145, __c67, 1)),
+          issueSources: S.optional(__S(2049, __c64, 1)),
           lastSaved: S.optional(S.String),
           leadAccountId: S.optional(S.String),
           name: S.optional(S.String),
-          permissions: S.optional(__S(2116, __c66, 4)),
-          scheduling: __S(3652, __c114, 4),
+          permissions: S.optional(__S(2020, __c63, 4)),
+          scheduling: __S(3524, __c110, 4),
           status: S.String,
         }),
       ).annotate({ identifier: "GetPlanResponse" });
   }
 }
-function __c115(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8914,7 +8840,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetPlanOnlyTeamResponse" });
   }
 }
-function __c116(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8929,14 +8855,14 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          issueSources: S.optional(__S(2145, __c67, 1)),
+          issueSources: S.optional(__S(2049, __c64, 1)),
           name: S.String,
           scenarioId: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "GetPlanResponseForPage" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3585, __c112, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8945,12 +8871,12 @@ function __c116(j: number): any {
           nextPageCursor: S.optional(S.String),
           size: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3714, __c116, 2),
+          values: __S(3586, __c112, 2),
         }),
       ).annotate({ identifier: "PageWithCursorGetPlanResponseForPage" });
   }
 }
-function __c117(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8965,7 +8891,7 @@ function __c117(j: number): any {
         ),
       ).annotate({ identifier: "GetPolicyStateRequest" });
     case 1:
-      return S.Record(S.String, __S(3777, __c118, 1));
+      return S.Record(S.String, __S(3649, __c114, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8973,48 +8899,35 @@ function __c117(j: number): any {
           isDefault: S.optional(S.Boolean),
           policyDescription: S.optional(S.String),
           policyName: S.optional(S.String),
-          rulesByDomain: S.optional(__S(3745, __c117, 1)),
+          rulesByDomain: S.optional(__S(3617, __c113, 1)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StatePolicyDocument" });
     case 3:
-      return S.Array(__S(3746, __c117, 2));
+      return S.Array(__S(3618, __c113, 2));
     case 4:
-      return S.suspend(() => __S(3747, __c117, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3619, __c113, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetPolicyStateResponse",
       });
   }
 }
-function __c118(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           domain: S.optional(S.String),
-          properties: S.optional(__S(1824, __c57, 0)),
+          properties: S.optional(__S(1760, __c55, 0)),
           ruleId: S.optional(S.String),
           ruleTypeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StatePolicyRule" });
     case 1:
-      return S.Array(__S(3776, __c118, 0));
+      return S.Array(__S(3648, __c114, 0));
   }
 }
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policyId: S.String.pipe(T.Label()),
-          projectIds: S.optional(__S(96, __c3, 0)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/rest/api/3/policies/{policyId}/apply", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddPolicyToProjectsRequest" });
-  }
-}
-function __c120(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9030,7 +8943,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetProjectClassificationConfigRequest" });
   }
 }
-function __c121(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9053,7 +8966,7 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "ProjectFieldBean" });
     case 2:
-      return S.Array(__S(3873, __c121, 1));
+      return S.Array(__S(3713, __c116, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9063,12 +8976,25 @@ function __c121(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3874, __c121, 2),
+          values: __S(3714, __c116, 2),
         }),
       ).annotate({ identifier: "PageBean2ProjectFieldBean" });
   }
 }
-function __c122(j: number): any {
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          projectIds: S.optional(__S(96, __c3, 0)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/rest/api/3/policies/{policyId}/apply", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddPolicyToProjectsRequest" });
+  }
+}
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9084,12 +9010,12 @@ function __c122(j: number): any {
         ),
       ).annotate({ identifier: "GetProjectRulesRequest" });
     case 1:
-      return S.suspend(() => __S(3777, __c118, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3649, __c114, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectRulesResponse",
       });
   }
 }
-function __c123(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9109,7 +9035,7 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectsWithFieldSchemesResponse" });
     case 2:
-      return S.Array(__S(3937, __c123, 1));
+      return S.Array(__S(3809, __c119, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9119,12 +9045,12 @@ function __c123(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(3938, __c123, 2),
+          values: __S(3810, __c119, 2),
         }),
       ).annotate({ identifier: "PageBean2GetProjectsWithFieldSchemesResponse" });
   }
 }
-function __c124(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -9132,18 +9058,141 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expand: S.optional(S.String.pipe(T.Query())),
-          properties: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+          properties: S.optional(__S(3840, __c120, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/api/3/project/recent", code: 200 })),
       ).annotate({ identifier: "GetRecentRequest" });
     case 2:
-      return S.Array(__S(1873, __c58, 17));
+      return S.Array(__S(1809, __c56, 17));
     case 3:
-      return S.suspend(() => __S(3970, __c124, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3842, __c120, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRecentResponse",
       });
   }
 }
-function __c125(j: number): any {
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          issueIdOrKey: S.String.pipe(T.Label()),
+          conversationId: S.String.pipe(T.Label()),
+          repositorySearch: S.optional(S.String.pipe(T.Query())),
+          selectedRepositoryId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/rest/api/3/issue/{issueIdOrKey}/agents/sessions/{conversationId}/repositories",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRepositoriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          agentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionRepositoriesAgent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionModelOption" });
+    case 3:
+      return S.Array(__S(3874, __c121, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          defaultModelId: S.optional(S.String),
+          options: S.optional(__S(3875, __c121, 3)),
+          required: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AgentSessionModelSelection" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          id: S.optional(S.String),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionQuestionOption" });
+    case 6:
+      return S.Array(__S(3877, __c121, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          allowFreeText: S.optional(S.Boolean),
+          allowMultiple: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.String),
+          options: S.optional(__S(3878, __c121, 6)),
+          prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionPendingQuestion" });
+    case 8:
+      return S.Array(__S(3879, __c121, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          provider: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionRepositoryChoice" });
+    case 10:
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(3881, __c121, 9)));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          actionName: S.optional(S.String),
+          canSkip: S.optional(S.Boolean),
+          invocationId: S.optional(S.String),
+          messageId: S.optional(S.String),
+          modelSelection: S.optional(__S(3876, __c121, 4)),
+          prompt: S.optional(S.String),
+          questions: S.optional(__S(3880, __c121, 8)),
+          repositories: S.optional(__S(3882, __c121, 10)),
+          supportedInMcp: S.optional(S.Boolean),
+          supportedRepositoryHosts: S.optional(__S(0, __c0, 0)),
+          surfaceId: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionPendingInteraction" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionRepositorySearch" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.optional(S.NullOr(S.String)),
+          messageId: S.optional(S.NullOr(S.String)),
+          repository: S.optional(S.NullOr(__S(3881, __c121, 9))),
+          status: S.optional(S.String),
+          writeAccessVerified: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AgentSessionRepositorySelection" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          agent: S.optional(__S(3873, __c121, 1)),
+          conversationId: S.optional(S.String),
+          conversationSnapshot: S.optional(S.String),
+          issueId: S.optional(S.String),
+          issueKey: S.optional(S.String),
+          pendingInteraction: S.optional(__S(3883, __c121, 11)),
+          repositorySearch: S.optional(S.NullOr(__S(3884, __c121, 12))),
+          repositorySelection: S.optional(S.NullOr(__S(3885, __c121, 13))),
+          state: S.optional(S.NullOr(S.String)),
+          stateSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionRepositories" });
+  }
+}
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9175,7 +9224,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            holder: __S(4001, __c125, 1),
+            holder: __S(3905, __c122, 1),
             id: S.String,
             issueSecurityLevelId: S.String,
             issueSecuritySchemeId: S.String,
@@ -9184,7 +9233,7 @@ function __c125(j: number): any {
         ),
       ).annotate({ identifier: "SecurityLevelMemberOutput" });
     case 3:
-      return S.Array(__S(4002, __c125, 2));
+      return S.Array(__S(3906, __c122, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9194,12 +9243,12 @@ function __c125(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4003, __c125, 3),
+          values: __S(3907, __c122, 3),
         }),
       ).annotate({ identifier: "PageBeanSecurityLevelMemberOutput" });
   }
 }
-function __c126(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9225,7 +9274,7 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "SecurityLevel" });
     case 2:
-      return S.Array(__S(4033, __c126, 1));
+      return S.Array(__S(3937, __c123, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9235,12 +9284,12 @@ function __c126(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4034, __c126, 2),
+          values: __S(3938, __c123, 2),
         }),
       ).annotate({ identifier: "PageBeanSecurityLevel" });
   }
 }
-function __c127(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9268,18 +9317,18 @@ function __c127(j: number): any {
           name: S.optional(S.String),
           organizationId: S.optional(S.String),
           revision: S.optional(S.String),
-          serviceTier: S.optional(__S(4065, __c127, 1)),
+          serviceTier: S.optional(__S(3969, __c124, 1)),
         }),
       ).annotate({ identifier: "ServiceRegistry" });
     case 3:
-      return S.Array(__S(4066, __c127, 2));
+      return S.Array(__S(3970, __c124, 2));
     case 4:
-      return S.suspend(() => __S(4067, __c127, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3971, __c124, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetServiceRegistriesResponse",
       });
   }
 }
-function __c128(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9298,7 +9347,7 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "GetTeamResponseForPage" });
     case 2:
-      return S.Array(__S(4097, __c128, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9307,12 +9356,12 @@ function __c128(j: number): any {
           nextPageCursor: S.optional(S.String),
           size: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4098, __c128, 2),
+          values: __S(4002, __c125, 2),
         }),
       ).annotate({ identifier: "PageWithCursorGetTeamResponseForPage" });
   }
 }
-function __c129(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9334,7 +9383,7 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "PolicySummary" });
     case 2:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(4033, __c126, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9343,57 +9392,12 @@ function __c129(j: number): any {
           nextPageCursor: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4130, __c129, 2),
+          values: __S(4034, __c126, 2),
         }),
       ).annotate({ identifier: "PolicySummaryResponse" });
   }
 }
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          schemeId: S.String.pipe(T.Label()),
-          levels: S.optional(__S(4193, __c131, 1)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/rest/api/3/issuesecurityschemes/{schemeId}/level",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddSecurityLevelRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          isDefault: S.optional(S.Boolean),
-          members: S.optional(__S(4225, __c132, 1)),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "SecuritySchemeLevelBean" });
-    case 1:
-      return S.Array(__S(4192, __c131, 0));
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parameter: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "SecuritySchemeLevelMemberBean" });
-    case 1:
-      return S.Array(__S(4224, __c132, 0));
-  }
-}
-function __c133(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9415,20 +9419,20 @@ function __c133(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          archetype: S.optional(__S(4257, __c133, 1)),
+          archetype: S.optional(__S(4065, __c127, 1)),
           defaultBoardView: S.optional(S.String),
           description: S.optional(S.String),
           liveTemplateProjectIdReference: S.optional(S.Number),
           name: S.optional(S.String),
-          projectTemplateKey: S.optional(__S(4288, __c134, 0)),
-          snapshotTemplate: S.optional(__S(1824, __c57, 0)),
-          templateGenerationOptions: S.optional(__S(2656, __c83, 0)),
+          projectTemplateKey: S.optional(__S(4096, __c128, 0)),
+          snapshotTemplate: S.optional(__S(1760, __c55, 0)),
+          templateGenerationOptions: S.optional(__S(2528, __c79, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectTemplateModel" });
   }
 }
-function __c134(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9439,7 +9443,52 @@ function __c134(j: number): any {
       ).annotate({ identifier: "ProjectTemplateKey" });
   }
 }
-function __c135(j: number): any {
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          schemeId: S.String.pipe(T.Label()),
+          levels: S.optional(__S(4161, __c130, 1)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/rest/api/3/issuesecurityschemes/{schemeId}/level",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddSecurityLevelRequest" });
+  }
+}
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          isDefault: S.optional(S.Boolean),
+          members: S.optional(__S(4193, __c131, 1)),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SecuritySchemeLevelBean" });
+    case 1:
+      return S.Array(__S(4160, __c130, 0));
+  }
+}
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parameter: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SecuritySchemeLevelMemberBean" });
+    case 1:
+      return S.Array(__S(4192, __c131, 0));
+  }
+}
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9451,7 +9500,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "MoveResolutionsRequest" });
   }
 }
-function __c136(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9468,7 +9517,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "RemoveAtlassianTeamRequest" });
   }
 }
-function __c137(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9484,7 +9533,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "RemoveDefaultProjectClassificationRequest" });
   }
 }
-function __c138(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9495,13 +9544,13 @@ function __c138(j: number): any {
         }),
       ).annotate({ identifier: "ParameterRemovalDetails" });
     case 1:
-      return S.Array(__S(4416, __c138, 0));
+      return S.Array(__S(4320, __c135, 0));
     case 2:
-      return S.Record(S.String, __S(4417, __c138, 1));
+      return S.Record(S.String, __S(4321, __c135, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          body: __S(4418, __c138, 2).pipe(T.HttpBody()),
+          body: __S(4322, __c135, 2).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9512,7 +9561,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "RemoveFieldAssociationSchemeItemParametersRequest" });
   }
 }
-function __c139(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9521,18 +9570,18 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "RemoveFieldAssociationsRequestItem" });
     case 1:
-      return S.Record(S.String, __S(4448, __c139, 0));
+      return S.Record(S.String, __S(4352, __c136, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: __S(4449, __c139, 1).pipe(T.HttpBody()),
+          body: __S(4353, __c136, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/rest/api/3/config/fieldschemes/fields", code: 200 }),
         ),
       ).annotate({ identifier: "RemoveFieldsAssociatedWithSchemesRequest" });
   }
 }
-function __c140(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9549,7 +9598,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "RemoveGadgetRequest" });
   }
 }
-function __c141(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9567,7 +9616,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "RemoveLevelRequest" });
   }
 }
-function __c142(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9585,7 +9634,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "RemoveMemberFromSecurityLevelRequest" });
   }
 }
-function __c143(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9598,25 +9647,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "RemovePolicyFromProjectsRequest" });
   }
 }
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          schemeId: S.String.pipe(T.Label()),
-          levelId: S.String.pipe(T.Label()),
-          members: S.optional(__S(4225, __c132, 1)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddSecurityLevelMembersRequest" });
-  }
-}
-function __c145(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9632,7 +9663,25 @@ function __c145(j: number): any {
       ).annotate({ identifier: "RemoveTemplateRequest" });
   }
 }
-function __c146(j: number): any {
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          schemeId: S.String.pipe(T.Label()),
+          levelId: S.String.pipe(T.Label()),
+          members: S.optional(__S(4193, __c131, 1)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddSecurityLevelMembersRequest" });
+  }
+}
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9648,7 +9697,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "RestoreRequest" });
   }
 }
-function __c147(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9658,11 +9707,11 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "JqlQueryToSanitize" });
     case 1:
-      return S.Array(__S(4704, __c147, 0));
+      return S.Array(__S(4608, __c144, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          queries: __S(4705, __c147, 1),
+          queries: __S(4609, __c144, 1),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/jql/sanitize", code: 200 })),
       ).annotate({ identifier: "SanitiseJqlQueriesRequest" });
     case 3:
@@ -9675,22 +9724,22 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "SanitizedJqlQuery" });
     case 4:
-      return S.Array(__S(4707, __c147, 3));
+      return S.Array(__S(4611, __c144, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          queries: S.optional(__S(4708, __c147, 4)),
+          queries: S.optional(__S(4612, __c144, 4)),
         }),
       ).annotate({ identifier: "SanitizedJqlQueries" });
   }
 }
-function __c148(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.Number),
-          templateGenerationOptions: S.optional(__S(2656, __c83, 0)),
+          templateGenerationOptions: S.optional(__S(2528, __c79, 0)),
           templateType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SaveProjectTemplateRequest" });
@@ -9698,7 +9747,7 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           templateDescription: S.optional(S.String),
-          templateFromProjectRequest: S.optional(__S(4736, __c148, 0)),
+          templateFromProjectRequest: S.optional(__S(4640, __c145, 0)),
           templateName: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/api/3/project-template/save-template", code: 200 }),
@@ -9707,12 +9756,12 @@ function __c148(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projectTemplateKey: S.optional(__S(4288, __c134, 0)),
+          projectTemplateKey: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "SaveTemplateResponse" });
   }
 }
-function __c149(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9723,11 +9772,11 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "AgentSessionSearchWorkItem" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(4672, __c146, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workItems: S.optional(__S(4769, __c149, 1)),
+          workItems: S.optional(__S(4673, __c146, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/agents/sessions/search", code: 200 })),
       ).annotate({ identifier: "SearchAgentSessionsRequest" });
     case 3:
@@ -9752,27 +9801,27 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "AgentSessionSummary" });
     case 5:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(4772, __c149, 4)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(4676, __c146, 4)));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(__S(4771, __c149, 3))),
+          error: S.optional(S.NullOr(__S(4675, __c146, 3))),
           issueIdOrKey: S.optional(S.String),
           nextCursor: S.optional(S.NullOr(S.String)),
-          sessions: S.optional(S.NullOr(__S(4773, __c149, 5))),
+          sessions: S.optional(S.NullOr(__S(4677, __c146, 5))),
         }),
       ).annotate({ identifier: "AgentSessionSearchWorkItemResult" });
     case 7:
-      return S.Array(__S(4774, __c149, 6));
+      return S.Array(__S(4678, __c146, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          workItems: S.optional(__S(4775, __c149, 7)),
+          workItems: S.optional(__S(4679, __c146, 7)),
         }),
       ).annotate({ identifier: "AgentSessionSearchResponse" });
   }
 }
-function __c150(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9803,19 +9852,19 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "SearchResultWorkTypeParameters" });
     case 3:
-      return S.Array(__S(4802, __c150, 2));
+      return S.Array(__S(4706, __c147, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           allowedOperations: S.optional(__S(0, __c0, 0)),
           fieldId: S.optional(S.String),
-          parameters: S.optional(__S(4801, __c150, 1)),
+          parameters: S.optional(__S(4705, __c147, 1)),
           restrictedToWorkTypes: S.optional(__S(0, __c0, 0)),
-          workTypeParameters: S.optional(__S(4803, __c150, 3)),
+          workTypeParameters: S.optional(__S(4707, __c147, 3)),
         }),
       ).annotate({ identifier: "FieldAssociationSchemeFieldSearchResult" });
     case 5:
-      return S.Array(__S(4804, __c150, 4));
+      return S.Array(__S(4708, __c147, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9825,12 +9874,12 @@ function __c150(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4805, __c150, 5),
+          values: __S(4709, __c147, 5),
         }),
       ).annotate({ identifier: "PageBean2FieldAssociationSchemeFieldSearchResult" });
   }
 }
-function __c151(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9859,7 +9908,7 @@ function __c151(j: number): any {
         }),
       ).annotate({ identifier: "FieldAssociationSchemeProjectSearchResult" });
     case 2:
-      return S.Array(__S(4833, __c151, 1));
+      return S.Array(__S(4737, __c148, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9869,12 +9918,12 @@ function __c151(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4834, __c151, 2),
+          values: __S(4738, __c148, 2),
         }),
       ).annotate({ identifier: "PageBean2FieldAssociationSchemeProjectSearchResult" });
   }
 }
-function __c152(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9898,7 +9947,7 @@ function __c152(j: number): any {
         ),
       ).annotate({ identifier: "IssueSecuritySchemeToProjectMapping" });
     case 2:
-      return S.Array(__S(4865, __c152, 1));
+      return S.Array(__S(4769, __c149, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9908,12 +9957,12 @@ function __c152(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4866, __c152, 2),
+          values: __S(4770, __c149, 2),
         }),
       ).annotate({ identifier: "PageBeanIssueSecuritySchemeToProjectMapping" });
   }
 }
-function __c153(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9936,7 +9985,7 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "ResolutionJsonBean" });
     case 2:
-      return S.Array(__S(4897, __c153, 1));
+      return S.Array(__S(4801, __c150, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9946,12 +9995,12 @@ function __c153(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4898, __c153, 2),
+          values: __S(4802, __c150, 2),
         }),
       ).annotate({ identifier: "PageBeanResolutionJsonBean" });
   }
 }
-function __c154(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9979,7 +10028,7 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "SecuritySchemeWithProjects" });
     case 2:
-      return S.Array(__S(4929, __c154, 1));
+      return S.Array(__S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9989,9 +10038,47 @@ function __c154(j: number): any {
           self: S.optional(S.String),
           startAt: S.optional(S.Number),
           total: S.optional(S.Number),
-          values: __S(4930, __c154, 2),
+          values: __S(4834, __c151, 2),
         }),
       ).annotate({ identifier: "PageBeanSecuritySchemeWithProjects" });
+  }
+}
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          isAnyIssueType: S.optional(S.NullOr(S.Boolean)),
+          issueTypeId: S.optional(S.NullOr(S.String)),
+          operation: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "IssueTypeDefaultValueUpdate" });
+    case 1:
+      return S.Array(__S(4864, __c152, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          contextId: S.Number,
+          defaultValues: __S(4865, __c152, 1),
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContextDefaultValueUpdate" });
+    case 3:
+      return S.Array(__S(4866, __c152, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fieldId: S.String.pipe(T.Label()),
+          contexts: __S(4867, __c152, 3),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/rest/api/3/field/{fieldId}/context/defaultValues",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetContextDefaultValuesRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

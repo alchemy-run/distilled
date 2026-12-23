@@ -42,7 +42,7 @@ import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
 import { rawResponseRootSymbol, resolveNode } from "./annotations.ts";
 import * as API from "./api.ts";
-import { HTTP_STATUS_MAP, InternalServerError } from "./errors.ts";
+import { HTTP_STATUS_MAP, InternalServerError, isRetryableServerStatus } from "./errors.ts";
 import { recordPageHeaders } from "./pagination.ts";
 import { isEffectStream, unwrapRedactedDeep } from "./plain-values.ts";
 import {
@@ -721,9 +721,10 @@ export const restProtocolMethods = <
         };
       }
 
-      // 3. Any other 5xx (e.g. proxy-specific statuses) -> retryable server
-      //    error rather than the unknown fallback.
-      if (status >= 500) {
+      // 3. Any other retryable 5xx (e.g. proxy-specific statuses) -> retryable
+      //    server error rather than the unknown fallback. 501 and 505 are
+      //    permanent and fall through.
+      if (isRetryableServerStatus(status)) {
         return {
           ok: false,
           error: new InternalServerError({

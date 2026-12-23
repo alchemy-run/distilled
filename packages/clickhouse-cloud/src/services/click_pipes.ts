@@ -380,7 +380,7 @@ export interface ClickPipePostgresPipeSettings {
   enableFailoverSlots?: boolean | undefined;
   /** Enable hard delete behavior in ReplacingMergeTree for PostgreSQL DELETE operations. */
   deleteOnMerge?: boolean | undefined;
-  /** Store json and jsonb columns in native ClickHouse JSON format (requires ClickHouse 25.3+). Non-object values are wrapped as {"_value": ...}, and json[]/jsonb[] become Array(JSON). When disabled, JSON data is stored as String. Can only be set at creation. Must be enabled for your organization. */
+  /** Store json and jsonb columns in native ClickHouse JSON format. Non-object values are wrapped as {"_value": ...}, and json[]/jsonb[] become Array(JSON). When disabled, JSON data is stored as String. Can only be set at creation. */
   useJsonNativeFormat?: boolean | undefined;
 }
 /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
@@ -486,7 +486,7 @@ export interface ClickPipeMySQLPipeSettings {
   snapshotNumberOfParallelTables?: number | undefined;
   /** Enable hard delete behavior in ReplacingMergeTree for MySQL DELETE operations. */
   deleteOnMerge?: boolean | undefined;
-  /** Store JSON columns in native ClickHouse JSON format (requires ClickHouse 25.3+). Non-object values are wrapped as {"_value": ...}. When disabled, JSON data is stored as String. Can only be set at creation. Must be enabled for your organization. */
+  /** Store JSON columns in native ClickHouse JSON format. Non-object values are wrapped as {"_value": ...}. When disabled, JSON data is stored as String. Can only be set at creation. */
   useJsonNativeFormat?: boolean | undefined;
 }
 /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
@@ -598,6 +598,8 @@ export interface ClickPipeBigQueryPipeTableMapping {
   sortingKeys?: ClickPipeBigQueryPipeTableMappingSortingKeysList | undefined;
   /** Table engine to use for the target table. */
   tableEngine?: ClickPipeBigQueryPipeTableMappingTableEngine | (string & {}) | undefined;
+  /** ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. */
+  partitionByExpr?: string | undefined;
   /** Source column of type TIMESTAMP used as the CDC watermark. Required for every table when replicationMethod is "query_based"; not allowed otherwise. */
   queryCdcWatermarkColumn?: string | undefined;
   /** BigQuery table function used to read changes: "appends" (newly appended rows) or "changes" (all row changes). Required for every table when replicationMethod is "events_based"; not allowed otherwise. */
@@ -1736,6 +1738,42 @@ export interface ClickPipePatchMySQLSource {
   /** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
   tableMappingsToResync?: ClickPipePatchMySQLSourceTableMappingsToResyncList | undefined;
 }
+export interface ClickPipePatchBigQueryPipeSettings {
+  /** Interval in seconds between CDC syncs. Setting it replaces a cron schedule set with syncCron. */
+  syncIntervalSeconds?: number | undefined;
+  /** Number of tables pulled in parallel during a CDC sync. Not allowed for "snapshot" replication mode. */
+  queryCdcPullSyncParallelism?: number | undefined;
+  /** Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Not allowed for "snapshot" replication mode. */
+  syncDelaySeconds?: number | undefined;
+  /** Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Not allowed for "snapshot" replication mode. */
+  pullWindowSizeSeconds?: number | undefined;
+  /** Standard 5-field cron expression (or a descriptor such as "@hourly") that schedules CDC syncs, e.g. "0 * * * *" to sync every hour sharp. Evaluated in UTC unless prefixed with "CRON_TZ=<zone>". Must not fire more than once a minute. Syncs run on this schedule instead of every syncIntervalSeconds, so the two cannot both be set. To go back to interval-based syncs, set syncIntervalSeconds. */
+  syncCron?: string | undefined;
+}
+/** Table mappings to add to the pipe. queryCdcWatermarkColumn or eventsFunction follows the replicationMethod of the pipe. Not allowed for pipes in "snapshot" replication mode. The pipe must be paused; adding tables resumes it. */
+export type ClickPipePatchBigQuerySourceTableMappingsToAddList =
+  Array<ClickPipeBigQueryPipeTableMapping>;
+export interface ClickPipePatchBigQueryPipeRemoveTableMapping {
+  /** Source BigQuery dataset name. */
+  sourceDatasetName: string;
+  /** Source table name. */
+  sourceTable: string;
+}
+/** Table mappings to remove from the pipe. Not allowed for pipes in "snapshot" replication mode. The pipe must be paused; removing tables resumes it. */
+export type ClickPipePatchBigQuerySourceTableMappingsToRemoveList =
+  Array<ClickPipePatchBigQueryPipeRemoveTableMapping>;
+/** New mappings for tables already in the pipe. Each table is copied again from BigQuery with its new mapping (excluded columns, sorting key, table engine, watermark column or events function), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. Not allowed for pipes in "snapshot" replication mode. The pipe must be paused; resyncing tables resumes it. */
+export type ClickPipePatchBigQuerySourceTableMappingsToResyncList =
+  Array<ClickPipeBigQueryPipeTableMapping>;
+export interface ClickPipePatchBigQuerySource {
+  settings?: ClickPipePatchBigQueryPipeSettings | undefined;
+  /** Table mappings to add to the pipe. queryCdcWatermarkColumn or eventsFunction follows the replicationMethod of the pipe. Not allowed for pipes in "snapshot" replication mode. The pipe must be paused; adding tables resumes it. */
+  tableMappingsToAdd?: ClickPipePatchBigQuerySourceTableMappingsToAddList | undefined;
+  /** Table mappings to remove from the pipe. Not allowed for pipes in "snapshot" replication mode. The pipe must be paused; removing tables resumes it. */
+  tableMappingsToRemove?: ClickPipePatchBigQuerySourceTableMappingsToRemoveList | undefined;
+  /** New mappings for tables already in the pipe. Each table is copied again from BigQuery with its new mapping (excluded columns, sorting key, table engine, watermark column or events function), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. Not allowed for pipes in "snapshot" replication mode. The pipe must be paused; resyncing tables resumes it. */
+  tableMappingsToResync?: ClickPipePatchBigQuerySourceTableMappingsToResyncList | undefined;
+}
 /** MongoDB read preference for replica set reads. */
 export type ClickPipePatchMongoDBSourceReadPreference =
   | "primary"
@@ -1850,6 +1888,7 @@ export interface ClickPipePatchSource {
   pubsub?: ClickPipePatchPubSubSource | undefined;
   postgres?: ClickPipePatchPostgresSource | undefined;
   mysql?: ClickPipePatchMySQLSource | undefined;
+  bigquery?: ClickPipePatchBigQuerySource | undefined;
   mongodb?: ClickPipePatchMongoDBSource | undefined;
   /** Validate data samples received from data source. It will validate the connection and data availability and correctness. If not enabled, only connection will be validated. This has no effect on Postgres or MySQL pipes, they always only validate the connection and table definitions. This is experimental and can be removed in the future. */
   validateSamples?: boolean | undefined;
@@ -2163,7 +2202,7 @@ export const updateClickPipe: API.OperationMethod<
   UpdateClickPipeError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(276, __c8, 20) as any as S.Schema<UpdateClickPipeRequest>,
+  input: __S(280, __c8, 24) as any as S.Schema<UpdateClickPipeRequest>,
   output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -2725,6 +2764,7 @@ function __c4(j: number): any {
           useCustomSortingKey: S.optional(S.Boolean),
           sortingKeys: S.optional(__S(32, __c1, 0)),
           tableEngine: S.optional(S.String),
+          partitionByExpr: S.optional(S.String),
           queryCdcWatermarkColumn: S.optional(S.String),
           eventsFunction: S.optional(S.String),
         }),
@@ -3209,15 +3249,43 @@ function __c8(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
+          syncIntervalSeconds: S.optional(S.Number),
+          queryCdcPullSyncParallelism: S.optional(S.Number),
+          syncDelaySeconds: S.optional(S.Number),
+          pullWindowSizeSeconds: S.optional(S.Number),
+          syncCron: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickPipePatchBigQueryPipeSettings" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          sourceDatasetName: S.String,
+          sourceTable: S.String,
+        }),
+      ).annotate({ identifier: "ClickPipePatchBigQueryPipeRemoveTableMapping" });
+    case 14:
+      return S.Array(__S(269, __c8, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          settings: S.optional(__S(268, __c8, 12)),
+          tableMappingsToAdd: S.optional(__S(140, __c4, 12)),
+          tableMappingsToRemove: S.optional(__S(270, __c8, 14)),
+          tableMappingsToResync: S.optional(__S(140, __c4, 12)),
+        }),
+      ).annotate({ identifier: "ClickPipePatchBigQuerySource" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           sourceDatabaseName: S.NullOr(S.String),
           sourceCollection: S.NullOr(S.String),
           targetTable: S.NullOr(S.String),
           tableEngine: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ClickPipePatchMongoDBPipeRemoveTableMapping" });
-    case 13:
-      return S.Array(__S(268, __c8, 12));
-    case 14:
+    case 17:
+      return S.Array(__S(272, __c8, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -3229,20 +3297,20 @@ function __c8(j: number): any {
           reinferColumns: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBResyncStructuredIngestion" });
-    case 15:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           sourceDatabaseName: S.String,
           sourceCollection: S.String,
           targetTable: S.String,
           tableEngine: S.optional(S.String),
-          structuredIngestion: S.optional(__S(270, __c8, 14)),
+          structuredIngestion: S.optional(__S(274, __c8, 18)),
           mongoConfig: S.optional(__S(145, __c4, 17)),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBPipeResyncTableMapping" });
-    case 16:
-      return S.Array(__S(271, __c8, 15));
-    case 17:
+    case 20:
+      return S.Array(__S(275, __c8, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           credentials: S.optional(__S(64, __c2, 0)),
@@ -3256,11 +3324,11 @@ function __c8(j: number): any {
           caCertificate: S.optional(S.NullOr(S.String)),
           settings: S.optional(__S(260, __c8, 4)),
           tableMappingsToAdd: S.optional(__S(147, __c4, 19)),
-          tableMappingsToRemove: S.optional(__S(269, __c8, 13)),
-          tableMappingsToResync: S.optional(__S(272, __c8, 16)),
+          tableMappingsToRemove: S.optional(__S(273, __c8, 17)),
+          tableMappingsToResync: S.optional(__S(276, __c8, 20)),
         }),
       ).annotate({ identifier: "ClickPipePatchMongoDBSource" });
-    case 18:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           kafka: S.optional(__S(256, __c8, 0)),
@@ -3269,25 +3337,26 @@ function __c8(j: number): any {
           pubsub: S.optional(__S(259, __c8, 3)),
           postgres: S.optional(__S(263, __c8, 7)),
           mysql: S.optional(__S(267, __c8, 11)),
-          mongodb: S.optional(__S(273, __c8, 17)),
+          bigquery: S.optional(__S(271, __c8, 15)),
+          mongodb: S.optional(__S(277, __c8, 21)),
           validateSamples: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePatchSource" });
-    case 19:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           columns: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "ClickPipePatchDestination" });
-    case 20:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
           clickPipeId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          source: S.optional(__S(274, __c8, 18)),
-          destination: S.optional(__S(275, __c8, 19)),
+          source: S.optional(__S(278, __c8, 22)),
+          destination: S.optional(__S(279, __c8, 23)),
           fieldMappings: S.optional(__S(153, __c4, 25)),
           settings: S.optional(__S(71, __c2, 7)),
         }).pipe(
