@@ -18,11 +18,11 @@ import { RETRYABLE_HTTP_STATUSES } from "@distilled.cloud/core/errors";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
 import { matchTypedError } from "@distilled.cloud/core/protocol-http";
 import { declaredStatusClass } from "@distilled.cloud/core/protocol-rest";
-import { parseServerRetryHint } from "@distilled.cloud/core/retry-after";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type { Config } from "./credentials-service.ts";
 import { AZURE_ERROR_CODE_MAP, matchAzureErrorMessage, UnknownAzureError } from "./errors.ts";
+import { azureRetryAfter } from "./retry-after.ts";
 import type { HttpTrait } from "./traits.ts";
 
 /**
@@ -177,27 +177,6 @@ export const parseBody = (text: string): ReadBody => {
  * service's errors (`AzureServiceErrors`): this builds one only from the
  * classes in `errors`, the operation's and then its service's.
  */
-/** A non-negative number of milliseconds; anything else is no hint. */
-const parseMs = (value: string | undefined): Duration.Duration | undefined => {
-  const trimmed = value?.trim();
-  if (trimmed === undefined || !/^\d+(?:\.\d+)?$/.test(trimmed)) return undefined;
-  const ms = Number(trimmed);
-  return Number.isFinite(ms) ? Duration.millis(ms) : undefined;
-};
-
-/**
- * The server's wait before a retry: `retry-after-ms`, then
- * `x-ms-retry-after-ms` (Cosmos DB), then `Retry-After` / `RateLimit`. This
- * is the order of Azure's own `throttlingRetryStrategy`
- * (`@azure/core-rest-pipeline`).
- */
-export const azureRetryAfter = (
-  headers: Record<string, string | undefined>,
-): Duration.Duration | undefined =>
-  parseMs(headers["retry-after-ms"]) ??
-  parseMs(headers["x-ms-retry-after-ms"]) ??
-  parseServerRetryHint(headers);
-
 export const failResponse = ({
   status,
   headers,
