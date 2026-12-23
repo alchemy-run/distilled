@@ -135,8 +135,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          publicKey: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          publicKey: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetPublicKeyResponse" });
   }
@@ -164,8 +164,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          signature: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          signature: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SignAsymmetricSignatureCryptoResponse" });
   }

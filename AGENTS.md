@@ -266,7 +266,7 @@ same condition. Tests use vitest: `pnpm vitest run
 ## Things that will surprise you
 
 - **The generator is its own package.** `packages/dev`
-  (`@distilled.cloud/dev`, private, never published) holds the codegen
+  (`@distilled.cloud/dev`) holds the codegen
   (`src/codegen/`) and the SDK test helpers (`src/testing.ts`). Packages list
   it in `devDependencies`; no SDK imports it at runtime. `@distilled.cloud/core`
   is the runtime only.

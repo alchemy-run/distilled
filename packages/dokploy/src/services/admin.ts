@@ -89,10 +89,8 @@ export interface SetupAdminMonitoringRequestAgentConfigThresholds {
   memory: number;
 }
 export interface SetupAdminMonitoringRequestAgentConfig {
-  url: string;
   token: Redacted.Redacted<string>;
   interval: number;
-  headers: string;
   retentionDays: number;
   thresholds: SetupAdminMonitoringRequestAgentConfigThresholds;
 }
@@ -221,10 +219,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           interval: S.Number,
-          headers: S.String,
           retentionDays: S.Number,
           thresholds: __S(12, __c3, 0),
         }),

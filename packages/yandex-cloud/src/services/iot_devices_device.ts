@@ -709,20 +709,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -771,8 +771,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(13, __c3, 1),
-          nextPageToken: S.String,
+          operations: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -795,8 +795,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.String,
-          id: S.String,
+          deviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "DevicePassword" });
@@ -805,7 +805,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passwords: __S(18, __c4, 2).pipe(T.SensitiveValue({})),
+          passwords: __S(18, __c4, 2).pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListPasswordsResponse" });
   }
@@ -946,7 +946,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastAuthIp: S.String,
+          lastAuthIp: S.String.pipe(S.withDecodingDefaultKey("")),
           lastAuthTime: S.optional(S.String),
           lastPubActivityTime: S.optional(S.String),
           lastSubActivityTime: S.optional(S.String),
@@ -957,15 +957,15 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          registryId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          topicAliases: __S(28, __c7, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          topicAliases: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           monitoringData: S.optional(__S(48, __c12, 0)),
-          labels: __S(28, __c7, 0),
+          labels: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetByNameResponse" });
   }
@@ -1006,9 +1006,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.String,
-          fingerprint: S.String,
-          certificateData: S.String,
+          deviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          fingerprint: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateData: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceCertificate" });
@@ -1017,7 +1017,7 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(58, __c14, 2),
+          certificates: __S(58, __c14, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
@@ -1046,8 +1046,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          devices: __S(61, __c15, 1),
-          nextPageToken: S.String,
+          devices: __S(61, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDevicesResponse" });
   }

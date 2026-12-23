@@ -322,20 +322,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -348,12 +348,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.String),
-          connectionType: S.optional(S.String),
-          database: S.optional(S.String),
-          user: S.optional(S.String),
-          address: S.optional(S.String),
-          authMethod: S.optional(S.String),
+          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          connectionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONNECTION_TYPE_UNSPECIFIED"),
+          ),
+          database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          address: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          authMethod: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTH_METHOD_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "HBARule" });
   }
@@ -399,7 +403,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hbaRules: __S(24, __c6, 0),
+          hbaRules: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListAtRevisionResponse" });
   }

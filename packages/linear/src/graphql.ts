@@ -805,7 +805,7 @@ export interface AgentSessionCreateOnComment {
   readonly externalUrls?: ReadonlyArray<AgentSessionExternalUrlInput> | null | undefined;
 }
 
-/** Starts your agent on an issue and creates a comment thread for the session. Supply the issue UUID or identifier, such as ENG-123. You can include labeled links to the agent's work outside Linear. */
+/** Starts your agent on an issue without creating a comment thread. Supply the issue UUID or identifier, such as ENG-123. You can include labeled links to the agent's work outside Linear. */
 export interface AgentSessionCreateOnIssue {
   readonly issueId: string;
   readonly externalLink?: string | null | undefined;

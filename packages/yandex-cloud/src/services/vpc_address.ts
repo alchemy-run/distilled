@@ -633,20 +633,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -659,8 +659,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ddosProtectionProvider: S.optional(S.String),
-          outgoingSmtpCapability: S.optional(S.String),
+          ddosProtectionProvider: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          outgoingSmtpCapability: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AddressRequirements" });
   }
@@ -725,25 +725,25 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
-          zoneId: S.String,
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           requirements: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ExternalIpv4Address" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
           subnetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InternalIpv4Address" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fqdn: S.String,
-          dnsZoneId: S.String,
-          ttl: S.String,
-          ptr: S.Boolean,
+          fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
+          dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
     case 3:
@@ -751,20 +751,20 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(24, __c3, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           externalIpv4Address: S.optional(__S(56, __c7, 0)),
           internalIpv4Address: S.optional(__S(57, __c7, 1)),
-          reserved: S.Boolean,
-          used: S.Boolean,
-          type: S.String,
-          ipVersion: S.String,
-          deletionProtection: S.Boolean,
-          dnsRecords: __S(59, __c7, 3),
+          reserved: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          used: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          ipVersion: S.String.pipe(S.withDecodingDefaultKey("IP_VERSION_UNSPECIFIED")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          dnsRecords: __S(59, __c7, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetAddressResponse" });
   }
@@ -815,8 +815,8 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          addresses: __S(80, __c10, 0),
-          nextPageToken: S.String,
+          addresses: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAddressesResponse" });
   }
@@ -862,8 +862,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(97, __c12, 1),
-          nextPageToken: S.String,
+          operations: __S(97, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

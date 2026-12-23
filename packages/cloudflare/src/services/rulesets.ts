@@ -137,6 +137,48 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class GlobalRateLimitNotEntitled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<GlobalRateLimitNotEntitled>()("GlobalRateLimitNotEntitled", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [
+      {
+        status: 400,
+        message: { includes: "not entitled to use global replication scope for ratelimiting" },
+      },
+    ],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class InvalidRateLimitCharacteristics
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidRateLimitCharacteristics>()(
+      "InvalidRateLimitCharacteristics",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ status: 400, message: { includes: "is not a valid value for characteristics" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class PhaseNotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<PhaseNotEntitled>()("PhaseNotEntitled", {
@@ -6704,7 +6746,10 @@ export interface UpdateRulesetForZoneRequest {
 }
 export type UpdateRulesetForZoneResponseResult = CreateRuleForAccountResponseResult;
 export type UpdateRulesetForZoneResponse = CreateRuleForAccountResponseResult | null;
-export type CreateRuleForAccountError = CloudflareOpError;
+export type CreateRuleForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
 /** Create an account ruleset rule Adds a new rule to an account ruleset. The rule will be added to the end of the existing list of rules in the ruleset by default. */
 export const createRuleForAccount: API.OperationMethod<
   CreateRuleForAccountRequest,
@@ -6712,9 +6757,9 @@ export const createRuleForAccount: API.OperationMethod<
   CreateRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<CreateRuleForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRuleForAccountResponse>,
-  errors: [],
+  input: __S(992, __c31, 0) as any as S.Schema<CreateRuleForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRuleForAccountResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6722,7 +6767,10 @@ export const createRuleForAccount: API.OperationMethod<
   span: "CreateRuleForAccount",
 }));
 
-export type CreateRuleForZoneError = CloudflareOpError;
+export type CreateRuleForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
 /** Create a zone ruleset rule Adds a new rule to a zone ruleset. The rule will be added to the end of the existing list of rules in the ruleset by default. */
 export const createRuleForZone: API.OperationMethod<
   CreateRuleForZoneRequest,
@@ -6730,9 +6778,9 @@ export const createRuleForZone: API.OperationMethod<
   CreateRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<CreateRuleForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRuleForZoneResponse>,
-  errors: [],
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateRuleForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRuleForZoneResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6740,7 +6788,12 @@ export const createRuleForZone: API.OperationMethod<
   span: "CreateRuleForZone",
 }));
 
-export type CreateRulesetForAccountError = PhaseNotEntitled | Forbidden | CloudflareOpError;
+export type CreateRulesetForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | PhaseNotEntitled
+  | Forbidden
+  | CloudflareOpError;
 /** Create an account ruleset Creates a ruleset at the account level. */
 export const createRulesetForAccount: API.OperationMethod<
   CreateRulesetForAccountRequest,
@@ -6748,9 +6801,14 @@ export const createRulesetForAccount: API.OperationMethod<
   CreateRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<CreateRulesetForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRulesetForAccountResponse>,
-  errors: [PhaseNotEntitled, Forbidden],
+  input: __S(1248, __c39, 0) as any as S.Schema<CreateRulesetForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRulesetForAccountResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6758,7 +6816,12 @@ export const createRulesetForAccount: API.OperationMethod<
   span: "CreateRulesetForAccount",
 }));
 
-export type CreateRulesetForZoneError = PhaseNotEntitled | Forbidden | CloudflareOpError;
+export type CreateRulesetForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | PhaseNotEntitled
+  | Forbidden
+  | CloudflareOpError;
 /** Create a zone ruleset Creates a ruleset at the zone level. */
 export const createRulesetForZone: API.OperationMethod<
   CreateRulesetForZoneRequest,
@@ -6766,9 +6829,14 @@ export const createRulesetForZone: API.OperationMethod<
   CreateRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<CreateRulesetForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRulesetForZoneResponse>,
-  errors: [PhaseNotEntitled, Forbidden],
+  input: __S(1312, __c41, 0) as any as S.Schema<CreateRulesetForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRulesetForZoneResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6784,8 +6852,8 @@ export const deleteRuleForAccount: API.OperationMethod<
   DeleteRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteRuleForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<DeleteRuleForAccountResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteRuleForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<DeleteRuleForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6802,8 +6870,8 @@ export const deleteRuleForZone: API.OperationMethod<
   DeleteRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteRuleForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<DeleteRuleForZoneResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DeleteRuleForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<DeleteRuleForZoneResponse>,
   errors: [RulesetRuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6820,8 +6888,8 @@ export const deleteRulesetForAccount: API.OperationMethod<
   DeleteRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteRulesetForAccountRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteRulesetForAccountResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteRulesetForAccountRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteRulesetForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6838,8 +6906,8 @@ export const deleteRulesetForZone: API.OperationMethod<
   DeleteRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<DeleteRulesetForZoneRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteRulesetForZoneResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteRulesetForZoneRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteRulesetForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6856,8 +6924,8 @@ export const deleteVersionForAccount: API.OperationMethod<
   DeleteVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForAccountRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteVersionForAccountResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<DeleteVersionForAccountRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6874,8 +6942,8 @@ export const deleteVersionForZone: API.OperationMethod<
   DeleteVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<DeleteVersionForZoneRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteVersionForZoneResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteVersionForZoneRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6884,7 +6952,10 @@ export const deleteVersionForZone: API.OperationMethod<
   span: "DeleteVersionForZone",
 }));
 
-export type EditRuleForAccountError = CloudflareOpError;
+export type EditRuleForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
 /** Update an account ruleset rule Updates an existing rule in an account ruleset. */
 export const editRuleForAccount: API.OperationMethod<
   EditRuleForAccountRequest,
@@ -6892,9 +6963,9 @@ export const editRuleForAccount: API.OperationMethod<
   EditRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<EditRuleForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<EditRuleForAccountResponse>,
-  errors: [],
+  input: __S(224, __c7, 0) as any as S.Schema<EditRuleForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<EditRuleForAccountResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6902,7 +6973,10 @@ export const editRuleForAccount: API.OperationMethod<
   span: "EditRuleForAccount",
 }));
 
-export type EditRuleForZoneError = CloudflareOpError;
+export type EditRuleForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
 /** Update a zone ruleset rule Updates an existing rule in a zone ruleset. */
 export const editRuleForZone: API.OperationMethod<
   EditRuleForZoneRequest,
@@ -6910,9 +6984,9 @@ export const editRuleForZone: API.OperationMethod<
   EditRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<EditRuleForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<EditRuleForZoneResponse>,
-  errors: [],
+  input: __S(256, __c8, 0) as any as S.Schema<EditRuleForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<EditRuleForZoneResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6928,8 +7002,8 @@ export const getEntrypointForAccount: API.OperationMethod<
   GetEntrypointForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetEntrypointForAccountRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetEntrypointForAccountResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetEntrypointForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6946,8 +7020,8 @@ export const getEntrypointForZone: API.OperationMethod<
   GetEntrypointForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetEntrypointForZoneRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetEntrypointForZoneResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetEntrypointForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6964,8 +7038,8 @@ export const getEntrypointVersionForAccount: API.OperationMethod<
   GetEntrypointVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetEntrypointVersionForAccountRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetEntrypointVersionForAccountResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetEntrypointVersionForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6982,8 +7056,8 @@ export const getEntrypointVersionForZone: API.OperationMethod<
   GetEntrypointVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetEntrypointVersionForZoneRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetEntrypointVersionForZoneResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetEntrypointVersionForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7000,8 +7074,8 @@ export const getRulesetForAccount: API.OperationMethod<
   GetRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetRulesetForAccountRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetRulesetForAccountResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetRulesetForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetRulesetForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7018,8 +7092,8 @@ export const getRulesetForZone: API.OperationMethod<
   GetRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetRulesetForZoneRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetRulesetForZoneResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetRulesetForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetRulesetForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7036,8 +7110,8 @@ export const getVersionForAccount: API.OperationMethod<
   GetVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetVersionForAccountRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetVersionForAccountResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetVersionForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7054,8 +7128,8 @@ export const getVersionForZone: API.OperationMethod<
   GetVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetVersionForZoneRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetVersionForZoneResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetVersionForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7074,8 +7148,8 @@ export const listEntrypointVersionsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListEntrypointVersionsForAccountRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListEntrypointVersionsForAccountResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListEntrypointVersionsForAccountRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListEntrypointVersionsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7097,8 +7171,8 @@ export const listEntrypointVersionsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c18, 0) as any as S.Schema<ListEntrypointVersionsForZoneRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListEntrypointVersionsForZoneResponse>,
+    input: __S(640, __c20, 0) as any as S.Schema<ListEntrypointVersionsForZoneRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListEntrypointVersionsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7120,8 +7194,8 @@ export const listRulesetsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c19, 0) as any as S.Schema<ListRulesetsForAccountRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListRulesetsForAccountResponse>,
+    input: __S(672, __c21, 0) as any as S.Schema<ListRulesetsForAccountRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListRulesetsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7149,8 +7223,8 @@ export const listRulesetsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<ListRulesetsForZoneRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListRulesetsForZoneResponse>,
+    input: __S(704, __c22, 0) as any as S.Schema<ListRulesetsForZoneRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListRulesetsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7176,8 +7250,8 @@ export const listVersionRulesByTagForAccount: API.OperationMethod<
   ListVersionRulesByTagForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListVersionRulesByTagForAccountRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<ListVersionRulesByTagForAccountResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ListVersionRulesByTagForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<ListVersionRulesByTagForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7194,8 +7268,8 @@ export const listVersionRulesByTagForZone: API.OperationMethod<
   ListVersionRulesByTagForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListVersionRulesByTagForZoneRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<ListVersionRulesByTagForZoneResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListVersionRulesByTagForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<ListVersionRulesByTagForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7214,8 +7288,8 @@ export const listVersionsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c23, 0) as any as S.Schema<ListVersionsForAccountRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListVersionsForAccountResponse>,
+    input: __S(800, __c25, 0) as any as S.Schema<ListVersionsForAccountRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListVersionsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7237,8 +7311,8 @@ export const listVersionsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c24, 0) as any as S.Schema<ListVersionsForZoneRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListVersionsForZoneResponse>,
+    input: __S(832, __c26, 0) as any as S.Schema<ListVersionsForZoneRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListVersionsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7251,6 +7325,8 @@ export const listVersionsForZone: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateEntrypointForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
   | RulesetNotFound
   | PhaseNotEntitled
   | Forbidden
@@ -7262,9 +7338,15 @@ export const updateEntrypointForAccount: API.OperationMethod<
   UpdateEntrypointForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UpdateEntrypointForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<UpdateEntrypointForAccountResponse>,
-  errors: [RulesetNotFound, PhaseNotEntitled, Forbidden],
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateEntrypointForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateEntrypointForAccountResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    RulesetNotFound,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -7273,6 +7355,8 @@ export const updateEntrypointForAccount: API.OperationMethod<
 }));
 
 export type UpdateEntrypointForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
   | RulesetNotFound
   | PhaseNotEntitled
   | Forbidden
@@ -7284,9 +7368,15 @@ export const updateEntrypointForZone: API.OperationMethod<
   UpdateEntrypointForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateEntrypointForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<UpdateEntrypointForZoneResponse>,
-  errors: [RulesetNotFound, PhaseNotEntitled, Forbidden],
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateEntrypointForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateEntrypointForZoneResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    RulesetNotFound,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -7294,7 +7384,12 @@ export const updateEntrypointForZone: API.OperationMethod<
   span: "UpdateEntrypointForZone",
 }));
 
-export type UpdateRulesetForAccountError = RulesetNotFound | Forbidden | CloudflareOpError;
+export type UpdateRulesetForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | RulesetNotFound
+  | Forbidden
+  | CloudflareOpError;
 /** Update an account ruleset Updates an account ruleset, creating a new version. */
 export const updateRulesetForAccount: API.OperationMethod<
   UpdateRulesetForAccountRequest,
@@ -7302,9 +7397,9 @@ export const updateRulesetForAccount: API.OperationMethod<
   UpdateRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<UpdateRulesetForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<UpdateRulesetForAccountResponse>,
-  errors: [RulesetNotFound, Forbidden],
+  input: __S(928, __c29, 0) as any as S.Schema<UpdateRulesetForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateRulesetForAccountResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics, RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -7312,7 +7407,12 @@ export const updateRulesetForAccount: API.OperationMethod<
   span: "UpdateRulesetForAccount",
 }));
 
-export type UpdateRulesetForZoneError = RulesetNotFound | Forbidden | CloudflareOpError;
+export type UpdateRulesetForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | RulesetNotFound
+  | Forbidden
+  | CloudflareOpError;
 /** Update a zone ruleset Updates a zone ruleset, creating a new version. */
 export const updateRulesetForZone: API.OperationMethod<
   UpdateRulesetForZoneRequest,
@@ -7320,9 +7420,9 @@ export const updateRulesetForZone: API.OperationMethod<
   UpdateRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<UpdateRulesetForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<UpdateRulesetForZoneResponse>,
-  errors: [RulesetNotFound, Forbidden],
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateRulesetForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateRulesetForZoneResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics, RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -7332,6 +7432,48 @@ export const updateRulesetForZone: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteRuleForAccountRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteRuleForZoneRequest" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7351,7 +7493,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteRulesetForAccountRequest" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -7359,7 +7501,7 @@ function __c1(j: number): any {
       });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7375,7 +7517,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteRulesetForZoneRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7396,7 +7538,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteVersionForAccountRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7417,7 +7559,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteVersionForZoneRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7426,7 +7568,7 @@ function __c5(j: number): any {
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -7439,7 +7581,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "EditRuleForAccountRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7448,7 +7590,7 @@ function __c6(j: number): any {
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -7461,7 +7603,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "EditRuleForZoneRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7480,7 +7622,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetEntrypointForAccountRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7492,12 +7634,12 @@ function __c8(j: number): any {
           version: S.String,
           kind: S.String,
           phase: S.String,
-          rules: __S(1115, __c34, 27),
+          rules: __S(1147, __c35, 27),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEntrypointForAccountResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7516,7 +7658,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetEntrypointForZoneRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7536,7 +7678,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetEntrypointVersionForAccountRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7556,7 +7698,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetEntrypointVersionForZoneRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7575,7 +7717,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetRulesetForAccountRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7588,7 +7730,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetRulesetForZoneRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7608,7 +7750,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetVersionForAccountRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7628,7 +7770,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetVersionForZoneRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7647,7 +7789,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ListEntrypointVersionsForAccountRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7662,17 +7804,17 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "RulesetSummary" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(545, __c17, 1).pipe(T.EnvelopePayload()),
+          result: __S(609, __c19, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEntrypointVersionsForAccountResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7691,7 +7833,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListEntrypointVersionsForZoneRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7705,7 +7847,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListRulesetsForAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7719,7 +7861,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ListRulesetsForZoneRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7740,7 +7882,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListVersionRulesByTagForAccountRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7761,7 +7903,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListVersionRulesByTagForZoneRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7780,7 +7922,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListVersionsForAccountRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7799,7 +7941,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListVersionsForZoneRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7809,7 +7951,7 @@ function __c25(j: number): any {
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(
             T.Http({
@@ -7822,7 +7964,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateEntrypointForAccountRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7832,7 +7974,7 @@ function __c26(j: number): any {
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(
             T.Http({
@@ -7845,7 +7987,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateEntrypointForZoneRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7857,7 +7999,7 @@ function __c27(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(
             T.Http({
@@ -7870,7 +8012,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateRulesetForAccountRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7882,14 +8024,14 @@ function __c28(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/rulesets/{ruleset_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRulesetForZoneRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7897,7 +8039,7 @@ function __c29(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -7910,7 +8052,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateRuleForAccountRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7931,23 +8073,23 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockPositionIndex" });
     case 3:
-      return S.Union([__S(960, __c30, 0), __S(961, __c30, 1), __S(962, __c30, 2)]);
+      return S.Union([__S(1024, __c32, 0), __S(1025, __c32, 1), __S(1026, __c32, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(993, __c31, 1).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1185, __c37, 1).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlock" });
     case 5:
@@ -7958,215 +8100,125 @@ function __c30(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyChallenge" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(996, __c31, 4).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1188, __c37, 4).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyCompressResponse" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(997, __c31, 5).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1189, __c37, 5).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyExecute" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(998, __c31, 6).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1190, __c37, 6).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyLogCustomField" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(999, __c31, 7).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1191, __c37, 7).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyRedirect" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1003, __c31, 11).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1195, __c37, 11).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyRewrite" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1004, __c31, 12).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1196, __c37, 12).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyRoute" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          actionParameters: S.optional(__S(1050, __c32, 26).pipe(T.Body("action_parameters"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.optional(S.String),
-          id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
-          ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyScore" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          actionParameters: S.optional(__S(1005, __c31, 13).pipe(T.Body("action_parameters"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.optional(S.String),
-          id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
-          ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetCacheControl" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          actionParameters: S.optional(__S(1006, __c31, 14).pipe(T.Body("action_parameters"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.optional(S.String),
-          id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
-          ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetCacheSettings" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          actionParameters: S.optional(__S(1007, __c31, 15).pipe(T.Body("action_parameters"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.optional(S.String),
-          id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
-          ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          actionParameters: S.optional(__S(1008, __c31, 16).pipe(T.Body("action_parameters"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.optional(S.String),
-          id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
-          ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodySkip" });
-    case 17:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
@@ -8174,219 +8226,133 @@ function __c30(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyScore" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1197, __c37, 13).pipe(T.Body("action_parameters"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          id: S.optional(S.String),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
+          ref: S.optional(S.String),
+          position: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetCacheControl" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1198, __c37, 14).pipe(T.Body("action_parameters"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          id: S.optional(S.String),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
+          ref: S.optional(S.String),
+          position: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetCacheSettings" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1199, __c37, 15).pipe(T.Body("action_parameters"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          id: S.optional(S.String),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
+          ref: S.optional(S.String),
+          position: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1200, __c37, 16).pipe(T.Body("action_parameters"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          id: S.optional(S.String),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
+          ref: S.optional(S.String),
+          position: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySkip" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          actionParameters: S.optional(__S(1114, __c34, 26).pipe(T.Body("action_parameters"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          exposedCredentialCheck: S.optional(
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.optional(S.String),
+          id: S.optional(S.String),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
+          ref: S.optional(S.String),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "CreateRuleForAccountRequestBodyTransformResponseHtml" });
     case 18:
       return S.Union([
-        __S(964, __c30, 4),
-        __S(965, __c30, 5),
-        __S(966, __c30, 6),
-        __S(965, __c30, 5),
-        __S(967, __c30, 7),
-        __S(965, __c30, 5),
-        __S(965, __c30, 5),
-        __S(965, __c30, 5),
-        __S(968, __c30, 8),
-        __S(965, __c30, 5),
-        __S(969, __c30, 9),
-        __S(970, __c30, 10),
-        __S(971, __c30, 11),
-        __S(972, __c30, 12),
-        __S(965, __c30, 5),
-        __S(973, __c30, 13),
-        __S(974, __c30, 14),
-        __S(965, __c30, 5),
-        __S(975, __c30, 15),
-        __S(976, __c30, 16),
-        __S(977, __c30, 17),
+        __S(1028, __c32, 4),
+        __S(1029, __c32, 5),
+        __S(1030, __c32, 6),
+        __S(1029, __c32, 5),
+        __S(1031, __c32, 7),
+        __S(1029, __c32, 5),
+        __S(1029, __c32, 5),
+        __S(1029, __c32, 5),
+        __S(1032, __c32, 8),
+        __S(1029, __c32, 5),
+        __S(1033, __c32, 9),
+        __S(1034, __c32, 10),
+        __S(1035, __c32, 11),
+        __S(1036, __c32, 12),
+        __S(1029, __c32, 5),
+        __S(1037, __c32, 13),
+        __S(1038, __c32, 14),
+        __S(1029, __c32, 5),
+        __S(1039, __c32, 15),
+        __S(1040, __c32, 16),
+        __S(1041, __c32, 17),
       ]);
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.String,
-          contentType: S.String.pipe(T.Body("content_type")),
-          headers: S.optional(__S(1025, __c32, 1)),
-          statusCode: S.Number.pipe(T.Body("status_code")),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockActionParametersResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          response: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockActionParameters" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestActionParametersAlgorithm" });
-    case 3:
-      return S.Array(__S(994, __c31, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          algorithms: __S(995, __c31, 3),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestCompressResponseActionParameters" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          matchedData: S.optional(__S(1030, __c32, 6).pipe(T.Body("matched_data"))),
-          overrides: S.optional(__S(1035, __c32, 11)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyExecuteActionParameters" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          cookieFields: S.optional(__S(1037, __c32, 13).pipe(T.Body("cookie_fields"))),
-          rawResponseFields: S.optional(__S(1039, __c32, 15).pipe(T.Body("raw_response_fields"))),
-          requestFields: S.optional(__S(1037, __c32, 13).pipe(T.Body("request_fields"))),
-          responseFields: S.optional(__S(1039, __c32, 15).pipe(T.Body("response_fields"))),
-          transformedRequestFields: S.optional(
-            __S(1037, __c32, 13).pipe(T.Body("transformed_request_fields")),
-          ),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestLogCustomFieldActionParameters" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fromList: S.optional(__S(1040, __c32, 16).pipe(T.Body("from_list"))),
-          fromValue: S.optional(__S(1042, __c32, 18).pipe(T.Body("from_value"))),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRedirectActionParameters" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          path: __S(1041, __c32, 17),
-        }),
-      ).annotate({ identifier: "RewriteUriInputURIPath" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          query: __S(1041, __c32, 17),
-        }),
-      ).annotate({ identifier: "RewriteUriInputURIQuery" });
-    case 10:
-      return S.Union([__S(1000, __c31, 8), __S(1001, __c31, 9)]);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(__S(1047, __c32, 23)),
-          uri: S.optional(__S(1002, __c31, 10)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRewriteActionParameters" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          hostHeader: S.optional(S.String.pipe(T.Body("host_header"))),
-          origin: S.optional(__S(1048, __c32, 24)),
-          sni: S.optional(__S(1049, __c32, 25)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRouteActionParameters" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          immutable: S.optional(__S(1052, __c32, 28)),
-          maxAge: S.optional(__S(1054, __c32, 30).pipe(T.Body("max-age"))),
-          mustRevalidate: S.optional(__S(1052, __c32, 28).pipe(T.Body("must-revalidate"))),
-          mustUnderstand: S.optional(__S(1052, __c32, 28).pipe(T.Body("must-understand"))),
-          noCache: S.optional(__S(1056, __c33, 0).pipe(T.Body("no-cache"))),
-          noStore: S.optional(__S(1052, __c32, 28).pipe(T.Body("no-store"))),
-          noTransform: S.optional(__S(1052, __c32, 28).pipe(T.Body("no-transform"))),
-          private: S.optional(__S(1056, __c33, 0)),
-          proxyRevalidate: S.optional(__S(1052, __c32, 28).pipe(T.Body("proxy-revalidate"))),
-          public: S.optional(__S(1052, __c32, 28)),
-          sMaxage: S.optional(__S(1054, __c32, 30).pipe(T.Body("s-maxage"))),
-          staleIfError: S.optional(__S(1054, __c32, 30).pipe(T.Body("stale-if-error"))),
-          staleWhileRevalidate: S.optional(
-            __S(1054, __c32, 30).pipe(T.Body("stale-while-revalidate")),
-          ),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestSetCacheControlActionParameters" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          additionalCacheablePorts: S.optional(
-            __S(1057, __c33, 1).pipe(T.Body("additional_cacheable_ports")),
-          ),
-          browserTtl: S.optional(__S(1058, __c33, 2).pipe(T.Body("browser_ttl"))),
-          cache: S.optional(S.Boolean),
-          cacheKey: S.optional(__S(1067, __c33, 11).pipe(T.Body("cache_key"))),
-          cacheReserve: S.optional(__S(1068, __c33, 12).pipe(T.Body("cache_reserve"))),
-          edgeTtl: S.optional(__S(1072, __c33, 16).pipe(T.Body("edge_ttl"))),
-          originCacheControl: S.optional(S.Boolean.pipe(T.Body("origin_cache_control"))),
-          originErrorPagePassthru: S.optional(S.Boolean.pipe(T.Body("origin_error_page_passthru"))),
-          originRangeRequests: S.optional(
-            __S(1073, __c33, 17).pipe(T.Body("origin_range_requests")),
-          ),
-          readTimeout: S.optional(S.Number.pipe(T.Body("read_timeout"))),
-          respectStrongEtags: S.optional(S.Boolean.pipe(T.Body("respect_strong_etags"))),
-          serveStale: S.optional(__S(1074, __c33, 18).pipe(T.Body("serve_stale"))),
-          sharedDictionary: S.optional(__S(1075, __c33, 19).pipe(T.Body("shared_dictionary"))),
-          stripEtags: S.optional(S.Boolean.pipe(T.Body("strip_etags"))),
-          stripLastModified: S.optional(S.Boolean.pipe(T.Body("strip_last_modified"))),
-          stripSetCookie: S.optional(S.Boolean.pipe(T.Body("strip_set_cookie"))),
-          vary: S.optional(__S(1079, __c33, 23)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestSetCacheSettingsActionParameters" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          automaticHttpsRewrites: S.optional(S.Boolean.pipe(T.Body("automatic_https_rewrites"))),
-          autominify: S.optional(__S(1080, __c33, 24)),
-          bic: S.optional(S.Boolean),
-          contentConverter: S.optional(S.Boolean.pipe(T.Body("content_converter"))),
-          disableApps: S.optional(S.Boolean.pipe(T.Body("disable_apps"))),
-          disableGoogleTagGateway: S.optional(S.Boolean.pipe(T.Body("disable_google_tag_gateway"))),
-          disablePayPerCrawl: S.optional(S.Boolean.pipe(T.Body("disable_pay_per_crawl"))),
-          disableRum: S.optional(S.Boolean.pipe(T.Body("disable_rum"))),
-          disableZaraz: S.optional(S.Boolean.pipe(T.Body("disable_zaraz"))),
-          emailObfuscation: S.optional(S.Boolean.pipe(T.Body("email_obfuscation"))),
-          fonts: S.optional(S.Boolean),
-          hotlinkProtection: S.optional(S.Boolean.pipe(T.Body("hotlink_protection"))),
-          mirage: S.optional(S.Boolean),
-          opportunisticEncryption: S.optional(S.Boolean.pipe(T.Body("opportunistic_encryption"))),
-          polish: S.optional(S.String),
-          redirectsForAiTraining: S.optional(S.Boolean.pipe(T.Body("redirects_for_ai_training"))),
-          requestBodyBuffering: S.optional(S.String.pipe(T.Body("request_body_buffering"))),
-          responseBodyBuffering: S.optional(S.String.pipe(T.Body("response_body_buffering"))),
-          rocketLoader: S.optional(S.Boolean.pipe(T.Body("rocket_loader"))),
-          securityLevel: S.optional(S.String.pipe(T.Body("security_level"))),
-          serverSideExcludes: S.optional(S.Boolean.pipe(T.Body("server_side_excludes"))),
-          ssl: S.optional(S.String),
-          sxg: S.optional(S.Boolean),
-          webmcpEnabled: S.optional(S.Boolean.pipe(T.Body("webmcp_enabled"))),
-          webmcpPacks: S.optional(__S(1028, __c32, 4).pipe(T.Body("webmcp_packs"))),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetConfigActionParameters" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          phase: S.optional(S.String),
-          phases: S.optional(__S(1081, __c33, 25)),
-          products: S.optional(__S(1081, __c33, 25)),
-          rules: S.optional(__S(1060, __c33, 4)),
-          ruleset: S.optional(S.String),
-          rulesets: S.optional(__S(1028, __c32, 4)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodySkipActionParameters" });
-  }
-}
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8397,7 +8363,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "ResponseHeader" });
     case 1:
-      return S.Array(__S(1024, __c32, 0));
+      return S.Array(__S(1056, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8416,7 +8382,7 @@ function __c32(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          characteristics: __S(1028, __c32, 4),
+          characteristics: __S(1060, __c33, 4),
           countingExpression: S.optional(S.NullOr(S.String).pipe(T.Body("counting_expression"))),
           mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
           period: S.Number,
@@ -8444,7 +8410,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "ExecuteCategoryOverride" });
     case 8:
-      return S.Array(__S(1031, __c32, 7));
+      return S.Array(__S(1063, __c33, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -8456,14 +8422,14 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "ExecuteRuleOverride" });
     case 10:
-      return S.Array(__S(1033, __c32, 9));
+      return S.Array(__S(1065, __c33, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
-          categories: S.optional(S.NullOr(__S(1032, __c32, 8))),
+          categories: S.optional(S.NullOr(__S(1064, __c33, 8))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          rules: S.optional(S.NullOr(__S(1034, __c32, 10))),
+          rules: S.optional(S.NullOr(__S(1066, __c33, 10))),
           sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
         }),
       ).annotate({ identifier: "ExecuteOverrides" });
@@ -8474,7 +8440,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "LogCustomFieldCookieField" });
     case 13:
-      return S.Array(__S(1036, __c32, 12));
+      return S.Array(__S(1068, __c33, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -8483,7 +8449,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "LogCustomFieldRawResponseField" });
     case 15:
-      return S.Array(__S(1038, __c32, 14));
+      return S.Array(__S(1070, __c33, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -8505,7 +8471,7 @@ function __c32(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("preserve_query_string")),
           ),
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
-          targetUrl: __S(1041, __c32, 17).pipe(T.Body("target_url")),
+          targetUrl: __S(1073, __c33, 17).pipe(T.Body("target_url")),
         }),
       ).annotate({ identifier: "RedirectFromValue" });
     case 19:
@@ -8530,14 +8496,14 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RewriteHeaderRemoveHeader" });
     case 22:
       return S.Union([
-        __S(1043, __c32, 19),
-        __S(1044, __c32, 20),
-        __S(1043, __c32, 19),
-        __S(1044, __c32, 20),
-        __S(1045, __c32, 21),
+        __S(1075, __c33, 19),
+        __S(1076, __c33, 20),
+        __S(1075, __c33, 19),
+        __S(1076, __c33, 20),
+        __S(1077, __c33, 21),
       ]);
     case 23:
-      return S.Record(S.String, __S(1046, __c32, 22));
+      return S.Record(S.String, __S(1078, __c33, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -8565,7 +8531,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "SetCacheControlDirectiveSetDirective" });
     case 28:
-      return S.Union([__S(1051, __c32, 27), __S(1051, __c32, 27)]);
+      return S.Union([__S(1083, __c33, 27), __S(1083, __c33, 27)]);
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -8575,21 +8541,21 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "SetCacheControlDirectiveWithValueSetDirective" });
     case 30:
-      return S.Union([__S(1053, __c32, 29), __S(1051, __c32, 27)]);
+      return S.Union([__S(1085, __c33, 29), __S(1083, __c33, 27)]);
     case 31:
       return S.suspend(() =>
         S.Struct({
           cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
           operation: S.String,
-          qualifiers: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          qualifiers: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
       ).annotate({ identifier: "SetCacheControlDirectiveWithQualifiersSetDirective" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(1055, __c32, 31), __S(1051, __c32, 27)]);
+      return S.Union([__S(1087, __c33, 31), __S(1083, __c33, 27)]);
     case 1:
       return S.Array(S.Number);
     case 2:
@@ -8602,19 +8568,19 @@ function __c33(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          checkPresence: S.optional(S.NullOr(__S(1028, __c32, 4)).pipe(T.Body("check_presence"))),
-          include: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          checkPresence: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("check_presence"))),
+          include: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
       ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyCookie" });
     case 4:
-      return S.Record(S.String, __S(1028, __c32, 4));
+      return S.Record(S.String, __S(1060, __c33, 4));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          checkPresence: S.optional(S.NullOr(__S(1028, __c32, 4)).pipe(T.Body("check_presence"))),
-          contains: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          checkPresence: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("check_presence"))),
+          contains: S.optional(S.NullOr(__S(1092, __c34, 4))),
           excludeOrigin: S.optional(S.NullOr(S.Boolean).pipe(T.Body("exclude_origin"))),
-          include: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          include: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
       ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyHeader" });
     case 6:
@@ -8627,14 +8593,14 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           all: S.optional(S.NullOr(S.Boolean)),
-          list: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          list: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
       ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyQueryStringExclude" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(S.NullOr(__S(1063, __c33, 7))),
-          include: S.optional(S.NullOr(__S(1063, __c33, 7))),
+          exclude: S.optional(S.NullOr(__S(1095, __c34, 7))),
+          include: S.optional(S.NullOr(__S(1095, __c34, 7))),
         }),
       ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyQueryString" });
     case 9:
@@ -8648,11 +8614,11 @@ function __c33(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          cookie: S.optional(S.NullOr(__S(1059, __c33, 3))),
-          header: S.optional(S.NullOr(__S(1061, __c33, 5))),
-          host: S.optional(S.NullOr(__S(1062, __c33, 6))),
-          queryString: S.optional(S.NullOr(__S(1064, __c33, 8)).pipe(T.Body("query_string"))),
-          user: S.optional(S.NullOr(__S(1065, __c33, 9))),
+          cookie: S.optional(S.NullOr(__S(1091, __c34, 3))),
+          header: S.optional(S.NullOr(__S(1093, __c34, 5))),
+          host: S.optional(S.NullOr(__S(1094, __c34, 6))),
+          queryString: S.optional(S.NullOr(__S(1096, __c34, 8)).pipe(T.Body("query_string"))),
+          user: S.optional(S.NullOr(__S(1097, __c34, 9))),
         }),
       ).annotate({ identifier: "SetCacheSettingsCustomCacheKey" });
     case 11:
@@ -8662,7 +8628,7 @@ function __c33(j: number): any {
           cacheDeceptionArmor: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("cache_deception_armor")),
           ),
-          customKey: S.optional(S.NullOr(__S(1066, __c33, 10)).pipe(T.Body("custom_key"))),
+          customKey: S.optional(S.NullOr(__S(1098, __c34, 10)).pipe(T.Body("custom_key"))),
           ignoreQueryStringsOrder: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("ignore_query_strings_order")),
           ),
@@ -8687,19 +8653,19 @@ function __c33(j: number): any {
         S.Struct({
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
           statusCodeRange: S.optional(
-            S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("status_code_range")),
+            S.NullOr(__S(1101, __c34, 13)).pipe(T.Body("status_code_range")),
           ),
           value: S.Number,
         }),
       ).annotate({ identifier: "SetCacheSettingsStatusCodeTTLItem" });
     case 15:
-      return S.Array(__S(1070, __c33, 14));
+      return S.Array(__S(1102, __c34, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.Number)),
           mode: S.String,
-          statusCodeTtl: S.optional(S.NullOr(__S(1071, __c33, 15)).pipe(T.Body("status_code_ttl"))),
+          statusCodeTtl: S.optional(S.NullOr(__S(1103, __c34, 15)).pipe(T.Body("status_code_ttl"))),
         }),
       ).annotate({ identifier: "SetCacheSettingsEdgeTTL" });
     case 17:
@@ -8732,17 +8698,17 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          languages: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          mediaTypes: S.optional(S.NullOr(__S(1028, __c32, 4)).pipe(T.Body("media_types"))),
+          languages: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          mediaTypes: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("media_types"))),
         }),
       ).annotate({ identifier: "SetCacheSettingsVaryHeader" });
     case 22:
-      return S.Record(S.String, __S(1077, __c33, 21));
+      return S.Record(S.String, __S(1109, __c34, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          default: S.optional(S.NullOr(__S(1076, __c33, 20))),
-          headers: S.optional(S.NullOr(__S(1078, __c33, 22))),
+          default: S.optional(S.NullOr(__S(1108, __c34, 20))),
+          headers: S.optional(S.NullOr(__S(1110, __c34, 22))),
         }),
       ).annotate({ identifier: "SetCacheSettingsVary" });
     case 24:
@@ -8766,14 +8732,14 @@ function __c33(j: number): any {
         S.Struct({
           content: S.String,
           contentType: S.String.pipe(T.Body("content_type")),
-          headers: S.optional(S.NullOr(__S(1025, __c32, 1))),
+          headers: S.optional(S.NullOr(__S(1057, __c33, 1))),
           statusCode: S.Number.pipe(T.Body("status_code")),
         }),
       ).annotate({ identifier: "ResponseRuleBlockRuleActionParametersResponse" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(S.NullOr(__S(1083, __c33, 27))),
+          response: S.optional(S.NullOr(__S(1115, __c34, 27))),
         }),
       ).annotate({ identifier: "ResponseRuleBlockRuleActionParameters" });
     case 29:
@@ -8781,19 +8747,19 @@ function __c33(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1116, __c34, 28)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -8803,17 +8769,17 @@ function __c33(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(S.NullOr(S.Unknown).pipe(T.Body("action_parameters"))),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -8826,14 +8792,14 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ResponseRuleCompressResponseRuleActionParametersAlgorithm" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1087, __c33, 31));
+      return S.Array(__S(1119, __c34, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          algorithms: __S(1088, __c34, 0),
+          algorithms: __S(1120, __c35, 0),
         }),
       ).annotate({ identifier: "ResponseRuleCompressResponseRuleActionParameters" });
     case 2:
@@ -8841,19 +8807,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1089, __c34, 1)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1121, __c35, 1)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -8862,8 +8828,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          matchedData: S.optional(S.NullOr(__S(1030, __c32, 6)).pipe(T.Body("matched_data"))),
-          overrides: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          matchedData: S.optional(S.NullOr(__S(1062, __c33, 6)).pipe(T.Body("matched_data"))),
+          overrides: S.optional(S.NullOr(__S(1067, __c33, 11))),
         }),
       ).annotate({ identifier: "ResponseRuleExecuteRuleActionParameters" });
     case 4:
@@ -8871,19 +8837,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1091, __c34, 3)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1123, __c35, 3)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -8891,16 +8857,16 @@ function __c34(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cookieFields: S.optional(S.NullOr(__S(1037, __c32, 13)).pipe(T.Body("cookie_fields"))),
+          cookieFields: S.optional(S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("cookie_fields"))),
           rawResponseFields: S.optional(
-            S.NullOr(__S(1039, __c32, 15)).pipe(T.Body("raw_response_fields")),
+            S.NullOr(__S(1071, __c33, 15)).pipe(T.Body("raw_response_fields")),
           ),
-          requestFields: S.optional(S.NullOr(__S(1037, __c32, 13)).pipe(T.Body("request_fields"))),
+          requestFields: S.optional(S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("request_fields"))),
           responseFields: S.optional(
-            S.NullOr(__S(1039, __c32, 15)).pipe(T.Body("response_fields")),
+            S.NullOr(__S(1071, __c33, 15)).pipe(T.Body("response_fields")),
           ),
           transformedRequestFields: S.optional(
-            S.NullOr(__S(1037, __c32, 13)).pipe(T.Body("transformed_request_fields")),
+            S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("transformed_request_fields")),
           ),
         }),
       ).annotate({ identifier: "ResponseRuleLogCustomFieldRuleActionParameters" });
@@ -8909,19 +8875,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1093, __c34, 5)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1125, __c35, 5)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -8929,8 +8895,8 @@ function __c34(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          fromList: S.optional(S.NullOr(__S(1040, __c32, 16)).pipe(T.Body("from_list"))),
-          fromValue: S.optional(S.NullOr(__S(1042, __c32, 18)).pipe(T.Body("from_value"))),
+          fromList: S.optional(S.NullOr(__S(1072, __c33, 16)).pipe(T.Body("from_list"))),
+          fromValue: S.optional(S.NullOr(__S(1074, __c33, 18)).pipe(T.Body("from_value"))),
         }),
       ).annotate({ identifier: "ResponseRuleRedirectRuleActionParameters" });
     case 8:
@@ -8938,19 +8904,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1095, __c34, 7)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1127, __c35, 7)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -8958,24 +8924,24 @@ function __c34(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          path: __S(1041, __c32, 17),
+          path: __S(1073, __c33, 17),
           origin: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "RewriteURIPath" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          query: __S(1041, __c32, 17),
+          query: __S(1073, __c33, 17),
           origin: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "RewriteURIQuery" });
     case 11:
-      return S.Union([__S(1097, __c34, 9), __S(1098, __c34, 10)]);
+      return S.Union([__S(1129, __c35, 9), __S(1130, __c35, 10)]);
     case 12:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(S.NullOr(__S(1047, __c32, 23))),
-          uri: S.optional(S.NullOr(__S(1099, __c34, 11))),
+          headers: S.optional(S.NullOr(__S(1079, __c33, 23))),
+          uri: S.optional(S.NullOr(__S(1131, __c35, 11))),
         }),
       ).annotate({ identifier: "ResponseRuleRewriteRuleActionParameters" });
     case 13:
@@ -8983,19 +8949,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1100, __c34, 12)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1132, __c35, 12)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9004,8 +8970,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostHeader: S.optional(S.NullOr(S.String).pipe(T.Body("host_header"))),
-          origin: S.optional(S.NullOr(__S(1048, __c32, 24))),
-          sni: S.optional(S.NullOr(__S(1049, __c32, 25))),
+          origin: S.optional(S.NullOr(__S(1080, __c33, 24))),
+          sni: S.optional(S.NullOr(__S(1081, __c33, 25))),
         }),
       ).annotate({ identifier: "ResponseRuleRouteRuleActionParameters" });
     case 15:
@@ -9013,19 +8979,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1102, __c34, 14)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1134, __c35, 14)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9035,19 +9001,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1050, __c32, 26)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1082, __c33, 26)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9055,26 +9021,26 @@ function __c34(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          immutable: S.optional(S.NullOr(__S(1052, __c32, 28))),
-          maxAge: S.optional(S.NullOr(__S(1054, __c32, 30)).pipe(T.Body("max-age"))),
+          immutable: S.optional(S.NullOr(__S(1084, __c33, 28))),
+          maxAge: S.optional(S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("max-age"))),
           mustRevalidate: S.optional(
-            S.NullOr(__S(1052, __c32, 28)).pipe(T.Body("must-revalidate")),
+            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("must-revalidate")),
           ),
           mustUnderstand: S.optional(
-            S.NullOr(__S(1052, __c32, 28)).pipe(T.Body("must-understand")),
+            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("must-understand")),
           ),
-          noCache: S.optional(S.NullOr(__S(1056, __c33, 0)).pipe(T.Body("no-cache"))),
-          noStore: S.optional(S.NullOr(__S(1052, __c32, 28)).pipe(T.Body("no-store"))),
-          noTransform: S.optional(S.NullOr(__S(1052, __c32, 28)).pipe(T.Body("no-transform"))),
-          private: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          noCache: S.optional(S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("no-cache"))),
+          noStore: S.optional(S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("no-store"))),
+          noTransform: S.optional(S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("no-transform"))),
+          private: S.optional(S.NullOr(__S(1088, __c34, 0))),
           proxyRevalidate: S.optional(
-            S.NullOr(__S(1052, __c32, 28)).pipe(T.Body("proxy-revalidate")),
+            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("proxy-revalidate")),
           ),
-          public: S.optional(S.NullOr(__S(1052, __c32, 28))),
-          sMaxage: S.optional(S.NullOr(__S(1054, __c32, 30)).pipe(T.Body("s-maxage"))),
-          staleIfError: S.optional(S.NullOr(__S(1054, __c32, 30)).pipe(T.Body("stale-if-error"))),
+          public: S.optional(S.NullOr(__S(1084, __c33, 28))),
+          sMaxage: S.optional(S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("s-maxage"))),
+          staleIfError: S.optional(S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("stale-if-error"))),
           staleWhileRevalidate: S.optional(
-            S.NullOr(__S(1054, __c32, 30)).pipe(T.Body("stale-while-revalidate")),
+            S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("stale-while-revalidate")),
           ),
         }),
       ).annotate({ identifier: "ResponseRuleSetCacheControlRuleActionParameters" });
@@ -9083,19 +9049,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1105, __c34, 17)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1137, __c35, 17)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9104,30 +9070,30 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           additionalCacheablePorts: S.optional(
-            S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("additional_cacheable_ports")),
+            S.NullOr(__S(1089, __c34, 1)).pipe(T.Body("additional_cacheable_ports")),
           ),
-          browserTtl: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("browser_ttl"))),
+          browserTtl: S.optional(S.NullOr(__S(1090, __c34, 2)).pipe(T.Body("browser_ttl"))),
           cache: S.optional(S.NullOr(S.Boolean)),
-          cacheKey: S.optional(S.NullOr(__S(1067, __c33, 11)).pipe(T.Body("cache_key"))),
-          cacheReserve: S.optional(S.NullOr(__S(1068, __c33, 12)).pipe(T.Body("cache_reserve"))),
-          edgeTtl: S.optional(S.NullOr(__S(1072, __c33, 16)).pipe(T.Body("edge_ttl"))),
+          cacheKey: S.optional(S.NullOr(__S(1099, __c34, 11)).pipe(T.Body("cache_key"))),
+          cacheReserve: S.optional(S.NullOr(__S(1100, __c34, 12)).pipe(T.Body("cache_reserve"))),
+          edgeTtl: S.optional(S.NullOr(__S(1104, __c34, 16)).pipe(T.Body("edge_ttl"))),
           originCacheControl: S.optional(S.NullOr(S.Boolean).pipe(T.Body("origin_cache_control"))),
           originErrorPagePassthru: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("origin_error_page_passthru")),
           ),
           originRangeRequests: S.optional(
-            S.NullOr(__S(1073, __c33, 17)).pipe(T.Body("origin_range_requests")),
+            S.NullOr(__S(1105, __c34, 17)).pipe(T.Body("origin_range_requests")),
           ),
           readTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("read_timeout"))),
           respectStrongEtags: S.optional(S.NullOr(S.Boolean).pipe(T.Body("respect_strong_etags"))),
-          serveStale: S.optional(S.NullOr(__S(1074, __c33, 18)).pipe(T.Body("serve_stale"))),
+          serveStale: S.optional(S.NullOr(__S(1106, __c34, 18)).pipe(T.Body("serve_stale"))),
           sharedDictionary: S.optional(
-            S.NullOr(__S(1075, __c33, 19)).pipe(T.Body("shared_dictionary")),
+            S.NullOr(__S(1107, __c34, 19)).pipe(T.Body("shared_dictionary")),
           ),
           stripEtags: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_etags"))),
           stripLastModified: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_last_modified"))),
           stripSetCookie: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_set_cookie"))),
-          vary: S.optional(S.NullOr(__S(1079, __c33, 23))),
+          vary: S.optional(S.NullOr(__S(1111, __c34, 23))),
         }),
       ).annotate({ identifier: "ResponseRuleSetCacheSettingsRuleActionParameters" });
     case 20:
@@ -9135,19 +9101,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1107, __c34, 19)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1139, __c35, 19)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9158,7 +9124,7 @@ function __c34(j: number): any {
           automaticHttpsRewrites: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_https_rewrites")),
           ),
-          autominify: S.optional(S.NullOr(__S(1080, __c33, 24))),
+          autominify: S.optional(S.NullOr(__S(1112, __c34, 24))),
           bic: S.optional(S.NullOr(S.Boolean)),
           contentConverter: S.optional(S.NullOr(S.Boolean).pipe(T.Body("content_converter"))),
           disableApps: S.optional(S.NullOr(S.Boolean).pipe(T.Body("disable_apps"))),
@@ -9191,7 +9157,7 @@ function __c34(j: number): any {
           ssl: S.optional(S.NullOr(S.String)),
           sxg: S.optional(S.NullOr(S.Boolean)),
           webmcpEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("webmcp_enabled"))),
-          webmcpPacks: S.optional(S.NullOr(__S(1028, __c32, 4)).pipe(T.Body("webmcp_packs"))),
+          webmcpPacks: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("webmcp_packs"))),
         }),
       ).annotate({ identifier: "ResponseRuleSetConfigRuleActionParameters" });
     case 22:
@@ -9199,19 +9165,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1109, __c34, 21)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1141, __c35, 21)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9220,11 +9186,11 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           phase: S.optional(S.NullOr(S.String)),
-          phases: S.optional(S.NullOr(__S(1081, __c33, 25))),
-          products: S.optional(S.NullOr(__S(1081, __c33, 25))),
-          rules: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          phases: S.optional(S.NullOr(__S(1113, __c34, 25))),
+          products: S.optional(S.NullOr(__S(1113, __c34, 25))),
+          rules: S.optional(S.NullOr(__S(1092, __c34, 4))),
           ruleset: S.optional(S.NullOr(S.String)),
-          rulesets: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          rulesets: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
       ).annotate({ identifier: "ResponseRuleSkipRuleActionParameters" });
     case 24:
@@ -9232,19 +9198,19 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1111, __c34, 23)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1143, __c35, 23)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
@@ -9254,52 +9220,52 @@ function __c34(j: number): any {
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1082, __c33, 26)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1114, __c34, 26)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1026, __c32, 2)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          ratelimit: S.optional(S.NullOr(__S(1029, __c32, 5))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
       ).annotate({ identifier: "ResponseRuleTransformResponseHTMLRule" });
     case 26:
       return S.Union([
-        __S(1085, __c33, 29),
-        __S(1086, __c33, 30),
-        __S(1090, __c34, 2),
-        __S(1086, __c33, 30),
-        __S(1092, __c34, 4),
-        __S(1086, __c33, 30),
-        __S(1086, __c33, 30),
-        __S(1086, __c33, 30),
-        __S(1094, __c34, 6),
-        __S(1086, __c33, 30),
-        __S(1096, __c34, 8),
-        __S(1101, __c34, 13),
-        __S(1103, __c34, 15),
-        __S(1104, __c34, 16),
-        __S(1086, __c33, 30),
-        __S(1106, __c34, 18),
-        __S(1108, __c34, 20),
-        __S(1086, __c33, 30),
-        __S(1110, __c34, 22),
-        __S(1112, __c34, 24),
-        __S(1113, __c34, 25),
+        __S(1117, __c34, 29),
+        __S(1118, __c34, 30),
+        __S(1122, __c35, 2),
+        __S(1118, __c34, 30),
+        __S(1124, __c35, 4),
+        __S(1118, __c34, 30),
+        __S(1118, __c34, 30),
+        __S(1118, __c34, 30),
+        __S(1126, __c35, 6),
+        __S(1118, __c34, 30),
+        __S(1128, __c35, 8),
+        __S(1133, __c35, 13),
+        __S(1135, __c35, 15),
+        __S(1136, __c35, 16),
+        __S(1118, __c34, 30),
+        __S(1138, __c35, 18),
+        __S(1140, __c35, 20),
+        __S(1118, __c34, 30),
+        __S(1142, __c35, 22),
+        __S(1144, __c35, 24),
+        __S(1145, __c35, 25),
       ]);
     case 27:
-      return S.Array(__S(1114, __c34, 26));
+      return S.Array(__S(1146, __c35, 26));
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9311,19 +9277,195 @@ function __c35(j: number): any {
           version: S.String,
           kind: S.String,
           phase: S.String,
-          rules: __S(1115, __c34, 27),
+          rules: __S(1147, __c35, 27),
         }),
       ).annotate({ identifier: "CreateRuleForAccountResponseResult" });
     case 1:
       return S.suspend(() =>
-        S.NullOr(__S(1120, __c35, 0)).pipe(
+        S.NullOr(__S(1152, __c36, 0)).pipe(
           T.EnvelopePayloadRoot(),
           T.KeyDictionary(KEY_DICTIONARY),
         ),
       ).annotate({ identifier: "CreateRuleForAccountResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          contentType: S.String.pipe(T.Body("content_type")),
+          headers: S.optional(__S(1057, __c33, 1)),
+          statusCode: S.Number.pipe(T.Body("status_code")),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockActionParametersResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.optional(__S(1184, __c37, 0)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockActionParameters" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestActionParametersAlgorithm" });
+    case 3:
+      return S.Array(__S(1186, __c37, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          algorithms: __S(1187, __c37, 3),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestCompressResponseActionParameters" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          matchedData: S.optional(__S(1062, __c33, 6).pipe(T.Body("matched_data"))),
+          overrides: S.optional(__S(1067, __c33, 11)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyExecuteActionParameters" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          cookieFields: S.optional(__S(1069, __c33, 13).pipe(T.Body("cookie_fields"))),
+          rawResponseFields: S.optional(__S(1071, __c33, 15).pipe(T.Body("raw_response_fields"))),
+          requestFields: S.optional(__S(1069, __c33, 13).pipe(T.Body("request_fields"))),
+          responseFields: S.optional(__S(1071, __c33, 15).pipe(T.Body("response_fields"))),
+          transformedRequestFields: S.optional(
+            __S(1069, __c33, 13).pipe(T.Body("transformed_request_fields")),
+          ),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestLogCustomFieldActionParameters" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fromList: S.optional(__S(1072, __c33, 16).pipe(T.Body("from_list"))),
+          fromValue: S.optional(__S(1074, __c33, 18).pipe(T.Body("from_value"))),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRedirectActionParameters" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(1073, __c33, 17),
+        }),
+      ).annotate({ identifier: "RewriteUriInputURIPath" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(1073, __c33, 17),
+        }),
+      ).annotate({ identifier: "RewriteUriInputURIQuery" });
+    case 10:
+      return S.Union([__S(1192, __c37, 8), __S(1193, __c37, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(1079, __c33, 23)),
+          uri: S.optional(__S(1194, __c37, 10)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRewriteActionParameters" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          hostHeader: S.optional(S.String.pipe(T.Body("host_header"))),
+          origin: S.optional(__S(1080, __c33, 24)),
+          sni: S.optional(__S(1081, __c33, 25)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRouteActionParameters" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          immutable: S.optional(__S(1084, __c33, 28)),
+          maxAge: S.optional(__S(1086, __c33, 30).pipe(T.Body("max-age"))),
+          mustRevalidate: S.optional(__S(1084, __c33, 28).pipe(T.Body("must-revalidate"))),
+          mustUnderstand: S.optional(__S(1084, __c33, 28).pipe(T.Body("must-understand"))),
+          noCache: S.optional(__S(1088, __c34, 0).pipe(T.Body("no-cache"))),
+          noStore: S.optional(__S(1084, __c33, 28).pipe(T.Body("no-store"))),
+          noTransform: S.optional(__S(1084, __c33, 28).pipe(T.Body("no-transform"))),
+          private: S.optional(__S(1088, __c34, 0)),
+          proxyRevalidate: S.optional(__S(1084, __c33, 28).pipe(T.Body("proxy-revalidate"))),
+          public: S.optional(__S(1084, __c33, 28)),
+          sMaxage: S.optional(__S(1086, __c33, 30).pipe(T.Body("s-maxage"))),
+          staleIfError: S.optional(__S(1086, __c33, 30).pipe(T.Body("stale-if-error"))),
+          staleWhileRevalidate: S.optional(
+            __S(1086, __c33, 30).pipe(T.Body("stale-while-revalidate")),
+          ),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestSetCacheControlActionParameters" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          additionalCacheablePorts: S.optional(
+            __S(1089, __c34, 1).pipe(T.Body("additional_cacheable_ports")),
+          ),
+          browserTtl: S.optional(__S(1090, __c34, 2).pipe(T.Body("browser_ttl"))),
+          cache: S.optional(S.Boolean),
+          cacheKey: S.optional(__S(1099, __c34, 11).pipe(T.Body("cache_key"))),
+          cacheReserve: S.optional(__S(1100, __c34, 12).pipe(T.Body("cache_reserve"))),
+          edgeTtl: S.optional(__S(1104, __c34, 16).pipe(T.Body("edge_ttl"))),
+          originCacheControl: S.optional(S.Boolean.pipe(T.Body("origin_cache_control"))),
+          originErrorPagePassthru: S.optional(S.Boolean.pipe(T.Body("origin_error_page_passthru"))),
+          originRangeRequests: S.optional(
+            __S(1105, __c34, 17).pipe(T.Body("origin_range_requests")),
+          ),
+          readTimeout: S.optional(S.Number.pipe(T.Body("read_timeout"))),
+          respectStrongEtags: S.optional(S.Boolean.pipe(T.Body("respect_strong_etags"))),
+          serveStale: S.optional(__S(1106, __c34, 18).pipe(T.Body("serve_stale"))),
+          sharedDictionary: S.optional(__S(1107, __c34, 19).pipe(T.Body("shared_dictionary"))),
+          stripEtags: S.optional(S.Boolean.pipe(T.Body("strip_etags"))),
+          stripLastModified: S.optional(S.Boolean.pipe(T.Body("strip_last_modified"))),
+          stripSetCookie: S.optional(S.Boolean.pipe(T.Body("strip_set_cookie"))),
+          vary: S.optional(__S(1111, __c34, 23)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestSetCacheSettingsActionParameters" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          automaticHttpsRewrites: S.optional(S.Boolean.pipe(T.Body("automatic_https_rewrites"))),
+          autominify: S.optional(__S(1112, __c34, 24)),
+          bic: S.optional(S.Boolean),
+          contentConverter: S.optional(S.Boolean.pipe(T.Body("content_converter"))),
+          disableApps: S.optional(S.Boolean.pipe(T.Body("disable_apps"))),
+          disableGoogleTagGateway: S.optional(S.Boolean.pipe(T.Body("disable_google_tag_gateway"))),
+          disablePayPerCrawl: S.optional(S.Boolean.pipe(T.Body("disable_pay_per_crawl"))),
+          disableRum: S.optional(S.Boolean.pipe(T.Body("disable_rum"))),
+          disableZaraz: S.optional(S.Boolean.pipe(T.Body("disable_zaraz"))),
+          emailObfuscation: S.optional(S.Boolean.pipe(T.Body("email_obfuscation"))),
+          fonts: S.optional(S.Boolean),
+          hotlinkProtection: S.optional(S.Boolean.pipe(T.Body("hotlink_protection"))),
+          mirage: S.optional(S.Boolean),
+          opportunisticEncryption: S.optional(S.Boolean.pipe(T.Body("opportunistic_encryption"))),
+          polish: S.optional(S.String),
+          redirectsForAiTraining: S.optional(S.Boolean.pipe(T.Body("redirects_for_ai_training"))),
+          requestBodyBuffering: S.optional(S.String.pipe(T.Body("request_body_buffering"))),
+          responseBodyBuffering: S.optional(S.String.pipe(T.Body("response_body_buffering"))),
+          rocketLoader: S.optional(S.Boolean.pipe(T.Body("rocket_loader"))),
+          securityLevel: S.optional(S.String.pipe(T.Body("security_level"))),
+          serverSideExcludes: S.optional(S.Boolean.pipe(T.Body("server_side_excludes"))),
+          ssl: S.optional(S.String),
+          sxg: S.optional(S.Boolean),
+          webmcpEnabled: S.optional(S.Boolean.pipe(T.Body("webmcp_enabled"))),
+          webmcpPacks: S.optional(__S(1060, __c33, 4).pipe(T.Body("webmcp_packs"))),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetConfigActionParameters" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.String),
+          phases: S.optional(__S(1113, __c34, 25)),
+          products: S.optional(__S(1113, __c34, 25)),
+          rules: S.optional(__S(1092, __c34, 4)),
+          ruleset: S.optional(S.String),
+          rulesets: S.optional(__S(1060, __c33, 4)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySkipActionParameters" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9331,7 +9473,7 @@ function __c36(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -9344,7 +9486,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateRuleForZoneRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9355,29 +9497,29 @@ function __c37(j: number): any {
           name: S.String,
           kind: S.String,
           phase: S.String,
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/rulesets", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRulesetForAccountRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(993, __c31, 1).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1185, __c37, 1).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "BlockRuleInput" });
@@ -9389,12 +9531,12 @@ function __c38(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChallengeRuleInput" });
@@ -9402,16 +9544,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(996, __c31, 4).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1188, __c37, 4).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompressResponseRuleInput" });
@@ -9419,16 +9561,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(997, __c31, 5).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1189, __c37, 5).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecuteRuleInput" });
@@ -9436,16 +9578,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(998, __c31, 6).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1190, __c37, 6).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogCustomFieldRuleInput" });
@@ -9453,16 +9595,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(999, __c31, 7).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1191, __c37, 7).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "RedirectRuleInput" });
@@ -9470,16 +9612,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1003, __c31, 11).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1195, __c37, 11).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "RewriteRuleInput" });
@@ -9487,16 +9629,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1004, __c31, 12).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1196, __c37, 12).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteRuleInput" });
@@ -9504,16 +9646,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1050, __c32, 26).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1082, __c33, 26).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScoreRuleInput" });
@@ -9521,16 +9663,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1005, __c31, 13).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1197, __c37, 13).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetCacheControlRuleInput" });
@@ -9538,16 +9680,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1006, __c31, 14).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1198, __c37, 14).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetCacheSettingsRuleInput" });
@@ -9555,16 +9697,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1007, __c31, 15).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1199, __c37, 15).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetConfigRuleInput" });
@@ -9572,16 +9714,16 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1008, __c31, 16).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1200, __c37, 16).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkipRuleInput" });
@@ -9589,48 +9731,48 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1082, __c33, 26).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1114, __c34, 26).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1026, __c32, 2).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1027, __c32, 3)),
-          ratelimit: S.optional(__S(1029, __c32, 5)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransformResponseHTMLRuleInput" });
     case 14:
       return S.Union([
-        __S(1216, __c38, 0),
-        __S(1217, __c38, 1),
-        __S(1218, __c38, 2),
-        __S(1217, __c38, 1),
-        __S(1219, __c38, 3),
-        __S(1217, __c38, 1),
-        __S(1217, __c38, 1),
-        __S(1217, __c38, 1),
-        __S(1220, __c38, 4),
-        __S(1217, __c38, 1),
-        __S(1221, __c38, 5),
-        __S(1222, __c38, 6),
-        __S(1223, __c38, 7),
-        __S(1224, __c38, 8),
-        __S(1217, __c38, 1),
-        __S(1225, __c38, 9),
-        __S(1226, __c38, 10),
-        __S(1217, __c38, 1),
-        __S(1227, __c38, 11),
-        __S(1228, __c38, 12),
-        __S(1229, __c38, 13),
+        __S(1280, __c40, 0),
+        __S(1281, __c40, 1),
+        __S(1282, __c40, 2),
+        __S(1281, __c40, 1),
+        __S(1283, __c40, 3),
+        __S(1281, __c40, 1),
+        __S(1281, __c40, 1),
+        __S(1281, __c40, 1),
+        __S(1284, __c40, 4),
+        __S(1281, __c40, 1),
+        __S(1285, __c40, 5),
+        __S(1286, __c40, 6),
+        __S(1287, __c40, 7),
+        __S(1288, __c40, 8),
+        __S(1281, __c40, 1),
+        __S(1289, __c40, 9),
+        __S(1290, __c40, 10),
+        __S(1281, __c40, 1),
+        __S(1291, __c40, 11),
+        __S(1292, __c40, 12),
+        __S(1293, __c40, 13),
       ]);
     case 15:
-      return S.Array(__S(1230, __c38, 14));
+      return S.Array(__S(1294, __c40, 14));
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9641,53 +9783,11 @@ function __c39(j: number): any {
           name: S.String,
           kind: S.String,
           phase: S.String,
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/rulesets", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRulesetForZoneRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteRuleForAccountRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteRuleForZoneRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

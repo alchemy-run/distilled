@@ -800,6 +800,26 @@ export interface GetEvaluationsBackfillRequest {
   /** A UUID string identifying this evaluation backfill. */
   id: string;
 }
+export interface GetEvaluationsCostRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A UUID string identifying this evaluation. */
+  id: string;
+  /** Start of the period: a date for the whole day in the project's timezone, an ISO 8601 datetime, or a relative date such as `-7d` or `mStart` for the whole day it falls on. Without `date_to`, `-24h` is the exact 24 hours up to the current minute and `-7d` the 7 whole days up to and including today. `all` is refused as too long. Defaults to 13 days before `date_to`. */
+  date_from?: string | undefined;
+  /** End of the period: a date or a relative date includes that whole day, a datetime is an exclusive instant. Defaults to today. */
+  date_to?: string | undefined;
+  /** Skip the result cached for the last five minutes and compute it again. */
+  refresh?: boolean | undefined;
+}
+export interface EvaluationCost {
+  /** Runs that called the judge model on the project's own AI provider key, for the generations, traces or sessions graded in the period. A backfill run counts on the date of what it graded. Runs skipped before the call and runs on PostHog's key are left out. */
+  runs: number;
+  /** Runs whose cost is unknown, because the model has no known price or the provider reported no token usage. The cost leaves them out. */
+  unknownCostRuns: number;
+  /** Estimated cost in USD of the runs whose cost is known, from each model's list price. The provider's bill can differ. 0 when there are no runs. Null when there are runs and none has a known cost. */
+  costUsd: number | null;
+}
 export type GetEvaluationsOverviewRequestAttention = "any" | "errored" | "silent" | "worse";
 export type GetEvaluationsOverviewRequestEvaluationIdsList = Array<string>;
 export interface GetEvaluationsOverviewRequest {
@@ -1409,8 +1429,8 @@ export const createEvaluationsBackfill: API.OperationMethod<
   CreateEvaluationsBackfillError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<CreateEvaluationsBackfillRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<EvaluationBackfill>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateEvaluationsBackfillRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<EvaluationBackfill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1427,8 +1447,8 @@ export const createEvaluationsBackfillsEstimate: API.OperationMethod<
   CreateEvaluationsBackfillsEstimateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateEvaluationsBackfillsEstimateRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<EvaluationBackfillEstimate>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateEvaluationsBackfillsEstimateRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<EvaluationBackfillEstimate>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1445,8 +1465,8 @@ export const createEvaluationsSampleTraffic: API.OperationMethod<
   CreateEvaluationsSampleTrafficError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<CreateEvaluationsSampleTrafficRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<EvaluationSampleTrafficResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateEvaluationsSampleTrafficRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<EvaluationSampleTrafficResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1463,8 +1483,8 @@ export const createEvaluationsTestHog: API.OperationMethod<
   CreateEvaluationsTestHogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(337, __c21, 1) as any as S.Schema<CreateEvaluationsTestHogRequest>,
-  output: __S(354, __c22, 2) as any as S.Schema<TestHogResponse>,
+  input: __S(353, __c22, 1) as any as S.Schema<CreateEvaluationsTestHogRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<TestHogResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1481,8 +1501,8 @@ export const createEvaluationsTestOnSample: API.OperationMethod<
   CreateEvaluationsTestOnSampleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c24, 2) as any as S.Schema<CreateEvaluationsTestOnSampleRequest>,
-  output: __S(354, __c22, 2) as any as S.Schema<TestHogResponse>,
+  input: __S(402, __c25, 2) as any as S.Schema<CreateEvaluationsTestOnSampleRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<TestHogResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1499,8 +1519,8 @@ export const evaluationsBackfillsCancelCreate: API.OperationMethod<
   EvaluationsBackfillsCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<EvaluationsBackfillsCancelCreateRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<EvaluationBackfill>,
+  input: __S(416, __c26, 0) as any as S.Schema<EvaluationsBackfillsCancelCreateRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<EvaluationBackfill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1517,8 +1537,8 @@ export const evaluationsDestroy: API.OperationMethod<
   EvaluationsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<EvaluationsDestroyRequest>,
-  output: __S(417, __c26, 1) as any as S.Schema<EvaluationsDestroyResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<EvaluationsDestroyRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<EvaluationsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1534,7 +1554,7 @@ export const getEvaluation: API.OperationMethod<
   GetEvaluationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetEvaluationRequest>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetEvaluationRequest>,
   output: __S(99, __c6, 3) as any as S.Schema<Evaluation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1553,13 +1573,31 @@ export const getEvaluationsBackfill: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetEvaluationsBackfillRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<EvaluationBackfill>,
+  output: __S(290, __c18, 2) as any as S.Schema<EvaluationBackfill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEvaluationsBackfill",
+}));
+
+export type GetEvaluationsCostError = BadRequest | PosthogOpError;
+/** What an LLM judge evaluation's model calls cost the project's AI provider key for the generations, traces or sessions it graded in a period, estimated from each model's list price. A backfill run counts on the date of what it graded. */
+export const getEvaluationsCost: API.OperationMethod<
+  GetEvaluationsCostRequest,
+  EvaluationCost,
+  GetEvaluationsCostError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<GetEvaluationsCostRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<EvaluationCost>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEvaluationsCost",
 }));
 
 export type GetEvaluationsOverviewError = BadRequest | PosthogOpError;
@@ -1570,8 +1608,8 @@ export const getEvaluationsOverview: API.OperationMethod<
   GetEvaluationsOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetEvaluationsOverviewRequest>,
-  output: __S(142, __c8, 14) as any as S.Schema<EvaluationsOverview>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetEvaluationsOverviewRequest>,
+  output: __S(158, __c9, 14) as any as S.Schema<EvaluationsOverview>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1588,8 +1626,8 @@ export const getEvaluationsRun: API.OperationMethod<
   GetEvaluationsRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetEvaluationsRunRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<EvaluationRuns>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetEvaluationsRunRequest>,
+  output: __S(179, __c11, 3) as any as S.Schema<EvaluationRuns>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1606,8 +1644,8 @@ export const getEvaluationsScoreDistribution: API.OperationMethod<
   GetEvaluationsScoreDistributionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(177, __c11, 1) as any as S.Schema<GetEvaluationsScoreDistributionRequest>,
-  output: __S(180, __c11, 4) as any as S.Schema<ScoreHistogram>,
+  input: __S(193, __c12, 1) as any as S.Schema<GetEvaluationsScoreDistributionRequest>,
+  output: __S(196, __c12, 4) as any as S.Schema<ScoreHistogram>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1623,8 +1661,8 @@ export const listEvaluations: API.OperationMethod<
   ListEvaluationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListEvaluationsRequest>,
-  output: __S(194, __c12, 2) as any as S.Schema<PaginatedEvaluationList>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListEvaluationsRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<PaginatedEvaluationList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1641,8 +1679,8 @@ export const listEvaluationsBackfills: API.OperationMethod<
   ListEvaluationsBackfillsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ListEvaluationsBackfillsRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<PaginatedEvaluationBackfillList>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListEvaluationsBackfillsRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<PaginatedEvaluationBackfillList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1658,7 +1696,7 @@ export const updateEvaluation: API.OperationMethod<
   UpdateEvaluationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c14, 1) as any as S.Schema<UpdateEvaluationRequest>,
+  input: __S(241, __c15, 1) as any as S.Schema<UpdateEvaluationRequest>,
   output: __S(99, __c6, 3) as any as S.Schema<Evaluation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1675,7 +1713,7 @@ export const updateEvaluationsPartial: API.OperationMethod<
   UpdateEvaluationsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(241, __c15, 1) as any as S.Schema<UpdateEvaluationsPartialRequest>,
+  input: __S(257, __c16, 1) as any as S.Schema<UpdateEvaluationsPartialRequest>,
   output: __S(99, __c6, 3) as any as S.Schema<Evaluation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1877,10 +1915,38 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          refresh: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/evaluations/{id}/cost/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEvaluationsCostRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          runs: S.Number,
+          unknownCostRuns: S.Number,
+          costUsd: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "EvaluationCost" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           attention: S.optional(S.String.pipe(T.Query())),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
-          evaluation_ids: S.optional(__S(368, __c23, 0).pipe(T.Query())),
+          evaluation_ids: S.optional(__S(384, __c24, 0).pipe(T.Query())),
           refresh: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1897,8 +1963,8 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          values: __S(129, __c8, 1),
-          volume: __S(130, __c8, 2),
+          values: __S(145, __c9, 1),
+          volume: __S(146, __c9, 2),
           previous: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "EvaluationResultTrend" });
@@ -1927,17 +1993,17 @@ function __c8(j: number): any {
           skippedCount: S.Number,
           lastRunAt: S.NullOr(S.String),
           summary: S.Unknown,
-          trend: __S(131, __c8, 3),
-          change: S.NullOr(__S(132, __c8, 4)),
+          trend: __S(147, __c9, 3),
+          change: S.NullOr(__S(148, __c9, 4)),
           lowEvidence: S.Boolean,
-          attentionReasons: __S(144, __c9, 0),
-          bucketStatus: __S(144, __c9, 0),
+          attentionReasons: __S(160, __c10, 0),
+          bucketStatus: __S(160, __c10, 0),
           trackedCategory: S.NullOr(S.String),
           urgencyRank: S.Number,
         }),
       ).annotate({ identifier: "EvaluationResult" });
     case 6:
-      return S.Array(__S(133, __c8, 5));
+      return S.Array(__S(149, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1957,9 +2023,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           graded: S.Number,
-          gradedComparison: S.NullOr(__S(135, __c8, 7)),
-          gradedTrend: __S(130, __c8, 2),
-          sentiment: S.NullOr(__S(136, __c8, 8)),
+          gradedComparison: S.NullOr(__S(151, __c9, 7)),
+          gradedTrend: __S(146, __c9, 2),
+          sentiment: S.NullOr(__S(152, __c9, 8)),
         }),
       ).annotate({ identifier: "OverviewTotals" });
     case 10:
@@ -1971,13 +2037,13 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "PassRateOverviewEntry" });
     case 11:
-      return S.Array(__S(138, __c8, 10));
+      return S.Array(__S(154, __c9, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(139, __c8, 11),
+          entries: __S(155, __c9, 11),
           median: S.NullOr(S.Number),
-          medianComparison: S.NullOr(__S(135, __c8, 7)),
+          medianComparison: S.NullOr(__S(151, __c9, 7)),
         }),
       ).annotate({ identifier: "PassRateOverview" });
     case 13:
@@ -1997,22 +2063,22 @@ function __c8(j: number): any {
           previousStart: S.String,
           previousEnd: S.String,
           interval: S.String,
-          buckets: __S(368, __c23, 0),
-          evaluations: __S(134, __c8, 6),
-          totals: __S(137, __c8, 9),
-          passRateOverview: __S(140, __c8, 12),
-          attentionCounts: __S(141, __c8, 13),
+          buckets: __S(384, __c24, 0),
+          evaluations: __S(150, __c9, 6),
+          totals: __S(153, __c9, 9),
+          passRateOverview: __S(156, __c9, 12),
+          attentionCounts: __S(157, __c9, 13),
         }),
       ).annotate({ identifier: "EvaluationsOverview" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2041,21 +2107,21 @@ function __c10(j: number): any {
           targetEventId: S.NullOr(S.String),
           traceId: S.NullOr(S.String),
           score: S.NullOr(S.Number),
-          categories: __S(368, __c23, 0),
+          categories: __S(384, __c24, 0),
           sentiment: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "EvaluationRun" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(162, __c10, 2),
+          results: __S(178, __c11, 2),
         }),
       ).annotate({ identifier: "EvaluationRuns" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2088,17 +2154,17 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ScoreBucket" });
     case 3:
-      return S.Array(__S(178, __c11, 2));
+      return S.Array(__S(194, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          scale: __S(176, __c11, 0),
-          buckets: __S(179, __c11, 3),
+          scale: __S(192, __c12, 0),
+          buckets: __S(195, __c12, 3),
         }),
       ).annotate({ identifier: "ScoreHistogram" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2108,10 +2174,10 @@ function __c12(j: number): any {
           directory_id__isnull: S.optional(S.Boolean.pipe(T.Query())),
           enabled: S.optional(S.Boolean.pipe(T.Query())),
           evaluation_type: S.optional(S.String.pipe(T.Query())),
-          id__in: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          id__in: S.optional(__S(384, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          order_by: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          order_by: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/evaluations/", code: 200 }),
@@ -2125,12 +2191,12 @@ function __c12(j: number): any {
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(193, __c12, 1)),
+          results: S.optional(__S(209, __c13, 1)),
         }),
       ).annotate({ identifier: "PaginatedEvaluationList" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2148,19 +2214,19 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListEvaluationsBackfillsRequest" });
     case 1:
-      return S.Array(__S(274, __c17, 2));
+      return S.Array(__S(290, __c18, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(209, __c13, 1),
+          results: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "PaginatedEvaluationBackfillList" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2188,7 +2254,7 @@ function __c14(j: number): any {
           evaluation_type: S.optional(S.String),
           evaluation_config: S.optional(S.Unknown),
           output_type: S.optional(S.String),
-          output_config: S.optional(__S(224, __c14, 0)),
+          output_config: S.optional(__S(240, __c15, 0)),
           conditions: S.optional(__S(33, __c2, 1)),
           target: S.optional(S.String),
           target_config: S.optional(__S(96, __c6, 0)),
@@ -2200,7 +2266,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateEvaluationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2228,7 +2294,7 @@ function __c15(j: number): any {
           evaluation_type: S.optional(S.String),
           evaluation_config: S.optional(S.Unknown),
           output_type: S.optional(S.String),
-          output_config: S.optional(__S(240, __c15, 0)),
+          output_config: S.optional(__S(256, __c16, 0)),
           conditions: S.optional(__S(33, __c2, 1)),
           target: S.optional(S.String),
           target_config: S.optional(__S(96, __c6, 0)),
@@ -2244,7 +2310,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateEvaluationsPartialRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2265,7 +2331,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateEvaluationsBackfillRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2275,7 +2341,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationBackfillCondition" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2285,7 +2351,7 @@ function __c17(j: number): any {
           target: S.String,
           window_start: S.String,
           window_end: S.String,
-          conditions: __S(273, __c17, 1),
+          conditions: __S(289, __c18, 1),
           rerun_existing: S.Boolean,
           max_units: S.NullOr(S.Number),
           total_count: S.Number,
@@ -2302,7 +2368,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EvaluationBackfill" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2334,15 +2400,15 @@ function __c18(j: number): any {
       ).annotate({ identifier: "EvaluationBackfillEstimate" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          conditions: S.optional(__S(321, __c20, 1)),
+          conditions: S.optional(__S(337, __c21, 1)),
           target: S.optional(S.String),
-          target_config: S.optional(__S(322, __c20, 2)),
+          target_config: S.optional(__S(338, __c21, 2)),
           count: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -2364,16 +2430,16 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationSampleTrafficItem" });
     case 2:
-      return S.Array(__S(305, __c19, 1));
+      return S.Array(__S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(306, __c19, 2),
+          results: __S(322, __c20, 2),
         }),
       ).annotate({ identifier: "EvaluationSampleTrafficResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2384,7 +2450,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "PreviewCondition" });
     case 1:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(336, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2395,7 +2461,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "TestHogTargetConfig" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2415,15 +2481,15 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          conditions: S.optional(__S(321, __c20, 1)),
+          conditions: S.optional(__S(337, __c21, 1)),
           target: S.optional(S.String),
-          target_config: S.optional(__S(322, __c20, 2)),
+          target_config: S.optional(__S(338, __c21, 2)),
           output_type: S.optional(S.String),
-          output_config: S.optional(__S(336, __c21, 0)),
+          output_config: S.optional(__S(352, __c22, 0)),
           source: S.optional(S.String),
           sample_count: S.optional(S.Number),
           allows_na: S.optional(S.Boolean),
-          sample_ids: S.optional(__S(368, __c23, 0)),
+          sample_ids: S.optional(__S(384, __c24, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2434,12 +2500,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateEvaluationsTestHogRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          categories: S.optional(S.NullOr(__S(368, __c23, 0))),
+          categories: S.optional(S.NullOr(__S(384, __c24, 0))),
           score: S.optional(S.NullOr(S.Number)),
           sample_id: S.optional(S.String),
           sample_type: S.optional(S.String),
@@ -2455,23 +2521,23 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "TestHogResultItem" });
     case 1:
-      return S.Array(__S(352, __c22, 0));
+      return S.Array(__S(368, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(353, __c22, 1)),
+          results: S.optional(__S(369, __c23, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestHogResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2500,15 +2566,15 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          conditions: S.optional(__S(321, __c20, 1)),
+          conditions: S.optional(__S(337, __c21, 1)),
           target: S.optional(S.String),
-          target_config: S.optional(__S(322, __c20, 2)),
+          target_config: S.optional(__S(338, __c21, 2)),
           evaluation_type: S.String,
-          evaluation_config: __S(384, __c24, 0),
+          evaluation_config: __S(400, __c25, 0),
           model_configuration: S.optional(S.NullOr(__S(80, __c5, 0))),
           output_type: S.optional(S.String),
-          output_config: S.optional(__S(385, __c24, 1)),
-          sample_ids: S.optional(__S(368, __c23, 0)),
+          output_config: S.optional(__S(401, __c25, 1)),
+          sample_ids: S.optional(__S(384, __c24, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2519,7 +2585,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateEvaluationsTestOnSampleRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2537,7 +2603,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "EvaluationsBackfillsCancelCreateRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2556,7 +2622,7 @@ function __c26(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "EvaluationsDestroyResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

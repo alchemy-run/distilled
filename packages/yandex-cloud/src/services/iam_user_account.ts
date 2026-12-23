@@ -99,8 +99,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          login: S.String,
-          defaultEmail: S.String,
+          login: S.String.pipe(S.withDecodingDefaultKey("")),
+          defaultEmail: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "YandexPassportUserAccount" });
     case 2:
@@ -108,7 +108,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: __S(2, __c0, 2),
+          value: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SamlUserAccountAttribute" });
     case 4:
@@ -116,15 +116,15 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.String,
-          nameId: S.String,
-          attributes: __S(4, __c0, 4),
+          federationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          nameId: S.String.pipe(S.withDecodingDefaultKey("")),
+          attributes: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "SamlUserAccount" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           yandexPassportUserAccount: S.optional(__S(1, __c0, 1)),
           samlUserAccount: S.optional(__S(5, __c0, 5)),
           lastAuthenticatedAt: S.optional(S.String),

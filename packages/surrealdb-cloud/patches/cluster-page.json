@@ -1,0 +1,51 @@
+{
+  "description": "`GET /organizations/{orgID}/clusters` answers a page of clusters, and the spec loses the page. `CloudClusterPage` is `allOf: [{ $ref: CloudClusterPage }, { products }]`: it refers to itself where the generic page schema should be, so only `products` is left and the clusters are missing from the response. The members come from the same document (https://api.surrealdb.com/openapi/public.yaml read 2026-12-21): the operation is \"a page of the organization's clusters\", its `product_id` parameter says \"`page`, `page_size` and `total` count\" the sequence, and its sibling with the same `page` / `page_size` parameters, `CloudProductPage`, is `{ items, total, total_pages }`, as are the enterprise pages (`CloudEnterpriseMembers`, `CloudEnterpriseOrganizations`, ...). Live on 2026-12-21 (request cd91446e-a191-4522-93fe-b48d4f7be81c) the route answered exactly `{ items, total, total_pages, products }`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudClusterPageItemsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.surrealdb.cloud#CloudCluster"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudListClustersResponse/members/items",
+      "value": {
+        "target": "com.surrealdb.cloud#CloudClusterPageItemsList",
+        "traits": {
+          "smithy.api#documentation": "The clusters on this page, newest first.",
+          "smithy.api#required": {}
+        }
+      },
+      "before": "products"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudListClustersResponse/members/total",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "How many clusters there are across all pages.",
+          "smithy.api#required": {}
+        }
+      },
+      "before": "products"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudListClustersResponse/members/total_pages",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "`total` divided by the page size, rounded up; 0 when there are none.",
+          "smithy.api#required": {}
+        }
+      },
+      "before": "products"
+    }
+  ]
+}

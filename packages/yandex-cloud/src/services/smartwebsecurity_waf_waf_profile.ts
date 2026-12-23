@@ -729,20 +729,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -755,17 +755,17 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          version: S.optional(S.String),
-          type: S.optional(S.String),
-          id: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("RULE_SET_TYPE_UNSPECIFIED")),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RuleSet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inboundAnomalyScore: S.optional(S.String),
-          paranoiaLevel: S.optional(S.String),
+          inboundAnomalyScore: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          paranoiaLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           ruleSet: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "WafProfileCoreRuleSet" });
@@ -774,9 +774,9 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ruleId: S.optional(S.String),
-          isEnabled: S.optional(S.Boolean),
-          isBlocking: S.optional(S.Boolean),
+          ruleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          isEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          isBlocking: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "WafProfileRule" });
     case 4:
@@ -786,7 +786,7 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          listIds: S.optional(__S(69, __c2, 5)),
+          listIds: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionListsMatcher" });
     case 7:
@@ -816,21 +816,21 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          authorities: S.optional(__S(73, __c2, 9)),
+          authorities: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
           authorityMatcher: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "ConditionAuthorityMatcher" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          httpMethods: S.optional(__S(73, __c2, 9)),
+          httpMethods: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
           httpMethodMatcher: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "ConditionHttpMethodMatcher" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "ConditionQueryMatcher" });
@@ -840,13 +840,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(__S(72, __c2, 8)),
-          queries: S.optional(__S(77, __c2, 13)),
+          queries: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionRequestUriMatcher" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "ConditionHeaderMatcher" });
@@ -855,19 +855,19 @@ function __c2(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          ipRanges: S.optional(__S(69, __c2, 5)),
+          ipRanges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionIpRangesMatcher" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(69, __c2, 5)),
+          locations: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionGeoIpMatcher" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          asnRanges: S.optional(__S(69, __c2, 5)),
+          asnRanges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionAsnRangesMatcher" });
     case 20:
@@ -908,7 +908,7 @@ function __c2(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ConditionIntLEMatcher" });
     case 25:
@@ -925,13 +925,13 @@ function __c2(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(90, __c2, 26)),
+          value: S.optional(__S(90, __c2, 26)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionBotScoreMatcher" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(S.Boolean),
+          match: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConditionBoolMatcher" });
     case 29:
@@ -943,8 +943,8 @@ function __c2(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          ja3Ranges: S.optional(__S(73, __c2, 9)),
-          ja4Ranges: S.optional(__S(73, __c2, 9)),
+          ja3Ranges: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
+          ja4Ranges: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
           ja3Matcher: S.optional(__S(72, __c2, 8)),
           ja4Matcher: S.optional(__S(72, __c2, 8)),
         }),
@@ -955,10 +955,10 @@ function __c2(j: number): any {
           authority: S.optional(__S(74, __c2, 10)),
           httpMethod: S.optional(__S(75, __c2, 11)),
           requestUri: S.optional(__S(78, __c2, 14)),
-          headers: S.optional(__S(80, __c2, 16)),
+          headers: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
           sourceIp: S.optional(__S(84, __c2, 20)),
           body: S.optional(__S(85, __c2, 21)),
-          cookies: S.optional(__S(80, __c2, 16)),
+          cookies: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
           botCategory: S.optional(__S(86, __c2, 22)),
           botName: S.optional(__S(87, __c2, 23)),
           botScore: S.optional(__S(91, __c2, 27)),
@@ -973,15 +973,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          excludeAll: S.optional(S.Boolean),
-          ruleIds: S.optional(__S(69, __c2, 5)),
+          excludeAll: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          ruleIds: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WafProfileExclusionRuleExcludeRules" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          caseSensitive: S.optional(S.Boolean),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          caseSensitive: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "WafProfileExclusionRuleRequestConditionStringMatcher" });
     case 2:
@@ -989,26 +989,26 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          paramNames: S.optional(__S(98, __c3, 2)),
+          paramNames: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WafProfileExclusionRuleRequestConditionRequestParamMatcher" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          headerNames: S.optional(__S(98, __c3, 2)),
+          headerNames: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WafProfileExclusionRuleRequestConditionHeaderMatcher" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cookieNames: S.optional(__S(98, __c3, 2)),
+          cookieNames: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WafProfileExclusionRuleRequestConditionCookieMatcher" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bodyValues: S.optional(__S(98, __c3, 2)),
-          isExcluded: S.optional(S.Boolean),
+          bodyValues: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          isExcluded: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "WafProfileExclusionRuleRequestConditionBodyMatcher" });
     case 7:
@@ -1023,11 +1023,11 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           condition: S.optional(__S(95, __c2, 31)),
           excludeRules: S.optional(__S(96, __c3, 0)),
-          logExcluded: S.optional(S.Boolean),
+          logExcluded: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           requestCondition: S.optional(__S(103, __c3, 7)),
         }),
       ).annotate({ identifier: "WafProfileExclusionRule" });
@@ -1036,26 +1036,28 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          isEnabled: S.optional(S.Boolean),
-          sizeLimit: S.optional(S.String),
-          sizeLimitAction: S.optional(S.String),
+          isEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          sizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeLimitAction: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ACTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "WafProfileAnalyzeRequestBody" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           ruleSet: S.optional(__S(64, __c2, 0)),
-          inboundAnomalyScore: S.optional(S.String),
-          paranoiaLevel: S.optional(S.String),
+          inboundAnomalyScore: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          paranoiaLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WafProfileWafProfileRuleSetWafProfileCoreRuleSet" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          action: S.optional(S.String),
-          inboundAnomalyScore: S.optional(S.String),
-          isEnabled: S.optional(S.Boolean),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
+          inboundAnomalyScore: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          isEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "WafProfileWafProfileRuleSetRuleGroup" });
     case 13:
@@ -1064,7 +1066,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ruleSet: S.optional(__S(64, __c2, 0)),
-          ruleGroups: S.optional(__S(109, __c3, 13)),
+          ruleGroups: S.optional(__S(109, __c3, 13)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WafProfileWafProfileRuleSetWafProfileYaRuleSet" });
     case 15:
@@ -1073,9 +1075,11 @@ function __c3(j: number): any {
           coreRuleSet: S.optional(__S(107, __c3, 11)),
           yaRuleSet: S.optional(__S(110, __c3, 14)),
           mlRuleSet: S.optional(__S(110, __c3, 14)),
-          priority: S.optional(S.String),
-          isEnabled: S.optional(S.Boolean),
-          action: S.optional(S.String),
+          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          isEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          action: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("RULE_SET_ACTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "WafProfileWafProfileRuleSet" });
     case 16:
@@ -1122,19 +1126,19 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           coreRuleSet: S.optional(__S(65, __c2, 1)),
-          id: S.String,
-          folderId: S.String,
-          cloudId: S.String,
-          name: S.String,
-          description: S.String,
-          labels: __S(66, __c2, 2),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(66, __c2, 2).pipe(S.withDecodingDefaultKey({})),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          rules: __S(68, __c2, 4),
-          exclusionRules: __S(105, __c3, 9),
+          rules: __S(68, __c2, 4).pipe(S.withDecodingDefaultKey([])),
+          exclusionRules: __S(105, __c3, 9).pipe(S.withDecodingDefaultKey([])),
           analyzeRequestBody: S.optional(__S(106, __c3, 10)),
-          ruleSets: __S(112, __c3, 16),
-          matchAllRuleSets: S.Boolean,
+          ruleSets: __S(112, __c3, 16).pipe(S.withDecodingDefaultKey([])),
+          matchAllRuleSets: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetWafProfileResponse" });
   }
@@ -1159,7 +1163,7 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          wafProfiles: __S(225, __c7, 1),
+          wafProfiles: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListWafProfilesResponse" });
   }

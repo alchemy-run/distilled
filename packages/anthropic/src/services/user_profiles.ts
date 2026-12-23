@@ -240,6 +240,8 @@ export interface DeleteUserProfileRequest {
 }
 export interface DeletedUserProfile {
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
+  user_profile_id: string;
+  /** Identifier of the deleted user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile_deleted`. */
   type: string;
@@ -574,6 +576,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          user_profile_id: S.String,
           id: S.String,
           type: S.String,
         }),

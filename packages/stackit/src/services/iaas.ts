@@ -1673,6 +1673,8 @@ export interface ListNetworksRequest {
   region: string;
   /** Filter resources by labels. */
   label_selector?: string | undefined;
+  /** Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details. */
+  filter?: string | undefined;
 }
 /** A list of networks. */
 export type NetworkList = Array<Network>;
@@ -1917,7 +1919,7 @@ export interface PartialUpdateNetworkRequest {
   region: string;
   /** The identifier (ID) of a STACKIT Network. */
   networkId: string;
-  description?: string | undefined;
+  description?: string | null | undefined;
   dhcp?: boolean | undefined;
   ipv4?: UpdateNetworkIPv4Body | undefined;
   ipv6?: UpdateNetworkIPv6Body | undefined;
@@ -2281,6 +2283,7 @@ export interface UpdateVolumeRequest {
 export interface Error {
   code: number;
   msg: string;
+  retryAfter?: string | undefined;
 }
 export type AddNetworkToServerError = BadRequest | Forbidden | NotFound | StackitOpError;
 /** Create and attach a network interface from the specified network. Create and attach a network interface from the specified network to the server. */
@@ -4819,6 +4822,7 @@ function __c0(j: number): any {
         S.Struct({
           code: S.Number,
           msg: S.String,
+          retryAfter: S.optional(S.String),
         }),
       ).annotate({ identifier: "Error" });
   }
@@ -5073,7 +5077,7 @@ function __c12(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           networkId: S.String.pipe(T.Label()),
-          description: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
           dhcp: S.optional(S.Boolean),
           ipv4: S.optional(__S(96, __c12, 0)),
           ipv6: S.optional(__S(96, __c12, 0)),
@@ -8256,6 +8260,7 @@ function __c163(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           label_selector: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

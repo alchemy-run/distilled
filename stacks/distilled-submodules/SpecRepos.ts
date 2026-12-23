@@ -201,6 +201,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "stripe" },
   { package: "supabase" },
   { package: "surrealdb" },
+  { package: "surrealdb-cloud" },
   { package: "tailscale" },
   { package: "technitium" },
   // Telegram publishes no machine-readable description; the mirror saves the
@@ -237,9 +238,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },
+  // X API v2 OpenAPI plus Markdown twins of the docs.x.com/x-ads-api pages.
   { package: "x" },
-  // Markdown twins of the docs.x.com/x-ads-api pages.
-  { package: "x-ads" },
   { package: "xata" },
   { package: "yandex-cloud" },
   { package: "zendesk" },

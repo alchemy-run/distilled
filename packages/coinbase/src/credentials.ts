@@ -84,6 +84,21 @@ export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError>
       );
 
 /**
+ * The API origin for operations that send no CDP credentials. The
+ * credentials layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "CoinbaseApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const checkedLayer = (checked: CheckedConfig): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(checked)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(checked.apiBaseUrl)),
+  );
+
+/**
  * Credentials from an API key. Building the layer checks them
  * ({@link check}), so it fails with `ConfigError` for a bad secret or base
  * URL.
@@ -91,11 +106,10 @@ export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError>
 export const fromApiKey = (
   config: Omit<Config, "apiBaseUrl"> & { readonly apiBaseUrl?: string | undefined },
 ): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
+  Layer.unwrap(
     Effect.map(
       check({ ...config, apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL }),
-      (checked) => Effect.succeed(checked),
+      checkedLayer,
     ),
   );
 
@@ -150,9 +164,6 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ Effect
  * the values checked, once: when the layer is built. It fails with
  * `ConfigError` for a missing variable or a secret that is not a usable key.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), (checked) =>
-    Effect.succeed(checked),
-  ),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), checkedLayer),
 );

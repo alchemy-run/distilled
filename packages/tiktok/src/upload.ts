@@ -33,6 +33,7 @@
 import * as Category from "@distilled.cloud/core/category";
 import { InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import * as Send from "@distilled.cloud/core/send";
 import { chunksOf, sizeOf, streamOf, type UploadBody } from "@distilled.cloud/upload";
 import * as Effect from "effect/Effect";
 import * as HttpBody from "effect/http/HttpBody";
@@ -184,7 +185,7 @@ export const uploadVideoChunk = (
       }),
       HttpClientRequest.setBody(chunkBodyOf(request.data, request.contentType)),
     );
-    const response = yield* http.execute(req);
+    const response = yield* Send.execute(http, req);
     const responseRange = response.headers["content-range"];
     if (response.status === 201 || response.status === 206 || response.status === 200) {
       return {

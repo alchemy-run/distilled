@@ -118,10 +118,10 @@ export class NotFound
 export interface DeleteAgentUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Third-party user ID. */
-  agentUserId: string;
   /** Request ID used for debugging. */
   requestId?: string | undefined;
+  /** Required. Third-party user ID. */
+  agentUserId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -150,23 +150,21 @@ export type QueryRequestDeviceViewEnum =
   | "JSON_TRAIT_ONLY";
 /** Request type for the [`Query`](#google.home.graph.v1.HomeGraphApiService.Query) call. */
 export interface QueryRequest {
-  /** Required. Third-party user ID. */
-  agentUserId?: string | undefined;
+  /** Request ID used for debugging. */
+  requestId?: string | undefined;
   /** Required. Inputs containing third-party device IDs for which to get the device states. */
   inputs?: QueryRequestInputList | undefined;
   /** Optional. Specifies the type of device data to be returned in the response. This allows callers to request traditional Smart Home traits, Unified Device Data Model (UDDM) traits, or both. If unspecified, defaults to `SMART_HOME_TRAIT_ONLY`. */
   deviceView?: QueryRequestDeviceViewEnum | (string & {}) | undefined;
-  /** Request ID used for debugging. */
-  requestId?: string | undefined;
   /** Optional. If true, the response will include device metadata in the device_metadata field. */
   includeDeviceMetadata?: boolean | undefined;
+  /** Required. Third-party user ID. */
+  agentUserId?: string | undefined;
 }
 export interface QueryDevicesRequest extends QueryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
-export type ComponentList = Array<Component>;
-export type StringList = Array<string>;
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** Represents a dynamic JSON trait state payload that conforms to `json_trait_schema.md`. This message is used for Category 2 (vendor Matter clusters) and Category 3 (non-Matter capabilities) traits across all wire and internal paths, and for Category 1 traits on external JSON-only wire paths (for example, `Query` with `JSON_TRAIT_ONLY`). */
 export interface JsonTrait {
@@ -177,26 +175,28 @@ export interface JsonTrait {
 }
 /** Contains the trait payload for a single trait. */
 export interface TraitData {
-  /** Other metadata for the trait. The time the client update was committed in the server. */
-  commitTime?: string | undefined;
   /** Contains the dynamic JSON trait payload. */
   jsonTrait?: JsonTrait | undefined;
+  /** Other metadata for the trait. The time the client update was committed in the server. */
+  commitTime?: string | undefined;
   /** The Provider Home API trait payload. */
   trait?: DocumentMap | undefined;
   /** The custom timestamp supplied by the provider during a ReportStateAndNotification update (if provided). This field is returned as part of the `QueryResponse`. */
   providerUpdateTime?: string | undefined;
 }
 export type TraitDataList = Array<TraitData>;
+export type ComponentList = Array<Component>;
+export type StringList = Array<string>;
 /** Component of a provider device. */
 export interface Component {
+  /** Required. ID of the component from the device provider. */
+  id?: string | undefined;
+  /** Required. List of trait data associated with the component. */
+  traitData?: TraitDataList | undefined;
   /** Optional. Child components. */
   childComponents?: ComponentList | undefined;
   /** Required. List of Device types associated with this component. Supported device types are defined in cs//depot/google3/home/homeservicelayer/uddm/types/uddm_device_types.proto and the type string is the enum name, for example: ON_OFF_LIGHT => "ON_OFF_LIGHT". */
   deviceTypes?: StringList | undefined;
-  /** Required. List of trait data associated with the component. */
-  traitData?: TraitDataList | undefined;
-  /** Required. ID of the component from the device provider. */
-  id?: string | undefined;
 }
 /** Container for UDDM or JSON trait data associated with a device. */
 export interface HomeTraitPayload {
@@ -228,6 +228,22 @@ export interface QueryResponse {
   /** Request ID used for debugging. Copied from the request. */
   requestId?: string | undefined;
 }
+/** Contains the set of updates for a component. */
+export interface ComponentTraitUpdates {
+  /** Required. The updated trait data for the component. */
+  traitData?: TraitDataList | undefined;
+  /** Required. ID of the component from the device provider. */
+  componentId?: string | undefined;
+}
+export type ComponentTraitUpdatesList = Array<ComponentTraitUpdates>;
+/** Contains the set of updates for a device. */
+export interface HomeTraitUpdates {
+  /** Required. Unique identifier for the device. */
+  deviceId?: string | undefined;
+  /** Required. Trait updates for each component. */
+  components?: ComponentTraitUpdatesList | undefined;
+}
+export type HomeTraitUpdatesList = Array<HomeTraitUpdates>;
 /** Represents a dynamic JSON event payload that conforms to `json_trait_schema.md`. */
 export interface JsonTraitEvent {
   /** Required. Identifies the event as `.`, where `` is the PascalCase key in the schema's `x-capability-info.events`, for example `capability.matter.standard.DoorLock.LockOperation` or `capability.generic.acme.Warranty.ClaimUpdated`. */
@@ -237,14 +253,14 @@ export interface JsonTraitEvent {
 }
 /** Contains the details for a single event. */
 export interface EventData {
-  /** Optional. The actual event payload. */
-  event?: DocumentMap | undefined;
-  /** Optional. Contains the dynamic JSON trait event payload. */
-  jsonTraitEvent?: JsonTraitEvent | undefined;
-  /** Required. The unique event ID from the device provider. */
-  eventId?: string | undefined;
   /** Required. The timestamp of the event. */
   eventTime?: string | undefined;
+  /** Optional. Contains the dynamic JSON trait event payload. */
+  jsonTraitEvent?: JsonTraitEvent | undefined;
+  /** Optional. The actual event payload. */
+  event?: DocumentMap | undefined;
+  /** Required. The unique event ID from the device provider. */
+  eventId?: string | undefined;
 }
 export type EventDataList = Array<EventData>;
 /** Contains a set of events for a specific component. */
@@ -263,32 +279,16 @@ export interface HomeEvents {
   events?: EventsList | undefined;
 }
 export type HomeEventsList = Array<HomeEvents>;
-/** Contains the set of updates for a component. */
-export interface ComponentTraitUpdates {
-  /** Required. The updated trait data for the component. */
-  traitData?: TraitDataList | undefined;
-  /** Required. ID of the component from the device provider. */
-  componentId?: string | undefined;
-}
-export type ComponentTraitUpdatesList = Array<ComponentTraitUpdates>;
-/** Contains the set of updates for a device. */
-export interface HomeTraitUpdates {
-  /** Required. Trait updates for each component. */
-  components?: ComponentTraitUpdatesList | undefined;
-  /** Required. Unique identifier for the device. */
-  deviceId?: string | undefined;
-}
-export type HomeTraitUpdatesList = Array<HomeTraitUpdates>;
 /** The states and notifications specific to a device. */
 export interface ReportStateAndNotificationDevice {
+  /** Optional. UDDM/WHDM trait updates. */
+  homeTraits?: HomeTraitUpdatesList | undefined;
+  /** Optional. UDDM/WHDM trait events */
+  homeEvents?: HomeEventsList | undefined;
   /** Notifications metadata for devices. See the **Device NOTIFICATIONS** section of the individual trait [reference guides](https://developers.home.google.com/cloud-to-cloud/traits). */
   notifications?: DocumentMap | undefined;
   /** States of devices to update. See the **Device STATES** section of the individual trait [reference guides](https://developers.home.google.com/cloud-to-cloud/traits). */
   states?: DocumentMap | undefined;
-  /** Optional. UDDM/WHDM trait events */
-  homeEvents?: HomeEventsList | undefined;
-  /** Optional. UDDM/WHDM trait updates. */
-  homeTraits?: HomeTraitUpdatesList | undefined;
 }
 /** Payload containing the state and notification information for devices. */
 export interface StateAndNotificationPayload {
@@ -297,16 +297,16 @@ export interface StateAndNotificationPayload {
 }
 /** Request type for the [`ReportStateAndNotification`](#google.home.graph.v1.HomeGraphApiService.ReportStateAndNotification) call. It may include states, notifications, home_traits, home_events, or any combination thereof. Smart Home Device Traits (SHDT) `states` and `notifications` are defined per `device_id` (for example, "123" and "456" in the following example). Google Home Traits `home_traits` and `home_events` are lists of updates or events, each associated with a `device_id` (for example, "789" in the following example). Example: ```json { "requestId": "ff36a3cc-ec34-11e6-b1a0-64510650abcf", "agentUserId": "1234", "payload": { "devices": { "states": { "123": { "on": true }, "456": { "on": true, "brightness": 10 }, }, "homeTraits": [ { "deviceId": "789", "components": [ { "componentId": "main", "traitData": [ { "trait": { "@type": "type.googleapis.com/home.graph.v1.OnOffTrait", "onOff": true } } ] } ] } ], "homeEvents": [ { "deviceId": "789", "events": [ { "componentId": "main", "events": [ { "eventId": "event-123", "eventTime": "2026-01-01T00:00:00Z", "event": { "@type": "type.googleapis.com/home.graph.v1.DoorbellPressTrait.DoorbellPressedEvent" } } ] } ] } ] } } } ``` */
 export interface ReportStateAndNotificationRequest {
-  /** Required. Third-party user ID. */
-  agentUserId?: string | undefined;
+  /** Required. State of devices to update and notification metadata for devices. */
+  payload?: StateAndNotificationPayload | undefined;
   /** Deprecated. */
   followUpToken?: string | undefined;
   /** Request ID used for debugging. */
   requestId?: string | undefined;
+  /** Required. Third-party user ID. */
+  agentUserId?: string | undefined;
   /** Unique identifier per event (for example, a doorbell press). */
   eventId?: string | undefined;
-  /** Required. State of devices to update and notification metadata for devices. */
-  payload?: StateAndNotificationPayload | undefined;
 }
 export interface ReportStateAndNotificationDevicesRequest extends ReportStateAndNotificationRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -327,10 +327,10 @@ export interface ReportStateAndNotificationResponse {
 }
 /** Request type for the [`RequestSyncDevices`](#google.home.graph.v1.HomeGraphApiService.RequestSyncDevices) call. */
 export interface RequestSyncDevicesRequest {
-  /** Optional. If set, the request will be added to a queue and a response will be returned immediately. This enables concurrent requests for the given `agent_user_id`, but the caller will not receive any error responses. */
-  async?: boolean | undefined;
   /** Required. Third-party user ID. */
   agentUserId?: string | undefined;
+  /** Optional. If set, the request will be added to a queue and a response will be returned immediately. This enables concurrent requests for the given `agent_user_id`, but the caller will not receive any error responses. */
+  async?: boolean | undefined;
 }
 export interface RequestSyncDevicesRequest_ extends RequestSyncDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -349,15 +349,6 @@ export interface SyncDevicesRequest extends SyncRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
-/** Identifiers used to describe the device. */
-export interface DeviceNames {
-  /** List of names provided by the manufacturer rather than the user, such as serial numbers, SKUs, etc. */
-  defaultNames?: StringList | undefined;
-  /** Primary name of the device, generally provided by the user. Names will be truncated if over the 60 Unicode code point (character) limit and no errors will be thrown. Developers are responsible for handling long names. */
-  name?: string | undefined;
-  /** Additional names provided by the user for the device. */
-  nicknames?: StringList | undefined;
-}
 /** Device information. */
 export interface DeviceInfo {
   /** Device software version. */
@@ -369,6 +360,15 @@ export interface DeviceInfo {
   /** Device hardware version. */
   hwVersion?: string | undefined;
 }
+/** Identifiers used to describe the device. */
+export interface DeviceNames {
+  /** Primary name of the device, generally provided by the user. Names will be truncated if over the 60 Unicode code point (character) limit and no errors will be thrown. Developers are responsible for handling long names. */
+  name?: string | undefined;
+  /** Additional names provided by the user for the device. */
+  nicknames?: StringList | undefined;
+  /** List of names provided by the manufacturer rather than the user, such as serial numbers, SKUs, etc. */
+  defaultNames?: StringList | undefined;
+}
 /** Alternate third-party device ID. */
 export interface AgentOtherDeviceId {
   /** Unique third-party device ID. */
@@ -379,30 +379,30 @@ export interface AgentOtherDeviceId {
 export type AgentOtherDeviceIdList = Array<AgentOtherDeviceId>;
 /** Third-party device definition. */
 export interface Device {
-  /** Hardware type of the device. See [device types](https://developers.home.google.com/cloud-to-cloud/guides). */
-  type?: string | undefined;
-  /** Names given to this device by your smart home Action. */
-  name?: DeviceNames | undefined;
-  /** Suggested name for the room where this device is installed. Google attempts to use this value during user setup. */
-  roomHint?: string | undefined;
-  /** Custom device attributes stored in Home Graph and provided to your smart home Action in each [QUERY](https://developers.home.google.com/cloud-to-cloud/intents/query) and [EXECUTE](https://developers.home.google.com/cloud-to-cloud/intents/execute) intent. Data in this object has a few constraints: No sensitive information, including but not limited to Personally Identifiable Information. */
-  customData?: DocumentMap | undefined;
-  /** Suggested name for the structure where this device is installed. Google attempts to use this value during user setup. */
-  structureHint?: string | undefined;
   /** Device manufacturer, model, hardware version, and software version. */
   deviceInfo?: DeviceInfo | undefined;
+  /** Hardware type of the device. See [device types](https://developers.home.google.com/cloud-to-cloud/guides). */
+  type?: string | undefined;
+  /** Attributes for the traits supported by the device. */
+  attributes?: DocumentMap | undefined;
+  /** Suggested name for the structure where this device is installed. Google attempts to use this value during user setup. */
+  structureHint?: string | undefined;
+  /** Custom device attributes stored in Home Graph and provided to your smart home Action in each [QUERY](https://developers.home.google.com/cloud-to-cloud/intents/query) and [EXECUTE](https://developers.home.google.com/cloud-to-cloud/intents/execute) intent. Data in this object has a few constraints: No sensitive information, including but not limited to Personally Identifiable Information. */
+  customData?: DocumentMap | undefined;
+  /** Names given to this device by your smart home Action. */
+  name?: DeviceNames | undefined;
   /** Indicates whether your smart home Action will report notifications to Google for this device via ReportStateAndNotification. If your smart home Action enables users to control device notifications, you should update this field and call RequestSyncDevices. */
   notificationSupportedByAgent?: boolean | undefined;
+  /** Indicates whether your smart home Action will report state of this device to Google via ReportStateAndNotification. */
+  willReportState?: boolean | undefined;
+  /** Suggested name for the room where this device is installed. Google attempts to use this value during user setup. */
+  roomHint?: string | undefined;
   /** Traits supported by the device. See [device traits](https://developers.home.google.com/cloud-to-cloud/traits). */
   traits?: StringList | undefined;
   /** Alternate IDs associated with this device. This is used to identify cloud synced devices enabled for [local fulfillment](https://developers.home.google.com/local-home/overview). */
   otherDeviceIds?: AgentOtherDeviceIdList | undefined;
   /** Third-party device ID. */
   id?: string | undefined;
-  /** Indicates whether your smart home Action will report state of this device to Google via ReportStateAndNotification. */
-  willReportState?: boolean | undefined;
-  /** Attributes for the traits supported by the device. */
-  attributes?: DocumentMap | undefined;
 }
 export type DeviceList = Array<Device>;
 /** Payload containing device information. */
@@ -414,10 +414,10 @@ export interface SyncResponsePayload {
 }
 /** Response type for the [`Sync`](#google.home.graph.v1.HomeGraphApiService.Sync) call. This should follow the same format as the Google smart home `action.devices.SYNC` [response](https://developers.home.google.com/cloud-to-cloud/intents/sync). Example: ```json { "requestId": "ff36a3cc-ec34-11e6-b1a0-64510650abcf", "payload": { "agentUserId": "1836.15267389", "devices": [{ "id": "123", "type": "action.devices.types.OUTLET", "traits": [ "action.devices.traits.OnOff" ], "name": { "defaultNames": ["My Outlet 1234"], "name": "Night light", "nicknames": ["wall plug"] }, "willReportState": false, "deviceInfo": { "manufacturer": "lights-out-inc", "model": "hs1234", "hwVersion": "3.2", "swVersion": "11.4" }, "customData": { "fooValue": 74, "barValue": true, "bazValue": "foo" } }] } } ``` */
 export interface SyncResponse {
-  /** Devices associated with the third-party user. */
-  payload?: SyncResponsePayload | undefined;
   /** Request ID used for debugging. Copied from the request. */
   requestId?: string | undefined;
+  /** Devices associated with the third-party user. */
+  payload?: SyncResponsePayload | undefined;
 }
 export type DeleteAgentUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Unlinks the given third-party user from your smart home Action. All data related to this user will be deleted. For more details on how users link their accounts, see [fulfillment and authentication](https://developers.home.google.com/cloud-to-cloud/primer/fulfillment). The third-party user's identity is passed in via the `agent_user_id` (see DeleteAgentUserRequest). This request must be authorized using service account credentials from your Actions console project. */
@@ -523,8 +523,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          agentUserId: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          agentUserId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -568,11 +568,11 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          agentUserId: S.optional(S.String),
+          requestId: S.optional(S.String),
           inputs: S.optional(__S(68, __c2, 4)),
           deviceView: S.optional(S.String),
-          requestId: S.optional(S.String),
           includeDeviceMetadata: S.optional(S.Boolean),
+          agentUserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryRequest" });
     case 6:
@@ -595,10 +595,10 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          traitData: S.optional(__S(98, __c3, 2)),
           childComponents: S.optional(__S(71, __c2, 7)),
           deviceTypes: S.optional(__S(160, __c5, 0)),
-          traitData: S.optional(__S(98, __c3, 2)),
-          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Component" });
     case 9:
@@ -650,8 +650,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          commitTime: S.optional(S.String),
           jsonTrait: S.optional(__S(96, __c3, 0)),
+          commitTime: S.optional(S.String),
           trait: S.optional(__S(128, __c4, 0)),
           providerUpdateTime: S.optional(S.String),
         }),
@@ -677,57 +677,57 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          event: S.optional(__S(128, __c4, 0)),
-          jsonTraitEvent: S.optional(__S(96, __c3, 0)),
-          eventId: S.optional(S.String),
-          eventTime: S.optional(S.String),
+          traitData: S.optional(__S(98, __c3, 2)),
+          componentId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EventData" });
+      ).annotate({ identifier: "ComponentTraitUpdates" });
     case 1:
       return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          componentId: S.optional(S.String),
-          events: S.optional(__S(193, __c6, 1)),
+          deviceId: S.optional(S.String),
+          components: S.optional(__S(193, __c6, 1)),
         }),
-      ).annotate({ identifier: "Events" });
+      ).annotate({ identifier: "HomeTraitUpdates" });
     case 3:
       return S.Array(__S(194, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
-          events: S.optional(__S(195, __c6, 3)),
+          eventTime: S.optional(S.String),
+          jsonTraitEvent: S.optional(__S(96, __c3, 0)),
+          event: S.optional(__S(128, __c4, 0)),
+          eventId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HomeEvents" });
+      ).annotate({ identifier: "EventData" });
     case 5:
       return S.Array(__S(196, __c6, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          traitData: S.optional(__S(98, __c3, 2)),
           componentId: S.optional(S.String),
+          events: S.optional(__S(197, __c6, 5)),
         }),
-      ).annotate({ identifier: "ComponentTraitUpdates" });
+      ).annotate({ identifier: "Events" });
     case 7:
       return S.Array(__S(198, __c6, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          components: S.optional(__S(199, __c6, 7)),
           deviceId: S.optional(S.String),
+          events: S.optional(__S(199, __c6, 7)),
         }),
-      ).annotate({ identifier: "HomeTraitUpdates" });
+      ).annotate({ identifier: "HomeEvents" });
     case 9:
       return S.Array(__S(200, __c6, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
+          homeTraits: S.optional(__S(195, __c6, 3)),
+          homeEvents: S.optional(__S(201, __c6, 9)),
           notifications: S.optional(__S(128, __c4, 0)),
           states: S.optional(__S(128, __c4, 0)),
-          homeEvents: S.optional(__S(197, __c6, 5)),
-          homeTraits: S.optional(__S(201, __c6, 9)),
         }),
       ).annotate({ identifier: "ReportStateAndNotificationDevice" });
     case 11:
@@ -739,11 +739,11 @@ function __c6(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          agentUserId: S.optional(S.String),
+          payload: S.optional(__S(203, __c6, 11)),
           followUpToken: S.optional(S.String),
           requestId: S.optional(S.String),
+          agentUserId: S.optional(S.String),
           eventId: S.optional(S.String),
-          payload: S.optional(__S(203, __c6, 11)),
         }),
       ).annotate({ identifier: "ReportStateAndNotificationRequest" });
     case 13:
@@ -783,8 +783,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          async: S.optional(S.Boolean),
           agentUserId: S.optional(S.String),
+          async: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RequestSyncDevicesRequest" });
     case 1:
@@ -831,20 +831,20 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultNames: S.optional(__S(160, __c5, 0)),
-          name: S.optional(S.String),
-          nicknames: S.optional(__S(160, __c5, 0)),
-        }),
-      ).annotate({ identifier: "DeviceNames" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           swVersion: S.optional(S.String),
           model: S.optional(S.String),
           manufacturer: S.optional(S.String),
           hwVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          nicknames: S.optional(__S(160, __c5, 0)),
+          defaultNames: S.optional(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "DeviceNames" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -857,18 +857,18 @@ function __c8(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          deviceInfo: S.optional(__S(258, __c8, 2)),
           type: S.optional(S.String),
-          name: S.optional(__S(258, __c8, 2)),
-          roomHint: S.optional(S.String),
-          customData: S.optional(__S(128, __c4, 0)),
+          attributes: S.optional(__S(128, __c4, 0)),
           structureHint: S.optional(S.String),
-          deviceInfo: S.optional(__S(259, __c8, 3)),
+          customData: S.optional(__S(128, __c4, 0)),
+          name: S.optional(__S(259, __c8, 3)),
           notificationSupportedByAgent: S.optional(S.Boolean),
+          willReportState: S.optional(S.Boolean),
+          roomHint: S.optional(S.String),
           traits: S.optional(__S(160, __c5, 0)),
           otherDeviceIds: S.optional(__S(261, __c8, 5)),
           id: S.optional(S.String),
-          willReportState: S.optional(S.Boolean),
-          attributes: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "Device" });
     case 7:
@@ -883,8 +883,8 @@ function __c8(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          payload: S.optional(__S(264, __c8, 8)),
           requestId: S.optional(S.String),
+          payload: S.optional(__S(264, __c8, 8)),
         }),
       ).annotate({ identifier: "SyncResponse" });
   }

@@ -82,6 +82,7 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
@@ -367,6 +368,8 @@ export interface DeleteUserProfileRequest {
   anthropicWorkspaceId?: string | undefined;
 }
 export interface BetaDeletedUserProfile {
+  /** Identifier of the deleted user profile, prefixed `uprof_`. */
+  user_profile_id: string;
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile_deleted`. */
@@ -1293,6 +1296,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          user_profile_id: S.String,
           id: S.String,
           type: S.String,
         }),

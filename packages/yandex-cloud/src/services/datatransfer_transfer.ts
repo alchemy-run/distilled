@@ -1466,20 +1466,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1520,15 +1520,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobCount: S.optional(S.String),
-          processCount: S.optional(S.String),
+          jobCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          processCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ShardingUploadParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobCount: S.optional(S.String),
-          flavor: S.optional(S.String),
+          jobCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          flavor: S.optional(S.String).pipe(S.withDecodingDefaultKey("FLAVOR_UNSPECIFIED")),
           uploadShardParams: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "YcRuntime" });
@@ -1543,10 +1543,10 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tableNamespace: S.optional(S.String),
-          tableName: S.optional(S.String),
-          cursorColumn: S.optional(S.String),
-          initialState: S.optional(S.String),
+          tableNamespace: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          tableName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cursorColumn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          initialState: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IncrementalTable" });
     case 5:
@@ -1554,16 +1554,18 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maxAttempts: S.optional(S.String),
+          maxAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "RegularSnapshotSettingsRetryConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(S.String),
-          tables: S.optional(__S(101, __c3, 5)),
-          cronExpression: S.optional(S.String),
-          incrementDelaySeconds: S.optional(S.String),
+          schedule: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_UNSPECIFIED"),
+          ),
+          tables: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
+          cronExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          incrementDelaySeconds: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           retryConfig: S.optional(__S(102, __c3, 6)),
         }),
       ).annotate({ identifier: "RegularSnapshotSettings" });
@@ -1581,14 +1583,14 @@ function __c3(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          includeTables: S.optional(__S(106, __c3, 10)),
-          excludeTables: S.optional(__S(106, __c3, 10)),
+          includeTables: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
+          excludeTables: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TablesFilter" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          userDefinedSalt: S.optional(S.String),
+          userDefinedSalt: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MaskFunctionHash" });
     case 13:
@@ -1601,15 +1603,15 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tables: S.optional(__S(107, __c3, 11)),
-          columns: S.optional(__S(106, __c3, 10)),
+          columns: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
           function: S.optional(__S(109, __c3, 13)),
         }),
       ).annotate({ identifier: "MaskFieldTransformer" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          includeColumns: S.optional(__S(106, __c3, 10)),
-          excludeColumns: S.optional(__S(106, __c3, 10)),
+          includeColumns: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
+          excludeColumns: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ColumnsFilter" });
     case 16:
@@ -1622,8 +1624,8 @@ function __c3(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          nameSpace: S.optional(S.String),
-          name: S.optional(S.String),
+          nameSpace: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Table" });
     case 18:
@@ -1638,14 +1640,14 @@ function __c3(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          renameTables: S.optional(__S(115, __c3, 19)),
+          renameTables: S.optional(__S(115, __c3, 19)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "RenameTablesTransformer" });
     case 21:
       return S.suspend(() =>
         S.Struct({
           tables: S.optional(__S(107, __c3, 11)),
-          keys: S.optional(__S(106, __c3, 10)),
+          keys: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ReplacePrimaryKeyTransformer" });
     case 22:
@@ -1653,7 +1655,7 @@ function __c3(j: number): any {
         S.Struct({
           tables: S.optional(__S(107, __c3, 11)),
           columns: S.optional(__S(111, __c3, 15)),
-          skipUtcConversion: S.optional(S.Boolean),
+          skipUtcConversion: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ToStringTransformer" });
     case 23:
@@ -1662,23 +1664,23 @@ function __c3(j: number): any {
           columns: S.optional(__S(111, __c3, 15)),
           random: S.optional(__S(104, __c3, 8)),
           tables: S.optional(__S(107, __c3, 11)),
-          shardsCount: S.optional(S.String),
+          shardsCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "SharderTransformer" });
     case 24:
       return S.suspend(() =>
         S.Struct({
           tables: S.optional(__S(107, __c3, 11)),
-          columns: S.optional(__S(106, __c3, 10)),
-          splitter: S.optional(S.String),
+          columns: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
+          splitter: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TableSplitterTransformer" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           tables: S.optional(__S(107, __c3, 11)),
-          filter: S.optional(S.String),
-          filters: S.optional(__S(106, __c3, 10)),
+          filter: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          filters: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "FilterRowsTransformer" });
     case 26:
@@ -1699,13 +1701,13 @@ function __c3(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          transformers: S.optional(__S(123, __c3, 27)),
+          transformers: S.optional(__S(123, __c3, 27)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Transformation" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          includeObjects: S.optional(__S(106, __c3, 10)),
+          includeObjects: S.optional(__S(106, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DataObjects" });
   }
@@ -1766,7 +1768,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          caCertificate: S.String,
+          caCertificate: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TLSConfig" });
     case 1:
@@ -1779,17 +1781,17 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          port: S.String,
-          subnetId: S.String,
-          hosts: __S(106, __c3, 10),
+          port: S.String.pipe(S.withDecodingDefaultKey("0")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          hosts: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
           tlsMode: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "OnPremiseMysql" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.String,
-          subnetId: S.String,
+          connectionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConnectionManagerConnection" });
     case 4:
@@ -1809,70 +1811,78 @@ function __c7(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          view: S.String,
-          routine: S.String,
-          trigger: S.String,
-          tables: S.String,
+          view: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          routine: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          trigger: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          tables: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "MysqlObjectTransferSettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(228, __c7, 4)),
-          database: S.String,
-          user: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
-          timezone: S.String,
+          timezone: S.String.pipe(S.withDecodingDefaultKey("")),
           objectTransferSettings: S.optional(__S(230, __c7, 6)),
-          includeTablesRegex: __S(106, __c3, 10),
-          excludeTablesRegex: __S(106, __c3, 10),
-          securityGroups: __S(106, __c3, 10),
-          serviceDatabase: S.String,
+          includeTablesRegex: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          excludeTablesRegex: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          serviceDatabase: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MysqlSource" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          sequence: S.String,
-          sequenceOwnedBy: S.String,
-          table: S.String,
-          primaryKey: S.String,
-          fkConstraint: S.String,
-          defaultValues: S.String,
-          constraint: S.String,
-          index: S.String,
-          view: S.String,
-          function: S.String,
-          trigger: S.String,
-          type: S.String,
-          rule: S.String,
-          collation: S.String,
-          policy: S.String,
-          cast: S.String,
-          materializedView: S.String,
-          sequenceSet: S.String,
+          sequence: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          sequenceOwnedBy: S.String.pipe(
+            S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED"),
+          ),
+          table: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          primaryKey: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          fkConstraint: S.String.pipe(
+            S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED"),
+          ),
+          defaultValues: S.String.pipe(
+            S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED"),
+          ),
+          constraint: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          index: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          view: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          function: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          trigger: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          type: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          rule: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          collation: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          policy: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          cast: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
+          materializedView: S.String.pipe(
+            S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED"),
+          ),
+          sequenceSet: S.String.pipe(S.withDecodingDefaultKey("OBJECT_TRANSFER_STAGE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "PostgresObjectTransferSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(228, __c7, 4)),
-          database: S.String,
-          user: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
-          includeTables: __S(106, __c3, 10),
-          excludeTables: __S(106, __c3, 10),
-          slotByteLagLimit: S.String,
-          serviceSchema: S.String,
-          collapseInheritTable: S.Boolean,
+          includeTables: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          excludeTables: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          slotByteLagLimit: S.String.pipe(S.withDecodingDefaultKey("0")),
+          serviceSchema: S.String.pipe(S.withDecodingDefaultKey("")),
+          collapseInheritTable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           objectTransferSettings: S.optional(__S(232, __c7, 8)),
-          securityGroups: __S(106, __c3, 10),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PostgresSource" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.String,
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AuthenticationMethodServiceAccount" });
     case 11:
@@ -1884,10 +1894,10 @@ function __c7(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          instance: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          instance: S.String.pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(225, __c7, 1)),
-          subnetId: S.String,
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OnPremiseYDB" });
     case 13:
@@ -1900,15 +1910,15 @@ function __c7(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          instance: S.String,
-          paths: __S(106, __c3, 10),
-          serviceAccountId: S.String,
-          subnetId: S.String,
-          saKeyContent: S.String,
-          securityGroups: __S(106, __c3, 10),
-          changefeedCustomName: S.String,
-          changefeedCustomConsumerName: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          instance: S.String.pipe(S.withDecodingDefaultKey("")),
+          paths: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          saKeyContent: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          changefeedCustomName: S.String.pipe(S.withDecodingDefaultKey("")),
+          changefeedCustomConsumerName: S.String.pipe(S.withDecodingDefaultKey("")),
           authentication: S.optional(__S(235, __c7, 11)),
           ydbConnection: S.optional(__S(237, __c7, 13)),
         }),
@@ -1918,11 +1928,11 @@ function __c7(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          type: S.String,
-          key: S.Boolean,
-          required: S.Boolean,
-          path: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("COLUMN_TYPE_UNSPECIFIED")),
+          key: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          required: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ColSchema" });
     case 17:
@@ -1930,7 +1940,7 @@ function __c7(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(241, __c7, 17),
+          fields: __S(241, __c7, 17).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "FieldList" });
     case 19:
@@ -1944,15 +1954,15 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataSchema: S.optional(__S(243, __c7, 19)),
-          nullKeysAllowed: S.Boolean,
-          addRestColumn: S.Boolean,
-          unescapeStringValues: S.Boolean,
+          nullKeysAllowed: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          addRestColumn: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          unescapeStringValues: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GenericParserCommon" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          user: S.String,
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "BasicAuthSR" });
@@ -1966,7 +1976,7 @@ function __c7(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          schemaRegistryUrl: S.String,
+          schemaRegistryUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(225, __c7, 1)),
           auth: S.optional(__S(246, __c7, 22)),
         }),
@@ -1974,14 +1984,22 @@ function __c7(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          json: S.String,
-          protobuf: S.String,
+          json: S.String.pipe(
+            S.withDecodingDefaultKey(
+              "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_UNSPECIFIED",
+            ),
+          ),
+          protobuf: S.String.pipe(
+            S.withDecodingDefaultKey(
+              "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_UNSPECIFIED",
+            ),
+          ),
         }),
       ).annotate({ identifier: "SchemaRegistryTableNamePolicyDerived" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          tableName: S.String,
+          tableName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SchemaRegistryTableNamePolicyManual" });
     case 26:
@@ -1995,7 +2013,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           confluentSchemaRegistryConnection: S.optional(__S(247, __c7, 23)),
-          isGenerateUpdates: S.Boolean,
+          isGenerateUpdates: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           tableNamePolicy: S.optional(__S(250, __c7, 26)),
         }),
       ).annotate({ identifier: "ConfluentSchemaRegistryParser" });
@@ -2018,18 +2036,18 @@ function __c7(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          databaseId: S.String,
-          stream: S.String,
+          databaseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          stream: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ManagedYDS" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          stream: S.String,
-          instance: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          stream: S.String.pipe(S.withDecodingDefaultKey("")),
+          instance: S.String.pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(225, __c7, 1)),
-          subnetId: S.String,
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OnPremiseYDS" });
   }
@@ -2046,16 +2064,16 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          stream: S.String,
-          serviceAccountId: S.String,
-          supportedCodecs: __S(239, __c7, 15),
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          stream: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          supportedCodecs: __S(239, __c7, 15).pipe(S.withDecodingDefaultKey([])),
           parser: S.optional(__S(252, __c7, 28)),
-          allowTtlRewind: S.Boolean,
-          endpoint: S.String,
-          subnetId: S.String,
-          securityGroups: __S(106, __c3, 10),
-          consumer: S.String,
+          allowTtlRewind: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          consumer: S.String.pipe(S.withDecodingDefaultKey("")),
           authentication: S.optional(__S(253, __c7, 29)),
           ydbConnection: S.optional(__S(256, __c8, 0)),
         }),
@@ -2063,8 +2081,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          brokerUrls: __S(106, __c3, 10),
-          subnetId: S.String,
+          brokerUrls: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "OnPremiseKafka" });
@@ -2079,8 +2097,8 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          user: S.String,
-          mechanism: S.String,
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
+          mechanism: S.String.pipe(S.withDecodingDefaultKey("KAFKA_MECHANISM_UNSPECIFIED")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "KafkaSaslSecurity" });
@@ -2094,12 +2112,12 @@ function __c8(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          cloudFunction: S.String,
-          numberOfRetries: S.String,
-          bufferSize: S.String,
-          bufferFlushInterval: S.String,
-          invocationTimeout: S.String,
-          serviceAccountId: S.String,
+          cloudFunction: S.String.pipe(S.withDecodingDefaultKey("")),
+          numberOfRetries: S.String.pipe(S.withDecodingDefaultKey("0")),
+          bufferSize: S.String.pipe(S.withDecodingDefaultKey("")),
+          bufferFlushInterval: S.String.pipe(S.withDecodingDefaultKey("")),
+          invocationTimeout: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DataTransformationOptions" });
     case 7:
@@ -2107,27 +2125,27 @@ function __c8(j: number): any {
         S.Struct({
           connection: S.optional(__S(259, __c8, 3)),
           auth: S.optional(__S(261, __c8, 5)),
-          securityGroups: __S(106, __c3, 10),
-          topicName: S.String,
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          topicName: S.String.pipe(S.withDecodingDefaultKey("")),
           transformer: S.optional(__S(262, __c8, 6)),
           parser: S.optional(__S(252, __c7, 28)),
-          topicNames: __S(106, __c3, 10),
+          topicNames: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "KafkaSource" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(106, __c3, 10),
-          port: S.String,
-          replicaSet: S.String,
+          hosts: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          port: S.String.pipe(S.withDecodingDefaultKey("0")),
+          replicaSet: S.String.pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "OnPremiseMongo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.String,
-          replicaSet: S.String,
+          connectionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          replicaSet: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MongoConnectionManagerConnection" });
     case 10:
@@ -2136,9 +2154,9 @@ function __c8(j: number): any {
           mdbClusterId: S.optional(S.String),
           onPremise: S.optional(__S(264, __c8, 8)),
           connectionManagerConnection: S.optional(__S(265, __c8, 9)),
-          user: S.String,
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
-          authSource: S.String,
+          authSource: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MongoConnectionOptions" });
     case 11:
@@ -2150,8 +2168,8 @@ function __c8(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          databaseName: S.String,
-          collectionName: S.String,
+          databaseName: S.String.pipe(S.withDecodingDefaultKey("")),
+          collectionName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MongoCollection" });
     case 13:
@@ -2160,18 +2178,18 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(267, __c8, 11)),
-          subnetId: S.String,
-          collections: __S(269, __c8, 13),
-          excludedCollections: __S(269, __c8, 13),
-          secondaryPreferredMode: S.Boolean,
-          securityGroups: __S(106, __c3, 10),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          collections: __S(269, __c8, 13).pipe(S.withDecodingDefaultKey([])),
+          excludedCollections: __S(269, __c8, 13).pipe(S.withDecodingDefaultKey([])),
+          secondaryPreferredMode: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MongoSource" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          hosts: __S(106, __c3, 10),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          hosts: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseShard" });
     case 16:
@@ -2179,9 +2197,9 @@ function __c8(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(272, __c8, 16),
-          httpPort: S.String,
-          nativePort: S.String,
+          shards: __S(272, __c8, 16).pipe(S.withDecodingDefaultKey([])),
+          httpPort: S.String.pipe(S.withDecodingDefaultKey("0")),
+          nativePort: S.String.pipe(S.withDecodingDefaultKey("0")),
           tlsMode: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "OnPremiseClickhouse" });
@@ -2191,9 +2209,9 @@ function __c8(j: number): any {
           onPremise: S.optional(__S(273, __c8, 17)),
           connectionManagerConnection: S.optional(__S(227, __c7, 3)),
           mdbClusterId: S.optional(S.String),
-          user: S.String,
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
-          database: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConnectionOptions" });
     case 19:
@@ -2206,46 +2224,46 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(275, __c8, 19)),
-          includeTables: __S(106, __c3, 10),
-          excludeTables: __S(106, __c3, 10),
-          subnetId: S.String,
-          securityGroups: __S(106, __c3, 10),
-          clickhouseClusterName: S.String,
+          includeTables: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          excludeTables: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          clickhouseClusterName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseSource" });
     case 21:
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(228, __c7, 4)),
-          database: S.String,
-          user: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
-          sqlMode: S.String,
-          skipConstraintChecks: S.Boolean,
-          timezone: S.String,
-          cleanupPolicy: S.String,
-          serviceDatabase: S.String,
-          securityGroups: __S(106, __c3, 10),
-          isSchemaMigrationDisabled: S.Boolean,
+          sqlMode: S.String.pipe(S.withDecodingDefaultKey("")),
+          skipConstraintChecks: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          timezone: S.String.pipe(S.withDecodingDefaultKey("")),
+          cleanupPolicy: S.String.pipe(S.withDecodingDefaultKey("CLEANUP_POLICY_UNSPECIFIED")),
+          serviceDatabase: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          isSchemaMigrationDisabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MysqlTarget" });
     case 22:
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(228, __c7, 4)),
-          database: S.String,
-          user: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
-          cleanupPolicy: S.String,
-          securityGroups: __S(106, __c3, 10),
-          isSchemaMigrationDisabled: S.Boolean,
+          cleanupPolicy: S.String.pipe(S.withDecodingDefaultKey("CLEANUP_POLICY_UNSPECIFIED")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          isSchemaMigrationDisabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "PostgresTarget" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          fromName: S.String,
-          toName: S.String,
+          fromName: S.String.pipe(S.withDecodingDefaultKey("")),
+          toName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AltName" });
     case 24:
@@ -2253,7 +2271,7 @@ function __c8(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          columnName: S.String,
+          columnName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseShardingColumnValueHash" });
     case 26:
@@ -2266,7 +2284,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           columnValue: S.optional(__S(282, __c8, 26)),
-          shardName: S.String,
+          shardName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseShardingColumnValueMappingValueToShard" });
     case 28:
@@ -2274,8 +2292,8 @@ function __c8(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          columnName: S.String,
-          mapping: __S(284, __c8, 28),
+          columnName: S.String.pipe(S.withDecodingDefaultKey("")),
+          mapping: __S(284, __c8, 28).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseShardingColumnValueMapping" });
     case 30:
@@ -2291,13 +2309,15 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(275, __c8, 19)),
-          subnetId: S.String,
-          altNames: __S(280, __c8, 24),
-          cleanupPolicy: S.String,
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          altNames: __S(280, __c8, 24).pipe(S.withDecodingDefaultKey([])),
+          cleanupPolicy: S.String.pipe(
+            S.withDecodingDefaultKey("CLICKHOUSE_CLEANUP_POLICY_UNSPECIFIED"),
+          ),
           sharding: S.optional(__S(286, __c8, 30)),
-          isSchemaMigrationDisabled: S.Boolean,
-          clickhouseClusterName: S.String,
-          securityGroups: __S(106, __c3, 10),
+          isSchemaMigrationDisabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          clickhouseClusterName: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseTarget" });
   }
@@ -2307,17 +2327,19 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          instance: S.String,
-          path: S.String,
-          serviceAccountId: S.String,
-          cleanupPolicy: S.String,
-          subnetId: S.String,
-          saKeyContent: S.String,
-          securityGroups: __S(106, __c3, 10),
-          isTableColumnOriented: S.Boolean,
-          defaultCompression: S.String,
-          isSchemaMigrationDisabled: S.Boolean,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          instance: S.String.pipe(S.withDecodingDefaultKey("")),
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cleanupPolicy: S.String.pipe(S.withDecodingDefaultKey("YDB_CLEANUP_POLICY_UNSPECIFIED")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          saKeyContent: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          isTableColumnOriented: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          defaultCompression: S.String.pipe(
+            S.withDecodingDefaultKey("YDB_DEFAULT_COMPRESSION_UNSPECIFIED"),
+          ),
+          isSchemaMigrationDisabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           authentication: S.optional(__S(235, __c7, 11)),
           ydbConnection: S.optional(__S(237, __c7, 13)),
         }),
@@ -2325,8 +2347,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          topicName: S.String,
-          saveTxOrder: S.Boolean,
+          topicName: S.String.pipe(S.withDecodingDefaultKey("")),
+          saveTxOrder: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "KafkaTargetTopic" });
     case 2:
@@ -2339,8 +2361,8 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          value: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DebeziumSerializerParameter" });
     case 4:
@@ -2348,7 +2370,7 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          serializerParameters: __S(292, __c9, 4),
+          serializerParameters: __S(292, __c9, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SerializerDebezium" });
     case 6:
@@ -2364,7 +2386,7 @@ function __c9(j: number): any {
         S.Struct({
           connection: S.optional(__S(259, __c8, 3)),
           auth: S.optional(__S(261, __c8, 5)),
-          securityGroups: __S(106, __c3, 10),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
           topicSettings: S.optional(__S(290, __c9, 2)),
           serializer: S.optional(__S(294, __c9, 6)),
         }),
@@ -2373,17 +2395,17 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(267, __c8, 11)),
-          database: S.String,
-          cleanupPolicy: S.String,
-          subnetId: S.String,
-          securityGroups: __S(106, __c3, 10),
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          cleanupPolicy: S.String.pipe(S.withDecodingDefaultKey("CLEANUP_POLICY_UNSPECIFIED")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MongoTarget" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          columns: __S(106, __c3, 10),
+          type: S.String.pipe(S.withDecodingDefaultKey("METRIKA_STREAM_TYPE_UNSPECIFIED")),
+          columns: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MetrikaStream" });
     case 10:
@@ -2391,23 +2413,25 @@ function __c9(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          counterIds: __S(106, __c3, 10),
+          counterIds: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
           token: S.optional(__S(229, __c7, 5)),
-          streams: __S(298, __c9, 10),
+          streams: __S(298, __c9, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MetrikaSource" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          database: S.String,
-          stream: S.String,
-          serviceAccountId: S.String,
-          saveTxOrder: S.Boolean,
-          compressionCodec: S.String,
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          stream: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          saveTxOrder: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          compressionCodec: S.String.pipe(
+            S.withDecodingDefaultKey("YDS_COMPRESSION_CODEC_UNSPECIFIED"),
+          ),
           serializer: S.optional(__S(294, __c9, 6)),
-          endpoint: S.String,
-          subnetId: S.String,
-          securityGroups: __S(106, __c3, 10),
+          endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityGroups: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
           authentication: S.optional(__S(253, __c7, 29)),
           ydbConnection: S.optional(__S(256, __c8, 0)),
         }),
@@ -2435,32 +2459,32 @@ function __c9(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          labels: __S(99, __c3, 3),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey({})),
           settings: S.optional(__S(301, __c9, 13)),
         }),
       ).annotate({ identifier: "Endpoint" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          labels: __S(99, __c3, 3),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey({})),
           source: S.optional(__S(302, __c9, 14)),
           target: S.optional(__S(302, __c9, 14)),
           runtime: S.optional(__S(98, __c3, 2)),
-          status: S.String,
-          type: S.String,
-          warning: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("TRANSFER_STATUS_UNSPECIFIED")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TRANSFER_TYPE_UNSPECIFIED")),
+          warning: S.String.pipe(S.withDecodingDefaultKey("")),
           regularSnapshot: S.optional(__S(105, __c3, 9)),
           transformation: S.optional(__S(124, __c3, 28)),
           dataObjects: S.optional(__S(125, __c3, 29)),
-          prestable: S.Boolean,
+          prestable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           replicationRuntime: S.optional(__S(98, __c3, 2)),
         }),
       ).annotate({ identifier: "GetTransferResponse" });
@@ -2488,8 +2512,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          transfers: __S(321, __c10, 1),
-          nextPageToken: S.String,
+          transfers: __S(321, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTransfersResponse" });
   }

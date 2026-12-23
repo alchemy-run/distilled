@@ -132,63 +132,87 @@ export type StringMap = { [key: string]: string | undefined };
 export interface BackupChannel {
   /** Identifier. The fully qualified name of the BackupChannel. `projects/*\/locations/*\/backupChannels/*` */
   name?: string | undefined;
-  /** Required. Immutable. The project where Backups are allowed to be stored. The format is `projects/{projectId}` or `projects/{projectNumber}`. */
-  destinationProject?: string | undefined;
-  /** Output only. The timestamp when this BackupChannel resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. A set of custom labels supplied by user. */
-  labels?: StringMap | undefined;
-  /** Optional. User specified descriptive string for this BackupChannel. */
-  description?: string | undefined;
-  /** Output only. The project_id where Backups are allowed to be stored. Example Project ID: "my-project-id". This will be an OUTPUT_ONLY field to return the project_id of the destination project. */
-  destinationProjectId?: string | undefined;
-  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
-  uid?: string | undefined;
   /** Output only. The timestamp when this BackupChannel resource was created. */
   createTime?: string | undefined;
   /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a BackupChannel from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform BackupChannel updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackupChannel`, and systems are expected to put that etag in the request to `UpdateBackupChannel` or `DeleteBackupChannel` to ensure that their change will be applied to the same version of the resource. */
   etag?: string | undefined;
+  /** Optional. User specified descriptive string for this BackupChannel. */
+  description?: string | undefined;
+  /** Required. Immutable. The project where Backups are allowed to be stored. The format is `projects/{projectId}` or `projects/{projectNumber}`. */
+  destinationProject?: string | undefined;
+  /** Output only. The project_id where Backups are allowed to be stored. Example Project ID: "my-project-id". This will be an OUTPUT_ONLY field to return the project_id of the destination project. */
+  destinationProjectId?: string | undefined;
+  /** Optional. A set of custom labels supplied by user. */
+  labels?: StringMap | undefined;
+  /** Output only. The timestamp when this BackupChannel resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
+  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupChannelsRequest extends BackupChannel {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The client-provided short name for the BackupChannel resource. This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of BackupChannels in this location If the user does not provide a name, a uuid will be used as the name. */
-  backupChannelId?: string | undefined;
   /** Required. The location within which to create the BackupChannel. Format: `projects/*\/locations/*` */
   parent: string;
+  /** Optional. The client-provided short name for the BackupChannel resource. This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of BackupChannels in this location If the user does not provide a name, a uuid will be used as the name. */
+  backupChannelId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
 /** RetentionPolicy defines a Backup retention policy for a BackupPlan. */
 export interface RetentionPolicy {
-  /** Optional. The default maximum age of a Backup created via this BackupPlan. This field MUST be an integer value >= 0 and <= 365. If specified, a Backup created under this BackupPlan will be automatically deleted after its age reaches (create_time + backup_retain_days). If not specified, Backups created under this BackupPlan will NOT be subject to automatic deletion. Updating this field does NOT affect existing Backups under it. Backups created AFTER a successful update will automatically pick up the new value. NOTE: backup_retain_days must be >= backup_delete_lock_days. If cron_schedule is defined, then this must be <= 360 * the creation interval. If rpo_config is defined, then this must be <= 360 * target_rpo_minutes / (1440minutes/day). Default: 0 (no automatic deletion) */
-  backupRetainDays?: number | undefined;
   /** Optional. Minimum age for Backups created via this BackupPlan (in days). This field MUST be an integer value between 0-90 (inclusive). A Backup created under this BackupPlan will NOT be deletable until it reaches Backup's (create_time + backup_delete_lock_days). Updating this field of a BackupPlan does NOT affect existing Backups under it. Backups created AFTER a successful update will inherit the new value. Default: 0 (no delete blocking) */
   backupDeleteLockDays?: number | undefined;
+  /** Optional. The default maximum age of a Backup created via this BackupPlan. This field MUST be an integer value >= 0 and <= 365. If specified, a Backup created under this BackupPlan will be automatically deleted after its age reaches (create_time + backup_retain_days). If not specified, Backups created under this BackupPlan will NOT be subject to automatic deletion. Updating this field does NOT affect existing Backups under it. Backups created AFTER a successful update will automatically pick up the new value. NOTE: backup_retain_days must be >= backup_delete_lock_days. If cron_schedule is defined, then this must be <= 360 * the creation interval. If rpo_config is defined, then this must be <= 360 * target_rpo_minutes / (1440minutes/day). Default: 0 (no automatic deletion) */
+  backupRetainDays?: number | undefined;
   /** Optional. This flag denotes whether the retention policy of this BackupPlan is locked. If set to True, no further update is allowed on this policy, including the `locked` field itself. Default: False */
   locked?: boolean | undefined;
+}
+/** Defined a customer managed encryption key that will be used to encrypt Backup artifacts. */
+export interface EncryptionKey {
+  /** Optional. Google Cloud KMS encryption key. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
+  gcpKmsEncryptionKey?: string | undefined;
+}
+export type StringList = Array<string>;
+/** A list of Kubernetes Namespaces. */
+export interface Namespaces {
+  /** Optional. A list of Kubernetes Namespaces. */
+  namespaces?: StringList | undefined;
+}
+/** A single Kubernetes label-value pair. */
+export interface Label {
+  /** Optional. The key/name of the label. */
+  key?: string | undefined;
+  /** Optional. The value of the label. */
+  value?: string | undefined;
+}
+export type LabelList = Array<Label>;
+/** A list of Kubernetes labels. */
+export interface ResourceLabels {
+  /** Optional. A list of Kubernetes label-value pairs. */
+  resourceLabels?: LabelList | undefined;
 }
 /** A reference to a namespaced resource in Kubernetes. */
 export interface NamespacedName {
@@ -203,48 +227,24 @@ export interface NamespacedNames {
   /** Optional. A list of namespaced Kubernetes resources. */
   namespacedNames?: NamespacedNameList | undefined;
 }
-/** A single Kubernetes label-value pair. */
-export interface Label {
-  /** Optional. The value of the label. */
-  value?: string | undefined;
-  /** Optional. The key/name of the label. */
-  key?: string | undefined;
-}
-export type LabelList = Array<Label>;
-/** A list of Kubernetes labels. */
-export interface ResourceLabels {
-  /** Optional. A list of Kubernetes label-value pairs. */
-  resourceLabels?: LabelList | undefined;
-}
-/** Defined a customer managed encryption key that will be used to encrypt Backup artifacts. */
-export interface EncryptionKey {
-  /** Optional. Google Cloud KMS encryption key. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
-  gcpKmsEncryptionKey?: string | undefined;
-}
-export type StringList = Array<string>;
-/** A list of Kubernetes Namespaces. */
-export interface Namespaces {
-  /** Optional. A list of Kubernetes Namespaces. */
-  namespaces?: StringList | undefined;
-}
 /** BackupConfig defines the configuration of Backups created via this BackupPlan. */
 export interface BackupConfig {
-  /** If True, include all namespaced resources */
-  allNamespaces?: boolean | undefined;
-  /** If set, include just the resources referenced by the listed ProtectedApplications. */
-  selectedApplications?: NamespacedNames | undefined;
-  /** If set, the list of labels whose constituent namespaces were included in the Backup. */
-  selectedNamespaceLabels?: ResourceLabels | undefined;
   /** Optional. This defines a customer managed encryption key that will be used to encrypt the "config" portion (the Kubernetes resources) of Backups created via this plan. Default (empty): Config backup artifacts will not be encrypted. */
   encryptionKey?: EncryptionKey | undefined;
-  /** Optional. If false, Backups will fail when Backup for GKE detects Kubernetes configuration that is non-standard or requires additional setup to restore. Default: False */
-  permissiveMode?: boolean | undefined;
+  /** If set, include just the resources in the listed namespaces. */
+  selectedNamespaces?: Namespaces | undefined;
   /** Optional. This flag specifies whether volume data should be backed up when PVCs are included in the scope of a Backup. Default: False */
   includeVolumeData?: boolean | undefined;
   /** Optional. This flag specifies whether Kubernetes Secret resources should be included when they fall into the scope of Backups. Default: False */
   includeSecrets?: boolean | undefined;
-  /** If set, include just the resources in the listed namespaces. */
-  selectedNamespaces?: Namespaces | undefined;
+  /** If set, the list of labels whose constituent namespaces were included in the Backup. */
+  selectedNamespaceLabels?: ResourceLabels | undefined;
+  /** If True, include all namespaced resources */
+  allNamespaces?: boolean | undefined;
+  /** If set, include just the resources referenced by the listed ProtectedApplications. */
+  selectedApplications?: NamespacedNames | undefined;
+  /** Optional. If false, Backups will fail when Backup for GKE detects Kubernetes configuration that is non-standard or requires additional setup to restore. Default: False */
+  permissiveMode?: boolean | undefined;
 }
 export type BackupPlanStateEnum =
   | "STATE_UNSPECIFIED"
@@ -256,21 +256,21 @@ export type BackupPlanStateEnum =
   | "DELETING";
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Gkebackup_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   year?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
 }
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
   /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
   seconds?: number | undefined;
   /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
   hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
   /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
   minutes?: number | undefined;
 }
@@ -293,16 +293,16 @@ export interface DayOfWeekList {
 }
 /** Defines a time window during which no backup should happen. All time and date are in UTC. */
 export interface ExclusionWindow {
-  /** Required. Specifies duration of the window. Duration must be >= 5 minutes and < (target RPO - 20 minutes). Additional restrictions based on the recurrence type to allow some time for backup to happen: - single_occurrence_date: no restriction, but UI may warn about this when duration >= target RPO - daily window: duration < 24 hours - weekly window: - days of week includes all seven days of a week: duration < 24 hours - all other weekly window: duration < 168 hours (i.e., 24 * 7 hours) */
-  duration?: string | undefined;
-  /** The exclusion window occurs every day if set to "True". Specifying this field to "False" is an error. */
-  daily?: boolean | undefined;
   /** No recurrence. The exclusion window occurs only once and on this date in UTC. */
   singleOccurrenceDate?: Gkebackup_Date | undefined;
+  /** The exclusion window occurs every day if set to "True". Specifying this field to "False" is an error. */
+  daily?: boolean | undefined;
   /** Optional. Specifies the start time of the window using time of the day in UTC. */
   startTime?: TimeOfDay | undefined;
   /** The exclusion window occurs on these days of each week in UTC. */
   daysOfWeek?: DayOfWeekList | undefined;
+  /** Required. Specifies duration of the window. Duration must be >= 5 minutes and < (target RPO - 20 minutes). Additional restrictions based on the recurrence type to allow some time for backup to happen: - single_occurrence_date: no restriction, but UI may warn about this when duration >= target RPO - daily window: duration < 24 hours - weekly window: - days of week includes all seven days of a week: duration < 24 hours - all other weekly window: duration < 168 hours (i.e., 24 * 7 hours) */
+  duration?: string | undefined;
 }
 export type ExclusionWindowList = Array<ExclusionWindow>;
 /** Defines RPO scheduling configuration for automatically creating Backups via this BackupPlan. */
@@ -314,12 +314,12 @@ export interface RpoConfig {
 }
 /** Defines scheduling parameters for automatically creating Backups via this BackupPlan. */
 export interface Schedule {
-  /** Output only. Start time of next scheduled backup under this BackupPlan by either cron_schedule or rpo config. */
-  nextScheduledBackupTime?: string | undefined;
-  /** Optional. Defines the RPO schedule configuration for this BackupPlan. This is mutually exclusive with the cron_schedule field since at most one schedule can be defined for a BackupPLan. If this is defined, then backup_retain_days must also be defined. Default (empty): no automatic backup creation will occur. */
-  rpoConfig?: RpoConfig | undefined;
   /** Optional. This flag denotes whether automatic Backup creation is paused for this BackupPlan. Default: False */
   paused?: boolean | undefined;
+  /** Optional. Defines the RPO schedule configuration for this BackupPlan. This is mutually exclusive with the cron_schedule field since at most one schedule can be defined for a BackupPLan. If this is defined, then backup_retain_days must also be defined. Default (empty): no automatic backup creation will occur. */
+  rpoConfig?: RpoConfig | undefined;
+  /** Output only. Start time of next scheduled backup under this BackupPlan by either cron_schedule or rpo config. */
+  nextScheduledBackupTime?: string | undefined;
   /** Optional. A standard [cron](https://wikipedia.com/wiki/cron) string that defines a repeating schedule for creating Backups via this BackupPlan. This is mutually exclusive with the rpo_config field since at most one schedule can be defined for a BackupPlan. If this is defined, then backup_retain_days must also be defined. Default (empty): no automatic backup creation will occur. */
   cronSchedule?: string | undefined;
 }
@@ -327,44 +327,44 @@ export interface Schedule {
 export interface BackupPlan {
   /** Output only. Human-readable description of why BackupPlan is in the current `state`. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
   stateReason?: string | undefined;
-  /** Output only. The timestamp when this BackupPlan resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. RetentionPolicy governs lifecycle of Backups created under this plan. */
-  retentionPolicy?: RetentionPolicy | undefined;
-  /** Output only. A number that represents the current risk level of this BackupPlan from RPO perspective with 1 being no risk and 5 being highest risk. */
-  rpoRiskLevel?: number | undefined;
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup plan from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform BackupPlan updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackupPlan`, and systems are expected to put that etag in the request to `UpdateBackupPlan` or `DeleteBackupPlan` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
-  /** Output only. Completion time of the last successful Backup. This is sourced from a successful Backup's complete_time field. This field is added to maintain consistency with BackupPlanBinding to display last successful backup time. */
-  lastSuccessfulBackupTime?: string | undefined;
-  /** Optional. Defines the configuration of Backups created via this BackupPlan. */
-  backupConfig?: BackupConfig | undefined;
-  /** Output only. The number of user managed namespaces backed up in the last successful Backup created via this BackupPlan. */
-  protectedNamespaceCount?: number | undefined;
-  /** Output only. Identifier. The full name of the BackupPlan resource. Format: `projects/*\/locations/*\/backupPlans/*` */
-  name?: string | undefined;
-  /** Output only. State of the BackupPlan. This State field reflects the various stages a BackupPlan can be in during the Create operation. It will be set to "DEACTIVATED" if the BackupPlan is deactivated on an Update */
-  state?: BackupPlanStateEnum | (string & {}) | undefined;
-  /** Optional. A set of custom labels supplied by user. */
-  labels?: StringMap | undefined;
-  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
-  uid?: string | undefined;
   /** Optional. User specified descriptive string for this BackupPlan. */
   description?: string | undefined;
-  /** Optional. This flag indicates whether this BackupPlan has been deactivated. Setting this field to True locks the BackupPlan such that no further updates will be allowed (except deletes), including the deactivated field itself. It also prevents any new Backups from being created via this BackupPlan (including scheduled Backups). Default: False */
-  deactivated?: boolean | undefined;
-  /** Optional. Defines a schedule for automatic Backup creation via this BackupPlan. */
-  backupSchedule?: Schedule | undefined;
+  /** Optional. RetentionPolicy governs lifecycle of Backups created under this plan. */
+  retentionPolicy?: RetentionPolicy | undefined;
+  /** Optional. A set of custom labels supplied by user. */
+  labels?: StringMap | undefined;
+  /** Optional. Defines the configuration of Backups created via this BackupPlan. */
+  backupConfig?: BackupConfig | undefined;
   /** Output only. Human-readable description of why the BackupPlan is in the current rpo_risk_level and action items if any. */
   rpoRiskReason?: string | undefined;
-  /** Output only. The fully qualified name of the BackupChannel to be used to create a backup. This field is set only if the cluster being backed up is in a different project. `projects/*\/locations/*\/backupChannels/*` */
-  backupChannel?: string | undefined;
-  /** Required. Immutable. The source cluster from which Backups will be created via this BackupPlan. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` */
-  cluster?: string | undefined;
-  /** Output only. The number of Kubernetes Pods backed up in the last successful Backup created via this BackupPlan. */
-  protectedPodCount?: number | undefined;
   /** Output only. The timestamp when this BackupPlan resource was created. */
   createTime?: string | undefined;
+  /** Output only. State of the BackupPlan. This State field reflects the various stages a BackupPlan can be in during the Create operation. It will be set to "DEACTIVATED" if the BackupPlan is deactivated on an Update */
+  state?: BackupPlanStateEnum | (string & {}) | undefined;
+  /** Output only. The timestamp when this BackupPlan resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The number of user managed namespaces backed up in the last successful Backup created via this BackupPlan. */
+  protectedNamespaceCount?: number | undefined;
+  /** Output only. The fully qualified name of the BackupChannel to be used to create a backup. This field is set only if the cluster being backed up is in a different project. `projects/*\/locations/*\/backupChannels/*` */
+  backupChannel?: string | undefined;
+  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
+  uid?: string | undefined;
+  /** Output only. The number of Kubernetes Pods backed up in the last successful Backup created via this BackupPlan. */
+  protectedPodCount?: number | undefined;
+  /** Output only. A number that represents the current risk level of this BackupPlan from RPO perspective with 1 being no risk and 5 being highest risk. */
+  rpoRiskLevel?: number | undefined;
+  /** Required. Immutable. The source cluster from which Backups will be created via this BackupPlan. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` */
+  cluster?: string | undefined;
+  /** Optional. Defines a schedule for automatic Backup creation via this BackupPlan. */
+  backupSchedule?: Schedule | undefined;
+  /** Optional. This flag indicates whether this BackupPlan has been deactivated. Setting this field to True locks the BackupPlan such that no further updates will be allowed (except deletes), including the deactivated field itself. It also prevents any new Backups from being created via this BackupPlan (including scheduled Backups). Default: False */
+  deactivated?: boolean | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup plan from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform BackupPlan updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackupPlan`, and systems are expected to put that etag in the request to `UpdateBackupPlan` or `DeleteBackupPlan` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
+  /** Output only. Identifier. The full name of the BackupPlan resource. Format: `projects/*\/locations/*\/backupPlans/*` */
+  name?: string | undefined;
+  /** Output only. Completion time of the last successful Backup. This is sourced from a successful Backup's complete_time field. This field is added to maintain consistency with BackupPlanBinding to display last successful backup time. */
+  lastSuccessfulBackupTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPlansRequest extends BackupPlan {
   /** Selector specifying which fields to include in a partial response. */
@@ -376,23 +376,16 @@ export interface CreateProjectsLocationsBackupPlansRequest extends BackupPlan {
 }
 /** Information about the GKE cluster from which this Backup was created. */
 export interface ClusterMetadata {
-  /** Output only. The source cluster from which this Backup was created. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` This is inherited from the parent BackupPlan's cluster field. */
-  cluster?: string | undefined;
+  /** Output only. The Kubernetes server version of the source cluster. */
+  k8sVersion?: string | undefined;
   /** Output only. GKE version */
   gkeVersion?: string | undefined;
   /** Output only. Anthos version */
   anthosVersion?: string | undefined;
   /** Output only. A list of the Backup for GKE CRD versions found in the cluster. */
   backupCrdVersions?: StringMap | undefined;
-  /** Output only. The Kubernetes server version of the source cluster. */
-  k8sVersion?: string | undefined;
-}
-/** Stores information about troubleshooting doc for debugging a particular state of an operation (eg - backup/restore). This will be used by the end user to debug their operation failure scenario easily. */
-export interface TroubleshootingInfo {
-  /** Output only. URL for the troubleshooting doc which will help the user fix the failing backup/restore operation. */
-  stateReasonUri?: string | undefined;
-  /** Output only. Unique code for each backup/restore operation failure message which helps user identify the failure. */
-  stateReasonCode?: string | undefined;
+  /** Output only. The source cluster from which this Backup was created. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` This is inherited from the parent BackupPlan's cluster field. */
+  cluster?: string | undefined;
 }
 export type BackupStateEnum =
   | "STATE_UNSPECIFIED"
@@ -401,74 +394,81 @@ export type BackupStateEnum =
   | "SUCCEEDED"
   | "FAILED"
   | "DELETING";
+/** Stores information about troubleshooting doc for debugging a particular state of an operation (eg - backup/restore). This will be used by the end user to debug their operation failure scenario easily. */
+export interface TroubleshootingInfo {
+  /** Output only. Unique code for each backup/restore operation failure message which helps user identify the failure. */
+  stateReasonCode?: string | undefined;
+  /** Output only. URL for the troubleshooting doc which will help the user fix the failing backup/restore operation. */
+  stateReasonUri?: string | undefined;
+}
 /** Represents a request to perform a single point-in-time capture of some portion of the state of a GKE cluster, the record of the backup operation itself, and an anchor for the underlying artifacts that comprise the Backup (the config backup and VolumeBackups). */
 export interface Backup {
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform backup updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackup`, and systems are expected to put that etag in the request to `UpdateBackup` or `DeleteBackup` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
-  /** Optional. Minimum age for this Backup (in days). If this field is set to a non-zero value, the Backup will be "locked" against deletion (either manual or automatic deletion) for the number of days provided (measured from the creation time of the Backup). MUST be an integer value between 0-90 (inclusive). Defaults to parent BackupPlan's backup_delete_lock_days setting and may only be increased (either at creation time or in a subsequent update). */
-  deleteLockDays?: number | undefined;
-  /** Output only. Server generated global unique identifier of [UUID4](https://en.wikipedia.org/wiki/Universally_unique_identifier) */
-  uid?: string | undefined;
-  /** Output only. The total number of user managed namespaces contained in the Backup. */
-  namespaceCount?: number | undefined;
-  /** Output only. The size of the config backup in bytes. */
-  configBackupSizeBytes?: string | undefined;
-  /** Output only. The total number of Kubernetes resources included in the Backup. */
-  resourceCount?: number | undefined;
-  /** Output only. The timestamp when this Backup resource was created. */
-  createTime?: string | undefined;
-  /** Output only. If set, the list of ProtectedApplications whose resources were included in the Backup. */
-  selectedApplications?: NamespacedNames | undefined;
-  /** Output only. If set, the list of namespaces that were included in the Backup. */
-  selectedNamespaces?: Namespaces | undefined;
-  /** Output only. If True, all namespaces were included in the Backup. */
-  allNamespaces?: boolean | undefined;
-  /** Output only. If false, Backup will fail when Backup for GKE detects Kubernetes configuration that is non-standard or requires additional setup to restore. Inherited from the parent BackupPlan's permissive_mode value. */
-  permissiveMode?: boolean | undefined;
   /** Output only. Information about the GKE cluster from which this Backup was created. */
   clusterMetadata?: ClusterMetadata | undefined;
-  /** Output only. Whether or not the Backup contains volume data. Controlled by the parent BackupPlan's include_volume_data value. */
-  containsVolumeData?: boolean | undefined;
-  /** Output only. This flag indicates whether this Backup resource was created manually by a user or via a schedule in the BackupPlan. A value of True means that the Backup was created manually. */
-  manual?: boolean | undefined;
-  /** Output only. [Output Only] Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. If set, the list of labels whose constituent namespaces were included in the Backup. */
-  selectedNamespaceLabels?: ResourceLabels | undefined;
+  /** Output only. If True, all namespaces were included in the Backup. */
+  allNamespaces?: boolean | undefined;
   /** Output only. The timestamp when this Backup resource was last updated. */
   updateTime?: string | undefined;
-  /** Output only. The customer managed encryption key that was used to encrypt the Backup's artifacts. Inherited from the parent BackupPlan's encryption_key value. */
-  encryptionKey?: EncryptionKey | undefined;
-  /** Output only. The time at which an existing delete lock will expire for this backup (calculated from create_time + delete_lock_days). */
-  deleteLockExpireTime?: string | undefined;
-  /** Output only. The time at which this Backup will be automatically deleted (calculated from create_time + retain_days). */
-  retainExpireTime?: string | undefined;
-  /** Output only. Completion time of the Backup */
-  completeTime?: string | undefined;
-  /** Output only. [Output Only] Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. Information about the troubleshooting steps which will provide debugging information to the end users. */
-  troubleshootingInfo?: TroubleshootingInfo | undefined;
-  /** Output only. Identifier. The fully qualified name of the Backup. `projects/*\/locations/*\/backupPlans/*\/backups/*` */
-  name?: string | undefined;
-  /** Output only. Human-readable description of why the backup is in the current `state`. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
-  stateReason?: string | undefined;
-  /** Output only. Whether or not the Backup contains Kubernetes Secrets. Controlled by the parent BackupPlan's include_secrets value. */
-  containsSecrets?: boolean | undefined;
-  /** Output only. The total number of Kubernetes Pods contained in the Backup. */
-  podCount?: number | undefined;
-  /** Output only. The total number of volume backups contained in the Backup. */
-  volumeCount?: number | undefined;
-  /** Optional. The age (in days) after which this Backup will be automatically deleted. Must be an integer value >= 0: - If 0, no automatic deletion will occur for this Backup. - If not 0, this must be >= delete_lock_days and <= 365. Once a Backup is created, this value may only be increased. Defaults to the parent BackupPlan's backup_retain_days value. */
-  retainDays?: number | undefined;
-  /** Optional. A set of custom labels supplied by user. */
-  labels?: StringMap | undefined;
-  /** Output only. Current state of the Backup */
-  state?: BackupStateEnum | (string & {}) | undefined;
-  /** Optional. User specified descriptive string for this Backup. */
-  description?: string | undefined;
   /** Output only. The total size of the Backup in bytes = config backup size + sum(volume backup sizes) */
   sizeBytes?: string | undefined;
+  /** Output only. Whether or not the Backup contains volume data. Controlled by the parent BackupPlan's include_volume_data value. */
+  containsVolumeData?: boolean | undefined;
+  /** Output only. Whether or not the Backup contains Kubernetes Secrets. Controlled by the parent BackupPlan's include_secrets value. */
+  containsSecrets?: boolean | undefined;
+  /** Output only. If set, the list of ProtectedApplications whose resources were included in the Backup. */
+  selectedApplications?: NamespacedNames | undefined;
+  /** Output only. Server generated global unique identifier of [UUID4](https://en.wikipedia.org/wiki/Universally_unique_identifier) */
+  uid?: string | undefined;
+  /** Optional. The age (in days) after which this Backup will be automatically deleted. Must be an integer value >= 0: - If 0, no automatic deletion will occur for this Backup. - If not 0, this must be >= delete_lock_days and <= 365. Once a Backup is created, this value may only be increased. Defaults to the parent BackupPlan's backup_retain_days value. */
+  retainDays?: number | undefined;
+  /** Output only. If set, the list of labels whose constituent namespaces were included in the Backup. */
+  selectedNamespaceLabels?: ResourceLabels | undefined;
+  /** Output only. Current state of the Backup */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Output only. Information about the troubleshooting steps which will provide debugging information to the end users. */
+  troubleshootingInfo?: TroubleshootingInfo | undefined;
+  /** Output only. [Output Only] Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The timestamp when this Backup resource was created. */
+  createTime?: string | undefined;
+  /** Output only. Identifier. The fully qualified name of the Backup. `projects/*\/locations/*\/backupPlans/*\/backups/*` */
+  name?: string | undefined;
+  /** Output only. If set, the list of namespaces that were included in the Backup. */
+  selectedNamespaces?: Namespaces | undefined;
+  /** Output only. The time at which this Backup will be automatically deleted (calculated from create_time + retain_days). */
+  retainExpireTime?: string | undefined;
+  /** Output only. The time at which an existing delete lock will expire for this backup (calculated from create_time + delete_lock_days). */
+  deleteLockExpireTime?: string | undefined;
+  /** Output only. The total number of Kubernetes resources included in the Backup. */
+  resourceCount?: number | undefined;
+  /** Output only. The total number of user managed namespaces contained in the Backup. */
+  namespaceCount?: number | undefined;
+  /** Output only. Completion time of the Backup */
+  completeTime?: string | undefined;
+  /** Optional. Minimum age for this Backup (in days). If this field is set to a non-zero value, the Backup will be "locked" against deletion (either manual or automatic deletion) for the number of days provided (measured from the creation time of the Backup). MUST be an integer value between 0-90 (inclusive). Defaults to parent BackupPlan's backup_delete_lock_days setting and may only be increased (either at creation time or in a subsequent update). */
+  deleteLockDays?: number | undefined;
+  /** Output only. The total number of volume backups contained in the Backup. */
+  volumeCount?: number | undefined;
+  /** Output only. [Output Only] Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. The total number of Kubernetes Pods contained in the Backup. */
+  podCount?: number | undefined;
+  /** Optional. A set of custom labels supplied by user. */
+  labels?: StringMap | undefined;
+  /** Output only. The customer managed encryption key that was used to encrypt the Backup's artifacts. Inherited from the parent BackupPlan's encryption_key value. */
+  encryptionKey?: EncryptionKey | undefined;
+  /** Output only. The size of the config backup in bytes. */
+  configBackupSizeBytes?: string | undefined;
+  /** Optional. User specified descriptive string for this Backup. */
+  description?: string | undefined;
+  /** Output only. If false, Backup will fail when Backup for GKE detects Kubernetes configuration that is non-standard or requires additional setup to restore. Inherited from the parent BackupPlan's permissive_mode value. */
+  permissiveMode?: boolean | undefined;
+  /** Output only. This flag indicates whether this Backup resource was created manually by a user or via a schedule in the BackupPlan. A value of True means that the Backup was created manually. */
+  manual?: boolean | undefined;
+  /** Output only. Human-readable description of why the backup is in the current `state`. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
+  stateReason?: string | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform backup updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackup`, and systems are expected to put that etag in the request to `UpdateBackup` or `DeleteBackup` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPlansBackupsRequest extends Backup {
   /** Selector specifying which fields to include in a partial response. */
@@ -480,24 +480,24 @@ export interface CreateProjectsLocationsBackupPlansBackupsRequest extends Backup
 }
 /** A RestoreChannel imposes constraints on where backups can be restored. The RestoreChannel should be in the same project and region as the backups. The backups can only be restored in the `destination_project`. */
 export interface RestoreChannel {
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a RestoreChannel from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform RestoreChannel updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestoreChannel`, and systems are expected to put that etag in the request to `UpdateRestoreChannel` or `DeleteRestoreChannel` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
-  /** Optional. User specified descriptive string for this RestoreChannel. */
-  description?: string | undefined;
   /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
   uid?: string | undefined;
   /** Output only. The timestamp when this RestoreChannel was last updated. */
   updateTime?: string | undefined;
+  /** Output only. The project_id where backups will be restored. Example Project ID: "my-project-id". This will be an OUTPUT_ONLY field to return the project_id of the destination project. */
+  destinationProjectId?: string | undefined;
+  /** Optional. User specified descriptive string for this RestoreChannel. */
+  description?: string | undefined;
+  /** Optional. A set of custom labels supplied by user. */
+  labels?: StringMap | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a RestoreChannel from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform RestoreChannel updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestoreChannel`, and systems are expected to put that etag in the request to `UpdateRestoreChannel` or `DeleteRestoreChannel` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
+  /** Identifier. The fully qualified name of the RestoreChannel. `projects/*\/locations/*\/restoreChannels/*` */
+  name?: string | undefined;
   /** Required. Immutable. The project into which the backups will be restored. The format is `projects/{projectId}` or `projects/{projectNumber}`. */
   destinationProject?: string | undefined;
   /** Output only. The timestamp when this RestoreChannel was created. */
   createTime?: string | undefined;
-  /** Output only. The project_id where backups will be restored. Example Project ID: "my-project-id". This will be an OUTPUT_ONLY field to return the project_id of the destination project. */
-  destinationProjectId?: string | undefined;
-  /** Optional. A set of custom labels supplied by user. */
-  labels?: StringMap | undefined;
-  /** Identifier. The fully qualified name of the RestoreChannel. `projects/*\/locations/*\/restoreChannels/*` */
-  name?: string | undefined;
 }
 export interface CreateProjectsLocationsRestoreChannelsRequest extends RestoreChannel {
   /** Selector specifying which fields to include in a partial response. */
@@ -507,23 +507,6 @@ export interface CreateProjectsLocationsRestoreChannelsRequest extends RestoreCh
   /** Optional. The client-provided short name for the RestoreChannel resource. This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of RestoreChannels in this location If the user does not provide a name, a uuid will be used as the name. */
   restoreChannelId?: string | undefined;
 }
-export type RestorePlanStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CLUSTER_PENDING"
-  | "READY"
-  | "FAILED"
-  | "DELETING";
-export type RestoreConfigNamespacedResourceRestoreModeEnum =
-  | "NAMESPACED_RESOURCE_RESTORE_MODE_UNSPECIFIED"
-  | "DELETE_AND_RESTORE"
-  | "FAIL_ON_CONFLICT"
-  | "MERGE_SKIP_ON_CONFLICT"
-  | "MERGE_REPLACE_VOLUME_ON_CONFLICT"
-  | "MERGE_REPLACE_ON_CONFLICT";
-export type RestoreConfigClusterResourceConflictPolicyEnum =
-  | "CLUSTER_RESOURCE_CONFLICT_POLICY_UNSPECIFIED"
-  | "USE_EXISTING_VERSION"
-  | "USE_BACKUP_VERSION";
 /** This is a direct map to the Kubernetes GroupKind type [GroupKind](https://godoc.org/k8s.io/apimachinery/pkg/runtime/schema#GroupKind) and is used for identifying specific "types" of resources to restore. */
 export interface GroupKind {
   /** Optional. API group string of a Kubernetes resource, e.g. "apiextensions.k8s.io", "storage.k8s.io", etc. Note: use empty string for core API group. */
@@ -544,38 +527,15 @@ export interface RestoreOrder {
   /** Optional. Contains a list of group kind dependency pairs provided by the customer, that is used by Backup for GKE to generate a group kind restore order. */
   groupKindDependencies?: GroupKindDependencyList | undefined;
 }
-export type VolumeDataRestorePolicyBindingPolicyEnum =
-  | "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"
-  | "RESTORE_VOLUME_DATA_FROM_BACKUP"
-  | "REUSE_VOLUME_HANDLE_FROM_BACKUP"
-  | "NO_VOLUME_DATA_RESTORATION";
-export type VolumeDataRestorePolicyBindingVolumeTypeEnum =
-  | "VOLUME_TYPE_UNSPECIFIED"
-  | "GCE_PERSISTENT_DISK";
-/** Binds resources in the scope to the given VolumeDataRestorePolicy. */
-export interface VolumeDataRestorePolicyBinding {
-  /** Required. The VolumeDataRestorePolicy to apply when restoring volumes in scope. */
-  policy?: VolumeDataRestorePolicyBindingPolicyEnum | (string & {}) | undefined;
-  /** The volume type, as determined by the PVC's bound PV, to apply the policy to. */
-  volumeType?: VolumeDataRestorePolicyBindingVolumeTypeEnum | (string & {}) | undefined;
-}
-export type VolumeDataRestorePolicyBindingList = Array<VolumeDataRestorePolicyBinding>;
-export type RestoreConfigVolumeDataRestorePolicyEnum =
-  | "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"
-  | "RESTORE_VOLUME_DATA_FROM_BACKUP"
-  | "REUSE_VOLUME_HANDLE_FROM_BACKUP"
-  | "NO_VOLUME_DATA_RESTORATION";
 export type GroupKindList = Array<GroupKind>;
-/** Defines the scope of cluster-scoped resources to restore. Some group kinds are not reasonable choices for a restore, and will cause an error if selected here. Any scope selection that would restore "all valid" resources automatically excludes these group kinds. - Node - ComponentStatus - gkebackup.gke.io/BackupJob - gkebackup.gke.io/RestoreJob - metrics.k8s.io/NodeMetrics - migration.k8s.io/StorageState - migration.k8s.io/StorageVersionMigration - snapshot.storage.k8s.io/VolumeSnapshotContent - storage.k8s.io/CSINode - storage.k8s.io/VolumeAttachment Some group kinds are driven by restore configuration elsewhere, and will cause an error if selected here. - Namespace - PersistentVolume */
-export interface ClusterResourceRestoreScope {
-  /** Optional. If True, no cluster-scoped resources will be restored. This has the same restore scope as if the message is not defined. Mutually exclusive to any other field in the message. */
-  noGroupKinds?: boolean | undefined;
-  /** Optional. A list of cluster-scoped resource group kinds to restore from the backup. If specified, only the selected resources will be restored. Mutually exclusive to any other field in the message. */
-  selectedGroupKinds?: GroupKindList | undefined;
-  /** Optional. If True, all valid cluster-scoped resources will be restored. Mutually exclusive to any other field in the message. */
-  allGroupKinds?: boolean | undefined;
-  /** Optional. A list of cluster-scoped resource group kinds to NOT restore from the backup. If specified, all valid cluster-scoped resources will be restored except for those specified in the list. Mutually exclusive to any other field in the message. */
-  excludedGroupKinds?: GroupKindList | undefined;
+/** ResourceFilter specifies matching criteria to limit the scope of a change to a specific set of kubernetes resources that are selected for restoration from a backup. */
+export interface ResourceFilter {
+  /** Optional. (Filtering parameter) Any resource subject to transformation must belong to one of the listed "types". If this field is not provided, no type filtering will be performed (all resources of all types matching previous filtering parameters will be candidates for transformation). */
+  groupKinds?: GroupKindList | undefined;
+  /** Optional. This is a [JSONPath] (https://github.com/json-path/JsonPath/blob/master/README.md) expression that matches specific fields of candidate resources and it operates as a filtering parameter (resources that are not matched with this expression will not be candidates for transformation). */
+  jsonPath?: string | undefined;
+  /** Optional. (Filtering parameter) Any resource subject to transformation must be contained within one of the listed Kubernetes Namespace in the Backup. If this field is not provided, no namespace filtering will be performed (all resources in all Namespaces, including all cluster-scoped resources, will be candidates for transformation). */
+  namespaces?: StringList | undefined;
 }
 export type TransformationRuleActionOpEnum =
   | "OP_UNSPECIFIED"
@@ -587,112 +547,152 @@ export type TransformationRuleActionOpEnum =
   | "REPLACE";
 /** TransformationRuleAction defines a TransformationRule action based on the JSON Patch RFC (https://www.rfc-editor.org/rfc/rfc6902) */
 export interface TransformationRuleAction {
-  /** Optional. A string that specifies the desired value in string format to use for transformation. */
-  value?: string | undefined;
-  /** Required. op specifies the operation to perform. */
-  op?: TransformationRuleActionOpEnum | (string & {}) | undefined;
-  /** Optional. A string containing a JSON Pointer value that references the location in the target document to move the value from. */
-  fromPath?: string | undefined;
   /** Optional. A string containing a JSON-Pointer value that references a location within the target document where the operation is performed. */
   path?: string | undefined;
+  /** Optional. A string containing a JSON Pointer value that references the location in the target document to move the value from. */
+  fromPath?: string | undefined;
+  /** Required. op specifies the operation to perform. */
+  op?: TransformationRuleActionOpEnum | (string & {}) | undefined;
+  /** Optional. A string that specifies the desired value in string format to use for transformation. */
+  value?: string | undefined;
 }
 export type TransformationRuleActionList = Array<TransformationRuleAction>;
-/** ResourceFilter specifies matching criteria to limit the scope of a change to a specific set of kubernetes resources that are selected for restoration from a backup. */
-export interface ResourceFilter {
-  /** Optional. (Filtering parameter) Any resource subject to transformation must be contained within one of the listed Kubernetes Namespace in the Backup. If this field is not provided, no namespace filtering will be performed (all resources in all Namespaces, including all cluster-scoped resources, will be candidates for transformation). */
-  namespaces?: StringList | undefined;
-  /** Optional. This is a [JSONPath] (https://github.com/json-path/JsonPath/blob/master/README.md) expression that matches specific fields of candidate resources and it operates as a filtering parameter (resources that are not matched with this expression will not be candidates for transformation). */
-  jsonPath?: string | undefined;
-  /** Optional. (Filtering parameter) Any resource subject to transformation must belong to one of the listed "types". If this field is not provided, no type filtering will be performed (all resources of all types matching previous filtering parameters will be candidates for transformation). */
-  groupKinds?: GroupKindList | undefined;
-}
 /** A transformation rule to be applied against Kubernetes resources as they are selected for restoration from a Backup. A rule contains both filtering logic (which resources are subject to transform) and transformation logic. */
 export interface TransformationRule {
-  /** Required. A list of transformation rule actions to take against candidate resources. Actions are executed in order defined - this order matters, as they could potentially interfere with each other and the first operation could affect the outcome of the second operation. */
-  fieldActions?: TransformationRuleActionList | undefined;
   /** Optional. This field is used to specify a set of fields that should be used to determine which resources in backup should be acted upon by the supplied transformation rule actions, and this will ensure that only specific resources are affected by transformation rule actions. */
   resourceFilter?: ResourceFilter | undefined;
   /** Optional. The description is a user specified string description of the transformation rule. */
   description?: string | undefined;
+  /** Required. A list of transformation rule actions to take against candidate resources. Actions are executed in order defined - this order matters, as they could potentially interfere with each other and the first operation could affect the outcome of the second operation. */
+  fieldActions?: TransformationRuleActionList | undefined;
 }
 export type TransformationRuleList = Array<TransformationRule>;
+export type RestoreConfigClusterResourceConflictPolicyEnum =
+  | "CLUSTER_RESOURCE_CONFLICT_POLICY_UNSPECIFIED"
+  | "USE_EXISTING_VERSION"
+  | "USE_BACKUP_VERSION";
+export type RestoreConfigNamespacedResourceRestoreModeEnum =
+  | "NAMESPACED_RESOURCE_RESTORE_MODE_UNSPECIFIED"
+  | "DELETE_AND_RESTORE"
+  | "FAIL_ON_CONFLICT"
+  | "MERGE_SKIP_ON_CONFLICT"
+  | "MERGE_REPLACE_VOLUME_ON_CONFLICT"
+  | "MERGE_REPLACE_ON_CONFLICT";
 /** A transformation rule to be applied against Kubernetes resources as they are selected for restoration from a Backup. A rule contains both filtering logic (which resources are subject to substitution) and substitution logic. */
 export interface SubstitutionRule {
-  /** Optional. (Filtering parameter) Any resource subject to substitution must be contained within one of the listed Kubernetes Namespace in the Backup. If this field is not provided, no namespace filtering will be performed (all resources in all Namespaces, including all cluster-scoped resources, will be candidates for substitution). To mix cluster-scoped and namespaced resources in the same rule, use an empty string ("") as one of the target namespaces. */
-  targetNamespaces?: StringList | undefined;
-  /** Optional. (Filtering parameter) This is a [regular expression] (https://en.wikipedia.org/wiki/Regular_expression) that is compared against the fields matched by the target_json_path expression (and must also have passed the previous filters). Substitution will not be performed against fields whose value does not match this expression. If this field is NOT specified, then ALL fields matched by the target_json_path expression will undergo substitution. Note that an empty (e.g., "", rather than unspecified) value for this field will only match empty fields. */
-  originalValuePattern?: string | undefined;
   /** Optional. This is the new value to set for any fields that pass the filtering and selection criteria. To remove a value from a Kubernetes resource, either leave this field unspecified, or set it to the empty string (""). */
   newValue?: string | undefined;
-  /** Optional. (Filtering parameter) Any resource subject to substitution must belong to one of the listed "types". If this field is not provided, no type filtering will be performed (all resources of all types matching previous filtering parameters will be candidates for substitution). */
-  targetGroupKinds?: GroupKindList | undefined;
   /** Required. This is a [JSONPath] (https://kubernetes.io/docs/reference/kubectl/jsonpath/) expression that matches specific fields of candidate resources and it operates as both a filtering parameter (resources that are not matched with this expression will not be candidates for substitution) as well as a field identifier (identifies exactly which fields out of the candidate resources will be modified). */
   targetJsonPath?: string | undefined;
+  /** Optional. (Filtering parameter) This is a [regular expression] (https://en.wikipedia.org/wiki/Regular_expression) that is compared against the fields matched by the target_json_path expression (and must also have passed the previous filters). Substitution will not be performed against fields whose value does not match this expression. If this field is NOT specified, then ALL fields matched by the target_json_path expression will undergo substitution. Note that an empty (e.g., "", rather than unspecified) value for this field will only match empty fields. */
+  originalValuePattern?: string | undefined;
+  /** Optional. (Filtering parameter) Any resource subject to substitution must be contained within one of the listed Kubernetes Namespace in the Backup. If this field is not provided, no namespace filtering will be performed (all resources in all Namespaces, including all cluster-scoped resources, will be candidates for substitution). To mix cluster-scoped and namespaced resources in the same rule, use an empty string ("") as one of the target namespaces. */
+  targetNamespaces?: StringList | undefined;
+  /** Optional. (Filtering parameter) Any resource subject to substitution must belong to one of the listed "types". If this field is not provided, no type filtering will be performed (all resources of all types matching previous filtering parameters will be candidates for substitution). */
+  targetGroupKinds?: GroupKindList | undefined;
 }
 export type SubstitutionRuleList = Array<SubstitutionRule>;
+export type RestoreConfigVolumeDataRestorePolicyEnum =
+  | "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"
+  | "RESTORE_VOLUME_DATA_FROM_BACKUP"
+  | "REUSE_VOLUME_HANDLE_FROM_BACKUP"
+  | "NO_VOLUME_DATA_RESTORATION";
+/** Defines the scope of cluster-scoped resources to restore. Some group kinds are not reasonable choices for a restore, and will cause an error if selected here. Any scope selection that would restore "all valid" resources automatically excludes these group kinds. - Node - ComponentStatus - gkebackup.gke.io/BackupJob - gkebackup.gke.io/RestoreJob - metrics.k8s.io/NodeMetrics - migration.k8s.io/StorageState - migration.k8s.io/StorageVersionMigration - snapshot.storage.k8s.io/VolumeSnapshotContent - storage.k8s.io/CSINode - storage.k8s.io/VolumeAttachment Some group kinds are driven by restore configuration elsewhere, and will cause an error if selected here. - Namespace - PersistentVolume */
+export interface ClusterResourceRestoreScope {
+  /** Optional. A list of cluster-scoped resource group kinds to NOT restore from the backup. If specified, all valid cluster-scoped resources will be restored except for those specified in the list. Mutually exclusive to any other field in the message. */
+  excludedGroupKinds?: GroupKindList | undefined;
+  /** Optional. A list of cluster-scoped resource group kinds to restore from the backup. If specified, only the selected resources will be restored. Mutually exclusive to any other field in the message. */
+  selectedGroupKinds?: GroupKindList | undefined;
+  /** Optional. If True, no cluster-scoped resources will be restored. This has the same restore scope as if the message is not defined. Mutually exclusive to any other field in the message. */
+  noGroupKinds?: boolean | undefined;
+  /** Optional. If True, all valid cluster-scoped resources will be restored. Mutually exclusive to any other field in the message. */
+  allGroupKinds?: boolean | undefined;
+}
+export type VolumeDataRestorePolicyBindingVolumeTypeEnum =
+  | "VOLUME_TYPE_UNSPECIFIED"
+  | "GCE_PERSISTENT_DISK";
+export type VolumeDataRestorePolicyBindingPolicyEnum =
+  | "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"
+  | "RESTORE_VOLUME_DATA_FROM_BACKUP"
+  | "REUSE_VOLUME_HANDLE_FROM_BACKUP"
+  | "NO_VOLUME_DATA_RESTORATION";
+/** Binds resources in the scope to the given VolumeDataRestorePolicy. */
+export interface VolumeDataRestorePolicyBinding {
+  /** The volume type, as determined by the PVC's bound PV, to apply the policy to. */
+  volumeType?: VolumeDataRestorePolicyBindingVolumeTypeEnum | (string & {}) | undefined;
+  /** Required. The VolumeDataRestorePolicy to apply when restoring volumes in scope. */
+  policy?: VolumeDataRestorePolicyBindingPolicyEnum | (string & {}) | undefined;
+}
+export type VolumeDataRestorePolicyBindingList = Array<VolumeDataRestorePolicyBinding>;
 /** Configuration of a restore. */
 export interface RestoreConfig {
-  /** Optional. Defines the behavior for handling the situation where sets of namespaced resources being restored already exist in the target cluster. This MUST be set to a value other than NAMESPACED_RESOURCE_RESTORE_MODE_UNSPECIFIED. */
-  namespacedResourceRestoreMode?:
-    | RestoreConfigNamespacedResourceRestoreModeEnum
-    | (string & {})
-    | undefined;
+  /** Optional. RestoreOrder contains custom ordering to use on a Restore. */
+  restoreOrder?: RestoreOrder | undefined;
+  /** Optional. A list of transformation rules to be applied against Kubernetes resources as they are selected for restoration from a Backup. Rules are executed in order defined - this order matters, as changes made by a rule may impact the filtering logic of subsequent rules. An empty list means no transformation will occur. */
+  transformationRules?: TransformationRuleList | undefined;
   /** Optional. Defines the behavior for handling the situation where cluster-scoped resources being restored already exist in the target cluster. This MUST be set to a value other than CLUSTER_RESOURCE_CONFLICT_POLICY_UNSPECIFIED if cluster_resource_restore_scope is not empty. */
   clusterResourceConflictPolicy?:
     | RestoreConfigClusterResourceConflictPolicyEnum
     | (string & {})
     | undefined;
-  /** Optional. RestoreOrder contains custom ordering to use on a Restore. */
-  restoreOrder?: RestoreOrder | undefined;
-  /** Optional. A table that binds volumes by their scope to a restore policy. Bindings must have a unique scope. Any volumes not scoped in the bindings are subject to the policy defined in volume_data_restore_policy. */
-  volumeDataRestorePolicyBindings?: VolumeDataRestorePolicyBindingList | undefined;
-  /** A list of selected Namespaces to restore from the Backup. The listed Namespaces and all resources contained in them will be restored. */
-  selectedNamespaces?: Namespaces | undefined;
-  /** A list of selected ProtectedApplications to restore. The listed ProtectedApplications and all the resources to which they refer will be restored. */
-  selectedApplications?: NamespacedNames | undefined;
-  /** Optional. Specifies the mechanism to be used to restore volume data. Default: VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED (will be treated as NO_VOLUME_DATA_RESTORATION). */
-  volumeDataRestorePolicy?: RestoreConfigVolumeDataRestorePolicyEnum | (string & {}) | undefined;
   /** A list of selected namespaces excluded from restoration. All namespaces except those in this list will be restored. */
   excludedNamespaces?: Namespaces | undefined;
+  /** A list of selected Namespaces to restore from the Backup. The listed Namespaces and all resources contained in them will be restored. */
+  selectedNamespaces?: Namespaces | undefined;
   /** Do not restore any namespaced resources if set to "True". Specifying this field to "False" is not allowed. */
   noNamespaces?: boolean | undefined;
-  /** Optional. Identifies the cluster-scoped resources to restore from the Backup. Not specifying it means NO cluster resource will be restored. */
-  clusterResourceRestoreScope?: ClusterResourceRestoreScope | undefined;
-  /** Restore all namespaced resources in the Backup if set to "True". Specifying this field to "False" is an error. */
-  allNamespaces?: boolean | undefined;
-  /** Optional. A list of transformation rules to be applied against Kubernetes resources as they are selected for restoration from a Backup. Rules are executed in order defined - this order matters, as changes made by a rule may impact the filtering logic of subsequent rules. An empty list means no transformation will occur. */
-  transformationRules?: TransformationRuleList | undefined;
+  /** A list of selected ProtectedApplications to restore. The listed ProtectedApplications and all the resources to which they refer will be restored. */
+  selectedApplications?: NamespacedNames | undefined;
+  /** Optional. Defines the behavior for handling the situation where sets of namespaced resources being restored already exist in the target cluster. This MUST be set to a value other than NAMESPACED_RESOURCE_RESTORE_MODE_UNSPECIFIED. */
+  namespacedResourceRestoreMode?:
+    | RestoreConfigNamespacedResourceRestoreModeEnum
+    | (string & {})
+    | undefined;
   /** Optional. A list of transformation rules to be applied against Kubernetes resources as they are selected for restoration from a Backup. Rules are executed in order defined - this order matters, as changes made by a rule may impact the filtering logic of subsequent rules. An empty list means no substitution will occur. */
   substitutionRules?: SubstitutionRuleList | undefined;
+  /** Optional. Specifies the mechanism to be used to restore volume data. Default: VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED (will be treated as NO_VOLUME_DATA_RESTORATION). */
+  volumeDataRestorePolicy?: RestoreConfigVolumeDataRestorePolicyEnum | (string & {}) | undefined;
+  /** Restore all namespaced resources in the Backup if set to "True". Specifying this field to "False" is an error. */
+  allNamespaces?: boolean | undefined;
+  /** Optional. Identifies the cluster-scoped resources to restore from the Backup. Not specifying it means NO cluster resource will be restored. */
+  clusterResourceRestoreScope?: ClusterResourceRestoreScope | undefined;
+  /** Optional. A table that binds volumes by their scope to a restore policy. Bindings must have a unique scope. Any volumes not scoped in the bindings are subject to the policy defined in volume_data_restore_policy. */
+  volumeDataRestorePolicyBindings?: VolumeDataRestorePolicyBindingList | undefined;
 }
+export type RestorePlanStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CLUSTER_PENDING"
+  | "READY"
+  | "FAILED"
+  | "DELETING";
 /** The configuration of a potential series of Restore operations to be performed against Backups belong to a particular BackupPlan. */
 export interface RestorePlan {
-  /** Output only. The fully qualified name of the RestoreChannel to be used to create a RestorePlan. This field is set only if the `backup_plan` is in a different project than the RestorePlan. Format: `projects/*\/locations/*\/restoreChannels/*` */
-  restoreChannel?: string | undefined;
-  /** Optional. A set of custom labels supplied by user. */
-  labels?: StringMap | undefined;
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a restore from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform restore updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestorePlan`, and systems are expected to put that etag in the request to `UpdateRestorePlan` or `DeleteRestorePlan` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
+  /** Output only. Human-readable description of why RestorePlan is in the current `state`. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
+  stateReason?: string | undefined;
+  /** Required. Immutable. The target cluster into which Restores created via this RestorePlan will restore data. NOTE: the cluster's region must be the same as the RestorePlan. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` */
+  cluster?: string | undefined;
   /** Output only. The timestamp when this RestorePlan resource was last updated. */
   updateTime?: string | undefined;
   /** Optional. User specified descriptive string for this RestorePlan. */
   description?: string | undefined;
   /** Output only. Identifier. The full name of the RestorePlan resource. Format: `projects/*\/locations/*\/restorePlans/*`. */
   name?: string | undefined;
-  /** Output only. State of the RestorePlan. This State field reflects the various stages a RestorePlan can be in during the Create operation. */
-  state?: RestorePlanStateEnum | (string & {}) | undefined;
-  /** Required. Immutable. A reference to the BackupPlan from which Backups may be used as the source for Restores created via this RestorePlan. Format: `projects/*\/locations/*\/backupPlans/*`. */
-  backupPlan?: string | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a restore from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform restore updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestorePlan`, and systems are expected to put that etag in the request to `UpdateRestorePlan` or `DeleteRestorePlan` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
+  /** Output only. The fully qualified name of the RestoreChannel to be used to create a RestorePlan. This field is set only if the `backup_plan` is in a different project than the RestorePlan. Format: `projects/*\/locations/*\/restoreChannels/*` */
+  restoreChannel?: string | undefined;
   /** Required. Configuration of Restores created via this RestorePlan. */
   restoreConfig?: RestoreConfig | undefined;
-  /** Output only. Human-readable description of why RestorePlan is in the current `state`. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
-  stateReason?: string | undefined;
-  /** Required. Immutable. The target cluster into which Restores created via this RestorePlan will restore data. NOTE: the cluster's region must be the same as the RestorePlan. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` */
-  cluster?: string | undefined;
-  /** Output only. The timestamp when this RestorePlan resource was created. */
-  createTime?: string | undefined;
+  /** Output only. State of the RestorePlan. This State field reflects the various stages a RestorePlan can be in during the Create operation. */
+  state?: RestorePlanStateEnum | (string & {}) | undefined;
   /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
   uid?: string | undefined;
+  /** Optional. A set of custom labels supplied by user. */
+  labels?: StringMap | undefined;
+  /** Output only. The timestamp when this RestorePlan resource was created. */
+  createTime?: string | undefined;
+  /** Required. Immutable. A reference to the BackupPlan from which Backups may be used as the source for Restores created via this RestorePlan. Format: `projects/*\/locations/*\/backupPlans/*`. */
+  backupPlan?: string | undefined;
 }
 export interface CreateProjectsLocationsRestorePlansRequest extends RestorePlan {
   /** Selector specifying which fields to include in a partial response. */
@@ -716,24 +716,11 @@ export interface ResourceSelector {
 export type ResourceSelectorList = Array<ResourceSelector>;
 /** Defines the filter for `Restore`. This filter can be used to further refine the resource selection of the `Restore` beyond the coarse-grained scope defined in the `RestorePlan`. `exclusion_filters` take precedence over `inclusion_filters`. If a resource matches both `inclusion_filters` and `exclusion_filters`, it will not be restored. */
 export interface Filter {
-  /** Optional. Excludes resources from restoration. If specified, a resource will not be restored if it matches any `ResourceSelector` of the `exclusion_filters`. */
-  exclusionFilters?: ResourceSelectorList | undefined;
   /** Optional. Selects resources for restoration. If specified, only resources which match `inclusion_filters` will be selected for restoration. A resource will be selected if it matches any `ResourceSelector` of the `inclusion_filters`. */
   inclusionFilters?: ResourceSelectorList | undefined;
+  /** Optional. Excludes resources from restoration. If specified, a resource will not be restored if it matches any `ResourceSelector` of the `exclusion_filters`. */
+  exclusionFilters?: ResourceSelectorList | undefined;
 }
-export type VolumeDataRestorePolicyOverridePolicyEnum =
-  | "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"
-  | "RESTORE_VOLUME_DATA_FROM_BACKUP"
-  | "REUSE_VOLUME_HANDLE_FROM_BACKUP"
-  | "NO_VOLUME_DATA_RESTORATION";
-/** Defines an override to apply a VolumeDataRestorePolicy for scoped resources. */
-export interface VolumeDataRestorePolicyOverride {
-  /** Required. The VolumeDataRestorePolicy to apply when restoring volumes in scope. */
-  policy?: VolumeDataRestorePolicyOverridePolicyEnum | (string & {}) | undefined;
-  /** A list of PVCs to apply the policy override to. */
-  selectedPvcs?: NamespacedNames | undefined;
-}
-export type VolumeDataRestorePolicyOverrideList = Array<VolumeDataRestorePolicyOverride>;
 export type RestoreStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -742,82 +729,95 @@ export type RestoreStateEnum =
   | "FAILED"
   | "DELETING"
   | "VALIDATING";
+export type VolumeDataRestorePolicyOverridePolicyEnum =
+  | "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"
+  | "RESTORE_VOLUME_DATA_FROM_BACKUP"
+  | "REUSE_VOLUME_HANDLE_FROM_BACKUP"
+  | "NO_VOLUME_DATA_RESTORATION";
+/** Defines an override to apply a VolumeDataRestorePolicy for scoped resources. */
+export interface VolumeDataRestorePolicyOverride {
+  /** A list of PVCs to apply the policy override to. */
+  selectedPvcs?: NamespacedNames | undefined;
+  /** Required. The VolumeDataRestorePolicy to apply when restoring volumes in scope. */
+  policy?: VolumeDataRestorePolicyOverridePolicyEnum | (string & {}) | undefined;
+}
+export type VolumeDataRestorePolicyOverrideList = Array<VolumeDataRestorePolicyOverride>;
 /** Represents both a request to Restore some portion of a Backup into a target GKE cluster and a record of the restore operation itself. */
 export interface Restore {
-  /** Output only. Human-readable description of why the Restore is in its current state. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
-  stateReason?: string | undefined;
-  /** Output only. Information about the troubleshooting steps which will provide debugging information to the end users. */
-  troubleshootingInfo?: TroubleshootingInfo | undefined;
-  /** A set of custom labels supplied by user. */
-  labels?: StringMap | undefined;
-  /** Required. Immutable. A reference to the Backup used as the source from which this Restore will restore. Note that this Backup must be a sub-resource of the RestorePlan's backup_plan. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*`. */
-  backup?: string | undefined;
-  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
-  uid?: string | undefined;
-  /** Output only. The target cluster into which this Restore will restore data. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` Inherited from parent RestorePlan's cluster value. */
-  cluster?: string | undefined;
-  /** Output only. Identifier. The full name of the Restore resource. Format: `projects/*\/locations/*\/restorePlans/*\/restores/*` */
-  name?: string | undefined;
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a restore from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform restore updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestore`, and systems are expected to put that etag in the request to `UpdateRestore` or `DeleteRestore` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
-  /** Output only. Number of volumes restored during the restore execution. */
-  volumesRestoredCount?: number | undefined;
-  /** Output only. Number of resources restored during the restore execution. */
-  resourcesRestoredCount?: number | undefined;
-  /** Output only. Timestamp of when the restore operation completed. */
-  completeTime?: string | undefined;
-  /** Output only. The timestamp when this Restore resource was created. */
-  createTime?: string | undefined;
-  /** Optional. User specified descriptive string for this Restore. */
-  description?: string | undefined;
-  /** Output only. Configuration of the Restore. Inherited from parent RestorePlan's restore_config. */
-  restoreConfig?: RestoreConfig | undefined;
-  /** Output only. The timestamp when this Restore resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Immutable. Filters resources for `Restore`. If not specified, the scope of the restore will remain the same as defined in the `RestorePlan`. If this is specified and no resources are matched by the `inclusion_filters` or everything is excluded by the `exclusion_filters`, nothing will be restored. This filter can only be specified if the value of namespaced_resource_restore_mode is set to `MERGE_SKIP_ON_CONFLICT`, `MERGE_REPLACE_VOLUME_ON_CONFLICT` or `MERGE_REPLACE_ON_CONFLICT`. */
-  filter?: Filter | undefined;
-  /** Output only. Number of resources excluded during the restore execution. */
-  resourcesExcludedCount?: number | undefined;
-  /** Optional. Immutable. Overrides the volume data restore policies selected in the Restore Config for override-scoped resources. */
-  volumeDataRestorePolicyOverrides?: VolumeDataRestorePolicyOverrideList | undefined;
   /** Output only. Number of resources that failed to be restored during the restore execution. */
   resourcesFailedCount?: number | undefined;
+  /** Output only. Configuration of the Restore. Inherited from parent RestorePlan's restore_config. */
+  restoreConfig?: RestoreConfig | undefined;
+  /** Output only. Timestamp of when the restore operation completed. */
+  completeTime?: string | undefined;
+  /** Required. Immutable. A reference to the Backup used as the source from which this Restore will restore. Note that this Backup must be a sub-resource of the RestorePlan's backup_plan. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*`. */
+  backup?: string | undefined;
+  /** Optional. Immutable. Filters resources for `Restore`. If not specified, the scope of the restore will remain the same as defined in the `RestorePlan`. If this is specified and no resources are matched by the `inclusion_filters` or everything is excluded by the `exclusion_filters`, nothing will be restored. This filter can only be specified if the value of namespaced_resource_restore_mode is set to `MERGE_SKIP_ON_CONFLICT`, `MERGE_REPLACE_VOLUME_ON_CONFLICT` or `MERGE_REPLACE_ON_CONFLICT`. */
+  filter?: Filter | undefined;
+  /** Output only. The timestamp when this Restore resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Information about the troubleshooting steps which will provide debugging information to the end users. */
+  troubleshootingInfo?: TroubleshootingInfo | undefined;
+  /** Optional. User specified descriptive string for this Restore. */
+  description?: string | undefined;
+  /** Output only. Number of volumes restored during the restore execution. */
+  volumesRestoredCount?: number | undefined;
   /** Output only. The current state of the Restore. */
   state?: RestoreStateEnum | (string & {}) | undefined;
+  /** Optional. Immutable. Overrides the volume data restore policies selected in the Restore Config for override-scoped resources. */
+  volumeDataRestorePolicyOverrides?: VolumeDataRestorePolicyOverrideList | undefined;
+  /** Output only. Human-readable description of why the Restore is in its current state. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
+  stateReason?: string | undefined;
+  /** Output only. Identifier. The full name of the Restore resource. Format: `projects/*\/locations/*\/restorePlans/*\/restores/*` */
+  name?: string | undefined;
+  /** Output only. Number of resources excluded during the restore execution. */
+  resourcesExcludedCount?: number | undefined;
+  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
+  uid?: string | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a restore from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform restore updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestore`, and systems are expected to put that etag in the request to `UpdateRestore` or `DeleteRestore` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
+  /** Output only. Number of resources restored during the restore execution. */
+  resourcesRestoredCount?: number | undefined;
+  /** Output only. The timestamp when this Restore resource was created. */
+  createTime?: string | undefined;
+  /** A set of custom labels supplied by user. */
+  labels?: StringMap | undefined;
+  /** Output only. The target cluster into which this Restore will restore data. Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` Inherited from parent RestorePlan's cluster value. */
+  cluster?: string | undefined;
 }
 export interface CreateProjectsLocationsRestorePlansRestoresRequest extends Restore {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The client-provided short name for the Restore resource. This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of Restores in this RestorePlan. */
-  restoreId?: string | undefined;
   /** Required. The RestorePlan within which to create the Restore. Format: `projects/*\/locations/*\/restorePlans/*` */
   parent: string;
+  /** Required. The client-provided short name for the Restore resource. This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of Restores in this RestorePlan. */
+  restoreId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupChannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Fully qualified BackupChannel name. Format: `projects/*\/locations/*\/backupChannels/*` */
-  name: string;
-  /** Optional. If provided, this value must match the current value of the target BackupChannel's etag field or the request is rejected. */
-  etag?: string | undefined;
   /** Optional. If set to true, any BackupPlanAssociations below this BackupChannel will also be deleted. Otherwise, the request will only succeed if the BackupChannel has no BackupPlanAssociations. */
   force?: boolean | undefined;
+  /** Optional. If provided, this value must match the current value of the target BackupChannel's etag field or the request is rejected. */
+  etag?: string | undefined;
+  /** Required. Fully qualified BackupChannel name. Format: `projects/*\/locations/*\/backupChannels/*` */
+  name: string;
 }
 export interface DeleteProjectsLocationsBackupPlansRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Fully qualified BackupPlan name. Format: `projects/*\/locations/*\/backupPlans/*` */
-  name: string;
   /** Optional. If provided, this value must match the current value of the target BackupPlan's etag field or the request is rejected. */
   etag?: string | undefined;
+  /** Required. Fully qualified BackupPlan name. Format: `projects/*\/locations/*\/backupPlans/*` */
+  name: string;
 }
 export interface DeleteProjectsLocationsBackupPlansBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the Backup resource. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*` */
-  name: string;
   /** Optional. If provided, this value must match the current value of the target Backup's etag field or the request is rejected. */
   etag?: string | undefined;
+  /** Required. Name of the Backup resource. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*` */
+  name: string;
   /** Optional. If set to true, any VolumeBackups below this Backup will also be deleted. Otherwise, the request will only succeed if the Backup has no VolumeBackups. */
   force?: boolean | undefined;
 }
@@ -840,20 +840,20 @@ export interface DeleteProjectsLocationsRestorePlansRequest {
   fields?: string | undefined;
   /** Required. Fully qualified RestorePlan name. Format: `projects/*\/locations/*\/restorePlans/*` */
   name: string;
-  /** Optional. If provided, this value must match the current value of the target RestorePlan's etag field or the request is rejected. */
-  etag?: string | undefined;
   /** Optional. If set to true, any Restores below this RestorePlan will also be deleted. Otherwise, the request will only succeed if the RestorePlan has no Restores. */
   force?: boolean | undefined;
+  /** Optional. If provided, this value must match the current value of the target RestorePlan's etag field or the request is rejected. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsRestorePlansRestoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. If provided, this value must match the current value of the target Restore's etag field or the request is rejected. */
+  etag?: string | undefined;
   /** Optional. If set to true, any VolumeRestores below this restore will also be deleted. Otherwise, the request will only succeed if the restore has no VolumeRestores. */
   force?: boolean | undefined;
   /** Required. Full name of the Restore Format: `projects/*\/locations/*\/restorePlans/*\/restores/*` */
   name: string;
-  /** Optional. If provided, this value must match the current value of the target Restore's etag field or the request is rejected. */
-  etag?: string | undefined;
 }
 export interface GetBackupIndexDownloadUrlProjectsLocationsBackupPlansBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -874,37 +874,16 @@ export interface GetIamPolicyProjectsLocationsBackupPlansRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-export type AuditLogConfigLogTypeEnum =
-  | "LOG_TYPE_UNSPECIFIED"
-  | "ADMIN_READ"
-  | "DATA_WRITE"
-  | "DATA_READ";
-/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
-export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
-}
-export type AuditLogConfigList = Array<AuditLogConfig>;
-/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
-export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
-}
-export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -916,16 +895,37 @@ export interface Binding {
   members?: StringList | undefined;
 }
 export type BindingList = Array<Binding>;
+export type AuditLogConfigLogTypeEnum =
+  | "LOG_TYPE_UNSPECIFIED"
+  | "ADMIN_READ"
+  | "DATA_WRITE"
+  | "DATA_READ";
+/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
+export interface AuditLogConfig {
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
+}
+export type AuditLogConfigList = Array<AuditLogConfig>;
+/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
+export interface AuditConfig {
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
+}
+export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsBackupPlansBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -938,10 +938,10 @@ export interface GetIamPolicyProjectsLocationsBackupPlansBackupsRequest {
 export interface GetIamPolicyProjectsLocationsBackupPlansBackupsVolumeBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRestorePlansRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -954,18 +954,18 @@ export interface GetIamPolicyProjectsLocationsRestorePlansRequest {
 export interface GetIamPolicyProjectsLocationsRestorePlansRestoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRestorePlansRestoresVolumeRestoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -975,16 +975,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsBackupChannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -998,28 +998,6 @@ export interface GetProjectsLocationsBackupChannelsBackupPlanBindingsRequest {
   /** Required. Fully qualified BackupPlanBinding name. Format: `projects/*\/locations/*\/backupChannels/*\/backupPlanBindings/*` */
   name: string;
 }
-/** RetentionPolicyDetails defines a Backup retention policy for a BackupPlan. */
-export interface RetentionPolicyDetails {
-  /** Optional. Minimum age for Backups created via this BackupPlan (in days). This field MUST be an integer value between 0-90 (inclusive). A Backup created under this BackupPlan will NOT be deletable until it reaches Backup's (create_time + backup_delete_lock_days). Updating this field of a BackupPlan does NOT affect existing Backups under it. Backups created AFTER a successful update will inherit the new value. Default: 0 (no delete blocking) */
-  backupDeleteLockDays?: number | undefined;
-  /** Optional. The default maximum age of a Backup created via this BackupPlan. This field MUST be an integer value >= 0 and <= 365. If specified, a Backup created under this BackupPlan will be automatically deleted after its age reaches (create_time + backup_retain_days). If not specified, Backups created under this BackupPlan will NOT be subject to automatic deletion. Default: 0 (no automatic deletion) */
-  backupRetainDays?: number | undefined;
-}
-/** BackupConfigDetails defines the configuration of Backups created via this BackupPlan. */
-export interface BackupConfigDetails {
-  /** Output only. If set, include just the resources referenced by the listed ProtectedApplications. */
-  selectedApplications?: NamespacedNames | undefined;
-  /** Output only. This defines a customer managed encryption key that will be used to encrypt the "config" portion (the Kubernetes resources) of Backups created via this plan. Default (empty): Config backup artifacts will not be encrypted. */
-  encryptionKey?: EncryptionKey | undefined;
-  /** Output only. If set, include just the resources in the listed namespaces. */
-  selectedNamespaces?: Namespaces | undefined;
-  /** Output only. This flag specifies whether Kubernetes Secret resources should be included when they fall into the scope of Backups. Default: False */
-  includeSecrets?: boolean | undefined;
-  /** Output only. If True, include all namespaced resources */
-  allNamespaces?: boolean | undefined;
-  /** Output only. This flag specifies whether volume data should be backed up when PVCs are included in the scope of a Backup. Default: False */
-  includeVolumeData?: boolean | undefined;
-}
 export type BackupPlanDetailsStateEnum =
   | "STATE_UNSPECIFIED"
   | "CLUSTER_PENDING"
@@ -1028,43 +1006,65 @@ export type BackupPlanDetailsStateEnum =
   | "FAILED"
   | "DEACTIVATED"
   | "DELETING";
+/** RetentionPolicyDetails defines a Backup retention policy for a BackupPlan. */
+export interface RetentionPolicyDetails {
+  /** Optional. The default maximum age of a Backup created via this BackupPlan. This field MUST be an integer value >= 0 and <= 365. If specified, a Backup created under this BackupPlan will be automatically deleted after its age reaches (create_time + backup_retain_days). If not specified, Backups created under this BackupPlan will NOT be subject to automatic deletion. Default: 0 (no automatic deletion) */
+  backupRetainDays?: number | undefined;
+  /** Optional. Minimum age for Backups created via this BackupPlan (in days). This field MUST be an integer value between 0-90 (inclusive). A Backup created under this BackupPlan will NOT be deletable until it reaches Backup's (create_time + backup_delete_lock_days). Updating this field of a BackupPlan does NOT affect existing Backups under it. Backups created AFTER a successful update will inherit the new value. Default: 0 (no delete blocking) */
+  backupDeleteLockDays?: number | undefined;
+}
+/** BackupConfigDetails defines the configuration of Backups created via this BackupPlan. */
+export interface BackupConfigDetails {
+  /** Output only. This flag specifies whether volume data should be backed up when PVCs are included in the scope of a Backup. Default: False */
+  includeVolumeData?: boolean | undefined;
+  /** Output only. If set, include just the resources referenced by the listed ProtectedApplications. */
+  selectedApplications?: NamespacedNames | undefined;
+  /** Output only. This defines a customer managed encryption key that will be used to encrypt the "config" portion (the Kubernetes resources) of Backups created via this plan. Default (empty): Config backup artifacts will not be encrypted. */
+  encryptionKey?: EncryptionKey | undefined;
+  /** Output only. If True, include all namespaced resources */
+  allNamespaces?: boolean | undefined;
+  /** Output only. This flag specifies whether Kubernetes Secret resources should be included when they fall into the scope of Backups. Default: False */
+  includeSecrets?: boolean | undefined;
+  /** Output only. If set, include just the resources in the listed namespaces. */
+  selectedNamespaces?: Namespaces | undefined;
+}
 /** Contains metadata about the backup plan/backup. */
 export interface BackupPlanDetails {
-  /** Output only. The fully qualified name of the last successful Backup created under this BackupPlan. `projects/*\/locations/*\/backupPlans/*\/backups/*` */
-  lastSuccessfulBackup?: string | undefined;
-  /** Output only. Contains details about the RetentionPolicy of Backups created via this BackupPlan. */
-  retentionPolicyDetails?: RetentionPolicyDetails | undefined;
-  /** Output only. Start time of next scheduled backup under this BackupPlan by either cron_schedule or rpo config. This is sourced from BackupPlan. */
-  nextScheduledBackupTime?: string | undefined;
-  /** Output only. Contains details about the BackupConfig of Backups created via this BackupPlan. */
-  backupConfigDetails?: BackupConfigDetails | undefined;
-  /** Output only. A number that represents the current risk level of this BackupPlan from RPO perspective with 1 being no risk and 5 being highest risk. */
-  rpoRiskLevel?: number | undefined;
   /** Output only. The number of Kubernetes Pods backed up in the last successful Backup created via this BackupPlan. */
   protectedPodCount?: number | undefined;
-  /** Output only. Completion time of the last successful Backup. This is sourced from a successful Backup's complete_time field. */
-  lastSuccessfulBackupTime?: string | undefined;
+  /** Output only. A number that represents the current risk level of this BackupPlan from RPO perspective with 1 being no risk and 5 being highest risk. */
+  rpoRiskLevel?: number | undefined;
   /** Output only. State of the BackupPlan. */
   state?: BackupPlanDetailsStateEnum | undefined;
+  /** Output only. Completion time of the last successful Backup. This is sourced from a successful Backup's complete_time field. */
+  lastSuccessfulBackupTime?: string | undefined;
+  /** Output only. The fully qualified name of the last successful Backup created under this BackupPlan. `projects/*\/locations/*\/backupPlans/*\/backups/*` */
+  lastSuccessfulBackup?: string | undefined;
+  /** Output only. Start time of next scheduled backup under this BackupPlan by either cron_schedule or rpo config. This is sourced from BackupPlan. */
+  nextScheduledBackupTime?: string | undefined;
+  /** Output only. Contains details about the RetentionPolicy of Backups created via this BackupPlan. */
+  retentionPolicyDetails?: RetentionPolicyDetails | undefined;
+  /** Output only. Contains details about the BackupConfig of Backups created via this BackupPlan. */
+  backupConfigDetails?: BackupConfigDetails | undefined;
 }
 /** A BackupPlanBinding binds a BackupPlan with a BackupChannel. This resource is created automatically when a BackupPlan is created using a BackupChannel. This also serves as a holder for cross-project fields that need to be displayed in the current project. */
 export interface BackupPlanBinding {
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a BackupPlanBinding from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform BackupPlanBinding updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackupPlanBinding`, and systems are expected to put that etag in the request to `UpdateBackupPlanBinding` or `DeleteBackupPlanBinding` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
-  /** Output only. Contains details about the backup plan/backup. */
-  backupPlanDetails?: BackupPlanDetails | undefined;
-  /** Output only. Immutable. The fully qualified name of the cluster that is being backed up Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` */
-  cluster?: string | undefined;
-  /** Output only. The timestamp when this binding was created. */
-  createTime?: string | undefined;
   /** Output only. Server generated global unique identifier of [UUID4](https://en.wikipedia.org/wiki/Universally_unique_identifier) */
   uid?: string | undefined;
-  /** Output only. The timestamp when this binding was created. */
-  updateTime?: string | undefined;
   /** Identifier. The fully qualified name of the BackupPlanBinding. `projects/*\/locations/*\/backupChannels/*\/backupPlanBindings/*` */
   name?: string | undefined;
+  /** Output only. The timestamp when this binding was created. */
+  updateTime?: string | undefined;
   /** Output only. Immutable. The fully qualified name of the BackupPlan bound with the parent BackupChannel. `projects/*\/locations/*\/backupPlans/{backup_plan}` */
   backupPlan?: string | undefined;
+  /** Output only. Contains details about the backup plan/backup. */
+  backupPlanDetails?: BackupPlanDetails | undefined;
+  /** Output only. The timestamp when this binding was created. */
+  createTime?: string | undefined;
+  /** Output only. Immutable. The fully qualified name of the cluster that is being backed up Valid formats: - `projects/*\/locations/*\/clusters/*` - `projects/*\/zones/*\/clusters/*` */
+  cluster?: string | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a BackupPlanBinding from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform BackupPlanBinding updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackupPlanBinding`, and systems are expected to put that etag in the request to `UpdateBackupPlanBinding` or `DeleteBackupPlanBinding` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
 }
 export interface GetProjectsLocationsBackupPlansRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1084,6 +1084,7 @@ export interface GetProjectsLocationsBackupPlansBackupsVolumeBackupsRequest {
   /** Required. Full name of the VolumeBackup resource. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*\/volumeBackups/*` */
   name: string;
 }
+export type VolumeBackupFormatEnum = "VOLUME_BACKUP_FORMAT_UNSPECIFIED" | "GCE_PERSISTENT_DISK";
 export type VolumeBackupStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -1093,39 +1094,38 @@ export type VolumeBackupStateEnum =
   | "FAILED"
   | "DELETING"
   | "CLEANED_UP";
-export type VolumeBackupFormatEnum = "VOLUME_BACKUP_FORMAT_UNSPECIFIED" | "GCE_PERSISTENT_DISK";
 /** Represents the backup of a specific persistent volume as a component of a Backup - both the record of the operation and a pointer to the underlying storage-specific artifacts. */
 export interface VolumeBackup {
   /** Output only. The timestamp when the associated underlying volume backup operation completed. */
   completeTime?: string | undefined;
-  /** Output only. [Output Only] Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. A reference to the source Kubernetes PVC from which this VolumeBackup was created. */
-  sourcePvc?: NamespacedName | undefined;
-  /** Output only. The timestamp when this VolumeBackup resource was created. */
-  createTime?: string | undefined;
-  /** Output only. A human readable message explaining why the VolumeBackup is in its current state. This field is only meant for human consumption and should not be used programmatically as this field is not guaranteed to be consistent. */
-  stateMessage?: string | undefined;
-  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
-  uid?: string | undefined;
   /** Output only. The minimum size of the disk to which this VolumeBackup can be restored. */
   diskSizeBytes?: string | undefined;
-  /** Output only. The current state of this VolumeBackup. */
-  state?: VolumeBackupStateEnum | undefined;
-  /** Output only. [Output Only] Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The full name of the VolumeBackup resource. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*\/volumeBackups/*`. */
-  name?: string | undefined;
-  /** Output only. The aggregate size of the underlying artifacts associated with this VolumeBackup in the backup storage. This may change over time when multiple backups of the same volume share the same backup storage location. In particular, this is likely to increase in size when the immediately preceding backup of the same volume is deleted. */
-  storageBytes?: string | undefined;
-  /** Output only. A storage system-specific opaque handle to the underlying volume backup. */
-  volumeBackupHandle?: string | undefined;
-  /** Output only. The timestamp when this VolumeBackup resource was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The format used for the volume backup. */
   format?: VolumeBackupFormatEnum | undefined;
+  /** Output only. The timestamp when this VolumeBackup resource was created. */
+  createTime?: string | undefined;
+  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
+  uid?: string | undefined;
+  /** Output only. The current state of this VolumeBackup. */
+  state?: VolumeBackupStateEnum | undefined;
+  /** Output only. The timestamp when this VolumeBackup resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. A storage system-specific opaque handle to the underlying volume backup. */
+  volumeBackupHandle?: string | undefined;
+  /** Output only. A human readable message explaining why the VolumeBackup is in its current state. This field is only meant for human consumption and should not be used programmatically as this field is not guaranteed to be consistent. */
+  stateMessage?: string | undefined;
+  /** Output only. The aggregate size of the underlying artifacts associated with this VolumeBackup in the backup storage. This may change over time when multiple backups of the same volume share the same backup storage location. In particular, this is likely to increase in size when the immediately preceding backup of the same volume is deleted. */
+  storageBytes?: string | undefined;
+  /** Output only. [Output Only] Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. [Output Only] Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
   /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a volume backup from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform volume backup updates in order to avoid race conditions. */
   etag?: string | undefined;
+  /** Output only. A reference to the source Kubernetes PVC from which this VolumeBackup was created. */
+  sourcePvc?: NamespacedName | undefined;
+  /** Output only. The full name of the VolumeBackup resource. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*\/volumeBackups/*`. */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1147,20 +1147,20 @@ export interface GetProjectsLocationsRestoreChannelsRestorePlanBindingsRequest {
 }
 /** A RestorePlanBinding binds a RestorePlan with a RestoreChannel. This resource is created automatically when a RestorePlan is created using a RestoreChannel. This also serves as a holder for cross-project fields that need to be displayed in the current project. */
 export interface RestorePlanBinding {
-  /** Output only. The fully qualified name of the BackupPlan bound to the specified RestorePlan. `projects/*\/locations/*\/backukpPlans/{backup_plan}` */
-  backupPlan?: string | undefined;
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a RestorePlanBinding from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform RestorePlanBinding updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestorePlanBinding`, and systems are expected to put that etag in the request to `UpdateRestorePlanBinding` or `DeleteRestorePlanBinding` to ensure that their change will be applied to the same version of the resource. */
-  etag?: string | undefined;
-  /** Output only. Server generated global unique identifier of [UUID4](https://en.wikipedia.org/wiki/Universally_unique_identifier) */
-  uid?: string | undefined;
-  /** Output only. The timestamp when this binding was created. */
-  createTime?: string | undefined;
   /** Output only. The timestamp when this binding was created. */
   updateTime?: string | undefined;
-  /** Identifier. The fully qualified name of the RestorePlanBinding. `projects/*\/locations/*\/restoreChannels/*\/restorePlanBindings/*` */
-  name?: string | undefined;
+  /** Output only. The fully qualified name of the BackupPlan bound to the specified RestorePlan. `projects/*\/locations/*\/backukpPlans/{backup_plan}` */
+  backupPlan?: string | undefined;
   /** Output only. The fully qualified name of the RestorePlan bound to this RestoreChannel. `projects/*\/locations/*\/restorePlans/{restore_plan}` */
   restorePlan?: string | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a RestorePlanBinding from overwriting each other. It is strongly suggested that systems make use of the 'etag' in the read-modify-write cycle to perform RestorePlanBinding updates in order to avoid race conditions: An `etag` is returned in the response to `GetRestorePlanBinding`, and systems are expected to put that etag in the request to `UpdateRestorePlanBinding` or `DeleteRestorePlanBinding` to ensure that their change will be applied to the same version of the resource. */
+  etag?: string | undefined;
+  /** Identifier. The fully qualified name of the RestorePlanBinding. `projects/*\/locations/*\/restoreChannels/*\/restorePlanBindings/*` */
+  name?: string | undefined;
+  /** Output only. The timestamp when this binding was created. */
+  createTime?: string | undefined;
+  /** Output only. Server generated global unique identifier of [UUID4](https://en.wikipedia.org/wiki/Universally_unique_identifier) */
+  uid?: string | undefined;
 }
 export interface GetProjectsLocationsRestorePlansRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1180,6 +1180,7 @@ export interface GetProjectsLocationsRestorePlansRestoresVolumeRestoresRequest {
   /** Required. Full name of the VolumeRestore resource. Format: `projects/*\/locations/*\/restorePlans/*\/restores/*\/volumeRestores/*` */
   name: string;
 }
+export type VolumeRestoreVolumeTypeEnum = "VOLUME_TYPE_UNSPECIFIED" | "GCE_PERSISTENT_DISK";
 export type VolumeRestoreStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -1187,31 +1188,30 @@ export type VolumeRestoreStateEnum =
   | "SUCCEEDED"
   | "FAILED"
   | "DELETING";
-export type VolumeRestoreVolumeTypeEnum = "VOLUME_TYPE_UNSPECIFIED" | "GCE_PERSISTENT_DISK";
 /** Represents the operation of restoring a volume from a VolumeBackup. */
 export interface VolumeRestore {
-  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a volume restore from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform volume restore updates in order to avoid race conditions. */
-  etag?: string | undefined;
-  /** Output only. A human readable message explaining why the VolumeRestore is in its current state. */
-  stateMessage?: string | undefined;
-  /** Output only. The timestamp when this VolumeRestore resource was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The full name of the VolumeBackup from which the volume will be restored. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*\/volumeBackups/*`. */
-  volumeBackup?: string | undefined;
-  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
-  uid?: string | undefined;
   /** Output only. The timestamp when this VolumeRestore resource was created. */
   createTime?: string | undefined;
-  /** Output only. The current state of this VolumeRestore. */
-  state?: VolumeRestoreStateEnum | undefined;
-  /** Output only. The timestamp when the associated underlying volume restoration completed. */
-  completeTime?: string | undefined;
-  /** Output only. The reference to the target Kubernetes PVC to be restored. */
-  targetPvc?: NamespacedName | undefined;
-  /** Output only. Full name of the VolumeRestore resource. Format: `projects/*\/locations/*\/restorePlans/*\/restores/*\/volumeRestores/*` */
-  name?: string | undefined;
   /** Output only. The type of volume provisioned */
   volumeType?: VolumeRestoreVolumeTypeEnum | undefined;
+  /** Output only. The full name of the VolumeBackup from which the volume will be restored. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*\/volumeBackups/*`. */
+  volumeBackup?: string | undefined;
+  /** Output only. The timestamp when the associated underlying volume restoration completed. */
+  completeTime?: string | undefined;
+  /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a volume restore from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform volume restore updates in order to avoid race conditions. */
+  etag?: string | undefined;
+  /** Output only. Server generated global unique identifier of [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format. */
+  uid?: string | undefined;
+  /** Output only. Full name of the VolumeRestore resource. Format: `projects/*\/locations/*\/restorePlans/*\/restores/*\/volumeRestores/*` */
+  name?: string | undefined;
+  /** Output only. The reference to the target Kubernetes PVC to be restored. */
+  targetPvc?: NamespacedName | undefined;
+  /** Output only. The timestamp when this VolumeRestore resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The current state of this VolumeRestore. */
+  state?: VolumeRestoreStateEnum | undefined;
+  /** Output only. A human readable message explaining why the VolumeRestore is in its current state. */
+  stateMessage?: string | undefined;
   /** Output only. A storage system-specific opaque handler to the underlying volume created for the target PVC from the volume backup. */
   volumeHandle?: string | undefined;
 }
@@ -1223,10 +1223,10 @@ export interface GetTagsProjectsLocationsBackupPlansRequest {
 }
 /** Response message for GetTags. */
 export interface GetTagsResponse {
-  /** Required. Tag keys/values directly bound to this resource. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" */
-  tags?: StringMap | undefined;
   /** Required. The full resource name of the service resource. */
   name?: string | undefined;
+  /** Required. Tag keys/values directly bound to this resource. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" */
+  tags?: StringMap | undefined;
   /** A checksum based on the current bindings. This field is always set in server responses. */
   etag?: string | undefined;
 }
@@ -1239,46 +1239,46 @@ export interface GetTagsProjectsLocationsRestorePlansRequest {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBackupChannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListBackupChannels` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupChannels` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Field by which to sort the results. */
-  orderBy?: string | undefined;
-  /** Required. The location that contains the BackupChannels to list. Format: `projects/*\/locations/*` */
-  parent: string;
-  /** Optional. Field match expression used to filter the results. */
-  filter?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
+  /** Optional. Field match expression used to filter the results. */
+  filter?: string | undefined;
+  /** Optional. The value of next_page_token received from a previous `ListBackupChannels` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupChannels` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The location that contains the BackupChannels to list. Format: `projects/*\/locations/*` */
+  parent: string;
+  /** Optional. Field by which to sort the results. */
+  orderBy?: string | undefined;
 }
 export type BackupChannelList = Array<BackupChannel>;
 /** Response message for ListBackupChannels. */
 export interface ListBackupChannelsResponse {
-  /** The list of BackupChannels matching the given criteria. */
-  backupChannels?: BackupChannelList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of BackupChannels matching the given criteria. */
+  backupChannels?: BackupChannelList | undefined;
   /** A token which may be sent as page_token in a subsequent `ListBackupChannels` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
 }
@@ -1287,14 +1287,14 @@ export interface ListProjectsLocationsBackupChannelsBackupPlanBindingsRequest {
   fields?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListBackupPlanBindings` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlanBindings` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The BackupChannel that contains the BackupPlanBindings to list. Format: `projects/*\/locations/*\/backupChannels/*` */
-  parent: string;
-  /** Optional. Field match expression used to filter the results. */
-  filter?: string | undefined;
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
+  /** Required. The BackupChannel that contains the BackupPlanBindings to list. Format: `projects/*\/locations/*\/backupChannels/*` */
+  parent: string;
+  /** Optional. The value of next_page_token received from a previous `ListBackupPlanBindings` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlanBindings` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Field match expression used to filter the results. */
+  filter?: string | undefined;
 }
 export type BackupPlanBindingList = Array<BackupPlanBinding>;
 /** Response message for ListBackupPlanBindings. */
@@ -1309,58 +1309,56 @@ export interface ListBackupPlanBindingsResponse {
 export interface ListProjectsLocationsBackupPlansRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListBackupPlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlans` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The location that contains the BackupPlans to list. Format: `projects/*\/locations/*` */
   parent: string;
-  /** Optional. Field match expression used to filter the results. */
-  filter?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
+  /** Optional. The value of next_page_token received from a previous `ListBackupPlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlans` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Field match expression used to filter the results. */
+  filter?: string | undefined;
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
 }
 export type BackupPlanList = Array<BackupPlan>;
 /** Response message for ListBackupPlans. */
 export interface ListBackupPlansResponse {
-  /** A token which may be sent as page_token in a subsequent `ListBackupPlans` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token which may be sent as page_token in a subsequent `ListBackupPlans` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
+  nextPageToken?: string | undefined;
   /** The list of BackupPlans matching the given criteria. */
   backupPlans?: BackupPlanList | undefined;
 }
 export interface ListProjectsLocationsBackupPlansBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Field by which to sort the results. */
+  orderBy?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListBackups` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The BackupPlan that contains the Backups to list. Format: `projects/*\/locations/*\/backupPlans/*` */
   parent: string;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
-  /** Optional. Field by which to sort the results. */
-  orderBy?: string | undefined;
   /** Optional. If set to true, the response will return partial results when some regions are unreachable and the unreachable field will be populated. */
   returnPartialSuccess?: boolean | undefined;
+  /** Optional. The value of next_page_token received from a previous `ListBackups` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type BackupList = Array<Backup>;
 /** Response message for ListBackups. */
 export interface ListBackupsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token which may be sent as page_token in a subsequent `ListBackups` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
   /** The list of Backups matching the given criteria. */
   backups?: BackupList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupPlansBackupsVolumeBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The Backup that contains the VolumeBackups to list. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*` */
-  parent: string;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
@@ -1369,50 +1367,52 @@ export interface ListProjectsLocationsBackupPlansBackupsVolumeBackupsRequest {
   pageToken?: string | undefined;
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
+  /** Required. The Backup that contains the VolumeBackups to list. Format: `projects/*\/locations/*\/backupPlans/*\/backups/*` */
+  parent: string;
 }
 export type VolumeBackupList = Array<VolumeBackup>;
 /** Response message for ListVolumeBackups. */
 export interface ListVolumeBackupsResponse {
-  /** The list of VolumeBackups matching the given criteria. */
-  volumeBackups?: VolumeBackupList | undefined;
   /** A token which may be sent as page_token in a subsequent `ListVolumeBackups` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
+  /** The list of VolumeBackups matching the given criteria. */
+  volumeBackups?: VolumeBackupList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRestoreChannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The location that contains the RestoreChannels to list. Format: `projects/*\/locations/*` */
-  parent: string;
-  /** Optional. Field match expression used to filter the results. */
-  filter?: string | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListRestoreChannels` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestoreChannels` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
+  /** Optional. Field match expression used to filter the results. */
+  filter?: string | undefined;
+  /** Required. The location that contains the RestoreChannels to list. Format: `projects/*\/locations/*` */
+  parent: string;
+  /** Optional. The value of next_page_token received from a previous `ListRestoreChannels` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestoreChannels` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
 }
@@ -1421,80 +1421,80 @@ export type RestoreChannelList = Array<RestoreChannel>;
 export interface ListRestoreChannelsResponse {
   /** A token which may be sent as page_token in a subsequent `ListRestoreChannels` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of RestoreChannels matching the given criteria. */
   restoreChannels?: RestoreChannelList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRestoreChannelsRestorePlanBindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Field by which to sort the results. */
-  orderBy?: string | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListRestorePlanBindings` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestorePlanBindings` must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Optional. Field match expression used to filter the results. */
+  filter?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
   /** Required. The RestoreChannel that contains the ListRestorePlanBindings to list. Format: `projects/*\/locations/*\/restoreChannels/*` */
   parent: string;
-  /** Optional. Field match expression used to filter the results. */
-  filter?: string | undefined;
+  /** Optional. The value of next_page_token received from a previous `ListRestorePlanBindings` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestorePlanBindings` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Field by which to sort the results. */
+  orderBy?: string | undefined;
 }
 export type RestorePlanBindingList = Array<RestorePlanBinding>;
 /** Response message for ListRestorePlanBindings. */
 export interface ListRestorePlanBindingsResponse {
-  /** The list of RestorePlanBindings matching the given criteria. */
-  restorePlanBindings?: RestorePlanBindingList | undefined;
-  /** A token which may be sent as page_token in a subsequent `ListRestorePlanBindings` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token which may be sent as page_token in a subsequent `ListRestorePlanBindings` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
+  nextPageToken?: string | undefined;
+  /** The list of RestorePlanBindings matching the given criteria. */
+  restorePlanBindings?: RestorePlanBindingList | undefined;
 }
 export interface ListProjectsLocationsRestorePlansRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Field by which to sort the results. */
+  orderBy?: string | undefined;
   /** Required. The location that contains the RestorePlans to list. Format: `projects/*\/locations/*` */
   parent: string;
+  /** Optional. The value of next_page_token received from a previous `ListRestorePlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestorePlans` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListRestorePlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestorePlans` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Field by which to sort the results. */
-  orderBy?: string | undefined;
 }
 export type RestorePlanList = Array<RestorePlan>;
 /** Response message for ListRestorePlans. */
 export interface ListRestorePlansResponse {
-  /** A token which may be sent as page_token in a subsequent `ListRestorePlans` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
-  nextPageToken?: string | undefined;
   /** The list of RestorePlans matching the given criteria. */
   restorePlans?: RestorePlanList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token which may be sent as page_token in a subsequent `ListRestorePlans` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRestorePlansRestoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The RestorePlan that contains the Restores to list. Format: `projects/*\/locations/*\/restorePlans/*` */
-  parent: string;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
+  /** Optional. Field by which to sort the results. */
+  orderBy?: string | undefined;
+  /** Required. The RestorePlan that contains the Restores to list. Format: `projects/*\/locations/*\/restorePlans/*` */
+  parent: string;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
   /** Optional. The value of next_page_token received from a previous `ListRestores` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListRestores` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Field by which to sort the results. */
-  orderBy?: string | undefined;
 }
 export type RestoreList = Array<Restore>;
 /** Response message for ListRestores. */
 export interface ListRestoresResponse {
-  /** The list of Restores matching the given criteria. */
-  restores?: RestoreList | undefined;
   /** A token which may be sent as page_token in a subsequent `ListRestores` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
+  /** The list of Restores matching the given criteria. */
+  restores?: RestoreList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
@@ -1503,22 +1503,22 @@ export interface ListProjectsLocationsRestorePlansRestoresVolumeRestoresRequest 
   fields?: string | undefined;
   /** Required. The Restore that contains the VolumeRestores to list. Format: `projects/*\/locations/*\/restorePlans/*\/restores/*` */
   parent: string;
-  /** Optional. Field match expression used to filter the results. */
-  filter?: string | undefined;
   /** Optional. The target number of results to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListVolumeRestores` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListVolumeRestores` must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Optional. Field match expression used to filter the results. */
+  filter?: string | undefined;
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
+  /** Optional. The value of next_page_token received from a previous `ListVolumeRestores` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListVolumeRestores` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type VolumeRestoreList = Array<VolumeRestore>;
 /** Response message for ListVolumeRestores. */
 export interface ListVolumeRestoresResponse {
-  /** A token which may be sent as page_token in a subsequent `ListVolumeRestores` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
-  nextPageToken?: string | undefined;
   /** The list of VolumeRestores matching the given criteria. */
   volumeRestores?: VolumeRestoreList | undefined;
+  /** A token which may be sent as page_token in a subsequent `ListVolumeRestores` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupChannelsRequest extends Omit<BackupChannel, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1531,10 +1531,10 @@ export interface PatchProjectsLocationsBackupChannelsRequest extends Omit<Backup
 export interface PatchProjectsLocationsBackupPlansRequest extends Omit<BackupPlan, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. This is used to specify the fields to be overwritten in the BackupPlan targeted for update. The values for each of these updated fields will be taken from the `backup_plan` provided with this request. Field names are relative to the root of the resource (e.g., `description`, `backup_config.include_volume_data`, etc.) If no `update_mask` is provided, all fields in `backup_plan` will be written to the target BackupPlan resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `backup_plan` are ignored and are not used to update the target BackupPlan. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. The full name of the BackupPlan resource. Format: `projects/*\/locations/*\/backupPlans/*` */
   name: string;
+  /** Optional. This is used to specify the fields to be overwritten in the BackupPlan targeted for update. The values for each of these updated fields will be taken from the `backup_plan` provided with this request. Field names are relative to the root of the resource (e.g., `description`, `backup_config.include_volume_data`, etc.) If no `update_mask` is provided, all fields in `backup_plan` will be written to the target BackupPlan resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `backup_plan` are ignored and are not used to update the target BackupPlan. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupPlansBackupsRequest extends Omit<Backup, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1547,18 +1547,18 @@ export interface PatchProjectsLocationsBackupPlansBackupsRequest extends Omit<Ba
 export interface PatchProjectsLocationsRestoreChannelsRequest extends Omit<RestoreChannel, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The fully qualified name of the RestoreChannel. `projects/*\/locations/*\/restoreChannels/*` */
-  name: string;
   /** Optional. This is used to specify the fields to be overwritten in the RestoreChannel targeted for update. The values for each of these updated fields will be taken from the `restore_channel` provided with this request. Field names are relative to the root of the resource (e.g., `description`, `destination_project_id`, etc.) If no `update_mask` is provided, all fields in `restore_channel` will be written to the target RestoreChannel resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore_channel` are ignored and are not used to update the target RestoreChannel. */
   updateMask?: string | undefined;
+  /** Identifier. The fully qualified name of the RestoreChannel. `projects/*\/locations/*\/restoreChannels/*` */
+  name: string;
 }
 export interface PatchProjectsLocationsRestorePlansRequest extends Omit<RestorePlan, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. This is used to specify the fields to be overwritten in the RestorePlan targeted for update. The values for each of these updated fields will be taken from the `restore_plan` provided with this request. Field names are relative to the root of the resource. If no `update_mask` is provided, all fields in `restore_plan` will be written to the target RestorePlan resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore_plan` are ignored and are not used to update the target RestorePlan. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. The full name of the RestorePlan resource. Format: `projects/*\/locations/*\/restorePlans/*`. */
   name: string;
+  /** Optional. This is used to specify the fields to be overwritten in the RestorePlan targeted for update. The values for each of these updated fields will be taken from the `restore_plan` provided with this request. Field names are relative to the root of the resource. If no `update_mask` is provided, all fields in `restore_plan` will be written to the target RestorePlan resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore_plan` are ignored and are not used to update the target RestorePlan. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRestorePlansRestoresRequest extends Omit<Restore, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1615,12 +1615,12 @@ export interface SetIamPolicyProjectsLocationsRestorePlansRestoresVolumeRestores
 export interface SetTagsRequest {
   /** Required. The full resource name of the service resource. */
   name?: string | undefined;
-  /** Optional. A checksum based on the current bindings which can be passed to prevent race conditions. If not passed, etag check would be skipped. */
-  etag?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a valid UUID. This request is only idempotent if a `request_id` is provided. */
   requestId?: string | undefined;
   /** Required. These bindings will override any bindings previously set and will be effective immediately. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" */
   tags?: StringMap | undefined;
+  /** Optional. A checksum based on the current bindings which can be passed to prevent race conditions. If not passed, etag check would be skipped. */
+  etag?: string | undefined;
 }
 export interface SetTagsProjectsLocationsBackupPlansRequest extends Omit<SetTagsRequest, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1632,10 +1632,10 @@ export interface SetTagsProjectsLocationsBackupPlansRequest extends Omit<SetTags
 export interface SetTagsResponse {
   /** Required. The full resource name of the service resource. */
   name?: string | undefined;
-  /** A checksum based on the current bindings. This field is always set in server responses. */
-  etag?: string | undefined;
   /** Required. Tag keys/values directly bound to this resource. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" */
   tags?: StringMap | undefined;
+  /** A checksum based on the current bindings. This field is always set in server responses. */
+  etag?: string | undefined;
 }
 export interface SetTagsProjectsLocationsRestorePlansRequest extends Omit<SetTagsRequest, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -3044,7 +3044,7 @@ export const setTagsProjectsLocationsBackupPlans: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c76, 0) as any as S.Schema<SetTagsProjectsLocationsBackupPlansRequest>,
-  output: __S(1233, __c77, 1) as any as S.Schema<SetTagsResponse>,
+  output: __S(560, __c35, 0) as any as S.Schema<SetTagsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3067,7 +3067,7 @@ export const setTagsProjectsLocationsRestorePlans: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c78, 0) as any as S.Schema<SetTagsProjectsLocationsRestorePlansRequest>,
-  output: __S(1233, __c77, 1) as any as S.Schema<SetTagsResponse>,
+  output: __S(560, __c35, 0) as any as S.Schema<SetTagsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3247,8 +3247,8 @@ function __c0(j: number): any {
           __S(21, __c1, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            restoreId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            restoreId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3276,15 +3276,15 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          exclusionFilters: S.optional(__S(17, __c1, 1)),
           inclusionFilters: S.optional(__S(17, __c1, 1)),
+          exclusionFilters: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "Filter" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          selectedPvcs: S.optional(__S(1154, __c72, 2)),
           policy: S.optional(S.String),
-          selectedPvcs: S.optional(__S(1153, __c72, 1)),
         }),
       ).annotate({ identifier: "VolumeDataRestorePolicyOverride" });
     case 4:
@@ -3292,26 +3292,26 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          stateReason: S.optional(S.String),
-          troubleshootingInfo: S.optional(__S(1376, __c86, 0)),
-          labels: S.optional(__S(864, __c54, 0)),
-          backup: S.optional(S.String),
-          uid: S.optional(S.String),
-          cluster: S.optional(S.String),
-          name: S.optional(S.String),
-          etag: S.optional(S.String),
-          volumesRestoredCount: S.optional(S.Number),
-          resourcesRestoredCount: S.optional(S.Number),
-          completeTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          restoreConfig: S.optional(__S(1487, __c92, 15)),
-          updateTime: S.optional(S.String),
-          filter: S.optional(__S(18, __c1, 2)),
-          resourcesExcludedCount: S.optional(S.Number),
-          volumeDataRestorePolicyOverrides: S.optional(__S(20, __c1, 4)),
           resourcesFailedCount: S.optional(S.Number),
+          restoreConfig: S.optional(__S(1487, __c92, 15)),
+          completeTime: S.optional(S.String),
+          backup: S.optional(S.String),
+          filter: S.optional(__S(18, __c1, 2)),
+          updateTime: S.optional(S.String),
+          troubleshootingInfo: S.optional(__S(1376, __c86, 0)),
+          description: S.optional(S.String),
+          volumesRestoredCount: S.optional(S.Number),
           state: S.optional(S.String),
+          volumeDataRestorePolicyOverrides: S.optional(__S(20, __c1, 4)),
+          stateReason: S.optional(S.String),
+          name: S.optional(S.String),
+          resourcesExcludedCount: S.optional(S.Number),
+          uid: S.optional(S.String),
+          etag: S.optional(S.String),
+          resourcesRestoredCount: S.optional(S.Number),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(864, __c54, 0)),
+          cluster: S.optional(S.String),
         }),
       ).annotate({ identifier: "Restore" });
   }
@@ -3322,9 +3322,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3341,8 +3341,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3359,8 +3359,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3414,8 +3414,8 @@ function __c7(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3432,9 +3432,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3493,47 +3493,47 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(1120, __c70, 0)),
-          logType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditLogConfig" });
-    case 1:
-      return S.Array(__S(176, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          auditLogConfigs: S.optional(__S(177, __c11, 1)),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditConfig" });
-    case 3:
-      return S.Array(__S(178, __c11, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
           location: S.optional(S.String),
           expression: S.optional(S.String),
           description: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(180, __c11, 4)),
+          condition: S.optional(__S(176, __c11, 0)),
           role: S.optional(S.String),
           members: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "Binding" });
+    case 2:
+      return S.Array(__S(177, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(1120, __c70, 0)),
+        }),
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 4:
+      return S.Array(__S(179, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(180, __c11, 4)),
+        }),
+      ).annotate({ identifier: "AuditConfig" });
     case 6:
       return S.Array(__S(181, __c11, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(179, __c11, 3)),
           version: S.optional(S.Number),
-          bindings: S.optional(__S(182, __c11, 6)),
+          bindings: S.optional(__S(178, __c11, 2)),
+          etag: S.optional(S.String),
+          auditConfigs: S.optional(__S(182, __c11, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -3562,8 +3562,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3600,8 +3600,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3618,8 +3618,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3654,11 +3654,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
           labels: S.optional(__S(864, __c54, 0)),
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(832, __c52, 0)),
+          locationId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -3702,45 +3702,45 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupDeleteLockDays: S.optional(S.Number),
           backupRetainDays: S.optional(S.Number),
+          backupDeleteLockDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RetentionPolicyDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          selectedApplications: S.optional(__S(1153, __c72, 1)),
-          encryptionKey: S.optional(__S(1088, __c68, 0)),
-          selectedNamespaces: S.optional(__S(1154, __c72, 2)),
-          includeSecrets: S.optional(S.Boolean),
-          allNamespaces: S.optional(S.Boolean),
           includeVolumeData: S.optional(S.Boolean),
+          selectedApplications: S.optional(__S(1154, __c72, 2)),
+          encryptionKey: S.optional(__S(1088, __c68, 0)),
+          allNamespaces: S.optional(S.Boolean),
+          includeSecrets: S.optional(S.Boolean),
+          selectedNamespaces: S.optional(__S(1152, __c72, 0)),
         }),
       ).annotate({ identifier: "BackupConfigDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lastSuccessfulBackup: S.optional(S.String),
-          retentionPolicyDetails: S.optional(__S(336, __c21, 0)),
-          nextScheduledBackupTime: S.optional(S.String),
-          backupConfigDetails: S.optional(__S(337, __c21, 1)),
-          rpoRiskLevel: S.optional(S.Number),
           protectedPodCount: S.optional(S.Number),
-          lastSuccessfulBackupTime: S.optional(S.String),
+          rpoRiskLevel: S.optional(S.Number),
           state: S.optional(S.String),
+          lastSuccessfulBackupTime: S.optional(S.String),
+          lastSuccessfulBackup: S.optional(S.String),
+          nextScheduledBackupTime: S.optional(S.String),
+          retentionPolicyDetails: S.optional(__S(336, __c21, 0)),
+          backupConfigDetails: S.optional(__S(337, __c21, 1)),
         }),
       ).annotate({ identifier: "BackupPlanDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          backupPlanDetails: S.optional(__S(338, __c21, 2)),
-          cluster: S.optional(S.String),
-          createTime: S.optional(S.String),
           uid: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
           backupPlan: S.optional(S.String),
+          backupPlanDetails: S.optional(__S(338, __c21, 2)),
+          createTime: S.optional(S.String),
+          cluster: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupPlanBinding" });
   }
@@ -3802,20 +3802,20 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           completeTime: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          sourcePvc: S.optional(__S(1136, __c71, 0)),
-          createTime: S.optional(S.String),
-          stateMessage: S.optional(S.String),
-          uid: S.optional(S.String),
           diskSizeBytes: S.optional(S.String),
-          state: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          storageBytes: S.optional(S.String),
-          volumeBackupHandle: S.optional(S.String),
-          updateTime: S.optional(S.String),
           format: S.optional(S.String),
+          createTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          volumeBackupHandle: S.optional(S.String),
+          stateMessage: S.optional(S.String),
+          storageBytes: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
           etag: S.optional(S.String),
+          sourcePvc: S.optional(__S(1136, __c71, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeBackup" });
   }
@@ -3876,13 +3876,13 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupPlan: S.optional(S.String),
-          etag: S.optional(S.String),
-          uid: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          name: S.optional(S.String),
+          backupPlan: S.optional(S.String),
           restorePlan: S.optional(S.String),
+          etag: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestorePlanBinding" });
   }
@@ -3943,17 +3943,17 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          stateMessage: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          volumeBackup: S.optional(S.String),
-          uid: S.optional(S.String),
           createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          completeTime: S.optional(S.String),
-          targetPvc: S.optional(__S(1136, __c71, 0)),
-          name: S.optional(S.String),
           volumeType: S.optional(S.String),
+          volumeBackup: S.optional(S.String),
+          completeTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          uid: S.optional(S.String),
+          name: S.optional(S.String),
+          targetPvc: S.optional(__S(1136, __c71, 0)),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          stateMessage: S.optional(S.String),
           volumeHandle: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeRestore" });
@@ -3981,8 +3981,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(864, __c54, 0)),
           name: S.optional(S.String),
+          tags: S.optional(__S(864, __c54, 0)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTagsResponse" });
@@ -4011,11 +4011,11 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1120, __c70, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(1120, __c70, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4029,8 +4029,8 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(593, __c37, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -4067,11 +4067,11 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4085,8 +4085,8 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backupChannels: S.optional(__S(641, __c40, 1)),
           unreachable: S.optional(__S(1120, __c70, 0)),
+          backupChannels: S.optional(__S(641, __c40, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBackupChannelsResponse" });
@@ -4099,10 +4099,10 @@ function __c41(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4129,10 +4129,10 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4147,8 +4147,8 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1120, __c70, 0)),
+          nextPageToken: S.optional(S.String),
           backupPlans: S.optional(__S(673, __c42, 1)),
         }),
       ).annotate({ identifier: "ListBackupPlansResponse" });
@@ -4160,12 +4160,12 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4179,9 +4179,9 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1120, __c70, 0)),
           nextPageToken: S.optional(S.String),
           backups: S.optional(__S(689, __c43, 1)),
+          unreachable: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -4192,11 +4192,11 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4210,8 +4210,8 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumeBackups: S.optional(__S(705, __c44, 1)),
           nextPageToken: S.optional(S.String),
+          volumeBackups: S.optional(__S(705, __c44, 1)),
         }),
       ).annotate({ identifier: "ListVolumeBackupsResponse" });
   }
@@ -4223,10 +4223,10 @@ function __c45(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4240,9 +4240,9 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1120, __c70, 0)),
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(721, __c45, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -4253,10 +4253,10 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4272,8 +4272,8 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1120, __c70, 0)),
           restoreChannels: S.optional(__S(737, __c46, 1)),
+          unreachable: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "ListRestoreChannelsResponse" });
   }
@@ -4284,11 +4284,11 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4302,9 +4302,9 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          restorePlanBindings: S.optional(__S(753, __c47, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1120, __c70, 0)),
+          nextPageToken: S.optional(S.String),
+          restorePlanBindings: S.optional(__S(753, __c47, 1)),
         }),
       ).annotate({ identifier: "ListRestorePlanBindingsResponse" });
   }
@@ -4315,11 +4315,11 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4333,9 +4333,9 @@ function __c48(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           restorePlans: S.optional(__S(769, __c48, 1)),
           unreachable: S.optional(__S(1120, __c70, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRestorePlansResponse" });
   }
@@ -4346,11 +4346,11 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4364,8 +4364,8 @@ function __c49(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          restores: S.optional(__S(785, __c49, 1)),
           nextPageToken: S.optional(S.String),
+          restores: S.optional(__S(785, __c49, 1)),
           unreachable: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "ListRestoresResponse" });
@@ -4379,8 +4379,8 @@ function __c50(j: number): any {
           __S(816, __c51, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            backupChannelId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            backupChannelId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4398,14 +4398,14 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          destinationProject: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(864, __c54, 0)),
-          description: S.optional(S.String),
-          destinationProjectId: S.optional(S.String),
-          uid: S.optional(S.String),
           createTime: S.optional(S.String),
           etag: S.optional(S.String),
+          description: S.optional(S.String),
+          destinationProject: S.optional(S.String),
+          destinationProjectId: S.optional(S.String),
+          labels: S.optional(__S(864, __c54, 0)),
+          updateTime: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupChannel" });
   }
@@ -4423,19 +4423,19 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(848, __c53, 0)),
+          code: S.optional(S.Number),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(832, __c52, 0)),
+          response: S.optional(__S(832, __c52, 0)),
           name: S.optional(S.String),
           error: S.optional(__S(849, __c53, 1)),
-          response: S.optional(__S(832, __c52, 0)),
-          metadata: S.optional(__S(832, __c52, 0)),
-          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -4453,10 +4453,10 @@ function __c55(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4470,8 +4470,8 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           volumeRestores: S.optional(__S(881, __c55, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVolumeRestoresResponse" });
   }
@@ -4505,8 +4505,8 @@ function __c57(j: number): any {
           __S(1082, __c67, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4547,8 +4547,8 @@ function __c59(j: number): any {
           __S(1440, __c90, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4568,8 +4568,8 @@ function __c60(j: number): any {
           __S(1488, __c93, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4701,38 +4701,38 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupRetainDays: S.optional(S.Number),
           backupDeleteLockDays: S.optional(S.Number),
+          backupRetainDays: S.optional(S.Number),
           locked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RetentionPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allNamespaces: S.optional(S.Boolean),
-          selectedApplications: S.optional(__S(1153, __c72, 1)),
-          selectedNamespaceLabels: S.optional(__S(1106, __c69, 2)),
           encryptionKey: S.optional(__S(1088, __c68, 0)),
-          permissiveMode: S.optional(S.Boolean),
+          selectedNamespaces: S.optional(__S(1152, __c72, 0)),
           includeVolumeData: S.optional(S.Boolean),
           includeSecrets: S.optional(S.Boolean),
-          selectedNamespaces: S.optional(__S(1154, __c72, 2)),
+          selectedNamespaceLabels: S.optional(__S(1106, __c69, 2)),
+          allNamespaces: S.optional(S.Boolean),
+          selectedApplications: S.optional(__S(1154, __c72, 2)),
+          permissiveMode: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BackupConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          day: S.optional(S.Number),
           month: S.optional(S.Number),
           year: S.optional(S.Number),
-          day: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Gkebackup_Date" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          nanos: S.optional(S.Number),
           seconds: S.optional(S.Number),
           hours: S.optional(S.Number),
-          nanos: S.optional(S.Number),
           minutes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
@@ -4747,11 +4747,11 @@ function __c67(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
-          daily: S.optional(S.Boolean),
           singleOccurrenceDate: S.optional(__S(1074, __c67, 2)),
+          daily: S.optional(S.Boolean),
           startTime: S.optional(__S(1075, __c67, 3)),
           daysOfWeek: S.optional(__S(1077, __c67, 5)),
+          duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExclusionWindow" });
     case 7:
@@ -4766,9 +4766,9 @@ function __c67(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          nextScheduledBackupTime: S.optional(S.String),
-          rpoConfig: S.optional(__S(1080, __c67, 8)),
           paused: S.optional(S.Boolean),
+          rpoConfig: S.optional(__S(1080, __c67, 8)),
+          nextScheduledBackupTime: S.optional(S.String),
           cronSchedule: S.optional(S.String),
         }),
       ).annotate({ identifier: "Schedule" });
@@ -4776,25 +4776,25 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stateReason: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          retentionPolicy: S.optional(__S(1072, __c67, 0)),
-          rpoRiskLevel: S.optional(S.Number),
-          etag: S.optional(S.String),
-          lastSuccessfulBackupTime: S.optional(S.String),
-          backupConfig: S.optional(__S(1073, __c67, 1)),
-          protectedNamespaceCount: S.optional(S.Number),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          labels: S.optional(__S(864, __c54, 0)),
-          uid: S.optional(S.String),
           description: S.optional(S.String),
-          deactivated: S.optional(S.Boolean),
-          backupSchedule: S.optional(__S(1081, __c67, 9)),
+          retentionPolicy: S.optional(__S(1072, __c67, 0)),
+          labels: S.optional(__S(864, __c54, 0)),
+          backupConfig: S.optional(__S(1073, __c67, 1)),
           rpoRiskReason: S.optional(S.String),
-          backupChannel: S.optional(S.String),
-          cluster: S.optional(S.String),
-          protectedPodCount: S.optional(S.Number),
           createTime: S.optional(S.String),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          protectedNamespaceCount: S.optional(S.Number),
+          backupChannel: S.optional(S.String),
+          uid: S.optional(S.String),
+          protectedPodCount: S.optional(S.Number),
+          rpoRiskLevel: S.optional(S.Number),
+          cluster: S.optional(S.String),
+          backupSchedule: S.optional(__S(1081, __c67, 9)),
+          deactivated: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          name: S.optional(S.String),
+          lastSuccessfulBackupTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupPlan" });
   }
@@ -4814,8 +4814,8 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           key: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "Label" });
     case 1:
@@ -4848,19 +4848,19 @@ function __c71(j: number): any {
 function __c72(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1136, __c71, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          namespacedNames: S.optional(__S(1152, __c72, 0)),
-        }),
-      ).annotate({ identifier: "NamespacedNames" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           namespaces: S.optional(__S(1120, __c70, 0)),
         }),
       ).annotate({ identifier: "Namespaces" });
+    case 1:
+      return S.Array(__S(1136, __c71, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          namespacedNames: S.optional(__S(1153, __c72, 1)),
+        }),
+      ).annotate({ identifier: "NamespacedNames" });
   }
 }
 function __c73(j: number): any {
@@ -4951,19 +4951,11 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          etag: S.optional(S.String),
           requestId: S.optional(S.String),
           tags: S.optional(__S(864, __c54, 0)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetTagsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          etag: S.optional(S.String),
-          tags: S.optional(__S(864, __c54, 0)),
-        }),
-      ).annotate({ identifier: "SetTagsResponse" });
   }
 }
 function __c78(j: number): any {
@@ -5124,8 +5116,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateReasonUri: S.optional(S.String),
           stateReasonCode: S.optional(S.String),
+          stateReasonUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "TroubleshootingInfo" });
   }
@@ -5135,49 +5127,49 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(S.String),
+          k8sVersion: S.optional(S.String),
           gkeVersion: S.optional(S.String),
           anthosVersion: S.optional(S.String),
           backupCrdVersions: S.optional(__S(864, __c54, 0)),
-          k8sVersion: S.optional(S.String),
+          cluster: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          deleteLockDays: S.optional(S.Number),
-          uid: S.optional(S.String),
-          namespaceCount: S.optional(S.Number),
-          configBackupSizeBytes: S.optional(S.String),
-          resourceCount: S.optional(S.Number),
-          createTime: S.optional(S.String),
-          selectedApplications: S.optional(__S(1153, __c72, 1)),
-          selectedNamespaces: S.optional(__S(1154, __c72, 2)),
-          allNamespaces: S.optional(S.Boolean),
-          permissiveMode: S.optional(S.Boolean),
           clusterMetadata: S.optional(__S(1392, __c87, 0)),
-          containsVolumeData: S.optional(S.Boolean),
-          manual: S.optional(S.Boolean),
-          satisfiesPzs: S.optional(S.Boolean),
-          selectedNamespaceLabels: S.optional(__S(1106, __c69, 2)),
+          allNamespaces: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
-          encryptionKey: S.optional(__S(1088, __c68, 0)),
-          deleteLockExpireTime: S.optional(S.String),
-          retainExpireTime: S.optional(S.String),
-          completeTime: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          troubleshootingInfo: S.optional(__S(1376, __c86, 0)),
-          name: S.optional(S.String),
-          stateReason: S.optional(S.String),
-          containsSecrets: S.optional(S.Boolean),
-          podCount: S.optional(S.Number),
-          volumeCount: S.optional(S.Number),
-          retainDays: S.optional(S.Number),
-          labels: S.optional(__S(864, __c54, 0)),
-          state: S.optional(S.String),
-          description: S.optional(S.String),
           sizeBytes: S.optional(S.String),
+          containsVolumeData: S.optional(S.Boolean),
+          containsSecrets: S.optional(S.Boolean),
+          selectedApplications: S.optional(__S(1154, __c72, 2)),
+          uid: S.optional(S.String),
+          retainDays: S.optional(S.Number),
+          selectedNamespaceLabels: S.optional(__S(1106, __c69, 2)),
+          state: S.optional(S.String),
+          troubleshootingInfo: S.optional(__S(1376, __c86, 0)),
+          satisfiesPzi: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          selectedNamespaces: S.optional(__S(1152, __c72, 0)),
+          retainExpireTime: S.optional(S.String),
+          deleteLockExpireTime: S.optional(S.String),
+          resourceCount: S.optional(S.Number),
+          namespaceCount: S.optional(S.Number),
+          completeTime: S.optional(S.String),
+          deleteLockDays: S.optional(S.Number),
+          volumeCount: S.optional(S.Number),
+          satisfiesPzs: S.optional(S.Boolean),
+          podCount: S.optional(S.Number),
+          labels: S.optional(__S(864, __c54, 0)),
+          encryptionKey: S.optional(__S(1088, __c68, 0)),
+          configBackupSizeBytes: S.optional(S.String),
+          description: S.optional(S.String),
+          permissiveMode: S.optional(S.Boolean),
+          manual: S.optional(S.Boolean),
+          stateReason: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -5230,15 +5222,15 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          description: S.optional(S.String),
           uid: S.optional(S.String),
           updateTime: S.optional(S.String),
+          destinationProjectId: S.optional(S.String),
+          description: S.optional(S.String),
+          labels: S.optional(__S(864, __c54, 0)),
+          etag: S.optional(S.String),
+          name: S.optional(S.String),
           destinationProject: S.optional(S.String),
           createTime: S.optional(S.String),
-          destinationProjectId: S.optional(S.String),
-          labels: S.optional(__S(864, __c54, 0)),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestoreChannel" });
   }
@@ -5289,82 +5281,82 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "RestoreOrder" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(S.String),
-          volumeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeDataRestorePolicyBinding" });
-    case 5:
-      return S.Array(__S(1476, __c92, 4));
-    case 6:
       return S.Array(__S(1472, __c92, 0));
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          noGroupKinds: S.optional(S.Boolean),
-          selectedGroupKinds: S.optional(__S(1478, __c92, 6)),
-          allGroupKinds: S.optional(S.Boolean),
-          excludedGroupKinds: S.optional(__S(1478, __c92, 6)),
+          groupKinds: S.optional(__S(1476, __c92, 4)),
+          jsonPath: S.optional(S.String),
+          namespaces: S.optional(__S(1120, __c70, 0)),
         }),
-      ).annotate({ identifier: "ClusterResourceRestoreScope" });
+      ).annotate({ identifier: "ResourceFilter" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          fromPath: S.optional(S.String),
+          op: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TransformationRuleAction" });
+    case 7:
+      return S.Array(__S(1478, __c92, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          op: S.optional(S.String),
-          fromPath: S.optional(S.String),
-          path: S.optional(S.String),
+          resourceFilter: S.optional(__S(1477, __c92, 5)),
+          description: S.optional(S.String),
+          fieldActions: S.optional(__S(1479, __c92, 7)),
         }),
-      ).annotate({ identifier: "TransformationRuleAction" });
+      ).annotate({ identifier: "TransformationRule" });
     case 9:
       return S.Array(__S(1480, __c92, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          namespaces: S.optional(__S(1120, __c70, 0)),
-          jsonPath: S.optional(S.String),
-          groupKinds: S.optional(__S(1478, __c92, 6)),
+          newValue: S.optional(S.String),
+          targetJsonPath: S.optional(S.String),
+          originalValuePattern: S.optional(S.String),
+          targetNamespaces: S.optional(__S(1120, __c70, 0)),
+          targetGroupKinds: S.optional(__S(1476, __c92, 4)),
         }),
-      ).annotate({ identifier: "ResourceFilter" });
+      ).annotate({ identifier: "SubstitutionRule" });
     case 11:
+      return S.Array(__S(1482, __c92, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          fieldActions: S.optional(__S(1481, __c92, 9)),
-          resourceFilter: S.optional(__S(1482, __c92, 10)),
-          description: S.optional(S.String),
+          excludedGroupKinds: S.optional(__S(1476, __c92, 4)),
+          selectedGroupKinds: S.optional(__S(1476, __c92, 4)),
+          noGroupKinds: S.optional(S.Boolean),
+          allGroupKinds: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "TransformationRule" });
-    case 12:
-      return S.Array(__S(1483, __c92, 11));
+      ).annotate({ identifier: "ClusterResourceRestoreScope" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          targetNamespaces: S.optional(__S(1120, __c70, 0)),
-          originalValuePattern: S.optional(S.String),
-          newValue: S.optional(S.String),
-          targetGroupKinds: S.optional(__S(1478, __c92, 6)),
-          targetJsonPath: S.optional(S.String),
+          volumeType: S.optional(S.String),
+          policy: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubstitutionRule" });
+      ).annotate({ identifier: "VolumeDataRestorePolicyBinding" });
     case 14:
       return S.Array(__S(1485, __c92, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          namespacedResourceRestoreMode: S.optional(S.String),
-          clusterResourceConflictPolicy: S.optional(S.String),
           restoreOrder: S.optional(__S(1475, __c92, 3)),
-          volumeDataRestorePolicyBindings: S.optional(__S(1477, __c92, 5)),
-          selectedNamespaces: S.optional(__S(1154, __c72, 2)),
-          selectedApplications: S.optional(__S(1153, __c72, 1)),
-          volumeDataRestorePolicy: S.optional(S.String),
-          excludedNamespaces: S.optional(__S(1154, __c72, 2)),
+          transformationRules: S.optional(__S(1481, __c92, 9)),
+          clusterResourceConflictPolicy: S.optional(S.String),
+          excludedNamespaces: S.optional(__S(1152, __c72, 0)),
+          selectedNamespaces: S.optional(__S(1152, __c72, 0)),
           noNamespaces: S.optional(S.Boolean),
-          clusterResourceRestoreScope: S.optional(__S(1479, __c92, 7)),
+          selectedApplications: S.optional(__S(1154, __c72, 2)),
+          namespacedResourceRestoreMode: S.optional(S.String),
+          substitutionRules: S.optional(__S(1483, __c92, 11)),
+          volumeDataRestorePolicy: S.optional(S.String),
           allNamespaces: S.optional(S.Boolean),
-          transformationRules: S.optional(__S(1484, __c92, 12)),
-          substitutionRules: S.optional(__S(1486, __c92, 14)),
+          clusterResourceRestoreScope: S.optional(__S(1484, __c92, 12)),
+          volumeDataRestorePolicyBindings: S.optional(__S(1486, __c92, 14)),
         }),
       ).annotate({ identifier: "RestoreConfig" });
   }
@@ -5374,19 +5366,19 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          restoreChannel: S.optional(S.String),
-          labels: S.optional(__S(864, __c54, 0)),
-          etag: S.optional(S.String),
+          stateReason: S.optional(S.String),
+          cluster: S.optional(S.String),
           updateTime: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          state: S.optional(S.String),
-          backupPlan: S.optional(S.String),
+          etag: S.optional(S.String),
+          restoreChannel: S.optional(S.String),
           restoreConfig: S.optional(__S(1487, __c92, 15)),
-          stateReason: S.optional(S.String),
-          cluster: S.optional(S.String),
-          createTime: S.optional(S.String),
+          state: S.optional(S.String),
           uid: S.optional(S.String),
+          labels: S.optional(__S(864, __c54, 0)),
+          createTime: S.optional(S.String),
+          backupPlan: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestorePlan" });
   }

@@ -3,17 +3,17 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.vercel.user#UserEventPayloadCase94/members/value/traits/smithy.api#sensitive",
+      "path": "/shapes/com.vercel.user#UserEventPayloadCase95/members/value/traits/smithy.api#sensitive",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.vercel.user#UserEventPayloadCase96NewEnvVar/members/value/traits/smithy.api#sensitive",
+      "path": "/shapes/com.vercel.user#UserEventPayloadCase97NewEnvVar/members/value/traits/smithy.api#sensitive",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.vercel.user#UserEventPayloadCase96OldEnvVar/members/value/traits/smithy.api#sensitive",
+      "path": "/shapes/com.vercel.user#UserEventPayloadCase97OldEnvVar/members/value/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

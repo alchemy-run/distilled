@@ -1155,6 +1155,8 @@ export interface AccountPersonsActorsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Currently only person filters supported. No filters for querying groups. See `filter_conditions()` in actor_strategies.py. */
   fixedProperties?: AccountPersonsActorsQueryFixedPropertiesList | null | undefined;
+  /** Automatically include event distinct IDs for actors from a trends query. Defaults to true. */
+  includeEventDistinctIds?: boolean | null | undefined;
   kind?: string | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -2946,6 +2948,7 @@ function __c16(j: number): any {
         S.Struct({
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           fixedProperties: S.optional(S.NullOr(__S(491, __c15, 11))),
+          includeEventDistinctIds: S.optional(S.NullOr(S.Boolean)),
           kind: S.optional(S.String),
           limit: S.optional(S.NullOr(S.Number)),
           modifiers: S.optional(S.NullOr(__S(502, __c15, 22))),

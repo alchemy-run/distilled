@@ -757,20 +757,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -783,10 +783,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          panicThreshold: S.optional(S.String),
-          localityAwareRoutingPercent: S.optional(S.String),
-          strictLocality: S.optional(S.Boolean),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("ROUND_ROBIN")),
+          panicThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          localityAwareRoutingPercent: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          strictLocality: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "LoadBalancingConfig" });
     case 1:
@@ -794,7 +794,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetGroupIds: S.optional(__S(65, __c2, 1)),
+          targetGroupIds: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TargetGroupsBackend" });
     case 3:
@@ -813,16 +813,16 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          path: S.optional(S.String),
-          useHttp2: S.optional(S.Boolean),
-          expectedStatuses: S.optional(__S(65, __c2, 1)),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          useHttp2: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          expectedStatuses: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "HealthCheckHttpHealthCheck" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          serviceName: S.optional(S.String),
+          serviceName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HealthCheckGrpcHealthCheck" });
     case 7:
@@ -837,13 +837,13 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          certificateId: S.optional(S.String),
+          certificateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClientCertificateOptions" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          sni: S.optional(S.String),
+          sni: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           validationContext: S.optional(__S(72, __c2, 8)),
           clientCertificate: S.optional(__S(73, __c2, 9)),
         }),
@@ -853,10 +853,10 @@ function __c2(j: number): any {
         S.Struct({
           timeout: S.optional(S.String),
           interval: S.optional(S.String),
-          intervalJitterPercent: S.optional(S.Number),
-          healthyThreshold: S.optional(S.String),
-          unhealthyThreshold: S.optional(S.String),
-          healthcheckPort: S.optional(S.String),
+          intervalJitterPercent: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          healthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          unhealthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          healthcheckPort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           stream: S.optional(__S(68, __c2, 4)),
           http: S.optional(__S(69, __c2, 5)),
           grpc: S.optional(__S(70, __c2, 6)),
@@ -869,46 +869,48 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           backendWeight: S.optional(S.String),
           loadBalancingConfig: S.optional(__S(64, __c2, 0)),
-          port: S.optional(S.String),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           targetGroups: S.optional(__S(66, __c2, 2)),
-          healthchecks: S.optional(__S(76, __c2, 12)),
+          healthchecks: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           tls: S.optional(__S(74, __c2, 10)),
-          enableProxyProtocol: S.optional(S.Boolean),
-          keepConnectionsOnHostHealthFailure: S.optional(S.Boolean),
+          enableProxyProtocol: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          keepConnectionsOnHostHealthFailure: S.optional(S.Boolean).pipe(
+            S.withDecodingDefaultKey(false),
+          ),
         }),
       ).annotate({ identifier: "StreamBackend" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
+          bucket: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StorageBucketBackend" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           backendWeight: S.optional(S.String),
           loadBalancingConfig: S.optional(__S(64, __c2, 0)),
-          port: S.optional(S.String),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           storageBucket: S.optional(__S(78, __c2, 14)),
           targetGroups: S.optional(__S(66, __c2, 2)),
-          healthchecks: S.optional(__S(76, __c2, 12)),
+          healthchecks: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           tls: S.optional(__S(74, __c2, 10)),
-          useHttp2: S.optional(S.Boolean),
+          useHttp2: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "HttpBackend" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           backendWeight: S.optional(S.String),
           loadBalancingConfig: S.optional(__S(64, __c2, 0)),
-          port: S.optional(S.String),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           targetGroups: S.optional(__S(66, __c2, 2)),
-          healthchecks: S.optional(__S(76, __c2, 12)),
+          healthchecks: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           tls: S.optional(__S(74, __c2, 10)),
         }),
       ).annotate({ identifier: "GrpcBackend" });
@@ -946,13 +948,13 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceIp: S.optional(S.Boolean),
+          sourceIp: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConnectionSessionAffinity" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(129, __c4, 1)),
+          backends: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
           connection: S.optional(__S(130, __c4, 2)),
         }),
       ).annotate({ identifier: "StreamBackendGroup" });
@@ -961,21 +963,21 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          headerName: S.optional(S.String),
+          headerName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HeaderSessionAffinity" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ttl: S.optional(S.String),
-          path: S.optional(S.String),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CookieSessionAffinity" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(132, __c4, 4)),
+          backends: S.optional(__S(132, __c4, 4)).pipe(S.withDecodingDefaultKey([])),
           connection: S.optional(__S(130, __c4, 2)),
           header: S.optional(__S(133, __c4, 5)),
           cookie: S.optional(__S(134, __c4, 6)),
@@ -986,7 +988,7 @@ function __c4(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(136, __c4, 8)),
+          backends: S.optional(__S(136, __c4, 8)).pipe(S.withDecodingDefaultKey([])),
           connection: S.optional(__S(130, __c4, 2)),
           header: S.optional(__S(133, __c4, 5)),
           cookie: S.optional(__S(134, __c4, 6)),
@@ -1033,11 +1035,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          folderId: S.String,
-          labels: __S(128, __c4, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(128, __c4, 0).pipe(S.withDecodingDefaultKey({})),
           stream: S.optional(__S(131, __c4, 3)),
           http: S.optional(__S(135, __c4, 7)),
           grpc: S.optional(__S(137, __c4, 9)),
@@ -1069,8 +1071,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backendGroups: __S(257, __c8, 1),
-          nextPageToken: S.String,
+          backendGroups: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackendGroupsResponse" });
   }
@@ -1097,8 +1099,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(289, __c9, 1),
-          nextPageToken: S.String,
+          operations: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

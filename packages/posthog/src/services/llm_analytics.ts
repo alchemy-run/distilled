@@ -701,6 +701,8 @@ export interface LLMModelInfo {
   id: string;
   /** Provider this model belongs to. Pass this value together with `id` when configuring an llm_judge evaluation. */
   provider: string;
+  /** Whether an llm_judge can run this model with evaluation_config.judge_method 'decision'. The create call rejects 'decision' for a model where this is false. */
+  supports_decisions: boolean;
 }
 /** Models supported for the requested provider, or for every supported provider when `provider` is omitted. */
 export type LLMModelsListResponseModelsList = Array<LLMModelInfo>;
@@ -2907,6 +2909,7 @@ function __c16(j: number): any {
         S.Struct({
           id: S.String,
           provider: S.String,
+          supports_decisions: S.Boolean,
         }),
       ).annotate({ identifier: "LLMModelInfo" });
     case 2:

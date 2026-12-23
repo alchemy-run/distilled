@@ -1880,8 +1880,35 @@ export interface DescribeWorkspacesConnectionStatusResult {
 export interface DescribeWorkspaceSnapshotsRequest {
   WorkspaceId: string;
 }
+export type SnapshotPropertyName =
+  | "INSTALLED_APPLICATIONS"
+  | "PROTOCOL_COMPATIBILITY"
+  | "FIRMWARE_COMPATIBILITY"
+  | (string & {});
+export type WorkSpaceApplicationSummaryDisplayName = string;
+export interface WorkSpaceApplicationSummary {
+  ApplicationId: string;
+  DisplayName?: string | undefined;
+}
+export type WorkSpaceApplicationSummaryList = WorkSpaceApplicationSummary[];
+export interface InstalledApplicationsDifference {
+  RemovedApplications?: WorkSpaceApplicationSummary[] | undefined;
+}
+export interface SnapshotPropertyDifferenceDetails {
+  InstalledApplications?: InstalledApplicationsDifference | undefined;
+}
+export interface SnapshotPropertyDifference {
+  PropertyName?: SnapshotPropertyName | undefined;
+  Details?: SnapshotPropertyDifferenceDetails | undefined;
+}
+export type SnapshotPropertyDifferenceList = SnapshotPropertyDifference[];
+export interface SnapshotProperties {
+  PropertyDifferences?: SnapshotPropertyDifference[] | undefined;
+}
 export interface Snapshot {
   SnapshotTime?: Date | undefined;
+  ExpirationTime?: Date | undefined;
+  SnapshotProperties?: SnapshotProperties | undefined;
 }
 export type SnapshotList = Snapshot[];
 export interface DescribeWorkspaceSnapshotsResult {
@@ -2439,6 +2466,7 @@ export interface RebootWorkspacesResult {
 }
 export interface RebuildRequest {
   WorkspaceId: string;
+  SelectedSnapshotTimestamp?: Date | undefined;
 }
 export type RebuildWorkspaceRequests = RebuildRequest[];
 export interface RebuildWorkspacesRequest {
@@ -2476,6 +2504,7 @@ export interface RejectAccountLinkInvitationResult {
 }
 export interface RestoreWorkspaceRequest {
   WorkspaceId: string;
+  SelectedSnapshotTimestamp?: Date | undefined;
 }
 export interface RestoreWorkspaceResult {}
 export type IpRevokedRuleList = string[];
@@ -4821,7 +4850,7 @@ export const describeWorkspaceSnapshots: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2640, __c165, 0) as any as S.Schema<DescribeWorkspaceSnapshotsRequest>,
-  output: __S(2643, __c165, 3) as any as S.Schema<DescribeWorkspaceSnapshotsResult>,
+  output: __S(2650, __c165, 10) as any as S.Schema<DescribeWorkspaceSnapshotsResult>,
   errors: [AccessDeniedException, InvalidParameterValuesException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -6097,7 +6126,10 @@ export const rebootWorkspaces: API.OperationMethod<
   span: "RebootWorkspaces",
 }));
 
-export type RebuildWorkspacesError = OperationNotSupportedException | CommonErrors;
+export type RebuildWorkspacesError =
+  | AccessDeniedException
+  | OperationNotSupportedException
+  | CommonErrors;
 /**
  * Rebuilds the specified WorkSpace.
  *
@@ -6118,9 +6150,9 @@ export const rebuildWorkspaces: API.OperationMethod<
   RebuildWorkspacesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<RebuildWorkspacesRequest>,
+  input: __S(626, __c39, 2) as any as S.Schema<RebuildWorkspacesRequest>,
   output: __S(594, __c37, 2) as any as S.Schema<RebuildWorkspacesResult>,
-  errors: [OperationNotSupportedException],
+  errors: [AccessDeniedException, OperationNotSupportedException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -7457,7 +7489,16 @@ function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ RebuildWorkspaceRequests: __S(609, __c38, 1) }).pipe(
+        S.Struct({
+          WorkspaceId: S.String,
+          SelectedSnapshotTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "RebuildRequest" });
+    case 1:
+      return S.Array(__S(624, __c39, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ RebuildWorkspaceRequests: __S(625, __c39, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "RebuildWorkspacesRequest" });
@@ -7503,9 +7544,10 @@ function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ WorkspaceId: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
+        S.Struct({
+          WorkspaceId: S.String,
+          SelectedSnapshotTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "RestoreWorkspaceRequest" });
   }
 }
@@ -9652,15 +9694,43 @@ function __c165(j: number): any {
       ).annotate({ identifier: "DescribeWorkspaceSnapshotsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ SnapshotTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))) }),
-      ).annotate({ identifier: "Snapshot" });
+        S.Struct({ ApplicationId: S.String, DisplayName: S.optional(S.String) }),
+      ).annotate({ identifier: "WorkSpaceApplicationSummary" });
     case 2:
       return S.Array(__S(2641, __c165, 1));
     case 3:
       return S.suspend(() =>
+        S.Struct({ RemovedApplications: S.optional(__S(2642, __c165, 2)) }),
+      ).annotate({ identifier: "InstalledApplicationsDifference" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ InstalledApplications: S.optional(__S(2643, __c165, 3)) }),
+      ).annotate({ identifier: "SnapshotPropertyDifferenceDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({ PropertyName: S.optional(S.String), Details: S.optional(__S(2644, __c165, 4)) }),
+      ).annotate({ identifier: "SnapshotPropertyDifference" });
+    case 6:
+      return S.Array(__S(2645, __c165, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({ PropertyDifferences: S.optional(__S(2646, __c165, 6)) }),
+      ).annotate({ identifier: "SnapshotProperties" });
+    case 8:
+      return S.suspend(() =>
         S.Struct({
-          RebuildSnapshots: S.optional(__S(2642, __c165, 2)),
-          RestoreSnapshots: S.optional(__S(2642, __c165, 2)),
+          SnapshotTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ExpirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          SnapshotProperties: S.optional(__S(2647, __c165, 7)),
+        }),
+      ).annotate({ identifier: "Snapshot" });
+    case 9:
+      return S.Array(__S(2648, __c165, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          RebuildSnapshots: S.optional(__S(2649, __c165, 9)),
+          RestoreSnapshots: S.optional(__S(2649, __c165, 9)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkspaceSnapshotsResult" });
   }

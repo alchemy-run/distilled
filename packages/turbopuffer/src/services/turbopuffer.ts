@@ -187,6 +187,8 @@ export interface CreateNamespaceExplainQueryRequest {
   consistency?: CreateNamespaceExplainQueryRequestConsistency | undefined;
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
+  /** Alias of `rank_by`. Only one of the two can be set. */
+  order_by?: unknown | undefined;
   /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
@@ -249,6 +251,8 @@ export interface CreateNamespaceQueryRequest {
   consistency?: CreateNamespaceQueryRequestConsistency | undefined;
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
+  /** Alias of `rank_by`. Only one of the two can be set. */
+  order_by?: unknown | undefined;
   /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
@@ -337,6 +341,8 @@ export type QueryLimit = number | Limit;
 export interface Query {
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
+  /** Alias of `rank_by`. Only one of the two can be set. */
+  order_by?: unknown | undefined;
   /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
@@ -1387,6 +1393,7 @@ function __c12(j: number): any {
           vector_encoding: S.optional(S.Unknown),
           consistency: S.optional(S.Unknown),
           rank_by: S.optional(S.Unknown),
+          order_by: S.optional(S.Unknown),
           top_k: S.optional(S.Number),
           offset: S.optional(S.Number),
           filters: S.optional(S.Unknown),
@@ -1440,6 +1447,7 @@ function __c15(j: number): any {
           vector_encoding: S.optional(S.Unknown),
           consistency: S.optional(S.Unknown),
           rank_by: S.optional(S.Unknown),
+          order_by: S.optional(S.Unknown),
           top_k: S.optional(S.Number),
           offset: S.optional(S.Number),
           filters: S.optional(S.Unknown),
@@ -1501,6 +1509,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rank_by: S.optional(S.Unknown),
+          order_by: S.optional(S.Unknown),
           top_k: S.optional(S.Number),
           offset: S.optional(S.Number),
           filters: S.optional(S.Unknown),

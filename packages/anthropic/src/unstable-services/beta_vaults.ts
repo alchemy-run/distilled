@@ -100,6 +100,7 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
@@ -411,6 +412,8 @@ export interface DeleteCredentialRequest {
 export interface BetaManagedAgentsDeletedCredential {
   type: string;
   /** The unique ID of the deleted credential (`vcrd_...`). */
+  vault_credential_id: string;
+  /** The unique ID of the deleted credential (`vcrd_...`). */
   id: string;
 }
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
@@ -428,6 +431,8 @@ export interface DeleteVaultRequest {
 /** Confirmation of a deleted vault. */
 export interface BetaManagedAgentsDeletedVault {
   type: string;
+  /** The unique ID of the deleted vault (`vlt_...`). */
+  vault_id: string;
   /** The unique ID of the deleted vault (`vlt_...`). */
   id: string;
 }
@@ -776,7 +781,7 @@ export const deleteCredential: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<DeleteCredentialRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<BetaManagedAgentsDeletedCredential>,
+  output: __S(113, __c14, 1) as any as S.Schema<BetaManagedAgentsDeletedCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -793,8 +798,8 @@ export const deleteVault: API.OperationMethod<
   DeleteVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteVaultRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<BetaManagedAgentsDeletedVault>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteVaultRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<BetaManagedAgentsDeletedVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -811,7 +816,7 @@ export const getCredential: API.OperationMethod<
   GetCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetCredentialRequest>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetCredentialRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<BetaManagedAgentsCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -829,7 +834,7 @@ export const getVault: API.OperationMethod<
   GetVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetVaultRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetVaultRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -849,8 +854,8 @@ export const listCredentials: API.PaginatedOperationMethod<
   BetaManagedAgentsCredential
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListCredentialsRequest>,
-    output: __S(154, __c19, 2) as any as S.Schema<BetaManagedAgentsListCredentialsResponse>,
+    input: __S(144, __c18, 0) as any as S.Schema<ListCredentialsRequest>,
+    output: __S(146, __c18, 2) as any as S.Schema<BetaManagedAgentsListCredentialsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1215,20 +1220,17 @@ function __c14(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteCredentialRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          vault_credential_id: S.String,
           id: S.String,
         }),
       ).annotate({ identifier: "BetaManagedAgentsDeletedCredential" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1239,9 +1241,17 @@ function __c16(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/vaults/{vault_id}", code: 200 })),
       ).annotate({ identifier: "DeleteVaultRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          vault_id: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeletedVault" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1261,7 +1271,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetCredentialRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1274,7 +1284,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetVaultRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1293,7 +1303,7 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(153, __c19, 1),
+          data: __S(145, __c18, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListCredentialsResponse" });

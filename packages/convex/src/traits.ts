@@ -12,9 +12,11 @@ export {
   SensitiveValue,
   RawResponse,
   RawResponseRoot,
+  BinaryResponse,
   sensitiveValueSymbol,
   rawResponseSymbol,
   rawResponseRootSymbol,
+  binaryResponseSymbol,
 } from "@distilled.cloud/core/protocol-rest";
 
 export {

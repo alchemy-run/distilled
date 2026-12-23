@@ -6,6 +6,12 @@
       "path": "/shapes/com.cloudflare.rulesets#UpdateAccountRuleset/errors",
       "value": [
         {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        },
+        {
           "target": "com.cloudflare.rulesets#RulesetNotFound"
         },
         {

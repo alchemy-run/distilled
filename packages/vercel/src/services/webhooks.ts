@@ -671,6 +671,7 @@ export type GetWebhooksResponseBodyCase0ItemEventsList =
 export type GetWebhooksResponseBodyCase0ItemProjectIdsList = Array<string>;
 export type GetWebhooksResponseBodyCase0ItemProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"

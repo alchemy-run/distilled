@@ -1,5 +1,5 @@
 {
-  "description": "openapi.json now has bulk delete (DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects with a JSON array of keys). Three fixes stay. (1) Its 200 response is a oneOf of whole v4 envelopes (all keys deleted, partial failure, deprecated prefix job), which the converter cannot unwrap, so `result` would be typed as an envelope although the protocol has already unwrapped it to a list of `{ key }` or a prefix-delete job. Type `result` as a Document, as the SDK did before the OpenAPI move. (2) Keep the jurisdiction header member named `jurisdiction`, like every other R2 operation. (3) The typed errors the SDK carried (NoSuchBucket, InvalidRoute, NoRoute; shapes in _errors.json), transcribed from the distilled SDK.",
+  "description": "openapi.json now has bulk delete (DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects with a JSON array of keys). Three fixes stay. (1) Its 200 response is a oneOf of whole v4 envelopes (all keys deleted, partial failure, deprecated prefix job), which the converter cannot unwrap, so `result` would be typed as an envelope although the protocol has already unwrapped it to a list of `{ key }` or a prefix-delete job. Type `result` as a Document, as the SDK did before the OpenAPI move. (2) Keep the jurisdiction header member named `jurisdiction`, like every other R2 operation. (3) The typed errors the SDK carried (NoSuchBucket, InvalidRoute, NoRoute; shapes in _errors.json), plus NoSuchKey (code 10007): observed live 2026-12-21 that deleting any nonexistent key returns HTTP 200 with `success: false`, `result: null`, and one `{ code: 10007, message: \"The specified key does not exist.\" }` entry in `errors` per missing key while deleting the remaining existing keys in the batch.",
   "patches": [
     {
       "op": "move",
@@ -18,6 +18,9 @@
       "value": [
         {
           "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#NoSuchKey"
         },
         {
           "target": "com.cloudflare.r2#InvalidRoute"

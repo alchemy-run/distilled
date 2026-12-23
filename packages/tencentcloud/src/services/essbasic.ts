@@ -1474,6 +1474,7 @@ export interface CreateConsoleLoginUrlRequest {
   JumpEvents?: JumpEventList | undefined;
   ProxyOrganizationIdCardType?: string | undefined;
   BusinessLicenseId?: string | undefined;
+  AdminVerifyTypes?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2170,7 +2171,7 @@ export interface ModifyFlowDeadlineResponse {
 }
 export interface ModifyOrganizationBusinessInfoRequest {
   Agent: Agent;
-  BizLicenseResourceId: string;
+  BizLicenseResourceId?: string | undefined;
   OrganizationName?: string | undefined;
   Address?: string | undefined;
   OrganizationType?: string | undefined;
@@ -6259,6 +6260,7 @@ function __c74(j: number): any {
           JumpEvents: S.optional(__S(594, __c74, 2)),
           ProxyOrganizationIdCardType: S.optional(S.String),
           BusinessLicenseId: S.optional(S.String),
+          AdminVerifyTypes: S.optional(__S(768, __c96, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "essbasic", version: "2021-05-26", action: "CreateConsoleLoginUrl" }),
@@ -7799,7 +7801,7 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Agent: __S(9, __c1, 1),
-          BizLicenseResourceId: S.String,
+          BizLicenseResourceId: S.optional(S.String),
           OrganizationName: S.optional(S.String),
           Address: S.optional(S.String),
           OrganizationType: S.optional(S.String),

@@ -45,7 +45,7 @@ export interface CreateSharedArtifactRequest {
   external_users?: CreateSharedArtifactRequestExternalUsersList | undefined;
   /** Title visible to authorized readers. */
   title: string;
-  /** Base64 ZIP up to 5 MiB with a root index.html and the CSS, JavaScript, image, font, audio and video files it uses. Any HTML, CSS and JavaScript works. Assets must be in the ZIP: the upload packages them into one page, and rejects URLs of other sites in src, href and CSS url(), and @import. Scripts can't make network requests, except window.posthog.capture(event, properties) for analytics. A rejection names what to change. */
+  /** Base64 ZIP up to 5 MiB with a root index.html and the CSS, JavaScript, image, font, audio and video files it uses. Any HTML, CSS and JavaScript works. Assets must be in the ZIP: the upload packages them into one page, and rejects URLs of other sites in src, href and CSS url(), and @import. Scripts can't make network requests. A rejection names what to change. */
   zip_base64: string;
   /** Future ISO 8601 timestamp with UTC offset, within 90 days. */
   expires_at: string;
@@ -82,7 +82,7 @@ export interface CreateSharedArtifactsContentRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
-  /** Base64 ZIP up to 5 MiB with a root index.html and the CSS, JavaScript, image, font, audio and video files it uses. Any HTML, CSS and JavaScript works. Assets must be in the ZIP: the upload packages them into one page, and rejects URLs of other sites in src, href and CSS url(), and @import. Scripts can't make network requests, except window.posthog.capture(event, properties) for analytics. A rejection names what to change. */
+  /** Base64 ZIP up to 5 MiB with a root index.html and the CSS, JavaScript, image, font, audio and video files it uses. Any HTML, CSS and JavaScript works. Assets must be in the ZIP: the upload packages them into one page, and rejects URLs of other sites in src, href and CSS url(), and @import. Scripts can't make network requests. A rejection names what to change. */
   zip_base64: string;
 }
 export interface Replaced {

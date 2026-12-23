@@ -22598,7 +22598,7 @@ function __c15(j: number): any {
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/resizes",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/changes",
             code: 200,
           }),
         ),

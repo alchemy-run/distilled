@@ -83,7 +83,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          command: S.String,
+          command: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetAgentInstallCommandResponse" });
   }

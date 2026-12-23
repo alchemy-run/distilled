@@ -331,21 +331,21 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          critical: S.String,
-          high: S.String,
-          medium: S.String,
-          low: S.String,
-          negligible: S.String,
-          undefined: S.String,
+          critical: S.String.pipe(S.withDecodingDefaultKey("0")),
+          high: S.String.pipe(S.withDecodingDefaultKey("0")),
+          medium: S.String.pipe(S.withDecodingDefaultKey("0")),
+          low: S.String.pipe(S.withDecodingDefaultKey("0")),
+          negligible: S.String.pipe(S.withDecodingDefaultKey("0")),
+          undefined: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VulnerabilityStats" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          imageId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageId: S.String.pipe(S.withDecodingDefaultKey("")),
           scannedAt: S.optional(S.String),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           vulnerabilities: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "GetLastResponse" });
@@ -393,8 +393,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scanResults: __S(25, __c3, 1),
-          nextPageToken: S.String,
+          scanResults: __S(25, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListScanResultsResponse" });
   }
@@ -421,21 +421,21 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          link: S.String,
-          package: S.String,
-          source: S.String,
-          version: S.String,
-          fixedBy: S.String,
-          origin: S.String,
-          type: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
+          package: S.String.pipe(S.withDecodingDefaultKey("")),
+          source: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          fixedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          origin: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PackageVulnerability" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           package: S.optional(__S(33, __c4, 1)),
-          severity: S.String,
+          severity: S.String.pipe(S.withDecodingDefaultKey("SEVERITY_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Vulnerability" });
     case 3:
@@ -443,8 +443,8 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          vulnerabilities: __S(35, __c4, 3),
-          nextPageToken: S.String,
+          vulnerabilities: __S(35, __c4, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVulnerabilitiesResponse" });
   }
@@ -469,20 +469,20 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(41, __c5, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(41, __c5, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(42, __c5, 2)),
           response: S.optional(S.Unknown),
