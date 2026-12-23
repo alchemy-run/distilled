@@ -8,6 +8,7 @@
  * for that SDK without wrapping every call with `Effect.retry`.
  */
 
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -256,23 +257,6 @@ export const ServerRetryHintCapMs = /*@__PURE__*/ Context.Service<number>(
 export const serverRetryHintCapLayer = (capMs: number) =>
   Layer.succeed(ServerRetryHintCapMs, capMs);
 
-/**
- * Effective cap when neither {@link ServerRetryHintCapMs} nor
- * `DISTILLED_SERVER_RETRY_HINT_CAP_MS` is set: {@link DEFAULT_SERVER_RETRY_HINT_CAP_MS}.
- *
- * Reads the `DISTILLED_SERVER_RETRY_HINT_CAP_MS` environment variable (must
- * be a non-negative finite number; invalid values fall back to the default).
- * It reads `process.env` directly: Effect's `Config` would add about 5 KB
- * gzip to every bundle for this one optional knob. Use
- * {@link ServerRetryHintCapMs} to set the cap from code.
- */
-export const readServerRetryHintCapMsFromEnv = (): number =>
-  parseCapMs(
-    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.[
-      ENV_SERVER_RETRY_HINT_CAP_MS
-    ],
-  );
-
 const parseCapMs = (raw: string | undefined): number => {
   if (raw === undefined || raw === "") return DEFAULT_SERVER_RETRY_HINT_CAP_MS;
   const n = Number(raw);
@@ -280,18 +264,11 @@ const parseCapMs = (raw: string | undefined): number => {
 };
 
 /**
- * The `ConfigProvider` the caller provided, looked up by its context key.
- * Importing `effect/Config` / `effect/ConfigProvider` to read one optional
- * env var would add about 5 KB gzip to every bundle; a provider object
- * carries its own `load`, so neither module is needed.
+ * The server-hint cap: {@link ServerRetryHintCapMs} when provided, else
+ * `DISTILLED_SERVER_RETRY_HINT_CAP_MS` from the fiber's `ConfigProvider`
+ * (a non-negative number), else {@link DEFAULT_SERVER_RETRY_HINT_CAP_MS}.
+ * An unset, unreadable or invalid value is the default cap.
  */
-const CONFIG_PROVIDER_KEY = "effect/ConfigProvider";
-interface ProvidedConfigProvider {
-  readonly load: (
-    path: ReadonlyArray<string>,
-  ) => Effect.Effect<{ readonly _tag: string; readonly value?: string } | undefined, unknown>;
-}
-
 export const resolveServerRetryHintCapMs = (): Effect.Effect<number, never, never> =>
   Effect.gen(function* () {
     const fromLayer = yield* Effect.serviceOption(ServerRetryHintCapMs);
@@ -299,10 +276,7 @@ export const resolveServerRetryHintCapMs = (): Effect.Effect<number, never, neve
       const n = fromLayer.value;
       if (Number.isFinite(n) && n >= 0) return Math.trunc(n);
     }
-    const provider = (yield* Effect.context<never>()).mapUnsafe.get(CONFIG_PROVIDER_KEY) as
-      | ProvidedConfigProvider
-      | undefined;
-    if (!provider) return readServerRetryHintCapMsFromEnv();
+    const provider = yield* ConfigProvider.ConfigProvider;
     // An unset or unreadable cap is the default cap.
     const node = yield* provider
       .load([ENV_SERVER_RETRY_HINT_CAP_MS])
@@ -313,7 +287,7 @@ export const resolveServerRetryHintCapMs = (): Effect.Effect<number, never, neve
 /**
  * Extract a server-provided retry hint (in milliseconds) from an error's
  * optional `retryAfter` field, capped by the effective server-hint cap
- * (see {@link ServerRetryHintCapMs} and {@link readServerRetryHintCapMsFromEnv}).
+ * (see {@link resolveServerRetryHintCapMs}).
  *
  * Returns `undefined` when the error doesn't carry a hint.
  */

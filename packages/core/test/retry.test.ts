@@ -644,13 +644,6 @@ describe("bounded server hints (x-amz-retry-after, x-distilled-retry-after)", ()
   });
 });
 
-describe("readServerRetryHintCapMsFromEnv", () => {
-  test("returns the default cap when the variable is unset", () => {
-    expect(process.env.DISTILLED_SERVER_RETRY_HINT_CAP_MS).toBeUndefined();
-    expect(Retry.readServerRetryHintCapMsFromEnv()).toBe(Retry.DEFAULT_SERVER_RETRY_HINT_CAP_MS);
-  });
-});
-
 // =============================================================================
 // Other built-in policies
 // =============================================================================
