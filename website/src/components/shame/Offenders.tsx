@@ -2,10 +2,10 @@ import { For, Show } from "solid-js";
 import type { RankedPackage } from "../../../build/site-data.ts";
 import { n, plural, rate } from "../../lib/format.ts";
 import { npmUrl, patchesUrl } from "../../lib/site.ts";
+import { Coal, SantaHat } from "../layout/Festive.tsx";
 import { ProviderMark } from "../ui/BrandMark.tsx";
 import { Bar } from "../ui/Stats.tsx";
 import { UsedBadges } from "../ui/UsedBy.tsx";
-import { Coal, SantaHat } from "./Festive.tsx";
 
 const OP_LABELS: Record<string, string> = {
   add: "added",

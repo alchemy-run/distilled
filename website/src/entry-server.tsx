@@ -5,7 +5,7 @@ import { createHandler, StartServer } from "@solidjs/start/server";
  * Only runs at build time: every route is prerendered to static HTML (see
  * `vite.config.ts`). The inline script applies a stored theme before first
  * paint so there is no flash; it is deliberately not part of the app bundle.
- * The second one turns on the Christmas `/shame` page through 2 January 2027,
+ * The second one turns on the Christmas theme through 2 January 2027,
  * in the visitor's time zone.
  */
 export default createHandler(() => (

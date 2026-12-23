@@ -3,13 +3,13 @@
   display: none !important;
 }
 
-:root[data-xmas]:has(.xmas-snow) {
+:root[data-xmas] {
   --bg: light-dark(#f5f9fa, #09120f);
   --bg-2: light-dark(#eaf1f1, #0f1c18);
   --bg-3: light-dark(#dde8e7, #162822);
   --line: light-dark(#d2dfdd, #1f372f);
   --line-2: light-dark(#adc3bf, #35564b);
-  --accent: light-dark(#94650c, #f2c65c);
+  --accent: light-dark(#b04a18, #f2c65c);
   --accent-2: light-dark(#a8201f, #ff8f7a);
   --teal: light-dark(#1c7a45, #57cf88);
   --teal-2: light-dark(#14603a, #8fe8b0);
@@ -86,8 +86,16 @@ h1 em.xmas-nice {
     0 0 / 1.25rem 1rem repeat-x;
 }
 
+:root[data-xmas] .xmas-hat-room {
+  margin-bottom: 2.25rem;
+}
+
 :root[data-xmas] .xmas-stats {
   padding-top: 0.75rem;
+}
+
+.xmas-cap:has(+ .samples) {
+  top: -17px;
 }
 
 :root[data-xmas] .xmas-candy > span {

@@ -1,6 +1,6 @@
 import shame from "site:shame";
+import { SantaHat, Seasonal } from "../components/layout/Festive.tsx";
 import { Seo } from "../components/layout/Seo.tsx";
-import { Lights, SantaHat, Seasonal, Snow, SnowCap } from "../components/shame/Festive.tsx";
 import { HonourList, Offenders } from "../components/shame/Offenders.tsx";
 import { Method, Page, SectionHead } from "../components/ui/Section.tsx";
 import { StatRow } from "../components/ui/Stats.tsx";
@@ -19,8 +19,6 @@ export default function Shame() {
         card={shame.card}
         cardAlt={`Distilled Wall of Shame — ${n(totals.fixes)} spec fixes across ${n(totals.patched)} providers.`}
       />
-      <Snow />
-      <Lights />
       <Page glow="rose">
         <section
           class="max-w-[52rem] pt-[clamp(3rem,8vw,6rem)] pb-[clamp(2rem,4vw,3rem)]"
@@ -61,24 +59,21 @@ export default function Shame() {
           </p>
         </section>
 
-        <div class="relative mb-[clamp(3rem,7vw,5rem)]">
-          <SnowCap />
-          <StatRow
-            class="xmas-stats"
-            stats={[
-              { n: n(totals.fixes), label: "spec fixes carried" },
-              { n: n(totals.files), label: "patch files" },
-              {
-                n: n(totals.patched),
-                label: <Seasonal xmas="on the naughty list" usual="providers patched" />,
-              },
-              {
-                n: n(totals.clean),
-                label: <Seasonal xmas="on the nice list" usual="on the honour roll" />,
-              },
-            ]}
-          />
-        </div>
+        <StatRow
+          class="mb-[clamp(3rem,7vw,5rem)]"
+          stats={[
+            { n: n(totals.fixes), label: "spec fixes carried" },
+            { n: n(totals.files), label: "patch files" },
+            {
+              n: n(totals.patched),
+              label: <Seasonal xmas="on the naughty list" usual="providers patched" />,
+            },
+            {
+              n: n(totals.clean),
+              label: <Seasonal xmas="on the nice list" usual="on the honour roll" />,
+            },
+          ]}
+        />
 
         <section id="honour" class="pb-[clamp(3rem,7vw,5rem)]" aria-labelledby="honour-title">
           <SectionHead

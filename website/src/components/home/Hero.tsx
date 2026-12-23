@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import type { CatalogPackage } from "../../../build/site-data.ts";
 import { n } from "../../lib/format.ts";
 import { REPO_URL } from "../../lib/site.ts";
+import { SantaHat, SnowCap } from "../layout/Festive.tsx";
 import { GitHubIcon } from "../ui/Icons.tsx";
 import { CodeSamples } from "./CodeSamples.tsx";
 import { InstallLine } from "./InstallLine.tsx";
@@ -26,11 +27,15 @@ export const Hero = (props: {
       aria-labelledby="hero-title"
     >
       <div>
-        <p class="eyebrow normal-case tracking-[0.02em]">
+        <p class="eyebrow xmas-hat-room normal-case tracking-[0.02em]">
           @distilled.cloud &nbsp;·&nbsp; {props.providerCount} providers &nbsp;·&nbsp; Apache-2.0
         </p>
         <h1 id="hero-title" class="mb-5">
-          Cloud APIs, <em>distilled</em> into Effect.
+          <span class="relative inline-block">
+            <SantaHat class="absolute -top-[0.42em] -left-[0.2em] z-1 w-[0.95em] -rotate-[14deg]" />
+            Cloud
+          </span>{" "}
+          APIs, <em>distilled</em> into Effect.
         </h1>
         <p class="mb-7 max-w-[34em] text-[clamp(1.05rem,1rem+0.35vw,1.2rem)] text-pretty text-fg-2">
           Effect-native TypeScript SDKs for {props.providerCount} cloud providers. Enjoy typed
@@ -56,7 +61,10 @@ export const Hero = (props: {
         <InstallLine pkg={pkg} />
       </div>
 
-      <CodeSamples active={active} onChange={setActive} frozen={sample >= 0} />
+      <div class="relative min-w-0">
+        <SnowCap />
+        <CodeSamples active={active} onChange={setActive} frozen={sample >= 0} />
+      </div>
     </section>
   );
 };

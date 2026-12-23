@@ -1,4 +1,5 @@
 import { For, type JSX } from "solid-js";
+import { SnowCap } from "../layout/Festive.tsx";
 
 export interface Stat {
   readonly n: string;
@@ -16,26 +17,29 @@ export const StatRow = (props: {
   class?: string;
   label?: string;
 }) => (
-  <section
-    class={`panel grid grid-cols-2 overflow-hidden sm:grid-cols-4 ${props.class ?? ""}`}
-    aria-label={props.label ?? "Totals"}
-  >
-    <For each={props.stats}>
-      {(stat) => (
-        <div class="grid gap-1 border-line px-5 py-5 not-first:sm:border-l max-sm:nth-[n+3]:border-t max-sm:even:border-l">
-          <span
-            class="display-72 text-[2.1rem] leading-none tabular-nums"
-            classList={{ "text-teal-2": props.tone === "teal" }}
-          >
-            {stat.n}
-          </span>
-          <span class="font-mono text-[0.72rem] tracking-[0.06em] text-fg-3 uppercase">
-            {stat.label}
-          </span>
-        </div>
-      )}
-    </For>
-  </section>
+  <div class={`relative ${props.class ?? ""}`}>
+    <SnowCap />
+    <section
+      class="xmas-stats panel grid grid-cols-2 overflow-hidden sm:grid-cols-4"
+      aria-label={props.label ?? "Totals"}
+    >
+      <For each={props.stats}>
+        {(stat) => (
+          <div class="grid gap-1 border-line px-5 py-5 not-first:sm:border-l max-sm:nth-[n+3]:border-t max-sm:even:border-l">
+            <span
+              class="display-72 text-[2.1rem] leading-none tabular-nums"
+              classList={{ "text-teal-2": props.tone === "teal" }}
+            >
+              {stat.n}
+            </span>
+            <span class="font-mono text-[0.72rem] tracking-[0.06em] text-fg-3 uppercase">
+              {stat.label}
+            </span>
+          </div>
+        )}
+      </For>
+    </section>
+  </div>
 );
 
 /** Horizontal bar with a coloured fill, `width` as a percentage. */
