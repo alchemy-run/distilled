@@ -1496,6 +1496,15 @@ export interface PutScriptObservabilityIssues {
   /** Whether Workers Issues error monitoring is enabled. */
   enabled: boolean;
 }
+/** Agents observability settings for the Worker. The Agents tab lists a Worker's agent traces only when `enabled` is true. */
+export interface PutScriptObservabilityAgents {
+  /** Whether Agents observability is enabled for the Worker. */
+  enabled?: boolean | undefined;
+  /** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate. */
+  headSamplingRate?: number | undefined;
+  /** Whether Agents observability data is persisted for the Worker. */
+  persist?: boolean | undefined;
+}
 export interface PutScriptMetadataObservability {
   enabled?: boolean | undefined;
   headSamplingRate?: number | null | undefined;
@@ -1503,6 +1512,7 @@ export interface PutScriptMetadataObservability {
   traces?: PutScriptObservabilityTraces | null | undefined;
   issues?: PutScriptObservabilityIssues | undefined;
   redactQueryString?: boolean | undefined;
+  agents?: PutScriptObservabilityAgents | undefined;
 }
 export type PutScriptPlacementSmartMode = "smart";
 export interface PutScriptPlacementSmart {
@@ -8302,7 +8312,7 @@ function __c0(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(896, __c28, 0).pipe(
+          metadata: __S(897, __c28, 1).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -8969,7 +8979,7 @@ function __c26(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(896, __c28, 0).pipe(
+          metadata: __S(897, __c28, 1).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -9389,14 +9399,23 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
+          persist: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PutScriptObservabilityAgents" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           logs: S.optional(S.NullOr(__S(888, __c27, 24))),
           traces: S.optional(S.NullOr(__S(889, __c27, 25))),
           issues: S.optional(__S(1376, __c43, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
+          agents: S.optional(__S(890, __c27, 26)),
         }),
       ).annotate({ identifier: "PutScriptMetadataObservability" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           service: S.String,
@@ -9404,20 +9423,20 @@ function __c27(j: number): any {
           namespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutScriptTailConsumer" });
-    case 28:
-      return S.Array(__S(891, __c27, 27));
     case 29:
+      return S.Array(__S(892, __c27, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
         }),
       ).annotate({ identifier: "PutScriptMetadataCache" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          cache: S.optional(__S(893, __c27, 29)),
+          cache: S.optional(__S(894, __c27, 30)),
           storage: S.optional(S.String),
           container: S.optional(S.String),
           state: S.optional(S.String),
@@ -9426,13 +9445,13 @@ function __c27(j: number): any {
           transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
         }),
       ).annotate({ identifier: "PutScriptMetadataExport" });
-    case 31:
-      return S.Record(S.String, __S(894, __c27, 30));
   }
 }
 function __c28(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, __S(895, __c27, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           annotations: S.optional(__S(864, __c27, 0)),
@@ -9448,17 +9467,17 @@ function __c28(j: number): any {
           logpush: S.optional(S.Boolean),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           migrations: S.optional(__S(887, __c27, 23)),
-          observability: S.optional(__S(890, __c27, 26)),
+          observability: S.optional(__S(891, __c27, 27)),
           placement: S.optional(__S(1220, __c38, 4)),
           tags: S.optional(__S(608, __c19, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(892, __c27, 28)).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(S.NullOr(__S(893, __c27, 29)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(893, __c27, 29).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(894, __c27, 30).pipe(T.Body("cache_options"))),
           streamingTailConsumers: S.optional(
-            S.NullOr(__S(892, __c27, 28)).pipe(T.Body("streaming_tail_consumers")),
+            S.NullOr(__S(893, __c27, 29)).pipe(T.Body("streaming_tail_consumers")),
           ),
           codeUpdateStrategy: S.optional(__S(672, __c21, 0).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(895, __c27, 31).pipe(T.KeyDictionary({}))),
+          exports: S.optional(__S(896, __c28, 0).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutScriptMetadata" });
   }
