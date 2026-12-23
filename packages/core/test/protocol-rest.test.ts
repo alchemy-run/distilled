@@ -1635,34 +1635,37 @@ describe("restProtocol default Accept header", () => {
     expect(accept).toBe("text/event-stream");
   });
 
-  test("an operation that streams when its input asks takes JSON or events on a plain call", async () => {
+  test("an operation that streams when its input asks streams only through .stream", async () => {
     const op = API.makeStreamable(() => ({
-      input: GetInput,
+      input: S.Struct({
+        id: S.String.pipe(T.Label()),
+        stream: S.optional(S.Boolean.pipe(T.Query("stream"))),
+      }).pipe(T.Http({ method: "GET", uri: "/things/{id}" })),
       output: S.Struct({ n: S.Number }),
       errors: [],
       protocol: DefaultProtocol,
       framing: Sse.sse,
       items: Frame,
-      streamInput: {},
+      streamInput: { stream: true },
     })) as unknown as ((input: unknown) => Effect.Effect<unknown, any, any>) & {
       readonly stream: (input: unknown) => Stream.Stream<unknown, any, any>;
     };
-    const plain = await acceptOf((recorded) =>
-      succeed(
-        op({ id: "t1" }),
-        fakeClient(() => json({ n: 1 }), recorded),
-        creds(),
-      ),
+    const plain: Recorded = { requests: [] };
+    await succeed(
+      op({ id: "t1", stream: true }),
+      fakeClient(() => json({ n: 1 }), plain),
+      creds(),
     );
-    expect(plain).toBe("application/json, text/event-stream");
-    const streamed = await acceptOf((recorded) =>
-      succeed(
-        Stream.runCollect(op.stream({ id: "t1" })),
-        fakeClient(() => sse('data: {"n":1}\n\n'), recorded),
-        creds(),
-      ),
+    expect(plain.requests[0]!.headers.accept).toBe("application/json");
+    expect(plain.requests[0]!.url).toBe("https://api.test/things/t1");
+    const streamed: Recorded = { requests: [] };
+    await succeed(
+      Stream.runCollect(op.stream({ id: "t1" })),
+      fakeClient(() => sse('data: {"n":1}\n\n'), streamed),
+      creds(),
     );
-    expect(streamed).toBe("text/event-stream");
+    expect(streamed.requests[0]!.headers.accept).toBe("text/event-stream");
+    expect(streamed.requests[0]!.url).toBe("https://api.test/things/t1?stream=true");
   });
 
   test("a download asks for any media type, or the one the operation declares", async () => {

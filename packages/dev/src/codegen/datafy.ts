@@ -850,7 +850,13 @@ export const datafyOperations = (
       ]);
       return;
     }
-    const fn = o.paginated ? "API.opPaginated" : o.streaming ? "API.opStreaming" : "API.op";
+    const fn = o.paginated
+      ? "API.opPaginated"
+      : o.callsStream
+        ? "API.opStreaming"
+        : o.streaming
+          ? "API.opStreamable"
+          : "API.op";
     const marked = /\/\*[@#]__PURE__\*\/\s*$/.test(code.slice(o.init.start - 20, o.init.start));
     edits.push([
       o.init.start,

@@ -61,7 +61,7 @@ const call = (protocol: Protocol<ServiceUnavailable>): Run => {
 
 const stream = (protocol: Protocol<ServiceUnavailable>): Run => {
   const listThings = API.makeStreaming(config(protocol));
-  return () => Stream.runCollect(listThings.stream({}));
+  return () => Stream.runCollect(listThings({}));
 };
 
 const encodeRequest = (protocol: Protocol<ServiceUnavailable>): Run => {

@@ -352,12 +352,6 @@ export interface FramedBody<Failure> {
   readonly error: (json: unknown, text: string) => Failure;
 }
 
-/** A plain call's framed body, read whole: the output JSON, or not JSON. */
-export interface CollectedBody {
-  readonly json: unknown;
-  readonly nonJson: boolean;
-}
-
 /**
  * How a server-streaming operation's body is framed (`API.makeStreaming`,
  * output `{ items }`): its `framing` config, e.g. `ndjson` from
@@ -367,11 +361,6 @@ export interface CollectedBody {
 export interface StreamFraming {
   /** The framed body's media type, sent as `Accept` (`text/event-stream`). */
   readonly mediaType?: string;
-  /**
-   * A plain call's whole body as `{ items }`, or `undefined` when the
-   * response's `Content-Type` is not this framing (decoded as usual).
-   */
-  readonly collect: (text: string, contentType: string | undefined) => CollectedBody | undefined;
   /**
    * Each frame as it arrives, through `item`. `open` sends the request and
    * fails with the operation's typed error on a failed status.
@@ -520,15 +509,8 @@ const decodePlanFor = (outputAst: AST.AST): DecodePlan => {
   return plan;
 };
 
-const acceptFor = (
-  outputAst: AST.AST,
-  framing: StreamFraming | undefined,
-  stream: boolean,
-): string => {
-  if (framing !== undefined) {
-    if (framing.mediaType === undefined) return "*/*";
-    return stream ? framing.mediaType : `application/json, ${framing.mediaType}`;
-  }
+const acceptFor = (outputAst: AST.AST, framing?: StreamFraming): string => {
+  if (framing !== undefined) return framing.mediaType ?? "*/*";
   const plan = decodePlanFor(outputAst);
   return plan.binary || plan.binaryMember !== undefined || plan.text ? "*/*" : "application/json";
 };
@@ -678,7 +660,6 @@ export const restProtocolMethods = <
     text: string,
     outputAst: AST.AST,
     errorClasses: ReadonlyArray<DeclaredErrorClass>,
-    framing: StreamFraming | undefined,
   ): Decoded<Failure> => {
     // Read as text and parse tolerantly -- error pages are often non-JSON.
     let json: unknown;
@@ -766,13 +747,7 @@ export const restProtocolMethods = <
       };
     }
 
-    // A framed (streamed) body that a plain call collects (an operation
-    // that streams when its input asks, called with that input): its
-    // frames are the output's `items`.
-    const collected = framing?.collect(text, headers["content-type"]);
-    return collected === undefined
-      ? decodeSuccess(context, headers, text, json, nonJson, outputAst)
-      : decodeSuccess(context, headers, text, collected.json, collected.nonJson, outputAst);
+    return decodeSuccess(context, headers, text, json, nonJson, outputAst);
   };
 
   /**
@@ -815,7 +790,6 @@ export const restProtocolMethods = <
     response: HttpClientResponse.HttpClientResponse,
     outputAst: AST.AST,
     errorClasses: ReadonlyArray<DeclaredErrorClass>,
-    framing: StreamFraming | undefined,
   ): Effect.Effect<unknown, Failure> =>
     // A body read that fails (reset or abort mid-body) fails the call with
     // its `HttpClientError`, a protocol error.
@@ -831,7 +805,6 @@ export const restProtocolMethods = <
         text ?? "",
         outputAst,
         errorClasses,
-        framing,
       );
       return decoded.ok
         ? Effect.succeed(decoded.value)
@@ -868,13 +841,7 @@ export const restProtocolMethods = <
   const decodeCall =
     (op: Operation) =>
     (context: Context.Context<any>, response: HttpClientResponse.HttpClientResponse) =>
-      decodeResponse(
-        context,
-        response,
-        op.outputAst,
-        op.errors,
-        op.config.framing as StreamFraming | undefined,
-      );
+      decodeResponse(context, response, op.outputAst, op.errors);
 
   /**
    * A streaming call's response: its body and a frame decoder. A failed
@@ -888,7 +855,7 @@ export const restProtocolMethods = <
     ): Effect.Effect<FramedBody<Failure>, Failure> =>
       response.status >= 400
         ? Effect.flatMap(
-            decodeResponse(context, response, op.outputAst, op.errors, undefined),
+            decodeResponse(context, response, op.outputAst, op.errors),
             // A failed status always decodes to a failure.
             () =>
               Effect.fail(
@@ -947,34 +914,20 @@ export const restProtocolMethods = <
             creds,
             input,
             inputAst,
-            config.output === undefined
-              ? "application/json"
-              : acceptFor(config.output.ast, config.framing as StreamFraming | undefined, false),
+            config.output === undefined ? "application/json" : acceptFor(config.output.ast),
           ),
         ),
       ),
-    decode: ({ response, outputAst, errors, config }: DecodeArgs) =>
+    decode: ({ response, outputAst, errors }: DecodeArgs) =>
       Effect.withFiber((fiber) =>
-        decodeResponse(
-          fiber.context as Context.Context<any>,
-          response,
-          outputAst,
-          errors,
-          config.framing as StreamFraming | undefined,
-        ),
+        decodeResponse(fiber.context as Context.Context<any>, response, outputAst, errors),
       ),
-    call: (op, input) =>
-      send(
-        op,
-        input,
-        acceptFor(op.outputAst, op.config.framing as StreamFraming | undefined, false),
-        decodeCall(op),
-      ),
+    call: (op, input) => send(op, input, acceptFor(op.outputAst), decodeCall(op)),
     stream: (op, input) => {
       const framing = op.config.framing as StreamFraming | undefined;
       return framing === undefined
         ? API.cannotStream(op)
-        : framing.stream(send(op, input, acceptFor(op.outputAst, framing, true), openFramed(op)));
+        : framing.stream(send(op, input, acceptFor(op.outputAst, framing), openFramed(op)));
     },
   };
 };
