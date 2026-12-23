@@ -355,6 +355,8 @@ export interface BranchResponseOutput {
   name: string;
   project_ref: string;
   parent_project_ref: string;
+  /** Region of the branch database. */
+  region: string;
   is_default: boolean;
   git_branch?: string | undefined;
   pr_number?: number | undefined;
@@ -991,6 +993,8 @@ export type BranchDetailResponseOutputStatus =
   | "RIGHTSIZING";
 export interface BranchDetailResponseOutput {
   ref: string;
+  /** Region of the branch database. */
+  region: string;
   postgres_version: string;
   postgres_engine: string;
   release_channel: string;
@@ -6699,6 +6703,7 @@ function __c24(j: number): any {
           name: S.String,
           project_ref: S.String,
           parent_project_ref: S.String,
+          region: S.String,
           is_default: S.Boolean,
           git_branch: S.optional(S.String),
           pr_number: S.optional(S.Number),
@@ -8086,6 +8091,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String,
+          region: S.String,
           postgres_version: S.String,
           postgres_engine: S.String,
           release_channel: S.String,

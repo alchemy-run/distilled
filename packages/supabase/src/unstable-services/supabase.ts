@@ -159,6 +159,8 @@ export interface ActivateVanitySubdomainResponseOutput {
 }
 export type V1AuthorizeUserRequestResponseType = "code" | "token" | "id_token token";
 export type V1AuthorizeUserRequestCodeChallengeMethod = "plain" | "sha256" | "S256";
+export type V1AuthorizeUserRequestTargetFlow = "chatgpt_siwc";
+export type V1AuthorizeUserRequestIdpHint = "claude";
 export interface V1AuthorizeUserRequest {
   client_id: string;
   response_type: V1AuthorizeUserRequestResponseType | (string & {});
@@ -172,8 +174,10 @@ export interface V1AuthorizeUserRequest {
   organization_slug?: string | undefined;
   /** Project ref */
   project_ref?: string | undefined;
-  target_flow?: string | undefined;
-  idp_hint?: string | undefined;
+  /** Partner sign-in hint sent by ChatGPT */
+  target_flow?: V1AuthorizeUserRequestTargetFlow | (string & {}) | undefined;
+  /** Partner sign-in hint sent by Claude */
+  idp_hint?: V1AuthorizeUserRequestIdpHint | (string & {}) | undefined;
   /** Resource indicator for MCP (Model Context Protocol) clients */
   resource?: string | undefined;
 }
