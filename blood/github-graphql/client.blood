@@ -1,0 +1,41 @@
+namespace github_graphql
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `GITHUB_TOKEN`
+    pub token: distilled.Secret
+    /// `GITHUB_API_URL`
+    pub api_base_url: str = "https://api.github.com"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config { token: distilled.require_secret("GITHUB_TOKEN")?, api_base_url: distilled.env("GITHUB_API_URL") ?? "https://api.github.com" }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// The root GraphQL is served from: `/api/v3` is only REST's, on GitHub Enterprise Server.
+priv fn graphql_root(api: str) -> str {
+    let root = std.text.strip_suffix(api, "/") ?? api.clone()
+    std.text.strip_suffix(root, "/v3") ?? root.clone()
+}
+
+/// Where requests go. A response with `errors` is a failure, whatever its status.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint {
+        base_url: graphql_root(config.api_base_url),
+        headers: [("authorization", "Bearer ${config.token.expose()}")],
+        message_at: ["/errors/0/message", "/message"],
+        code_at: ["/errors/0/extensions/code", "/errors/0/type"],
+        fails_when: .Present("/errors"),
+    }
+}

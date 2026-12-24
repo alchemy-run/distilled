@@ -1,0 +1,152 @@
+/// Drives generated operations against `http.Client.Stub`: what goes on the wire, and what a
+/// response becomes.
+namespace resend.tests
+
+priv fn config() -> resend.Config { resend.Config { api_key: distilled.Secret.new("re_test") } }
+
+priv const NOT_FOUND: str = "{\"statusCode\":404,\"name\":\"not_found\",\"message\":\"Email not found\"}"
+
+test "create_email sends the body, the credentials and an idempotency key" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_post("/emails", 200, "{\"id\":\"em_1\"}")
+        let sent = resend.create_email(resend.CreateEmailRequest {
+            r#from: .Some("a@example.com"),
+            to: .List(["b@example.com", "c@example.com"]),
+            subject: .Some("Costs $5"),
+        })?
+        assert sent.id == "em_1"
+        let seen = http.ClientStubCtrl.requests()
+        assert seen[0].url == "https://api.resend.com/emails"
+        assert seen[0].headers.get("authorization") == .Some("Bearer re_test")
+        assert seen[0].headers.get("user-agent") is .None
+        assert (seen[0].headers.get("idempotency-key") ?? "").len() == 36
+        assert seen[0].body == http.ClientBody.Json { data: "{\"from\":\"a@example.com\",\"to\":[\"b@example.com\",\"c@example.com\"],\"subject\":\"Costs $$5\"}" }
+    }
+}
+
+test "the caller's idempotency key wins" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_post("/emails", 200, "{\"id\":\"em_1\"}")
+        let _ = resend.create_email(resend.CreateEmailRequest { idempotency_key: .Some("mine"), to: .Str("b@example.com") })?
+        assert http.ClientStubCtrl.requests()[0].headers.get("idempotency-key") == .Some("mine")
+    }
+}
+
+test "an operation's typed error is caught by name" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/emails/a%2Fb", 404, NOT_FOUND)
+        let message = try { resend.get_email(resend.GetEmailRequest { email_id: "a/b" })?.id } catch {
+            resend.EmailNotFound { message, .. } => message
+            _ => "another error"
+        }
+        assert message == "Email not found"
+    }
+}
+
+test "the most specific matcher wins across the operation and the service" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/emails/1", 401, "{\"name\":\"restricted_api_key\",\"message\":\"no\"}")
+        http.ClientStubCtrl.on_get("/emails/2", 400, "{\"name\":\"validation_error\",\"message\":\"API key is invalid\"}")
+        http.ClientStubCtrl.on_get("/emails/3", 400, "{\"name\":\"validation_error\",\"message\":\"bad id\"}")
+        http.ClientStubCtrl.on_get("/emails/4", 520, "")
+        http.ClientStubCtrl.on_get("/emails/5", 418, "")
+        let seen: Vec<str> = []
+        for id in ["1", "2", "3", "4", "5"] {
+            let outcome: str = try { resend.get_email(resend.GetEmailRequest { email_id: id.clone() })?.id } catch {
+                resend.ApiError.RestrictedApiKey { .. } => "restricted"
+                resend.ApiError.InvalidApiKey { .. } => "invalid key"
+                resend.ApiError.ValidationError { .. } => "validation"
+                resend.ApiError.InternalServerError { message, .. } => message
+                resend.ApiError.Unknown { response, .. } => "unknown ${response.status}"
+                _ => "another error"
+            }
+            seen.push(move outcome)
+        }
+        assert std.text.join(seen, ", ") == "restricted, invalid key, validation, HTTP 520, unknown 418"
+    }
+}
+
+test "a label that addresses another resource never reaches the network" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let member = try { resend.get_email(resend.GetEmailRequest { email_id: ".." })?.id } catch {
+            distilled.InvalidInput { member, .. } => member
+            _ => "another error"
+        }
+        assert member == "email_id"
+        assert http.ClientStubCtrl.request_count() == 0
+    }
+}
+
+test "a PATCH tells a field left out from one cleared" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.set_default_reply(.Some(http.StubReply.Ok { status: 500, headers: http.ClientHeaders.new(), body: [] }))
+        let _: Option<resend.UpdateInboxDraftResponseSuccess> = try resend.update_inbox_draft(resend.UpdateInboxDraftRequest {
+            inbox_id: "i", draft_id: "d", subject: .Clear, text: .Set("hi"),
+        })
+        assert http.ClientStubCtrl.requests()[0].body == http.ClientBody.Json { data: "{\"subject\":null,\"text\":\"hi\"}" }
+    }
+}
+
+priv fn item(id: str) -> str {
+    "{\"id\":\"$id\",\"message_id\":null,\"to\":[],\"from\":\"\",\"created_at\":\"\",\"subject\":\"\",\"bcc\":null,\"cc\":null,\"reply_to\":null,\"last_event\":\"teleported\",\"scheduled_at\":null}"
+}
+
+test "items walks every page by the last item's id" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on(http.Method.Get, .Target { target: "/emails?limit=2" }, 200, "{\"object\":\"list\",\"has_more\":true,\"data\":[${item("1")},${item("2")}]}")
+        http.ClientStubCtrl.on(http.Method.Get, .Target { target: "/emails?limit=2&after=2" }, 200, "{\"object\":\"list\",\"has_more\":false,\"data\":[${item("3")}]}")
+        let ids: Vec<str> = []
+        resend.list_emails_items(resend.ListEmailsRequest { limit: .Some(2) }) { move email => ids.push(email.id.clone()) }?
+        assert std.text.join(ids, ",") == "1,2,3"
+        assert http.ClientStubCtrl.request_count() == 2
+    }
+}
+
+test "an enum value the spec does not list is kept" {
+    let e = std.json.decode<resend.EmailLastEvent>("\"teleported\"")?
+    assert e.to_str() == "teleported"
+    assert std.json.encode(e) == "\"teleported\""
+}
+
+test "a union of structures decodes by its constant member" {
+    let text = "{\"key\":\"k\",\"type\":\"delay\",\"config\":{\"duration\":\"1 hour\"}}"
+    let step = std.json.decode<resend.AutomationStep>(text)?
+    assert step is .AutomationDelayStep(_)
+    assert std.json.encode(step) == text
+}
+
+test "keys a row does not declare survive a round trip" {
+    let row = std.json.decode<resend.EmailMetricsDataRow>("{\"period\":\"p\",\"new_metric\":3}")?
+    assert row.period == .Some("p")
+    assert row.extra.contains("new_metric")
+    assert std.json.encode(row) == "{\"period\":\"p\",\"new_metric\":3}"
+}
+
+test "configuration comes from the environment once, and its absence is a setup error" {
+    let vars = std.sys.EnvMap.empty()
+    provide { std.sys.Env.Fixed(move vars) } {
+        let message = try { resend.Config.from_env()?.base_url } catch { distilled.ConfigError { message, .. } => message }
+        assert message.contains("RESEND_API_KEY")
+    }
+}
+
+test "a spent quota is a 429 that is not retried, and a rate limit is one that is" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), resend.Credentials.Of(config()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let send = resend.CreateEmailRequest { to: .Str("b@example.com") }
+        http.ClientStubCtrl.on_post("/emails", 429, "{\"name\":\"daily_quota_exceeded\",\"message\":\"spent\"}")
+        let spent = try { resend.create_email(send)?.id } catch { resend.DailyQuotaExceeded { message, .. } => message, _ => "another error" }
+        assert spent == "spent"
+        assert http.ClientStubCtrl.request_count() == 1
+        http.ClientStubCtrl.clear_routes()
+        http.ClientStubCtrl.on_post("/emails", 429, "{\"name\":\"rate_limit_exceeded\",\"message\":\"slow down\"}")
+        let limited = try { resend.create_email(send)?.id } catch {
+            resend.ApiError.TooManyRequests { message, .. } => message
+            _ => "another error"
+        }
+        assert limited == "slow down"
+        let seen = http.ClientStubCtrl.requests()
+        assert seen.len() == 4
+        // Every attempt of one call carries the same key, so a retried send is sent once.
+        assert seen[1].headers.get("idempotency-key") == seen[3].headers.get("idempotency-key")
+    }
+}

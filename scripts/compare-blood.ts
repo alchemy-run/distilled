@@ -1,0 +1,841 @@
+#!/usr/bin/env -S node --conditions=bun
+/**
+ * compare-blood — check that a Blood SDK sends what its Effect twin sends.
+ *
+ *   node --conditions=bun scripts/compare-blood.ts neon stripe
+ *   node --conditions=bun scripts/compare-blood.ts aws/s3/sqs    # those services
+ *   node --conditions=bun scripts/compare-blood.ts neon --responses
+ *
+ * It makes up a call of each kind of operation a package has, runs it in both
+ * SDKs over a client that answers from memory, and compares the method, URL,
+ * headers and body. With `--responses` it answers both with the same failures
+ * and compares the errors they become. Nothing goes over the network. It needs `blood` on the
+ * PATH.
+ */
+
+import { spawnSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import * as path from "node:path";
+import * as Cause from "effect/Cause";
+import * as ConfigProvider from "effect/ConfigProvider";
+import * as Effect from "effect/Effect";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Layer from "effect/Layer";
+import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
+import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
+import { str } from "../packages/dev/src/codegen/blood.ts";
+
+const repo = path.resolve(import.meta.dirname, "..");
+/** Calls compared per package: one of a dozen services, then one of each signature. */
+const LIMIT = 24;
+
+/** The environment of a package whose Blood client is written by hand. */
+const ENV: Record<string, Record<string, string>> = {
+  boxd: { BOXD_API_KEY: "bxd_test" },
+  linear: { LINEAR_API_KEY: "lin_test" },
+  resend: { RESEND_API_KEY: "re_test" },
+  aws: { AWS_ACCESS_KEY_ID: "AKIDEXAMPLE", AWS_SECRET_ACCESS_KEY: "s", AWS_REGION: "eu-west-1" },
+  stackit: { STACKIT_SERVICE_ACCOUNT_TOKEN: "sa_test" },
+  tencentcloud: {
+    TENCENTCLOUD_SECRET_ID: "id",
+    TENCENTCLOUD_SECRET_KEY: "key",
+    TENCENTCLOUD_REGION: "ap-guangzhou",
+  },
+};
+
+/**
+ * What else a package's calls need: a second client's layer, in both
+ * languages, given the package's `src`.
+ */
+const EXTRA: Record<
+  string,
+  {
+    readonly blood: readonly string[];
+    readonly effect: (src: string) => Promise<Layer.Layer<any, any, any>>;
+  }
+> = {
+  mailchimp: {
+    blood: [
+      'mailchimp.TransactionalCredentials.Of(mailchimp.TransactionalConfig { api_key: distilled.Secret.new("md_test") })',
+    ],
+    effect: async (src) =>
+      (await load(src)).fromTransactionalApiKey({ apiKey: Redacted.make("md_test") }),
+  },
+  clerk: {
+    blood: [
+      'clerk.PlatformCredentials.Of(clerk.PlatformConfig { api_key: distilled.Secret.new("ak_test") })',
+    ],
+    effect: async (src) =>
+      (await load(src)).platformFromApiKey({ apiKey: Redacted.make("ak_test") }),
+  },
+  "fly-io": {
+    blood: [
+      'fly_io.SpritesCredentials.Of(fly_io.SpritesConfig { token: distilled.Secret.new("sp") })',
+    ],
+    effect: async (src) => (await load(src)).spritesCredentials({ token: Redacted.make("sp") }),
+  },
+  convex: {
+    blood: [
+      'convex.Deployment.Of(convex.DeploymentConfig { url: "https://otter.convex.cloud", token: .Some(distilled.Secret.new("dep")) })',
+    ],
+    // One service holds either: a deployment's calls read it in place of the account's.
+    effect: async () => Layer.empty as any,
+  },
+  digitalocean: {
+    blood: [
+      'digitalocean.FunctionsCredentials.Of(digitalocean.FunctionsConfig { api_host: "https://faas.example.com", user: "u", secret: distilled.Secret.new("p") })',
+    ],
+    effect: async (src) =>
+      (await load(src)).fromFunctionsKey({
+        apiHost: "https://faas.example.com",
+        user: "u",
+        secret: Redacted.make("p"),
+      }),
+  },
+  e2b: {
+    blood: [
+      'e2b.SandboxConnection.Of(e2b.SandboxConfig { sandbox_id: "sbx1", access_token: .Some(distilled.Secret.new("envd")) })',
+      'e2b.VolumeConnection.Of(e2b.VolumeConfig { token: distilled.Secret.new("vol") })',
+    ],
+    effect: async (src) => {
+      const c = await load(src);
+      return Layer.mergeAll(
+        c.sandboxConnection({ sandboxId: "sbx1", accessToken: Redacted.make("envd") }),
+        c.volumeConnection({ token: Redacted.make("vol") }),
+      );
+    },
+  },
+  agent37: {
+    blood: ['agent37.Instance.Of("inst1")'],
+    effect: async (src) => (await load(src)).agentInstance("inst1"),
+  },
+  limrun: {
+    blood: [
+      'limrun.InstanceConnection.Of(limrun.InstanceConfig { api_url: "https://mac.example.com", token: distilled.Secret.new("t") })',
+      "limrun.TokenService.Standard",
+    ],
+    effect: async (src) => {
+      const c = await load(src);
+      return Layer.mergeAll(
+        c.instanceConnection({ apiUrl: "https://mac.example.com", token: Redacted.make("t") }),
+        c.tokenService(),
+      );
+    },
+  },
+  bunny: {
+    blood: [
+      'bunny.StorageCredentials.Of(bunny.StorageConfig { password: distilled.Secret.new("pw") })',
+    ],
+    effect: async (src) => (await load(src)).storageCredentials({ password: Redacted.make("pw") }),
+  },
+  unifi: {
+    blood: ['unifi.Console.Of(unifi.ConsoleLocation.Remote { console_id: "ab:1" })'],
+    effect: async () => Layer.empty as any,
+  },
+  s2: {
+    blood: ['s2.Basin.Of(s2.BasinConfig { basin: "logs" })'],
+    effect: async () => Layer.empty as any,
+  },
+  "daytona-v2": {
+    blood: ['daytona_v2.Sandbox.Of(daytona_v2.SandboxConfig { sandbox_id: "sbx1" })'],
+    effect: async () => Layer.empty as any,
+  },
+  daytona: {
+    blood: ['daytona.Sandbox.Of(daytona.SandboxConfig { sandbox_id: "sbx1" })'],
+    effect: async () => Layer.empty as any,
+  },
+};
+const load = (src: string): Promise<Record<string, any>> =>
+  import(path.join(src, "credentials.ts"));
+
+/** Variables that only the Effect SDK reads. */
+const EFFECT_ENV: Record<string, Record<string, string>> = {
+  s2: { S2_BASIN: "logs" },
+  unifi: { UNIFI_CONSOLE_ID: "ab:1" },
+  daytona: { DAYTONA_SANDBOX_ID: "sbx1" },
+  "daytona-v2": { DAYTONA_SANDBOX_ID: "sbx1" },
+};
+
+interface Sent {
+  readonly method: string;
+  readonly url: string;
+  readonly headers: Record<string, string>;
+  readonly body: string;
+}
+interface Sample {
+  readonly module: string;
+  readonly operation: string;
+  readonly call: string;
+  readonly input: unknown;
+  readonly signature: string;
+  readonly errors: readonly string[];
+  readonly streams: boolean;
+}
+
+/** A canned response, to see what each SDK makes of it. */
+interface Reply {
+  readonly status: number;
+  readonly headers?: Record<string, string>;
+  readonly body: string;
+}
+const json = (status: number, body: unknown, headers?: Record<string, string>): Reply => ({
+  status,
+  body: JSON.stringify(body),
+  ...(headers ? { headers } : {}),
+});
+const REPLIES: readonly Reply[] = [
+  ...[
+    400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 412, 413, 415, 418, 421, 422, 423, 424, 429,
+    451, 500, 501, 502, 503, 504, 505, 529,
+  ].map((status) => json(status, {})),
+  ...[400, 404, 500].flatMap((status) => [
+    { status, body: "" },
+    { status, body: "<html><body>bad gateway</body></html>" },
+    { status, body: "plain words" },
+    json(status, { message: "m1", code: "c1" }),
+    json(status, { error: { message: "m2", code: "c2", type: "t2" } }),
+    json(status, { error: "e3", error_description: "d3" }),
+    json(status, { errors: [{ message: "m4", code: "c4" }] }),
+    json(status, { detail: "d5", title: "t5" }),
+    json(status, { message: "m6", code: 42 }),
+  ]),
+  json(429, { message: "slow down" }, { "retry-after": "3" }),
+  json(403, { message: "API rate limit exceeded" }, { "x-ratelimit-remaining": "0" }),
+];
+/** What a provider answers in its own way, such as a failure under a 200. */
+const OWN_REPLIES: Record<string, readonly Reply[]> = {
+  slack: [
+    "invalid_auth",
+    "token_expired",
+    "internal_error",
+    "service_unavailable",
+    "request_timeout",
+    "ratelimited",
+    "channel_not_found",
+  ].map((error) => json(200, { ok: false, error })),
+  aws: [
+    ["ThrottlingException", 400],
+    ["AccessDeniedException", 403],
+    ["AccessDenied", 403],
+    ["ResourceNotFoundException", 404],
+    ["Odd", 400],
+  ].flatMap(([code, status]) => [
+    json(Number(status), { __type: `com.amazonaws.x#${code}`, message: "m" }),
+    json(Number(status), { message: "m" }, { "x-amzn-errortype": `${code}:http://x` }),
+    {
+      status: Number(status),
+      body: `<ErrorResponse><Error><Type>Sender</Type><Code>${code}</Code><Message>m</Message></Error><RequestId>r</RequestId></ErrorResponse>`,
+      headers: { "content-type": "text/xml" },
+    },
+    {
+      status: Number(status),
+      body: `<Error><Code>${code}</Code><Message>m</Message></Error>`,
+      headers: { "content-type": "application/xml" },
+    },
+  ]),
+  stripe: ["card_error", "idempotency_error", "invalid_request_error", "api_error", "odd"].flatMap(
+    (type) =>
+      [400, 402, 409, 424, 500].map((status) => json(status, { error: { type, message: "m" } })),
+  ),
+  tiktok: [
+    ["rate_limit_exceeded", 429],
+    ["internal_error", 500],
+    ["invalid_params", 400],
+    ["access_token_invalid", 401],
+    ["scope_not_authorized", 401],
+    ["reached_active_user_cap", 403],
+    ["odd_code", 400],
+    ["odd_code", 200],
+    ["ok", 200],
+  ].map(([code, status]) => json(Number(status), { error: { code, message: "m", log_id: "l" } })),
+  "tiktok-business": [0, 20001, 40016, 40100, 40102, 40105, 50000, 51305, 60001, 40002].map(
+    (code) => json(200, { code, message: "m", data: {} }),
+  ),
+  wechat: [0, -1, 40001, 48001, 45011, 40003].map((errcode) =>
+    json(200, { errcode, errmsg: "said" }),
+  ),
+  viber: [0, 1, 2, 12].map((status) => json(200, { status, status_message: "said" })),
+  supabase: [json(400, { message: "2 active free projects" })],
+  technitium: [
+    json(200, { status: "ok", response: {} }),
+    json(200, { status: "error", errorMessage: "Access was denied." }),
+    json(200, { status: "error", errorMessage: "No such zone" }),
+    json(200, { status: "invalid-token", errorMessage: "bad" }),
+    json(200, { status: "2fa-required", errorMessage: "2fa" }),
+  ],
+  telegram: [
+    json(429, { ok: false, error_code: 429, description: "slow", parameters: { retry_after: 3 } }),
+  ],
+  zerossl: [json(200, { success: false, error: { code: 101, type: "invalid_access_key" } })],
+  bunny: [json(200, { error: { success: false, message: "m", errorKey: "k" } })],
+  motherduck: [
+    json(200, { jsonrpc: "2.0", id: 1, error: { code: -32602, message: "bad" } }),
+    json(200, { result: { isError: true, content: [{ type: "text", text: "no" }] } }),
+    json(200, {
+      result: { isError: true, structuredContent: { errorType: "X", error: "why" } },
+    }),
+    json(200, { result: { structuredContent: { success: true } } }),
+  ],
+  rivet: [
+    json(404, { group: "actor", code: "not_found", message: "m" }, { "x-rivet-ray-id": "r" }),
+    json(404, {}, { "x-rivet-ray-id": "r" }),
+  ],
+  cloudflare: [
+    ...[971, 6003, 9109, 10000, 10001, 7003, 1000].map((code) =>
+      json(400, { success: false, errors: [{ code, message: "m" }], result: null }),
+    ),
+    json(200, { success: false, errors: [{ code: 7777, message: "m" }], result: null }),
+  ],
+  proxmox: [json(400, { message: "Parameter verification failed.\n", errors: { vmid: "bad\n" } })],
+  tencentcloud: [
+    "AuthFailure.X",
+    "RequestLimitExceeded",
+    "InternalError",
+    "ResourceNotFound.Y",
+    "Odd",
+  ].map((Code) => json(200, { Response: { Error: { Code, Message: "m" }, RequestId: "r" } })),
+};
+
+/** What came of a call: the error's name and message, or `ok`. */
+type End = readonly [name: string, message: string];
+/** Whether the responses are compared, and not the requests: `--responses`. */
+const RESPONSES = process.argv.includes("--responses");
+
+const secrets = (v: any): any =>
+  Array.isArray(v)
+    ? v.map(secrets)
+    : v !== null && typeof v === "object"
+      ? "$secret" in v
+        ? Redacted.make(v.$secret)
+        : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, secrets(x)]))
+      : v;
+
+const effectSends = async (
+  sdk: BloodSdk,
+  env: Record<string, string>,
+  sample: Sample,
+  reply?: Reply,
+): Promise<Sent | End | string> => {
+  const module: Record<string, any> = await import(path.join(sdk.modules, sample.module));
+  const wanted = sample.operation.toLowerCase().replaceAll("_", "");
+  const op = Object.entries(module).find(
+    ([name, v]) => typeof v === "function" && name.toLowerCase().replaceAll("_", "") === wanted,
+  )?.[1];
+  if (op === undefined) return `no operation ${sample.operation}`;
+  const layers = await import(path.join(sdk.src, "credentials.ts"));
+  const CredentialsFromEnv =
+    sdk.name === "convex" && /deployment|functions/.test(sample.module)
+      ? layers.fromDeployment({ url: "https://otter.convex.cloud", token: Redacted.make("dep") })
+      : (layers.CredentialsFromEnv ?? layers.fromEnv());
+  // The one SDK whose region is a layer of its own.
+  const region: Layer.Layer<any, any, any> =
+    sdk.name === "aws"
+      ? (await import(path.join(sdk.src, "region.ts"))).of(env.AWS_REGION)
+      : Layer.empty;
+  const extra = (await EXTRA[sdk.name]?.effect(sdk.src)) ?? Layer.empty;
+  let sent: Sent | undefined;
+  const client = HttpClient.make((request) =>
+    Effect.gen(function* () {
+      const web = yield* HttpClientRequest.toWeb(request).pipe(Effect.orDie);
+      const own = request.body as { readonly body?: unknown };
+      // A web request can't have a body on a GET, and some APIs document one.
+      const body =
+        web.method === "GET" && own.body instanceof Uint8Array
+          ? new TextDecoder().decode(own.body)
+          : yield* Effect.promise(() => web.text());
+      sent ??= {
+        method: web.method,
+        url: web.url,
+        // Only the web request knows the boundary of a form.
+        headers: {
+          ...(request.headers as Record<string, string>),
+          ...(web.headers.get("content-type")?.startsWith("multipart/")
+            ? { "content-type": web.headers.get("content-type")! }
+            : {}),
+        },
+        body,
+      };
+      return HttpClientResponse.fromWeb(
+        request,
+        new Response(reply?.body ?? "{}", {
+          status: reply?.status ?? 200,
+          headers: { "content-type": "application/json", ...reply?.headers },
+        }),
+      );
+    }),
+  );
+  const made = op(secrets(sample.input));
+  const run = (Stream.isStream(made) ? Stream.runDrain(made as any) : made) as Effect.Effect<
+    any,
+    any,
+    any
+  >;
+  const retry = path.join(sdk.src, "retry.ts");
+  const once = reply && existsSync(retry) && (await import(retry)).none;
+  const exit = await Effect.runPromiseExit(
+    (once ? (once(run) as typeof run) : run).pipe(
+      Effect.provide(CredentialsFromEnv as Layer.Layer<any, any, any>),
+      Effect.provide(region),
+      Effect.provide(extra),
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.provideService(
+        ConfigProvider.ConfigProvider,
+        ConfigProvider.fromUnknown({ ...env, ...EFFECT_ENV[sdk.name] }),
+      ),
+      Effect.timeout("10 seconds"),
+    ) as Effect.Effect<any, any>,
+  );
+  if (reply) {
+    if (exit._tag === "Success") return ["ok", ""];
+    const error: any = Cause.squash(exit.cause);
+    // AWS's parser says so of a failure no error stands for.
+    if (String(error?.message).startsWith("No error code found")) return ["Unknown", ""];
+    return [String(error?._tag ?? error?.name), String(error?.message ?? "")];
+  }
+  return sent ?? `sent nothing: ${JSON.stringify(exit).slice(0, 300)}`;
+};
+
+const testsOf = (
+  pkg: string,
+  name: string,
+  grpc: boolean,
+  client: string,
+  env: Record<string, string>,
+  samples: readonly Sample[],
+): string => {
+  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
+  return [
+    `namespace ${name}.compare`,
+    "",
+    "priv fn show(i: u64, r: http.ClientRequest) needs { std.sys.Stdio } {",
+    "    let w = std.json.Writer.new()",
+    "    let (kind, body): (str, str) = match r.body {",
+    '        .Empty => ("", "")',
+    '        .Bytes { data } => ("", std.text.from_utf8_lossy(data))',
+    '        .Text { data } => ("text/plain", data.clone())',
+    '        .Json { data } => ("application/json", data.clone())',
+    "    }",
+    '    let method = match r.method { .Get => "GET", .Head => "HEAD", .Post => "POST", .Put => "PUT", .Patch => "PATCH", .Delete => "DELETE", _ => "other" }',
+    "    let headers: Vec<Vec<str>> = []",
+    "    for h in r.headers.entries() { headers.push([h.name.clone(), std.text.from_utf8_lossy(h.value)]) }",
+    "    w.object { w =>",
+    '        w.field_str("method", method)',
+    '        w.field_str("url", r.url)',
+    '        w.field("headers", headers)',
+    '        w.field_str("kind", kind)',
+    '        w.field_str("body", body)',
+    "    }",
+    '    std.sys.Stdio.eprintln("\\n@@$i ${std.json.Writer.finish(move w)}")',
+    "}",
+    "",
+    ...samples.flatMap((s, i) => [
+      `test ${str(`${i} ${s.operation}`)} {`,
+      "    let vars = std.sys.EnvMap.empty()",
+      ...Object.entries(env).map(
+        ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
+      ),
+      "    provide { std.sys.Env.Fixed(move vars) } {",
+      `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
+      `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
+      '            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{}") }))',
+      `            try { let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")} } catch { _ => {} }`,
+      "            let seen = http.ClientStubCtrl.requests()",
+      `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[0]) } }`,
+      `        }${grpc ? " }" : ""}`,
+      "    }",
+      "}",
+      "",
+    ]),
+  ].join("\n");
+};
+
+/** The calls of the package at hand that did not compile. */
+const uncompiled = new Set<number>();
+
+/** The variants of the package's `ApiError`. */
+const apiErrors = (pkg: string): string[] => {
+  const text = readFileSync(path.join(repo, "blood", pkg, "api.blood"), "utf8");
+  const from = text.indexOf("pub enum ApiError {");
+  return text
+    .slice(from, text.indexOf("\n}\n", from))
+    .split("\n")
+    .flatMap((l) => /^    (\w+) \{/.exec(l)?.[1] ?? []);
+};
+
+const replyTestsOf = (
+  pkg: string,
+  name: string,
+  client: string,
+  env: Record<string, string>,
+  samples: readonly Sample[],
+  replies: readonly Reply[],
+): string => {
+  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
+  const variants = apiErrors(pkg);
+  return [
+    `namespace ${name}.compare`,
+    "",
+    "priv struct Canned { status: u16, headers: Vec<(str, str)>, body: str }",
+    "priv fn canned() -> Vec<Canned> { [",
+    ...replies.map(
+      (r) =>
+        `    Canned { status: ${r.status}, headers: [${Object.entries({
+          "content-type": "application/json",
+          ...r.headers,
+        })
+          .map(([k, v]) => `(${str(k)}, ${str(v)})`)
+          .join(", ")}], body: ${str(r.body)} },`,
+    ),
+    "] }",
+    "",
+    "priv fn say(call: u64, reply: u64, name: str, message: str) needs { std.sys.Stdio } {",
+    '    std.sys.Stdio.eprintln("\\n@@$call $reply [${std.json.encode(name)},${std.json.encode(message)}]")',
+    "}",
+    "",
+    ...samples.flatMap((s, i) => [
+      `test ${str(`${i} ${s.operation}`)} {`,
+      "    let vars = std.sys.EnvMap.empty()",
+      ...Object.entries(env).map(
+        ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
+      ),
+      "    provide { std.sys.Env.Fixed(move vars) } {",
+      `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
+      `        provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      "            let all = canned()",
+      "            for n in 0..all.len() {",
+      "                let headers = http.ClientHeaders.new()",
+      "                for h in all[n].headers { headers.set(h.0, h.1) ?? () }",
+      "                http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: all[n].status, headers, body: std.bytes.of_str(all[n].body) }))",
+      "                try {",
+      `                    let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")}`,
+      `                    say(${i}, n, "ok", "")`,
+      "                } catch {",
+      ...s.errors.map(
+        (e) =>
+          `                    ${e} { message, .. } => say(${i}, n, ${str(e.split(".").at(-1)!)}, message)`,
+      ),
+      ...variants.map(
+        (v) =>
+          `                    ${name}.ApiError.${v} { message, .. } => say(${i}, n, ${str(v)}, message)`,
+      ),
+      `                    http.ClientError.Response { .. } => say(${i}, n, "ParseError", "")`,
+      `                    _ => say(${i}, n, "other", "")`,
+      "                }",
+      "            }",
+      "        }",
+      "    }",
+      "}",
+      "",
+    ]),
+  ].join("\n");
+};
+
+/** Runs a test file in a copy of the package's workspace, and returns what it printed. */
+const runTests = (pkg: string, testFile: (grpc: boolean, client: string) => string): string => {
+  const dir = mkdtempSync(path.join(tmpdir(), "compare-blood-"));
+  try {
+    const grpc = readFileSync(path.join(repo, "blood", pkg, "package.blood"), "utf8").includes(
+      "distilled.grpc",
+    );
+    const members = ["core", ...(grpc ? ["grpc"] : []), pkg];
+    for (const d of members)
+      cpSync(path.join(repo, "blood", d), path.join(dir, d), { recursive: true });
+    const workspace = readFileSync(path.join(repo, "blood/workspace.blood"), "utf8").replace(
+      /members: \[[^\]]*\]/,
+      `members: ${JSON.stringify(members)}`,
+    );
+    writeFileSync(path.join(dir, "workspace.blood"), workspace);
+    const client = readFileSync(path.join(dir, pkg, "client.blood"), "utf8");
+    if (!client.includes("Config.from_env"))
+      throw new Error("its client is not built from the environment");
+    // The tests print, which is a capability the SDK itself does not have.
+    const manifest = path.join(dir, pkg, "package.blood");
+    const text = readFileSync(manifest, "utf8");
+    writeFileSync(
+      manifest,
+      /^    caps: \[/m.test(text)
+        ? text.replace(/^    caps: \[/m, "    caps: [.Stdio, ")
+        : text.replace(
+            "    deps: [",
+            "    caps: [.Stdio, .Clock, .Fs, .Net, .Process, .Random, .Scheduler, .Env]\n    deps: [",
+          ),
+    );
+    writeFileSync(path.join(dir, pkg, "compare_tests.blood"), testFile(grpc, client));
+    const run = (...args: string[]) =>
+      spawnSync("blood", args, {
+        cwd: dir,
+        encoding: "utf8",
+        maxBuffer: 1 << 28,
+        timeout: 900_000,
+      });
+    const lock = run("pkg", "lock");
+    if (lock.status !== 0) throw new Error(lock.stdout + lock.stderr);
+    const { stdout, stderr } = run("test", pkg, "--show-output", "--all-errors", "-k", " ");
+    const said = `${stdout}\n${stderr}`;
+    for (const m of said.matchAll(/^refused \S+\.compare\.(\d+) /gm)) uncompiled.add(Number(m[1]));
+    return said;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+};
+
+const bloodSends = (
+  pkg: string,
+  name: string,
+  env: Record<string, string>,
+  samples: readonly Sample[],
+): Map<number, Sent> => {
+  const said = runTests(pkg, (grpc, client) => testsOf(pkg, name, grpc, client, env, samples));
+  const out = new Map<number, Sent>();
+  for (const m of said.matchAll(/^.*?@@(\d+) (\{.*\})\s*$/gm)) {
+    const r = JSON.parse(m[2]);
+    out.set(Number(m[1]), {
+      method: r.method.toUpperCase(),
+      url: r.url,
+      headers: {
+        ...(r.kind ? { "content-type": r.kind } : {}),
+        ...Object.fromEntries(r.headers.map(([k, v]: [string, string]) => [k.toLowerCase(), v])),
+      },
+      body: r.body,
+    });
+  }
+  if (out.size < samples.length) {
+    // Say why, for the calls that never reached the client.
+    const why = said.split("\n").filter((l) => /rejected|failed|refused|error|assert/i.test(l));
+    const kinds = new Map(why.map((l) => [l.replace(/^refused \S+ \w+: |\(.*/g, ""), l]));
+    console.log([...kinds.values()].slice(0, 6).join("\n").slice(0, 3000));
+  }
+  return out;
+};
+
+const IGNORED = new Set(["user-agent", "content-length", "traceparent", "b3"]);
+/** Differs between any two calls: a clock, a nonce, a signature over them. */
+const VARIES =
+  /signature|x-amz-date|x-tc-timestamp|authorization|idempotency|invocation-id|x-amz-content-sha256/i;
+
+const bodyOf = (s: Sent): string => {
+  const type = s.headers["content-type"] ?? "";
+  const boundary = /boundary=([^;]+)/.exec(type)?.[1];
+  if (boundary) return s.body.replaceAll(boundary, "BOUNDARY");
+  // SigV2 signs in the body, with the time.
+  if (s.body.includes("SignatureVersion=2"))
+    return s.body.replace(/(Signature|Timestamp)=[^&]*/g, "$1=");
+  try {
+    return JSON.stringify(JSON.parse(s.body), (_, v) =>
+      v !== null && typeof v === "object" && !Array.isArray(v)
+        ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)))
+        : v,
+    );
+  } catch {
+    return /form-urlencoded/.test(type)
+      ? [...new URLSearchParams(s.body)].map(String).sort().join("&")
+      : s.body;
+  }
+};
+
+const differences = (ours: Sent, theirs: Sent): string[] => {
+  const out: string[] = [];
+  const say = (what: string, a: unknown, b: unknown) => {
+    if (a !== b) out.push(`${what}:\n      blood  ${String(a)}\n      effect ${String(b)}`);
+  };
+  say("method", ours.method, theirs.method);
+  const urlOf = (u: string): string => {
+    const url = new URL(u);
+    return `${url.origin}${url.pathname}?${[...url.searchParams]
+      .map(([k, v]) => `${k}=${v}`)
+      .sort()
+      .join("&")}`;
+  };
+  say("url", urlOf(ours.url), urlOf(theirs.url));
+  for (const name of new Set([...Object.keys(ours.headers), ...Object.keys(theirs.headers)])) {
+    if (IGNORED.has(name)) continue;
+    let [a, b] = [ours.headers[name], theirs.headers[name]];
+    if (name === "content-type") {
+      // A request without a body needs none.
+      if (theirs.body === "" && ours.body === "") continue;
+      [a, b] = [a, b].map((v) => v?.replace(/;.*/, "").trim());
+    }
+    if (VARIES.test(name) && a !== undefined && b !== undefined && ours.method === theirs.method) {
+      if (name !== "authorization" || /Signature|TC3/.test(a)) continue;
+    }
+    say(`header ${name}`, a, b);
+  }
+  say("body", bodyOf(ours), bodyOf(theirs));
+  return out;
+};
+
+/** The names both languages give an error. */
+const nameOf = (name: string, status: number): string =>
+  name.endsWith("ParseError")
+    ? "ParseError"
+    : name.startsWith("Unknown") || name === "SlackHttpError"
+      ? status >= 500 && status !== 501 && status !== 505
+        ? "InternalServerError"
+        : "Unknown"
+      : name.replace(/Shape$/, "");
+
+const compareReplies = async (
+  sdk: BloodSdk,
+  name: string,
+  env: Record<string, string>,
+  picked: readonly Sample[],
+): Promise<string[]> => {
+  // One operation of each service, the one with most errors of its own.
+  const chosen = new Map<string, Sample>();
+  for (const s of picked) {
+    if (s.streams) continue;
+    const had = chosen.get(s.module);
+    if (!had || s.errors.length > had.errors.length) chosen.set(s.module, s);
+  }
+  const samples = [...chosen.values()].slice(0, 6);
+  const replies = [...REPLIES, ...(OWN_REPLIES[sdk.name] ?? [])];
+  const said = runTests(sdk.name, (_, client) =>
+    replyTestsOf(sdk.name, name, client, env, samples, replies),
+  );
+  const ours = new Map(
+    [...said.matchAll(/^.*?@@(\d+) (\d+) (\[.*\])\s*$/gm)].map((m) => [
+      `${m[1]} ${m[2]}`,
+      JSON.parse(m[3]) as End,
+    ]),
+  );
+  const lines: string[] = [];
+  if (ours.size === 0) {
+    const why = said.split("\n").find((l) => l.startsWith("refused") || l.includes("rejected"));
+    console.log(`${sdk.name}: could not compare: ${(why ?? said).slice(0, 400)}`);
+    return ["no call ended"];
+  }
+  let same = 0;
+  for (const [i, s] of samples.entries()) {
+    for (const [n, reply] of replies.entries()) {
+      const mine = ours.get(`${i} ${n}`);
+      const theirs = (await effectSends(sdk, env, s, reply)) as End;
+      const a = mine && [nameOf(mine[0], reply.status), mine[1]];
+      const b = [nameOf(theirs[0], reply.status), theirs[1]];
+      // The TypeScript class can keep its text in other fields.
+      const parsed =
+        theirs[1] === "" || a?.[0] === "ParseError" || b[0] === "ParseError" || a?.[0] === "ok";
+      // Blood decodes a success into its type, where the Effect SDK can hand over another body.
+      // It also reads an XML failure of a JSON service, which none sends.
+      // And a 5xx without a code is worth another try, which only its REST parser says.
+      const more =
+        sdk.name === "aws" &&
+        /^(Unknown|ParseError)$/.test(b[0]) &&
+        a !== undefined &&
+        (reply.body.startsWith("<") || a[0] === "InternalError" || a[0] === "Unknown");
+      const typed = more || (b[0] === "ok" && a?.[0] === "ParseError");
+      if (typed || (a?.[0] === b[0] && (parsed || b[1].includes(a[1])))) same++;
+      else
+        lines.push(
+          `  ${s.operation}: ${reply.status} ${reply.body.slice(0, 90)}`,
+          `      blood  ${mine?.join(": ")}`,
+          `      effect ${theirs.join(": ")}`,
+        );
+    }
+  }
+  console.log(`${sdk.name}: ${same} of ${samples.length * replies.length} responses read the same`);
+  if (lines.length) console.log(lines.join("\n"));
+  return lines;
+};
+
+let bad = 0;
+for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
+  const [pkg, ...services] = arg.split("/");
+  const dir = mkdtempSync(path.join(tmpdir(), "blood-samples-"));
+  mkdirSync(dir, { recursive: true });
+  try {
+    const sdk = bloodSdks(repo).find((s) => s.name === pkg);
+    if (sdk === undefined) throw new Error("no SDK has that name");
+    const run = spawnSync(
+      process.execPath,
+      [
+        "--conditions=bun",
+        "--max-old-space-size=12000",
+        path.join(repo, "scripts/generate-blood.ts"),
+        pkg,
+      ],
+      {
+        encoding: "utf8",
+        maxBuffer: 1 << 28,
+        // oxlint-disable-next-line node/no-process-env -- the child runs in this environment
+        env: { ...process.env, BLOOD_SAMPLES: dir },
+      },
+    );
+    if (run.status !== 0) throw new Error(run.stderr.slice(0, 2000));
+    const made: { name: string; env: Record<string, string>; samples: Sample[] } = JSON.parse(
+      readFileSync(path.join(dir, `${pkg}.json`), "utf8"),
+    );
+    const env = ENV[pkg] ?? made.env;
+    if (services.length)
+      made.samples = made.samples.filter((s) => services.includes(path.basename(s.module, ".ts")));
+    const picked: Sample[] = [];
+    const seen = new Set<string>();
+    // One of each module first: modules can differ in where they are sent.
+    const modules = new Set<string>();
+    const [firsts, rest] = [[] as Sample[], [] as Sample[]];
+    for (const s of made.samples) {
+      if (modules.size < LIMIT / 2 && !modules.has(s.module)) {
+        modules.add(s.module);
+        firsts.push(s);
+      } else rest.push(s);
+    }
+    for (const s of [...firsts, ...rest]) {
+      if (picked.length >= LIMIT) break;
+      if (seen.has(s.signature) && !firsts.includes(s)) continue;
+      seen.add(s.signature);
+      picked.push(s);
+    }
+    // Then a spread of the others.
+    const left = made.samples.filter((s) => !picked.includes(s));
+    const step = Math.max(1, Math.floor(left.length / Math.max(1, LIMIT - picked.length)));
+    for (let i = 0; i < left.length && picked.length < LIMIT; i += step) picked.push(left[i]);
+    uncompiled.clear();
+    if (RESPONSES) {
+      const lines = await compareReplies(sdk, made.name, env, picked);
+      if (lines.length) bad++;
+      continue;
+    }
+    const ours = bloodSends(pkg, made.name, env, picked);
+    if (ours.size === 0) throw new Error("no Blood call was sent");
+    let same = 0;
+    const lines: string[] = [];
+    for (const [i, s] of picked.entries()) {
+      const theirs = (await effectSends(sdk, env, s)) as Sent | string;
+      const mine = ours.get(i);
+      const found =
+        // Neither sends an input that no request can carry.
+        mine === undefined &&
+        !uncompiled.has(i) &&
+        typeof theirs === "string" &&
+        /"InvalidInput"|"EndpointError"/.test(theirs)
+          ? []
+          : typeof theirs === "string"
+            ? [`effect ${theirs}`]
+            : mine === undefined
+              ? ["blood sent nothing"]
+              : differences(mine, theirs);
+      if (found.length === 0) same++;
+      else lines.push(`  ${s.operation} (${s.module})`, ...found.map((f) => `    ${f}`));
+    }
+    if (lines.length) bad++;
+    console.log(`${arg}: ${same} of ${picked.length} the same`);
+    if (lines.length) console.log(lines.join("\n"));
+  } catch (e) {
+    bad++;
+    console.log(`${arg}: could not compare: ${e instanceof Error ? e.message : String(e)}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+process.exit(bad ? 1 : 0);

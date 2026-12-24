@@ -1,0 +1,110 @@
+/// AWS credentials, and where a service's requests go.
+///
+/// ```blood
+/// provide {
+///     http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()), distilled.Defaults,
+///     aws.Credentials.Of(aws.Config.from_env()?),
+/// } {
+///     let caller = aws.sts.get_caller_identity(aws.sts.GetCallerIdentityRequest {})?
+/// }
+/// ```
+namespace aws
+
+pub struct Config {
+    pub access_key_id: distilled.Secret
+    pub secret_access_key: distilled.Secret
+    pub session_token: Option<distilled.Secret> = .None
+    pub aws_region: str
+    /// For the services that take a bearer token in place of a signature, such as CodeCatalyst:
+    /// `AWS_BEARER_TOKEN`
+    pub bearer_token: Option<distilled.Secret> = .None
+    /// Sends every request here instead, such as to an emulator.
+    pub endpoint_url: Option<str> = .None
+}
+
+/// Reads `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` (or `AWS_DEFAULT_REGION`),
+/// and the optional `AWS_SESSION_TOKEN` and `AWS_ENDPOINT_URL`. Profiles, SSO and instance roles
+/// are not read: resolve them first, and build a `Config`.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let place = distilled.env("AWS_REGION") ?? distilled.require_env("AWS_DEFAULT_REGION")?
+    if !distilled.is_host_label(place) { fail distilled.ConfigError { message: "AWS_REGION is not a region name", key: .Some("AWS_REGION") } }
+    Config {
+        access_key_id: distilled.require_secret("AWS_ACCESS_KEY_ID")?,
+        secret_access_key: distilled.require_secret("AWS_SECRET_ACCESS_KEY")?,
+        session_token: distilled.secret_env("AWS_SESSION_TOKEN"),
+        aws_region: place,
+        bearer_token: distilled.secret_env("AWS_BEARER_TOKEN"),
+        endpoint_url: distilled.env("AWS_ENDPOINT_URL"),
+    }
+}
+
+/// Where every call reads its credentials and region.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// A service's endpoint. `url` and `signing` hold `{region}` where the region goes.
+pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint {
+        base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
+        message_at: ["/message", "/Message", "/errorMessage", "/Error/Message", "/Errors/Error/Message"],
+        code_at: ["/__type", "/code", "/Code", "/Error/Code", "/Errors/Error/Code"],
+        code_header: "x-amzn-errortype",
+        sign: .SigV4(distilled.SigV4 {
+            key_id: config.access_key_id, secret: config.secret_access_key, session_token: config.session_token,
+            aws_region: signing.replace("{region}", config.aws_region), signing_name: signing_name.clone(),
+        }),
+    }
+}
+
+/// The endpoint a service's own rules give for a call.
+pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { Credentials } fails { distilled.InvalidInput } {
+    let config = Credentials.resolve()
+    let to = endpoint_at(signing_name, "https://unused.invalid", "{region}")
+    if config.endpoint_url is .Some(_) { return to }
+    let all: Vec<(str, std.json.Value)> = [("Region", .Str { value: config.aws_region.clone() })]
+    for p in params { all.push(p.clone()) }
+    let place = aws.rules.resolve(rules, all)?
+    to.base_url = place.url.clone()
+    if to.sign is .SigV4(k) {
+        to.sign = .SigV4(distilled.SigV4 {
+            signing_name: place.signing_name ?? signing_name.clone(), aws_region: place.signing_region ?? k.aws_region.clone(),
+            region_set: place.regions, ..k.clone()
+        })
+    }
+    to
+}
+
+/// `to` for a service that takes a bearer token.
+pub fn bearer(move to: distilled.Endpoint) -> distilled.Endpoint needs { Credentials } {
+    to.sign = .None
+    if Credentials.resolve().bearer_token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    to
+}
+
+/// `to` signed the way SimpleDB still is.
+pub fn sigv2(move to: distilled.Endpoint) -> distilled.Endpoint {
+    if to.sign is .SigV4(k) { to.sign = .SigV2(distilled.SigV2 { key_id: k.key_id.clone(), secret: k.secret.clone(), session_token: k.session_token.clone() }) }
+    to
+}
+
+/// `to` with each body's hash sent beside its signature.
+pub fn hashed(move to: distilled.Endpoint) -> distilled.Endpoint {
+    distilled.send_body_hash(mut to)
+    to
+}
+
+/// `to` for a service that speaks CBOR.
+pub fn cbor(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.cbor = true
+    to
+}
+
+/// The region calls go to.
+pub fn current_region() -> str needs { Credentials } { Credentials.resolve().aws_region.clone() }

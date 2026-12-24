@@ -1,0 +1,653 @@
+#!/usr/bin/env -S node --conditions=bun
+/**
+ * generate-blood — compile one package's models into its Blood SDK.
+ *
+ *   pnpm generate:blood neon
+ *   pnpm generate:blood            # every package
+ *
+ * It reads what the Effect SDK is generated from: the package's
+ * `generate.ts` options, its converted and patched models, its
+ * service errors, and its credentials and protocol (see
+ * `packages/dev/src/codegen/blood-client.ts`). The output is `blood/<pkg>/`.
+ * A hand-written `client.blood`, one without the AUTO-GENERATED line, is kept.
+ */
+
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import * as path from "node:path";
+import {
+  type BloodClient,
+  emitClient,
+  emitOpenClient,
+  emitServiceEndpoint,
+  operationKey,
+  operationFacts,
+  probeClient,
+  readServiceErrors,
+  type OperationFacts,
+  type ServedEndpoint,
+  servedEndpoints,
+} from "../packages/dev/src/codegen/blood-client.ts";
+import { graphqlErrors, graphqlToSmithy } from "../packages/dev/src/codegen/blood-graphql.ts";
+import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
+import {
+  generateApiErrors,
+  generateBlood,
+  generateGrpc,
+  SampleSecret,
+  segment,
+  str,
+  type BloodMatcher,
+  type BloodSample,
+  type BloodService,
+  type BloodSse,
+  type BloodWire,
+  type BloodServiceError,
+  type Omission,
+} from "../packages/dev/src/codegen/blood.ts";
+import { captureGeneratorOptions } from "../packages/dev/src/codegen/cli.ts";
+import { collectModels } from "../packages/dev/src/codegen/models.ts";
+import { inheritServiceErrors } from "../packages/dev/src/codegen/operations.ts";
+import { splitByStability } from "../packages/dev/src/codegen/stability.ts";
+
+const repo = path.resolve(import.meta.dirname, "..");
+const GENERATED = "// AUTO-GENERATED";
+
+/**
+ * What a provider's `protocol.ts` reads from a failure in code, where the
+ * other providers state it as a matcher.
+ */
+const bodyCodes = (at: string, codes: readonly (string | number)[], rank = 3): BloodMatcher[] =>
+  codes.map((code) => ({ body: { [at]: code }, rank }));
+const codes = (...all: number[]): BloodMatcher[] => all.map((code) => ({ code, rank: 3 }));
+/** A failure whose body has text at `at`, which outranks its status. */
+const says = (at: string): BloodMatcher[] => [{ body: { [at]: { matches: "." } }, rank: 2 }];
+const tiktok = (...codes: string[]): BloodMatcher[] => bodyCodes("/error/code", codes);
+
+/** The SDKs that try an operation's own errors before the codes any operation can return. */
+const OWN_FIRST = new Set(["cloudflare", "slack", "stripe", "wechat"]);
+
+/** Where a body must have text for its status to mean anything: other failures are unknown. */
+const ENVELOPE_AT: Record<string, string> = { stripe: "/error/type" };
+
+const EXTRA_MATCHERS: Record<string, Record<string, BloodMatcher[]>> = {
+  anthropic: { ServiceUnavailable: [{ status: 529 }] },
+  cloudflare: {
+    TooManyRequests: [
+      ...codes(971),
+      { status: 429, rank: 2 },
+      {
+        message: {
+          matches: "(?i)\\b(rate ?limit(ed|ing)?|throttl(ed|ing) your request)\\b",
+        },
+        rank: 2,
+      },
+    ],
+    Unauthorized: codes(6003, 9103, 9106, 9109, 10000),
+    Forbidden: codes(10001),
+    InvalidRoute: codes(7003),
+    GatewayTimeout: [{ code: 1000, message: { matches: "(?i)\\btimeout\\b" }, rank: 5 }],
+    InternalServerError: [
+      { code: 1000, message: { matches: "(?i)internal (server )?error" }, rank: 4 },
+    ],
+    Unknown: codes(1000),
+  },
+  "fly-io": {
+    SpritesNotEnabled: [
+      { message: { matches: "(?i)sprites not enabled" }, rank: 3 },
+      { body: { "/code": { matches: "(?i)sprites not enabled" } }, rank: 3 },
+    ],
+  },
+  github: {
+    TooManyRequests: [403, 429].flatMap((status): BloodMatcher[] => [
+      { status, headers: { "retry-after": { matches: "." } }, rank: 3 },
+      { status, headers: { "x-ratelimit-remaining": "0" }, rank: 3 },
+      { status, message: { matches: "(?i)rate limit" }, rank: 3 },
+    ]),
+  },
+  notion: { ServiceUnavailable: [{ status: 529 }] },
+  rivet: { EngineNotReady: [{ status: 404, lacks: "x-rivet-ray-id", rank: 3 }] },
+  slack: {
+    Unauthorized: bodyCodes("/error", [
+      "not_authed",
+      "invalid_auth",
+      "account_inactive",
+      "token_revoked",
+      "token_expired",
+    ]),
+    InternalServerError: bodyCodes("/error", ["internal_error", "fatal_error"]),
+    ServiceUnavailable: bodyCodes("/error", ["service_unavailable"]),
+    GatewayTimeout: bodyCodes("/error", ["request_timeout"]),
+    SlackRateLimited: [
+      ...bodyCodes("/error", ["rate_limited", "ratelimited"]),
+      { status: 429, rank: 3 },
+    ],
+    SlackError: says("/error"),
+  },
+  stripe: {
+    CardError: bodyCodes("/error/type", ["card_error"]),
+    IdempotencyError: bodyCodes("/error/type", ["idempotency_error"]),
+    InvalidRequestError: bodyCodes("/error/type", ["invalid_request_error"]),
+    ApiError: bodyCodes("/error/type", ["api_error"]),
+    PaymentError: [{ status: 402 }],
+    ExternalDependencyFailed: [{ status: 424 }],
+  },
+  supabase: {
+    FreeProjectLimitReached: [{ message: { includes: "active free projects" }, rank: 3 }],
+    NotFound: [{ status: 406 }],
+  },
+  technitium: {
+    Forbidden: [{ body: { "/status": "error", "/errorMessage": "Access was denied." }, rank: 4 }],
+    TechnitiumError: bodyCodes("/status", ["error"]),
+    Unauthorized: bodyCodes("/status", ["invalid-token"]),
+    TwoFactorAuthRequired: bodyCodes("/status", ["2fa-required"]),
+    InternalServerError: [{ status: 501 }, { status: 505 }],
+  },
+  tiktok: {
+    TooManyRequests: tiktok("rate_limit_exceeded"),
+    InternalServerError: [...tiktok("internal_error"), ...bodyCodes("/error", ["server_error"])],
+    ServiceUnavailable: bodyCodes("/error", ["temporarily_unavailable"]),
+    BadRequest: tiktok("invalid_param", "invalid_params"),
+    AccessTokenInvalid: tiktok("access_token_invalid"),
+    ScopeNotAuthorized: tiktok("scope_not_authorized"),
+    ScopePermissionMissed: tiktok("scope_permission_missed"),
+    ClientNotAuthorized: tiktok("client_not_authorized"),
+    UnauditedClientCanOnlyPostToPrivateAccounts: tiktok(
+      "unaudited_client_can_only_post_to_private_accounts",
+    ),
+    UrlOwnershipUnverified: tiktok("url_ownership_unverified"),
+    PrivacyLevelOptionMismatch: tiktok("privacy_level_option_mismatch"),
+    SpamRiskTooManyPosts: tiktok("spam_risk_too_many_posts"),
+    SpamRiskTooManyPendingShare: tiktok("spam_risk_too_many_pending_share"),
+    SpamRiskUserBannedFromPosting: tiktok("spam_risk_user_banned_from_posting"),
+    ReachedActiveUserCap: tiktok("reached_active_user_cap"),
+    AppVersionCheckFailed: tiktok("app_version_check_failed"),
+    InvalidPublishId: tiktok("invalid_publish_id"),
+    TokenNotAuthorizedForSpecifiedPublishId: tiktok(
+      "token_not_authorized_for_specified_publish_id",
+    ),
+    PublishNotCancellable: tiktok("publish_not_cancellable"),
+    InvalidFileUpload: tiktok("invalid_file_upload"),
+    FileFormatCheckFailed: tiktok("file_format_check_failed"),
+    PictureSizeCheckFailed: tiktok("picture_size_check_failed"),
+    VideoPullFailed: tiktok("video_pull_failed"),
+    PhotoPullFailed: tiktok("photo_pull_failed"),
+    TiktokApiError: says("/error/code"),
+    TiktokOAuthError: says("/error"),
+  },
+  "tiktok-business": {
+    TooManyRequests: bodyCodes("/code", [40016, 40100, 40132, 40133]),
+    Unauthorized: bodyCodes("/code", [40102, 40104, 40105]),
+    InternalServerError: bodyCodes("/code", [50000, 50002, 51305]),
+    ServiceUnavailable: bodyCodes("/code", [60001]),
+    TiktokBusinessError: [{ status: 200 }],
+  },
+  viber: {
+    Unauthorized: bodyCodes("/status", [2]),
+    TooManyRequests: bodyCodes("/status", [12]),
+    ViberError: [{ status: 200 }],
+  },
+  wechat: {
+    ServiceUnavailable: bodyCodes("/errcode", [-1]),
+    Unauthorized: bodyCodes("/errcode", [40001, 40014, 41001, 42001]),
+    Forbidden: bodyCodes("/errcode", [48001, 48004, 40164, 61004]),
+    TooManyRequests: bodyCodes("/errcode", [45011]),
+    WeChatError: [{ status: 200 }],
+  },
+};
+
+/**
+ * Facts of a client that differ by operation in the Effect SDK, or that only
+ * the right answer shows, so one probe can't tell them.
+ */
+const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
+  // Every Cloudflare v4 response wraps its result.
+  cloudflare: {
+    resultAt: "/result",
+    // Valid tokens flake under load, and say so in these words.
+    more: 'transient_when: "(?i)authentication error|unable to authenticate request|^internal error"',
+    messageAt: ["/errors/0/message", "/message", "/error/message", "/error", ""],
+  },
+  github: { more: 'reset_header: "x-ratelimit-reset",\n        throttled_wait_ms: .Some(60_000)' },
+  slack: {
+    messageAt: ["/response_metadata/messages/0", "/errors/0", "/error"],
+    codeAt: ["/error"],
+  },
+  stripe: { messageAt: ["/error/message"], more: "hide_text: true" },
+  technitium: {
+    more: "hide_text: true",
+    messageAt: ["/errorMessage"],
+    resultAt: "/response",
+    failsWhen: '.Not { at: "/status", ok: ["ok"] }',
+  },
+  telegram: { more: 'wait_at: "/parameters/retry_after"' },
+  tiktok: {
+    messageAt: ["/error/message", "/error/code", "/error_description", "/error"],
+    failsWhen: '.Not { at: "/error/code", ok: ["ok", ""] }',
+  },
+  "tiktok-business": { failsWhen: '.Not { at: "/code", ok: ["0", "20001"] }' },
+  viber: {
+    messageAt: ["/status_message", "/message", "/error"],
+    failsWhen: '.Not { at: "/status", ok: ["0"] }',
+  },
+  wechat: {
+    messageAt: ["/errmsg", ""],
+    codeAt: ["/errcode"],
+    failsWhen: '.Not { at: "/errcode", ok: ["0"] }',
+  },
+  zerossl: {
+    messageAt: ["/error/info", "/error/type"],
+    more: "hide_text: true",
+    failsWhen: '.Any([.Is { at: "/success", is: "false" }, .Is { at: "/success", is: "0" }])',
+  },
+};
+
+/** SDKs with an HTTP binding of their own in place of core's, or none. */
+const OWN_HTTP = new Set([
+  "aws",
+  "azure",
+  "boxd",
+  "google",
+  "hashnode",
+  "linear",
+  "microsoft",
+  "modal",
+  "railway",
+  "tencentcloud",
+  "yandex-cloud",
+]);
+
+/** What a provider's `protocol.ts` does to values before core encodes them. */
+const WIRE: Record<string, BloodWire> = {
+  meta: { jsonQuery: true },
+  "meta-threads": { jsonQuery: true },
+  proxmox: { digits: true },
+  slack: { flat: true },
+  stripe: { brackets: true },
+  "tiktok-business": { jsonQuery: true },
+};
+
+/** The protocols that set `emptyJsonBody`. */
+const EMPTY_JSON_BODY = new Set([
+  "AmlProtocol",
+  "EnvdProtocol",
+  "EsignProtocol",
+  "NamespaceLabsProtocol",
+  "ViberProtocol",
+]);
+
+const isGenerated = (file: string): boolean => readFileSync(file, "utf8").startsWith(GENERATED);
+
+/** The compiler builds no file over 16 MiB. */
+const FILE_LIMIT = 8_000_000;
+
+/** A generated file as files of the same namespace, each under the limit. */
+const parts = (text: string): string[] => {
+  if (text.length <= FILE_LIMIT) return [text];
+  const head = text.slice(0, text.indexOf("\n\n") + 2);
+  const out: string[] = [];
+  let at = head.length;
+  while (at < text.length) {
+    let end = text.length;
+    if (end - at > FILE_LIMIT) {
+      // Between two definitions: a blank line, then something at the margin.
+      end = at + FILE_LIMIT;
+      do end = text.lastIndexOf("\n}\n\n", end - 1);
+      while (end > at && /^[\s})]/.test(text.slice(end + 4, end + 5)));
+      if (end <= at) throw new Error("Error: a definition is larger than a file can be");
+      end += 4;
+    }
+    out.push(head + text.slice(at, end));
+    at = end;
+  }
+  return out;
+};
+
+/** Delete the generated files under `dir`, and the directories that leaves empty. */
+const clean = (dir: string): void => {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const at = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      clean(at);
+      if (readdirSync(at).length === 0) rmSync(at, { recursive: true });
+    } else if (entry.name.endsWith(".blood") && isGenerated(at)) rmSync(at);
+  }
+};
+
+/** Where a GraphQL package posts, when not to `/graphql`. */
+const GRAPHQL_PATHS: Record<string, string> = { railway: "/graphql/v2", hashnode: "/" };
+
+interface Service {
+  readonly resource: string;
+  readonly unstable: boolean;
+  readonly model: any;
+}
+
+/** With this set, sample calls of each package are written here for `scripts/compare-blood.ts`. */
+// oxlint-disable-next-line node/no-process-env -- one script tells the other
+const SAMPLES = process.env.BLOOD_SAMPLES;
+
+/** Read a package's patched models into `services`, and return its service errors. */
+const loadServices = async (
+  { name: pkg, root, script, src }: BloodSdk,
+  services: Service[],
+): Promise<{
+  serviceErrors: BloodServiceError[];
+  memberName: ((name: string) => string) | undefined;
+}> => {
+  const options = await captureGeneratorOptions(() => import(script));
+  const smithyDir = path.resolve(root, options.smithyDir ?? ".generated-specs");
+  const models = new Map<string, string>();
+  for (const [file, text] of await collectModels(() => options.convert({ resource: "" }))) {
+    if (path.dirname(file) === smithyDir && !options.excludeModel?.(path.basename(file))) {
+      models.set(path.basename(file), text);
+    }
+  }
+  const manual = options.manualSpecsDir ? path.resolve(root, options.manualSpecsDir) : undefined;
+  if (manual && existsSync(manual)) {
+    for (const file of readdirSync(manual).filter((f) => f.endsWith(".json"))) {
+      models.set(file, readFileSync(path.join(manual, file), "utf8"));
+    }
+  }
+
+  const serviceErrors = (
+    await readServiceErrors(
+      src,
+      Object.keys(EXTRA_MATCHERS[pkg] ?? {}).filter((e) => e !== "Unknown"),
+    )
+  ).map((e) =>
+    // Tencent's class is the part of the code before its first dot.
+    pkg === "tencentcloud" && e.matchers.every((m) => m.status === undefined)
+      ? {
+          ...e,
+          matchers: [{ body: { "/Response/Error/Code": { matches: `^${e.name}(\\.|$)` } } }],
+        }
+      : // AWS knows an error by its code, which is the class's name.
+        pkg === "aws" && e.matchers.length === 0
+        ? { ...e, matchers: [{ codeName: e.name }] }
+        : {
+            ...e,
+            matchers: [...e.matchers, ...(EXTRA_MATCHERS[pkg]?.[e.name] ?? [])].map((m) =>
+              ENVELOPE_AT[pkg] && m.status !== undefined && Object.keys(m).length === 1
+                ? { ...m, body: { [ENVELOPE_AT[pkg]]: { matches: "." } } }
+                : m,
+            ),
+          },
+  );
+  for (const [file, text] of [...models].sort(([a], [b]) => a.localeCompare(b))) {
+    models.delete(file);
+    const model = JSON.parse(text);
+    const resource = options.resourceName?.({ model, file }) ?? file.replace(/\.json$/, "");
+    options.transformModel?.(model, resource);
+    const halves = splitByStability(model);
+    for (const unstable of [false, true]) {
+      const half = unstable ? halves.unstable : halves.stable;
+      if (!half) continue;
+      inheritServiceErrors(half.shapes ?? {});
+      if (Object.values<any>(half.shapes ?? {}).some((s) => s?.type === "operation")) {
+        services.push({ resource, unstable, model: half });
+      }
+    }
+  }
+  return {
+    serviceErrors,
+    memberName: services.length ? options.spec(services[0].model).memberName : undefined,
+  };
+};
+
+const generate = async (sdk: BloodSdk): Promise<void> => {
+  const { name: pkg, src } = sdk;
+  const out = path.join(repo, "blood", pkg);
+  const name = segment(pkg);
+  const services: Service[] = [];
+  let serviceErrors: BloodServiceError[];
+  let memberName: ((name: string) => string) | undefined;
+  if (sdk.graphql) {
+    // These packages write a query builder of their own, not Smithy operations.
+    const [text] = (await collectModels(() => import(sdk.script))).values();
+    const graphql = JSON.parse(text);
+    serviceErrors = graphqlErrors(graphql);
+    services.push({
+      resource: pkg,
+      unstable: false,
+      model: graphqlToSmithy(graphql, GRAPHQL_PATHS[pkg] ?? "/graphql"),
+    });
+  } else {
+    ({ serviceErrors, memberName } = await loadServices(sdk, services));
+  }
+  // A package of one service has no namespace per service.
+  const single = new Set(services.map((s) => s.resource)).size === 1;
+
+  mkdirSync(out, { recursive: true });
+  clean(out);
+  const write = (file: string, whole: string): void => {
+    const [text, ...more] = parts(whole);
+    for (const [i, part] of more.entries()) write(file.replace(".blood", `_${i + 2}.blood`), part);
+    const at = path.join(out, file);
+    mkdirSync(path.dirname(at), { recursive: true });
+    writeFileSync(at, text);
+  };
+  write("api.blood", generateApiErrors(name, serviceErrors, EXTRA_MATCHERS[pkg]?.Unknown));
+  const manualClient = existsSync(path.join(out, "client.blood"));
+  let clientNote = "hand-written";
+  let unread: readonly string[] = [];
+  let foreign: ReadonlyMap<string, string> = new Map();
+  let client: BloodClient | undefined;
+  let anonymous: ReadonlySet<string> = new Set();
+  let env: Record<string, string> = {};
+  const samples: Array<BloodSample & { module: string }> = [];
+  if (!manualClient) {
+    try {
+      const servers = new Set<string>();
+      // A model that names its services' hosts says all there is to say of them.
+      const own = services.some(({ model }) =>
+        [model.metadata, ...Object.values<any>(model.shapes).map((s) => s?.traits)].some((t) =>
+          Object.keys(t ?? {}).some((k) => /(^|#)(baseUrl|server)$/.test(k)),
+        ),
+      );
+      for (const { model } of services) {
+        for (const shape of Object.values<any>(model.shapes)) {
+          const server = shape?.traits?.["smithy.api#http"]?.server;
+          if (typeof server === "string") servers.add(server);
+        }
+      }
+      client = { ...(await probeClient(sdk, servers, !own)), ...CLIENT_FACTS[pkg] };
+      ({ foreign, anonymous } = client);
+      env = Object.fromEntries(client.env);
+      write("client.blood", emitClient(pkg, name, client));
+      clientNote = "generated";
+      unread = client.unread;
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      write("client.blood", emitOpenClient(name, why));
+      clientNote = `open: ${why}`;
+    }
+  }
+  // What the package's hand-written files say of the operations its client does not send.
+  const served: ServedEndpoint[] = readdirSync(out)
+    .filter((f) => f.endsWith(".blood") && !f.endsWith("_tests.blood"))
+    .filter((f) => !isGenerated(path.join(out, f)))
+    .flatMap((f) => servedEndpoints(readFileSync(path.join(out, f), "utf8"), name));
+  const facts = OWN_HTTP.has(pkg) ? new Map<string, OperationFacts>() : await operationFacts(sdk);
+  if (served.length && OWN_HTTP.has(pkg)) throw new Error(`Error: ${pkg} can't say what it serves`);
+  for (const s of served)
+    for (const p of s.protocols)
+      if (![...facts.values()].some((f) => f.protocol === p))
+        throw new Error(`Error: ${s.fn} serves ${p}, which no operation of ${pkg} is sent with`);
+  // `makeSse({ ... })` in the package's traits: how all its streams are framed.
+  const framing = existsSync(path.join(src, "traits.ts"))
+    ? /makeSse\((\{[\s\S]*?\})?\)/.exec(readFileSync(path.join(src, "traits.ts"), "utf8"))
+    : null;
+  const sse: BloodSse | undefined = framing
+    ? // The package's own source: an object literal.
+      (JSON.parse(
+        (framing[1] ?? "{}").replace(/(\w+):/g, '"$1":').replace(/,(\s*[}\]])/g, "$1"),
+      ) as BloodSse)
+    : undefined;
+  const ownFails =
+    /pub fn endpoint\(\)[^{]*(?:needs \{[^}]*\})?\s*fails \{([^}]*)\}/.exec(
+      readFileSync(path.join(out, "client.blood"), "utf8"),
+    )?.[1] ?? "";
+  if (pkg === "aws") {
+    const { partitions } = JSON.parse(
+      readFileSync(path.join(repo, "packages/s3/src/rules-engine/partitions.json"), "utf8"),
+    );
+    const listed = partitions.map((p: any) => ({ ...p, regions: Object.keys(p.regions) }));
+    write(
+      "partitions.blood",
+      `${GENERATED} by pnpm generate:blood. Do not edit.\nnamespace aws.rules\n\n/// AWS's partitions: the regions of each, and its DNS suffixes.\npub const PARTITIONS: str = ${str(JSON.stringify(listed))}\n`,
+    );
+  }
+  const descriptors = path.join(src, "descriptors.ts");
+  const grpc = existsSync(descriptors)
+    ? generateGrpc(name, (await import(descriptors)).descriptors)
+    : undefined;
+  if (grpc) write("schema.blood", grpc.schema);
+  const omitted: Array<Omission & { service: string }> = [];
+  let emitted = 0;
+  for (const { resource, unstable, model } of services) {
+    const file = `${unstable ? "unstable-services" : sdk.services}/${resource}.ts`;
+    for (const [id, shape] of Object.entries<any>(model.shapes)) {
+      const http = shape?.type === "operation" && shape.traits?.["smithy.api#http"];
+      if (http)
+        Object.assign(http, facts.get(`${file} ${operationKey(id.split("#").at(-1)!)}`)?.http);
+    }
+    const at = [...(single ? [] : [segment(resource)]), ...(unstable ? ["unstable"] : [])];
+    const module = file;
+    const apart = client?.apart.get(module);
+    const namespace = [name, ...at].join(".");
+    const service: BloodService = generateBlood(model, {
+      blocked:
+        foreign.get(module) ??
+        (apart && at.length === 0 ? "its host or headers differ from the client's" : undefined),
+      ...(client && apart && at.length > 0
+        ? { endpoint: emitServiceEndpoint(pkg, name, namespace, client, apart) }
+        : {}),
+      blockedOperation: (operation) =>
+        client?.foreignOperations.get(`${module} ${operationKey(operation)}`),
+      sse,
+      wire: WIRE[pkg],
+      ownFirst: OWN_FIRST.has(pkg),
+      endpointOf: (operation, uri, server) => {
+        const protocol = facts.get(`${module} ${operationKey(operation)}`)?.protocol;
+        return served.find(
+          (s) =>
+            protocol !== undefined &&
+            s.protocols.includes(protocol) &&
+            (s.server === undefined || s.server === server) &&
+            (s.under.length === 0 ||
+              s.under.some((u) => uri === u || uri.startsWith(`${u}/`) || uri.startsWith(`${u}?`))),
+        );
+      },
+      endpointFails: ownFails
+        .split(",")
+        .map((f) => f.trim())
+        .filter(Boolean)
+        .map((f) => (f.includes(".") ? f : `${name}.${f}`)),
+      anonymous: anonymous.has(module),
+      ...(grpc ? { grpc } : {}),
+      root: name,
+      namespace,
+      system: `${pkg}-api`,
+      serviceErrors,
+      emptyJsonBody: (operation) =>
+        EMPTY_JSON_BODY.has(facts.get(`${module} ${operationKey(operation)}`)?.protocol ?? ""),
+      lastItemCursor: pkg === "resend" || pkg === "stripe",
+      ...(SAMPLES ? { samples: { memberName: memberName ?? ((n: string) => n) } } : {}),
+    });
+    const dir = at.join("/");
+    if (service.emitted > 0) {
+      for (const kind of ["types", "errors", "operations"] as const) {
+        if (service[kind].split("\n").length > 4)
+          write(path.join(dir, `${kind}.blood`), service[kind]);
+      }
+      if (service.endpoint !== undefined) write(path.join(dir, "endpoint.blood"), service.endpoint);
+    }
+    for (const s of service.samples) samples.push({ ...s, module });
+    emitted += service.emitted;
+    omitted.push(...service.omitted.map((o) => ({ ...o, service: at.join(".") || name })));
+  }
+  if (!existsSync(path.join(out, "package.blood"))) {
+    write(
+      "package.blood",
+      `/// The ${pkg} SDK, generated by \`pnpm generate:blood ${pkg}\`.
+Package {
+    name: "${name}"
+    version: "0.1.0"
+    deps: [
+        Dep { name: "distilled", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+${
+  grpc
+    ? `        Dep { name: "distilled.grpc", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "proto", source: .Blood, caps: [] }
+`
+    : ""
+}    ]
+}
+`,
+    );
+  }
+  if (SAMPLES) {
+    writeFileSync(
+      path.join(SAMPLES, `${pkg}.json`),
+      JSON.stringify({ name, env, samples }, (_, v) =>
+        v instanceof SampleSecret ? { $secret: v.value } : v,
+      ),
+    );
+  }
+  const omissions = path.join(out, "OMITTED.md");
+  if (omitted.length) {
+    const lines = omitted.map(
+      (o) => `| ${o.service} | ${o.operation} | ${o.part} | ${o.reason.replaceAll("|", "\\|")} |`,
+    );
+    writeFileSync(
+      omissions,
+      `# What the ${pkg} SDK leaves out\n\nBlood can't express these yet, or the generator doesn't. Written by \`pnpm generate:blood ${pkg}\`.\n\n| Service | Operation | Part | Why |\n| --- | --- | --- | --- |\n${lines.sort().join("\n")}\n`,
+    );
+  } else rmSync(omissions, { force: true });
+  console.log(
+    JSON.stringify({
+      pkg,
+      services: services.length,
+      emitted,
+      operations: omitted.filter((o) => o.part === "operation").length,
+      pages: omitted.filter((o) => o.part === "pages").length,
+      client: clientNote,
+      ...(unread.length ? { unread } : {}),
+    }),
+  );
+};
+
+const args = process.argv.slice(2);
+if (args.length === 1) {
+  const log = console.log;
+  console.log = (...a: unknown[]) =>
+    typeof a[0] === "string" && a[0].startsWith("{") ? log(...a) : undefined;
+  const sdk = bloodSdks(repo).find((s) => s.name === args[0]);
+  if (sdk === undefined) throw new Error(`Error: no SDK is named ${args[0]}`);
+  await generate(sdk);
+  // A probed SDK can leave a timer running.
+  process.exit(0);
+}
+const all = args.length ? args : bloodSdks(repo).map((s) => s.name);
+const failed: string[] = [];
+for (const pkg of all) {
+  const run = spawnSync(
+    process.execPath,
+    ["--conditions=bun", "--max-old-space-size=12000", import.meta.filename, pkg],
+    { encoding: "utf8", maxBuffer: 1 << 28 },
+  );
+  if (run.status === 0) process.stdout.write(run.stdout);
+  else {
+    failed.push(pkg);
+    const why =
+      run.stderr.split("\n").find((l) => /Error|error/.test(l)) ?? run.stderr.slice(0, 200);
+    console.log(JSON.stringify({ pkg, failed: why.slice(0, 300) }));
+  }
+}
+if (failed.length) {
+  console.error(`${failed.length} package(s) failed: ${failed.join(", ")}`);
+  process.exit(1);
+}

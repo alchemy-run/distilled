@@ -1,0 +1,50 @@
+/// Tencent Cloud credentials. Every call is a signed POST to `<product>.tencentcloudapi.com`,
+/// and an error arrives under a 200, in `Response.Error`.
+namespace tencentcloud
+
+pub struct Config {
+    pub secret_id: distilled.Secret
+    pub secret_key: distilled.Secret
+    pub session_token: Option<distilled.Secret> = .None
+    /// `X-TC-Region`, for calls that set none. Products that are not regional ignore it.
+    pub default_region: Option<str> = .None
+    pub root_domain: str = "tencentcloudapi.com"
+}
+
+/// Reads `TENCENTCLOUD_SECRET_ID`, `TENCENTCLOUD_SECRET_KEY`, and the optional
+/// `TENCENTCLOUD_SESSION_TOKEN` and `TENCENTCLOUD_REGION`.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        secret_id: distilled.require_secret("TENCENTCLOUD_SECRET_ID")?,
+        secret_key: distilled.require_secret("TENCENTCLOUD_SECRET_KEY")?,
+        session_token: distilled.secret_env("TENCENTCLOUD_SESSION_TOKEN"),
+        default_region: distilled.env("TENCENTCLOUD_REGION"),
+    }
+}
+
+/// Where every call reads its credentials and region.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// The endpoint of the product `place`, such as `cvm`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let headers: Vec<(str, str)> = []
+    if config.default_region is .Some(r) { headers.push(("X-TC-Region", r.clone())) }
+    if config.session_token is .Some(t) { headers.push(("X-TC-Token", "${t.expose()}")) }
+    distilled.Endpoint {
+        base_url: "https://$place.${config.root_domain}",
+        headers,
+        message_at: ["/Response/Error/Message"],
+        code_at: ["/Response/Error/Code"],
+        result_at: "/Response",
+        fails_when: .Present("/Response/Error"),
+        sign: .Tc3(distilled.Tc3 { secret_id: config.secret_id, secret_key: config.secret_key, signing_name: place.clone() }),
+    }
+}

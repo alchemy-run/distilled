@@ -1,0 +1,34 @@
+/// The Toolbox API of one Daytona sandbox: its files, processes, git and terminal.
+namespace daytona
+
+pub struct SandboxConfig {
+    /// `DAYTONA_SANDBOX_ID`
+    pub sandbox_id: str
+    /// `DAYTONA_TOOLBOX_URL`, where `{sandboxId}` stands for the sandbox
+    pub base_url: str = "https://proxy.app.daytona.io/toolbox/{sandboxId}"
+}
+
+pub fn SandboxConfig.from_env() -> SandboxConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    SandboxConfig {
+        sandbox_id: distilled.require_env("DAYTONA_SANDBOX_ID")?,
+        base_url: distilled.env("DAYTONA_TOOLBOX_URL") ?? "https://proxy.app.daytona.io/toolbox/{sandboxId}",
+    }
+}
+
+/// The sandbox that toolbox calls go to.
+pub shareable service Sandbox {
+    fn resolve() -> SandboxConfig
+}
+
+pub layer Sandbox.Of(move config: SandboxConfig): Sandbox {
+    fn resolve() -> SandboxConfig { config.clone() }
+}
+
+/// Serves `DaytonaProtocol` under `/computeruse`, `/env`, `/files`, `/git`, `/init`, `/lsp`, `/port`, `/process`, `/system`, `/user-home-dir`, `/version`, `/work-dir`.
+pub fn toolbox_endpoint() -> distilled.Endpoint needs { Credentials, Sandbox } {
+    let config = Sandbox.resolve()
+    let to = endpoint()
+    let slot: str = "{sandboxId}"
+    to.base_url = std.text.replace(config.base_url, slot, config.sandbox_id)
+    to
+}

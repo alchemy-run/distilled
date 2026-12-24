@@ -1,0 +1,501 @@
+/// The call every generated operation makes: one span, the retries, and the typed failure.
+namespace distilled
+
+/// What every operation needs besides its provider's credentials.
+pub bundle Runtime = { http.Client, Retry, Telemetry, Validation, std.sys.Clock, std.sys.Random }
+
+/// The runtime a program starts from: retries as the AWS SDKs do, no telemetry, and undeclared
+/// response keys ignored. Provide it beside an `http.Client`, or name other layers instead.
+pub bundle Defaults = { Retry.Standard, Telemetry.Off, Validation.Open }
+
+/// Two retries, with full jitter and a budget per host.
+pub layer Retry.Standard: Retry {
+    let budgets: std.sync.Shared<std.sync.Mutex<Budgets>> = std.sync.Shared.new_mutex(Budgets {})
+    fn backoff() -> Backoff { Backoff {} }
+    fn withdraw(host: str, throttling: bool) -> Option<u64> {
+        std.sync.Shared.with_mutex(budgets, { mut b => b.withdraw(host, throttling) })
+    }
+    fn succeeded(host: str, cost: u64) {
+        std.sync.Shared.with_mutex(budgets, { mut b => b.succeeded(host, cost) })
+    }
+}
+
+/// Never retries.
+pub layer Retry.Off: Retry {
+    fn backoff() -> Backoff { Backoff { max_retries: .Some(0) } }
+    fn withdraw(host: str, throttling: bool) -> Option<u64> { .None }
+    fn succeeded(host: str, cost: u64) {}
+}
+
+/// Ignores response keys a type does not declare.
+pub layer Validation.Open: Validation { fn mode() -> Mode { .AdditionalProperties } }
+
+/// Where a provider's requests go, and how it words a failure.
+pub struct Endpoint {
+    pub base_url: str
+    /// Credentials and fixed headers. A call's own headers win.
+    pub headers: Vec<(str, str)> = []
+    /// JSON pointers of the message and the code in an error body, the first that holds one. "" is
+    /// the whole body.
+    pub message_at: Vec<str> = ["/message", "/error"]
+    pub code_at: Vec<str> = ["/code"]
+    /// Whether a body that is not JSON is left out of the message.
+    pub hide_text: bool = false
+    /// The response header that names the error, when the API sends one.
+    pub code_header: str = ""
+    /// The pointer of the result, for an API that wraps every success in an envelope.
+    pub result_at: str = ""
+    /// What makes a 2xx response a failure, for an API that reports errors under a 200.
+    pub fails_when: FailsWhen = .Never
+    /// The headers of `headers` that hold no credential, and that a public operation also sends.
+    pub public_headers: Vec<str> = []
+    /// Whether requests name no `Accept` of their own.
+    pub no_accept: bool = false
+    /// Query parameters every request has, for an API that takes its key there.
+    pub query: Vec<(str, Secret)> = []
+    /// Whether bodies are CBOR, which is read as JSON.
+    pub cbor: bool = false
+    /// What a call is wrapped in.
+    pub wrap: Wrap = .None
+    /// Members every JSON body also has, for an API that takes its key there.
+    pub body_fields: Vec<(str, Secret)> = []
+    /// Whether an `authorization` header a call sets is a user name, sent as HTTP basic auth
+    /// without a password.
+    pub header_is_user: bool = false
+    /// Whether a list can come back as one JSON value per line.
+    pub json_lines: bool = false
+    /// Where a failure says how many seconds to wait, when not in `Retry-After`: a pointer into
+    /// its body, or a header that holds the second its rate limit resets.
+    pub wait_at: str = ""
+    pub reset_header: str = ""
+    /// How long to wait out a rate limit that says nothing of it.
+    pub throttled_wait_ms: Option<u64> = .None
+    /// What a message says when any failure is worth another try, as a regular expression.
+    pub transient_when: str = ""
+    /// How each attempt is signed.
+    pub sign: Signer = .None
+}
+
+pub enum Wrap {
+    None
+    /// A tool call of the Model Context Protocol: `POST /tools/<name>` is sent to `/mcp`.
+    Mcp
+}
+
+pub enum FailsWhen {
+    Never
+    /// The body has a value at the pointer that is not null and not an empty list: GraphQL's
+    /// `/errors`.
+    Present(str)
+    /// The body has the JSON scalar `is` at the pointer: Cloudflare's `/success` `false`.
+    Is { at: str, is: str }
+    /// The body has a scalar at the pointer that is none of `ok`: TikTok's `/code`, not `0`.
+    Not { at: str, ok: Vec<str> }
+    /// Any of these.
+    Any(Vec<FailsWhen>)
+}
+
+priv fn reports_failure(res: http.ClientResponse, when: FailsWhen) -> bool {
+    if when is .Never { return false }
+    let .Some(body) = (try res.json<std.json.Value>()).ok() else { return false }
+    fails_by(body, when)
+}
+
+priv fn fails_by(body: std.json.Value, when: FailsWhen) -> bool {
+    match when {
+        .Never => false
+        .Not { at, ok } => value_at(body, at) is .Some(v) && !v.is_null() && !v.is_object() && !v.is_array()
+            && !ok.contains(v.as_str() ?? std.json.Value.encode(v))
+        .Any(rules) => {
+            let hit = false
+            for rule in rules { if fails_by(body, rule) { hit = true } }
+            hit
+        }
+        .Present(at) => value_at(body, at) is .Some(v) && !v.is_null() && !(v.is_array() && v.len() == 0)
+        .Is { at, is } => value_at(body, at) is .Some(v) && std.json.Value.encode(v) == is
+    }
+}
+
+/// Which typed error a failure is. `id` is the generated code's own number for it.
+pub struct Match {
+    pub id: u64
+    pub name: str
+    pub transient: bool = false
+    pub throttling: bool = false
+}
+
+/// A call's end: its value, or the failure and which error it is.
+pub enum Outcome<T> {
+    Done(T)
+    Failed { failure: Failure, found: Match }
+}
+
+/// One finished attempt: a whole response, one still open for streaming, or a failure.
+priv linear enum Sent {
+    Whole { response: http.ClientResponse }
+    Open { opened: http.OpenedResponse }
+    Failed { failure: Failure, found: Match }
+}
+
+/// What a call adds to its span.
+priv struct Record {
+    attributes: Vec<(str, Attr)> = []
+    errors: Vec<str> = []
+    waited_ms: u64 = 0
+}
+
+priv fn finished(r: Record) -> Vec<(str, Attr)> {
+    let out = r.attributes.clone()
+    if r.errors.len() > 0 {
+        out.push(("distilled.attempts", .Int(r.errors.len().to_i64() + 1)))
+        out.push(("distilled.retry.delay_ms", .Int(r.waited_ms.to_i64())))
+        out.push(("distilled.retry.errors", .Strs(r.errors.clone())))
+    }
+    out
+}
+
+priv fn Record.set(mut r: Record, name: str, move value: Attr) {
+    for a in mut r.attributes { if a.0 == name { a.1 = move value; return } }
+    r.attributes.push((name.clone(), move value))
+}
+
+/// The name of a transport failure, for spans.
+priv fn transport_name(e: http.ClientError) -> str {
+    match e {
+        .Request { kind: .Timeout { .. }, .. } => "Timeout"
+        .Request { .. } => "TransportError"
+        .Response { .. } => "ParseError"
+    }
+}
+
+priv fn host_of(url: str) -> str { try { http.parse_url(url)?.host.clone() } catch { http.BadUrl { .. } => "" } }
+
+priv fn request_of(op: Operation, to: Endpoint, call: Call, trace: Trace) -> http.ClientRequest fails { http.ClientError } {
+    let req = http.ClientRequest { method: call.method, url: "${to.base_url}${call.target}", body: call.body.clone(), timeout: call.timeout, max_response_bytes: call.max_response_bytes }
+    for q in to.query { push_query(mut req.url, q.0, "${q.1.expose()}") }
+    if to.wrap is .Mcp { to_tool_call(mut req, to.base_url, call.target) }
+    try {
+        if to.wrap is .Mcp { req.headers.set("accept", "application/json, text/event-stream")? } else if call.accept != "" && !to.no_accept { req.headers.set("accept", call.accept)? }
+        for h in to.headers { req.headers.set(h.0, h.1)? }
+        if trace.header(op.propagation) is .Some(h) { req.headers.set(h.0, h.1)? }
+        for h in call.headers {
+            let user = to.header_is_user && std.text.lower(h.0) == "authorization"
+            req.headers.set(h.0, if user { basic_auth(h.1, "") } else { h.1.clone() })?
+        }
+        if to.body_fields.len() > 0 {
+            req.body = with_fields(req.body, to.body_fields)
+            req.headers.set("content-type", "application/json")?
+        }
+    } catch { err => fail http.ClientError.Request { method: call.method, url: without_query(req.url), kind: .InvalidHeader(err) } }
+    req
+}
+
+priv fn to_tool_call(mut req: http.ClientRequest, base: str, target: str) {
+    let args: str = match req.body { .Json { data } | .Text { data } => data.clone(), _ => "{}" }
+    let name = std.text.replace(target, "/tools/", "")
+    req.url = "$base/mcp"
+    req.body = http.ClientBody.Json { data: "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":${std.json.encode(name)},\"arguments\":$args}}" }
+}
+
+priv fn tool_failure(kind: str, why: str) -> str { "{\"errorType\":${std.json.encode(kind)},\"error\":${std.json.encode(why)}}" }
+
+/// The result of a tool call, as the response of a plain one.
+priv fn from_tool_call(mut res: http.ClientResponse) {
+    let text = std.text.from_utf8_lossy(res.bytes())
+    let data: str = ""
+    for line in text.split("\n") { if line.starts_with("data:") { data.push(line[5..].trim()) } }
+    let .Some(reply) = (try std.json.Value.parse(if data == "" { text } else { data })).ok() else { return }
+    let body: str = if value_at(reply, "/error") is .Some(e) && e.is_object() {
+        res.status = 400
+        tool_failure("JsonRpcError", text_at(e, "/message") ?? "")
+    } else if value_at(reply, "/result") is .Some(result) && result.is_object() {
+        let content = value_at(result, "/structuredContent")
+        if value_at(result, "/isError") is .Some(.Bool { value: true }) {
+            res.status = 400
+            if content is .Some(c) { std.json.Value.encode(c) } else { tool_failure("ToolError", text_at(result, "/content/0/text") ?? "") }
+        } else { if content is .Some(c) { std.json.Value.encode(c) } else { "{}" } }
+    } else { return }
+    res.body = std.bytes.of_str(body)
+}
+
+/// The value of an `Authorization` header for HTTP basic auth.
+pub fn basic_auth(user: str, password: str) -> str { "Basic ${std.enc.base64_str("$user:$password", .Standard)}" }
+
+/// `body`, a JSON object or nothing, with `fields` before its members.
+priv fn with_fields(body: http.ClientBody, fields: Vec<(str, Secret)>) -> http.ClientBody {
+    let data: str = "{"
+    for f in fields {
+        if data.len() > 1 { data.push(",") }
+        data.push("${std.json.encode(f.0)}:${std.json.encode(f.1)}")
+    }
+    let rest: str = match body { .Json { data } | .Text { data } => data.trim(), _ => "{}" }
+    data.push(if rest == "{}" || rest == "" { "}" } else { ",${rest[1..]}" })
+    http.ClientBody.Json { data }
+}
+
+/// A body of one JSON value per line as the list of them, when that is what it is.
+priv fn from_lines(body: [u8]) -> Option<str> {
+    let text = std.text.from_utf8_lossy(body)
+    if (try std.json.Value.parse(text)).ok() is .Some(_) { return .None }
+    let parts: Vec<str> = []
+    for line in text.split("\n") {
+        let one = line.trim()
+        if one == "" { continue }
+        if (try std.json.Value.parse(one)).ok() is .None { return .None }
+        parts.push(one)
+    }
+    if parts.len() == 0 { .None } else { .Some("[${std.text.join(parts, ",")}]") }
+}
+
+/// Whether an attempt is worth another; `name` is "" for a success.
+priv struct Verdict { transient: bool = false, throttling: bool = false, name: str = "", hint: Hint = Hint {} }
+
+/// What a failure says of when to try again.
+priv fn hint_of(f: Failure, found: Match, to: Endpoint, now: std.time.Timestamp) -> Hint {
+    let hint = Hint.of(f.response.headers, now)
+    if hint.at_least_ms is .Some(_) { return hint }
+    let said: Option<f64> = if to.wait_at != "" && f.json is .Some(v) && scalar_at(v, to.wait_at) is .Some(s) { (try std.num.parse_f64(s)).ok() } else { .None }
+    let reset: Option<f64> = if to.reset_header != "" && f.response.headers.get("x-ratelimit-remaining") == .Some("0") {
+        (try std.num.parse_f64(f.response.headers.get(to.reset_header) ?? "")).ok()
+    } else { .None }
+    if said is .Some(s) && s >= 0.0 { hint.at_least_ms = .Some((s * 1000.0).to_u64()) }
+    else if reset is .Some(at) {
+        let ms = at * 1000.0 - (now.ns / 1_000_000).to_f64()
+        hint.at_least_ms = .Some(if ms > 0.0 { ms.to_u64() } else { 0 })
+    } else if found.throttling { hint.at_least_ms = to.throttled_wait_ms }
+    hint
+}
+
+priv fn judge(result: Result<Sent, http.ClientError>, to: Endpoint) -> Verdict needs { std.sys.Clock } {
+    match result {
+        .Ok(.Failed { failure, found }) => Verdict {
+            transient: found.transient, throttling: found.throttling, name: found.name.clone(),
+            hint: hint_of(failure, found, to, std.sys.Clock.wall()),
+        }
+        .Ok(_) => Verdict {}
+        .Err(e) => Verdict { transient: is_transient(e), name: transport_name(e) }
+    }
+}
+
+/// Sends until an attempt settles: a success, an error not worth another try, or no retry left.
+priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bool, mut record: Record, read: (Failure) -> Match) -> Sent
+    needs { Runtime } fails { http.ClientError } {
+    let policy = Retry.backoff().with(op.retry)
+    let host = host_of(req.url)
+    let spent: u64 = 0
+    record.set("http.request.method", .Str(http.method_name(req.method)))
+    record.set("server.address", .Str(host.clone()))
+    loop (n: u64 = 0) {
+        let result = try attempt(op, signed(req.clone(), to.sign, std.sys.Clock.wall())?, to, whole, mut record, read)
+        let Verdict { transient, throttling, name, hint } = judge(result, to)
+        if name == "" { Retry.succeeded(host, spent) }
+        let wait: Option<u64> = if transient && (throttling || !policy.throttling_only) {
+            policy.delay_ms(n, throttling, hint, random_unit())
+        } else { .None }
+        let paid: Option<u64> = if wait is .None { .None } else if policy.budget { Retry.withdraw(host, throttling) } else { .Some(0) }
+        if paid is .None {
+            if wait is .Some(ms) && policy.long_poll { std.sys.Clock.sleep(std.time.millis(ms.to_i64())) }
+            break match move result { .Ok(sent) => sent, .Err(e) => fail e }
+        }
+        match move result {
+            .Ok(sent) => drop_sent(move sent)
+            .Err(_) => {}
+        }
+        spent = paid ?? 0
+        let ms = wait ?? 0
+        record.errors.push(name)
+        record.waited_ms += ms
+        std.sys.Clock.sleep(std.time.millis(ms.to_i64()))
+        continue(n + 1)
+    }
+}
+
+priv fn drop_sent(move sent: Sent) needs { http.Client } {
+    match move sent {
+        .Whole { .. } | .Failed { .. } => {}
+        .Open { opened } => {
+            let (_, _, body) = http.OpenedResponse.into_parts(move opened)
+            http.Client.close_body_quiet(move body)
+        }
+    }
+}
+
+/// A number in `[0, 1)`; one half when the system has no randomness to give.
+priv fn random_unit() -> f64 needs { std.sys.Random } {
+    let bytes = std.sys.Random.bytes(4) ?? [0, 0, 0, 128]
+    let n: u64 = bytes[0].to_u64() | (bytes[1].to_u64() << 8) | (bytes[2].to_u64() << 16) | (bytes[3].to_u64() << 24)
+    n.to_f64() / 4_294_967_296.0
+}
+
+priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bool, mut record: Record, read: (Failure) -> Match) -> Sent
+    needs { http.Client } fails { http.ClientError } {
+    let opened = open(req)?
+    let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
+    record.set("http.response.status_code", .Int(status.to_i64()))
+    for h in op.response_headers {
+        if headers.get(h.0) is .Some(v) { record.set(h.1, .Strs([v.clone()])) }
+    }
+    let ok = status >= 200 && status < 300
+    if ok && !whole { return .Open { opened: http.OpenedResponse.new(status, move headers, move body) } }
+    let res = read_all(http.OpenedResponse.new(status, move headers, move body), req)?
+    if to.cbor && cbor_to_json(res.bytes()) is .Some(json) { res.body = std.bytes.of_str(json) }
+    if ok && to.wrap is .Mcp {
+        from_tool_call(mut res)
+        ok = res.status < 300
+    }
+    if ok && to.json_lines && from_lines(res.bytes()) is .Some(list) { res.body = std.bytes.of_str(list) }
+    if ok && !reports_failure(res, to.fails_when) {
+        if to.result_at != "" && (try res.json<std.json.Value>()).ok() is .Some(v) {
+            if value_at(v, to.result_at) is .Some(inner) { res.body = std.bytes.of_str(std.json.Value.encode(inner)) }
+            if value_at(v, "/result_info") is .Some(info) {
+                res.headers.set("x-distilled-result-info", std.json.Value.encode(info)) ?? ()
+            }
+        }
+        return .Whole { response: move res }
+    }
+    let failure = Failure.of(res, to)
+    let found = read(failure)
+    if to.transient_when != "" && failure.message_matches(to.transient_when) { found.transient = true }
+    .Failed { failure, found }
+}
+
+/// Runs one operation: sends `call`, retries as the policy says, and decodes a success. `read`
+/// names the typed error of a failure, which decides both whether to retry and what to raise.
+pub fn execute<T>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, decode: (http.ClientResponse, Mode) -> Result<T, http.ClientError>) -> Outcome<T>
+    needs { Runtime } fails { http.ClientError } {
+    let trace = Telemetry.start(op)
+    let record = Record {}
+    try {
+        let req = request_of(op, to, call, trace)?
+        match move attempts(op, req, to, true, mut record, read)? {
+            .Whole { response } => {
+                let value = match decode(response, Validation.mode()) { .Ok(v) => v, .Err(e) => fail e }
+                Telemetry.finish(trace, op, finished(record), .None)
+                .Done(value)
+            }
+            .Failed { failure, found } => {
+                Telemetry.finish(trace, op, finished(record), .Some(found.name.clone()))
+                .Failed { failure, found }
+            }
+            .Open { opened } => {
+                drop_sent(.Open { opened })
+                fail http.ClientError.Request { method: call.method, url: to.base_url.clone(), kind: .Cancelled }
+            }
+        }
+    } catch {
+        e => {
+            Telemetry.finish(trace, op, finished(record), .Some(transport_name(e)))
+            fail without_credentials(move e)
+        }
+    }
+}
+
+/// Decodes a whole JSON body, and in strict mode refuses keys `T` does not declare.
+/// An empty body reads as `{}`.
+pub fn json_body<T: std.Json>(res: http.ClientResponse, mode: Mode) -> Result<T, http.ClientError> {
+    if res.bytes().len > 0 { return try decoded<T>(res, mode) }
+    let empty = res.clone()
+    empty.body = std.bytes.of_str("{}")
+    try decoded<T>(empty, mode)
+}
+
+/// A body that is text: a JSON string's value, or the text itself.
+pub fn text_body(res: http.ClientResponse) -> Result<str, http.ClientError> {
+    if (try res.json<str>()).ok() is .Some(text) { return .Ok(text) }
+    try res.text()
+}
+
+priv fn decoded<T: std.Json>(res: http.ClientResponse, mode: Mode) -> T fails { http.ClientError } {
+    let value = res.json<T>()?
+    if mode is .Strict {
+        let raw = res.json<std.json.Value>()?
+        let typed = std.json.Value.parse(std.json.encode(value)) ?? std.json.Value.Null
+        if undeclared(raw, typed, "") is .Some(path) { fail undecodable(res, "the response has the undeclared key $path") }
+    }
+    value
+}
+
+/// A success whose body can't be read as its type. The body is left out: it can hold a secret.
+pub fn undecodable(res: http.ClientResponse, detail: str) -> http.ClientError {
+    http.ClientError.Response {
+        method: res.method, url: without_query(res.url), status: res.status, headers: res.headers.clone(), body: [],
+        kind: .Decode { detail: detail.clone() },
+    }
+}
+
+/// Runs `attempt` under the retry policy and one span, for a protocol that sends its own
+/// requests. A failure is judged by `read`, as [[execute]] does.
+@inline
+pub fn run<T>(op: Operation, host: str, read: (Failure) -> Match, attempt: (Trace) -> Result<T, Failure>) -> Outcome<T>
+    needs { Retry, Telemetry, std.sys.Clock, std.sys.Random } {
+    let trace = Telemetry.start(op)
+    let record = Record {}
+    record.set("server.address", .Str(host.clone()))
+    let policy = Retry.backoff().with(op.retry)
+    let spent: u64 = 0
+    loop (n: u64 = 0) {
+        let result = attempt(trace)
+        match move result {
+            .Ok(value) => {
+                Retry.succeeded(host, spent)
+                Telemetry.finish(trace, op, finished(record), .None)
+                break .Done(value)
+            }
+            .Err(failure) => {
+                let found = read(failure)
+                let wait = wait_for(policy, n, host, found, failure)
+                let .Some((ms, cost)) = wait else {
+                    Telemetry.finish(trace, op, finished(record), .Some(found.name.clone()))
+                    break .Failed { failure, found }
+                }
+                spent = cost
+                record.errors.push(found.name.clone())
+                record.waited_ms += ms
+                std.sys.Clock.sleep(std.time.millis(ms.to_i64()))
+            }
+        }
+        continue(n + 1)
+    }
+}
+
+/// How long to wait before the next attempt and what it costs the budget; `None` to stop.
+priv fn wait_for(policy: Backoff, n: u64, host: str, found: Match, failure: Failure) -> Option<(u64, u64)>
+    needs { Retry, std.sys.Clock, std.sys.Random } {
+    if !found.transient || (policy.throttling_only && !found.throttling) { return .None }
+    let hint = Hint.of(failure.response.headers, std.sys.Clock.wall())
+    let .Some(ms) = policy.delay_ms(n, found.throttling, hint, random_unit()) else { return .None }
+    if !policy.budget { return .Some((ms, 0)) }
+    let .Some(cost) = Retry.withdraw(host, found.throttling) else {
+        if policy.long_poll { std.sys.Clock.sleep(std.time.millis(ms.to_i64())) }
+        return .None
+    }
+    .Some((ms, cost))
+}
+
+/// Sets a header of every request to `to`, in place of one of the same name.
+pub fn set_header(mut to: Endpoint, name: str, value: str) {
+    remove_header(mut to, name)
+    to.headers.push((name.clone(), value.clone()))
+}
+
+pub fn remove_header(mut to: Endpoint, name: str) {
+    let kept: Vec<(str, str)> = []
+    for h in to.headers { if std.text.lower(h.0) != std.text.lower(name) { kept.push(h.clone()) } }
+    to.headers = kept
+}
+
+/// Puts `prefix` before the host requests go to: `data.` for a service's data plane.
+pub fn prefix_host(mut to: Endpoint, prefix: str) {
+    let start = (to.base_url.find("://") ?? 0) + 3
+    // An endpoint set by hand is where the caller wants every request.
+    if to.base_url.contains(".amazonaws.") && !"${to.base_url[start..]}".starts_with(prefix) { to.base_url = "${to.base_url[..start]}$prefix${to.base_url[start..]}" }
+}
+
+/// `to` without its credentials, for an operation that takes none.
+pub fn anonymous(move to: Endpoint) -> Endpoint {
+    let kept: Vec<(str, str)> = []
+    for h in to.headers { if to.public_headers.contains(h.0) { kept.push(h.clone()) } }
+    to.headers = kept
+    to.sign = .None
+    to
+}

@@ -1,0 +1,32 @@
+/// Fly Sprites, called with a Sprites token (`org-slug/org-id/token-id/secret`).
+namespace fly_io
+
+pub struct SpritesConfig {
+    /// `SPRITES_TOKEN`
+    pub token: distilled.Secret
+}
+
+pub fn SpritesConfig.from_env() -> SpritesConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    SpritesConfig { token: distilled.require_secret("SPRITES_TOKEN")? }
+}
+
+/// Where Sprites calls read their token.
+pub shareable service SpritesCredentials {
+    fn resolve() -> SpritesConfig
+}
+
+pub layer SpritesCredentials.Of(move config: SpritesConfig): SpritesCredentials {
+    fn resolve() -> SpritesConfig { config.clone() }
+}
+
+/// Serves `SpritesProtocol`, `SpritesExecProtocol`.
+pub fn sprites_endpoint() -> distilled.Endpoint needs { SpritesCredentials } {
+    let config = SpritesCredentials.resolve()
+    distilled.Endpoint {
+        base_url: "https://api.sprites.dev/v1",
+        headers: [("authorization", "Bearer ${config.token.expose()}")],
+        message_at: ["/error/message", "/message", "/detail", "/errors/0", "/title", "/error"],
+        code_at: ["/error/code", "/code", "/error"],
+        json_lines: true,
+    }
+}

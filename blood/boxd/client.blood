@@ -1,0 +1,35 @@
+namespace boxd
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `BOXD_API_KEY` or `BOXD_TOKEN`: an API key or a session token, sent as the bearer.
+    pub token: distilled.Secret
+    /// `BOXD_BASE_URL` or `BOXD_API_URL`
+    pub api_base_url: str = "https://boxd.sh:9443"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        token: if distilled.env("BOXD_API_KEY") is .Some(key) { distilled.Secret.new(key) } else { distilled.require_secret("BOXD_TOKEN")? },
+        api_base_url: distilled.env("BOXD_BASE_URL") ?? distilled.env("BOXD_API_URL") ?? "https://boxd.sh:9443",
+    }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Where requests go.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint { base_url: config.api_base_url.clone(), headers: [("authorization", "Bearer ${config.token.expose()}")] }
+}
+
+/// boxd answers gRPC-Web, so its calls go over any `http.Client`.
+pub fn options() -> distilled.grpc.Options { distilled.grpc.Options { wire: .Web } }

@@ -1,0 +1,72 @@
+/// The JSON codec, against the bytes distilled's TypeScript codec writes for the same message.
+namespace distilled.grpc.json_tests
+
+struct Demo {}
+
+
+impl distilled.grpc.Schema for Demo {
+    fn fields(message: u32) -> (u64, u64) { (0, 13) }
+    fn field(at: u64) -> distilled.grpc.Field {
+        match at {
+            0 => at_field(1, "big", .Int64, 0)
+            1 => list(2, "names", .String, 0)
+            2 => list(3, "nums", .Int32, 0)
+            3 => distilled.grpc.Field { number: 4, name: "mode", kind: .Enum, of: 0 }
+            4 => at_field(5, "at", .Timestamp, 1)
+            5 => list(6, "kids", .Message, 0)
+            6 => distilled.grpc.Field { number: 7, name: "labels", kind: .Map, of: 0, value: .Message }
+            7 => at_field(8, "data", .Bytes, 0)
+            8 => at_field(9, "left", .String, 2)
+            9 => at_field(10, "right", .Uint32, 2)
+            10 => at_field(11, "extra", .Struct, 1)
+            11 => at_field(12, "ratio", .Double, 1)
+            _ => at_field(13, "on", .Bool, 0)
+        }
+    }
+    fn values(of: u32) -> (u64, u64) { (0, 2) }
+    fn value(at: u64) -> (str, i32) { if at == 0 { ("MODE_NONE", 0) } else { ("MODE_ON", 3) } }
+}
+
+fn at_field(number: proto.FieldNumber, name: str, kind: distilled.grpc.Kind, presence: u32) -> distilled.grpc.Field { distilled.grpc.Field { number, name: name.clone(), kind, presence } }
+fn list(number: proto.FieldNumber, name: str, kind: distilled.grpc.Kind, of: u32) -> distilled.grpc.Field { distilled.grpc.Field { number, name: name.clone(), kind, of, repeated: true } }
+
+const WIRE: [u8; 107] = [8, 255, 255, 255, 255, 255, 255, 255, 239, 255, 1, 18, 1, 97, 18, 0, 26, 13, 1, 254, 255, 255, 255, 255, 255, 255, 255, 255, 1, 172, 2, 32, 3, 42, 11, 8, 165, 235, 220, 202, 6, 16, 128, 229, 154, 119, 50, 2, 104, 1, 58, 5, 10, 1, 107, 18, 0, 66, 2, 104, 105, 80, 0, 90, 33, 10, 31, 10, 1, 97, 18, 26, 50, 24, 10, 9, 17, 0, 0, 0, 0, 0, 0, 240, 63, 10, 3, 26, 1, 98, 10, 2, 8, 0, 10, 2, 32, 1, 97, 0, 0, 0, 0, 0, 0, 0, 0]
+const SENT: str = "{\"big\":\"-9007199254740993\",\"names\":[\"a\",\"\"],\"nums\":[1,-2,300],\"mode\":\"MODE_ON\",\"at\":\"2026-01-02T03:04:05.250Z\",\"kids\":[{\"big\":\"0\",\"on\":true}],\"labels\":{\"k\":{\"mode\":\"MODE_NONE\"}},\"data\":\"aGk=\",\"right\":0,\"extra\":{\"a\":[1,\"b\",null,true]},\"ratio\":0}"
+
+fn same(value: std.json.Value, at: str, want: str) -> bool {
+    distilled.value_at(value, at) is .Some(v) && std.json.Value.encode(v) == want
+}
+
+test "a packed list, a map, a oneof and the well-known types survive the wire" {
+    let back = distilled.grpc.from_wire<Demo>(0, WIRE)?
+    assert same(back, "/big", "\"-9007199254740993\"")
+    assert same(back, "/names", "[\"a\",\"\"]")
+    assert same(back, "/nums", "[1,-2,300]")
+    assert same(back, "/mode", "\"MODE_ON\"")
+    assert same(back, "/at", "\"2026-01-02T03:04:05.25Z\"") || same(back, "/at", "\"2026-01-02T03:04:05.250Z\"")
+    assert same(back, "/kids/0/on", "true") && same(back, "/kids/0/data", "\"\"")
+    assert same(back, "/labels/k/mode", "\"MODE_NONE\"")
+    assert same(back, "/data", "\"aGk=\"")
+    assert distilled.value_at(back, "/left") is .None
+    assert same(back, "/right", "0")
+    assert same(back, "/on", "false")
+    assert distilled.value_at(back, "/extra/a/2") is .Some(v) && v.is_null()
+}
+
+fn member(json: str) -> str {
+    let value = std.json.Value.parse(json) ?? .Null
+    try { let _ = distilled.grpc.to_wire<Demo>(0, value)?; "" } catch { distilled.InvalidInput { member, .. } => member }
+}
+
+test "a value that does not fit its field is refused by name" {
+    assert member("{\"mode\":\"MODE_OFF\"}") == "mode"
+    assert member("{\"nums\":[1,4000000000]}") == "nums.1"
+    assert member("{\"kids\":[{\"at\":\"yesterday\"}]}") == "kids.0.at"
+    assert member("{\"left\":\"a\",\"right\":1}") == "right"
+}
+
+test "encoding writes the same bytes, presence and all" {
+    let sent = distilled.grpc.to_wire<Demo>(0, std.json.Value.parse(SENT) ?? .Null)?
+    let back = distilled.grpc.from_wire<Demo>(0, sent)?
+    assert std.json.Value.encode(back) == std.json.Value.encode(distilled.grpc.from_wire<Demo>(0, WIRE)?)
+}

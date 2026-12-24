@@ -1,0 +1,53 @@
+namespace stackit
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `STACKIT_SERVICE_ACCOUNT_TOKEN`
+    pub service_account_token: distilled.Secret
+    /// `STACKIT_REGION`: `eu01` unless set. `global` is the hosts without a region.
+    pub r#region: str = "eu01"
+    /// `STACKIT_API_BASE_URL`: every call goes here when it is set.
+    pub api_base_url: Option<str> = .None
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        service_account_token: distilled.require_secret("STACKIT_SERVICE_ACCOUNT_TOKEN")?,
+        r#region: distilled.env("STACKIT_REGION") ?? "eu01",
+        api_base_url: distilled.env("STACKIT_API_BASE_URL"),
+    }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Where requests go, and how the API words a failure.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } { endpoint_at("https://resource-manager.api.stackit.cloud") }
+
+/// [[endpoint]], for operations of the product at `place`: its host without the region.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint {
+        base_url: config.api_base_url ?? in_region(place, config.r#region),
+        headers: [("authorization", "Bearer ${config.service_account_token.expose()}")],
+        no_accept: true,
+        message_at: ["/message"],
+        code_at: ["/code", "/error"],
+    }
+}
+
+/// `https://dns.api.stackit.cloud` is `https://dns.api.eu01.stackit.cloud` in `eu01`, and a
+/// `{region}` in a host stands for the region and its dot.
+priv fn in_region(place: str, name: str) -> str {
+    let slot: str = "{region}"
+    let part: str = if name == "global" { "" } else { "$name." }
+    if place.contains(slot) { return std.text.replace(place, slot, part) }
+    std.text.replace(place, ".api.stackit.cloud", ".api.${part}stackit.cloud")
+}

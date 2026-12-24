@@ -1,0 +1,48 @@
+/// Resend's credentials and protocol: bearer-authenticated JSON over `http.Client`.
+///
+/// ```blood
+/// provide {
+///     http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()), distilled.Defaults,
+///     resend.Credentials.Of(resend.Config.from_env()?),
+/// } {
+///     let sent = resend.create_email(resend.CreateEmailRequest {
+///         r#from: .Some("you@example.com"),
+///         to: .Str("them@example.com"),
+///         subject: .Some("Hello"),
+///         text: .Some("Hi"),
+///     })?
+/// }
+/// ```
+namespace resend
+
+pub const DEFAULT_BASE_URL: str = "https://api.resend.com"
+
+pub struct Config {
+    pub api_key: distilled.Secret
+    pub base_url: str = DEFAULT_BASE_URL
+}
+
+/// Reads `RESEND_API_KEY` (required) and `RESEND_API_BASE_URL`.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let base = distilled.env("RESEND_API_BASE_URL") ?? DEFAULT_BASE_URL
+    Config { api_key: distilled.require_secret("RESEND_API_KEY")?, base_url: distilled.origin("RESEND_API_BASE_URL", base)? }
+}
+
+/// Where every call reads its API key and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Resend's requests carry a bearer key, and its error body is `{ name, message, statusCode }`.
+///
+/// Resend's edge refuses a request without a `User-Agent`. `http` 0.0.19 always writes its own
+/// (`blood`) and sends a second one when a request sets it (anomalyco/blood#126), so this sets none.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint { base_url: config.base_url, headers: [("Authorization", "Bearer ${config.api_key.expose()}")], code_at: ["/name"] }
+}

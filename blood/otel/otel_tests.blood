@@ -1,0 +1,51 @@
+namespace distilled.otel.tests
+
+@derive(std.Json)
+struct Thing { id: str }
+
+fn read(f: distilled.Failure) -> distilled.Match { distilled.Match { id: 1, name: "Server", transient: f.status() >= 500 } }
+
+fn call(target: str) needs { distilled.Runtime } fails { http.ClientError } {
+    let op = distilled.Operation { name: "Demo.Get", method: "Demo/Get", system: "demo", attributes: [("demo.id", .Str("7"))], response_headers: [("x-request-id", "demo.request_id")] }
+    let _ = distilled.execute(op, distilled.Endpoint { base_url: "https://api.demo.com" }, distilled.Call { method: .Get, target: target.clone() }, { f => read(f) }, { r, m => distilled.json_body<Thing>(r, m) })?
+}
+
+test "one span covers every attempt, and requests carry it" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let spans = otel.SharedBatchProcessor.new(otel.Resource.with_service_name("t"))
+        defer otel.SharedBatchProcessor.release(move spans)
+        provide { distilled.otel.Spans(otel.Tracer.seeded(otel.TracerConfig {}, 7), spans.share(), otel.SpanContext.invalid()) } {
+            http.ClientStubCtrl.on_get("/ok", 200, "{\"id\":\"1\"}")
+            http.ClientStubCtrl.on_get("/down", 503, "")
+            call("/ok")?
+            call("/down")?
+        }
+        let seen = spans.drain_all()
+        assert seen.len() == 2
+        assert seen[0].name == "Demo.Get" && seen[0].status.code is .Unset
+        assert seen[1].status.code is .Error
+        let texts: Vec<str> = []
+        for a in seen[1].attributes { texts.push("${a.key}") }
+        for want in ["rpc.method", "demo.id", "server.address", "http.response.status_code", "distilled.attempts", "error.type"] {
+            assert texts.contains(want)
+        }
+        let requests = http.ClientStubCtrl.requests()
+        assert requests.len() == 4
+        assert requests[0].headers.get("traceparent") == .Some("00-${seen[0].context.trace_id.to_hex()}-${seen[0].context.span_id.to_hex()}-01")
+    }
+}
+
+test "a duration is recorded per operation and outcome" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let histogram = distilled.otel.durations()?
+        defer metrics.HistogramVec.close(move histogram)
+        provide { distilled.otel.Durations(histogram.share()), distilled.otel.Logs, std.Log.Null } {
+            http.ClientStubCtrl.on_get("/ok", 200, "{\"id\":\"1\"}")
+            http.ClientStubCtrl.on_get("/down", 503, "")
+            call("/ok")?
+            call("/ok")?
+            call("/down")?
+        }
+        assert histogram.len() == 2
+    }
+}

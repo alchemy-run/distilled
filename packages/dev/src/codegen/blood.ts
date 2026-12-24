@@ -1,0 +1,3455 @@
+/**
+ * The smithy→Blood service generator (dev-time only).
+ *
+ * Compiles the same patched Smithy model `generator.ts` compiles into an
+ * Effect SDK, into a Blood one (https://blood-lang.org). An operation is a
+ * function whose `needs` row is what its Effect twin requires and whose
+ * `fails` row is that twin's error union. Provider quirks arrive as model
+ * traits, read by their local name (`com.x#nullable`, `com.y#nullable`), so
+ * one emitter serves every provider.
+ *
+ * An operation this target can't express is left out and reported with its
+ * reason ({@link Omission}). It is never emitted to fail at call time.
+ */
+
+import type { ProtoDescriptors } from "@distilled.cloud/core/protobuf";
+import type { ErrorMatcher } from "@distilled.cloud/core/trait";
+import { errorCategories } from "./generator.ts";
+import { reachableFrom, shapeDeps, type ShapeMap } from "./graph.ts";
+import { memberBases, smithyWireName } from "./members.ts";
+import { local, oneLine, q as json, upperFirst } from "./naming.ts";
+import { collectOperations, ensureNamedIo, modelNamespace, type OpEntry } from "./operations.ts";
+
+/** An error matcher, or the code an AWS or Tencent error is known by. */
+export type BloodMatcher = ErrorMatcher & {
+  readonly codeName?: string;
+  /** A header that must not be there. */
+  readonly lacks?: string;
+  /** It has no code at all, and only its status tells it. */
+  readonly codeless?: boolean;
+  /** Its place among the matchers, over the number of its constraints. */
+  readonly rank?: number;
+};
+
+/** An error any operation can return, read from the SDK's TypeScript class. */
+export interface BloodServiceError {
+  readonly name: string;
+  readonly matchers: readonly BloodMatcher[];
+  /** Core's category names (`ThrottlingError`), and whether the retry policy retries it. */
+  readonly categories: readonly string[];
+  readonly transient: boolean;
+  readonly throttling: boolean;
+  /** The status AWS documents for it. */
+  readonly status?: number;
+}
+
+export interface BloodTarget {
+  /** The package's namespace, which holds `ApiError` and `endpoint`: `neon`. */
+  readonly root: string;
+  /** The service's namespace: `neon`, or `cloudflare.r2`. */
+  readonly namespace: string;
+  /** `rpc.system.name`, when the model does not say. */
+  readonly system: string;
+  readonly serviceErrors: readonly BloodServiceError[];
+  /**
+   * The next cursor after a page is the last item's `id` while the
+   * `hasNextPage` member is true (Resend, Stripe).
+   */
+  readonly lastItemCursor?: boolean;
+  /** Whether the service is called without the package's credentials. */
+  readonly anonymous?: boolean;
+  /** Whether an operation's own errors come before the service's, however exact those are. */
+  readonly ownFirst?: boolean;
+  /** How the package's streams are framed, as its `traits.ts` says. */
+  readonly sse?: BloodSse | undefined;
+  readonly wire?: BloodWire | undefined;
+  /** Whether a POST without a body sends `{}`. */
+  readonly emptyJsonBody?: (operation: string) => boolean;
+  /** The protobuf schema of an API that speaks only gRPC. */
+  readonly grpc?: BloodGrpc;
+  /** The file of the service's own `endpoint()`, when it has a host or headers of its own. */
+  readonly endpoint?: string | undefined;
+  /** The hand-written endpoint of an operation that does not go to the package's. */
+  readonly endpointOf?: (name: string, uri: string, server?: string) => BloodEndpoint | undefined;
+  /** What the package's own `endpoint()` can fail with. */
+  readonly endpointFails?: readonly string[];
+  /** Why an operation can't be called with the service's client, though the others can. */
+  readonly blockedOperation?: (name: string) => string | undefined;
+  /** Why no operation of the service can be called with the package's client. */
+  readonly blocked?: string | undefined;
+  /** Also make up a call of each operation, for `scripts/compare-blood.ts`. */
+  readonly samples?: { readonly memberName: (name: string) => string };
+}
+
+/** How a provider spells values, where it differs from the other REST APIs. */
+export interface BloodWire {
+  /** Lists in a query, and nested values in a form: joined with commas, or JSON. */
+  readonly flat?: boolean;
+  /** Lists and objects in a query are JSON. */
+  readonly jsonQuery?: boolean;
+  /** Lists in a query are indexed: `expand[0]=a`. */
+  readonly brackets?: boolean;
+  /** A boolean member is `1` or `0`. */
+  readonly digits?: boolean;
+}
+
+/** The options of core's `sse` framing. */
+export interface BloodSse {
+  readonly done?: string;
+  readonly last?: readonly string[];
+  readonly ignore?: readonly string[];
+  readonly error?: readonly string[];
+  readonly envelope?: boolean;
+}
+
+/** A function that says where some of a package's operations are sent, as its signature reads. */
+export interface BloodEndpoint {
+  readonly fn: string;
+  /** Members of the call that pick the place, and are not sent. `place` is the operation's host. */
+  readonly params: readonly string[];
+  readonly needs: readonly string[];
+  readonly fails: readonly string[];
+}
+
+/** A gRPC API: its messages by number, and its methods by path. */
+export interface BloodGrpc {
+  readonly schema: string;
+  readonly messages: ReadonlyMap<string, number>;
+  readonly methods: ProtoDescriptors["methods"];
+}
+
+const PROTO_KINDS: Record<string, string> = {
+  "google.protobuf.Timestamp": "Timestamp",
+  "google.protobuf.Empty": "Empty",
+  "google.protobuf.Struct": "Struct",
+  "google.protobuf.Value": "Value",
+  "google.protobuf.StringValue": "StringValue",
+  "google.protobuf.Any": "Any",
+};
+
+/** The Blood tables of a package's protobuf descriptors: `distilled.grpc.Schema`. */
+export const generateGrpc = (root: string, d: ProtoDescriptors): BloodGrpc => {
+  // The empty message is the first, for a method that takes or returns `Empty`.
+  const names = ["google.protobuf.Empty", ...Object.keys(d.messages)];
+  const messages = new Map(names.map((name, i) => [name, i]));
+  const enums = Object.keys(d.enums);
+  const enumAt = new Map(enums.map((name, i) => [name, i]));
+  const kindOf = (kind: string, ref: unknown): [string, number] => {
+    if (kind === "enum") return ["Enum", enumAt.get(String(ref))!];
+    if (kind === "message") {
+      const known = PROTO_KINDS[String(ref)];
+      if (known) return [known, 0];
+      if (!messages.has(String(ref))) throw new Error(`no descriptor for ${String(ref)}`);
+      return ["Message", messages.get(String(ref))!];
+    }
+    if (!/^(double|float|u?int(32|64)|bool|string|bytes)$/.test(kind))
+      throw new Error(`the protobuf kind ${kind}`);
+    return [upperFirst(kind), 0];
+  };
+  const fields: string[] = [];
+  const spans: string[] = [];
+  for (const name of names) {
+    const start = fields.length;
+    for (const [number, json, kind, ref, repeated, presence] of d.messages[name] ?? []) {
+      const map = kind === "map" ? (ref as readonly [string, string, string?]) : undefined;
+      if (map && map[0] !== "string") throw new Error(`a map with ${map[0]} keys`);
+      const [is, of] = map ? ["Map", kindOf(map[1], map[2])[1]] : kindOf(kind, ref);
+      const value = map ? kindOf(map[1], map[2])[0] : "String";
+      // A message always knows whether it was sent.
+      const known = presence ?? (kind === "message" ? 1 : 0);
+      fields.push(
+        `    (${number}, ${str(json)}, .${is}, ${of}, ${repeated === 1}, ${known}, .${value}),`,
+      );
+    }
+    spans.push(`(${start}, ${fields.length})`);
+  }
+  const values: string[] = [];
+  const valueSpans: string[] = [];
+  for (const name of enums) {
+    const start = values.length;
+    for (const [value, number] of Object.entries(d.enums[name]))
+      values.push(`    (${str(value)}, ${number}),`);
+    valueSpans.push(`(${start}, ${values.length})`);
+  }
+  const wrap = (items: string[]): string[] => {
+    const out: string[] = [];
+    for (let i = 0; i < items.length; i += 8) out.push(`    ${items.slice(i, i + 8).join(", ")},`);
+    return out;
+  };
+  return {
+    messages,
+    methods: d.methods,
+    schema: file(root, [
+      `priv const FIELDS: [(u32, str, distilled.grpc.Kind, u32, bool, u32, distilled.grpc.Kind); ${fields.length}] = [`,
+      ...fields,
+      "]",
+      `priv const MESSAGES: [(u64, u64); ${spans.length}] = [`,
+      ...wrap(spans),
+      "]",
+      `priv const VALUES: [(str, i32); ${values.length}] = [`,
+      ...values,
+      "]",
+      `priv const ENUMS: [(u64, u64); ${valueSpans.length}] = [`,
+      ...wrap(valueSpans),
+      "]",
+      "",
+      "/// The API's protobuf schema.",
+      "pub struct Schema {}",
+      "",
+      "impl distilled.grpc.Schema for Schema {",
+      "    fn fields(message: u32) -> (u64, u64) { MESSAGES[message.to_u64()] }",
+      "    fn field(at: u64) -> distilled.grpc.Field {",
+      "        let f = FIELDS[at]",
+      "        distilled.grpc.Field { number: proto.FieldNumber(f.0), name: f.1.clone(), kind: f.2, of: f.3, repeated: f.4, presence: f.5, value: f.6 }",
+      "    }",
+      "    fn values(of: u32) -> (u64, u64) { ENUMS[of.to_u64()] }",
+      "    fn value(at: u64) -> (str, i32) { (VALUES[at].0.clone(), VALUES[at].1) }",
+      "}",
+    ]),
+  };
+};
+
+/** One call, as both SDKs take it. */
+export interface BloodSample {
+  readonly operation: string;
+  /** The Blood expression that makes the call. */
+  readonly call: string;
+  /** The Effect operation's input. A {@link SampleSecret} stands for a `Redacted`. */
+  readonly input: Record<string, unknown>;
+  /** The operation's own typed errors, by their full names. */
+  readonly errors: readonly string[];
+  /** Whether what arrives goes to a function: a stream, or a download. */
+  readonly streams: boolean;
+  /** What the call exercises: operations that share it are encoded alike. */
+  readonly signature: string;
+}
+export class SampleSecret {
+  readonly value: string;
+  constructor(value: string) {
+    this.value = value;
+  }
+}
+
+/** How a GraphQL root field is asked for: the `distilled#graphql` operation trait. */
+export interface BloodGraphQL {
+  /** `query issues($first: Int)`: the document up to its first brace. */
+  readonly head: string;
+  /** `issues(first: $first)`. */
+  readonly root: string;
+  readonly name: string;
+  readonly field: string;
+  readonly mutation: boolean;
+  /** The Blood type of the field; the caller's `T` when `generic`. */
+  readonly result: string;
+  readonly generic: boolean;
+  readonly pages: boolean;
+}
+
+/** What the target could not express, and why. */
+export interface Omission {
+  readonly operation: string;
+  /** `operation`, or the part of it left out: `pages`, `matcher`. */
+  readonly part: "operation" | "pages" | "matcher";
+  readonly reason: string;
+}
+
+export interface BloodService {
+  readonly types: string;
+  readonly errors: string;
+  readonly operations: string;
+  /** The service's own `endpoint()`, when it does not share the package's. */
+  readonly endpoint: string | undefined;
+  readonly emitted: number;
+  readonly samples: readonly BloodSample[];
+  readonly omitted: readonly Omission[];
+}
+
+class Unsupported extends Error {}
+const refuse = (why: string): never => {
+  throw new Unsupported(why);
+};
+
+// ---- Traits, by local name --------------------------------------------------
+
+type Traits = Record<string, any>;
+const traitOf = (traits: Traits | undefined, name: string): any => {
+  for (const key in traits) if (key.slice(key.indexOf("#") + 1) === name) return traits[key];
+  return undefined;
+};
+const has = (traits: Traits | undefined, ...names: string[]): boolean =>
+  names.some((n) => traitOf(traits, n) !== undefined);
+
+/** Member traits that change nothing this target emits. */
+const INERT = new Set(
+  (
+    "documentation jsonName attributes enumValue required deprecated examples title tags since pattern " +
+    "length range uniqueItems clientOptional addedDefault internal private mediaType externalDocumentation " +
+    "default keyDictionary recommended references openEnum input output unionCases sparse notProperty " +
+    "unstable cfnMutability identifierName rawName format resourceIdentifier contextParam nestedProperties " +
+    "cfnExcludeProperty conditionKeyValue property data suppress redactedOutput cfnReadOnly mergePatch " +
+    "cfnName cfnAdditionalIdentifier sdkValue notResourceIdentifier xmlNamespace console iamActionValue"
+  ).split(" "),
+);
+const HANDLED = new Set(
+  (
+    "eventPayload eventHeader xmlAttribute nullable sensitive httpLabel httpQuery httpHeader httpPayload idempotencyToken commaDelimited " +
+    "deepObject deepQuery queryParams jsonHeader rawResponse envelopePayload binaryResponseBody " +
+    "formDataFile spread stringEncoded labelEncoding timestampFormat xmlName xmlFlattened ec2QueryName " +
+    "hostLabel httpResponseCode httpPrefixHeaders httpQueryParams"
+  ).split(" "),
+);
+
+/** What an operation's HTTP binding may say. Anything else is refused: ignoring it would send a wrong request. */
+const HTTP_KEYS = new Set(
+  "method uri code contentType bodyMediaType accept server apiVersion nextLink baseUrl".split(" "),
+);
+
+/** Operation traits that are handled, or change nothing on the wire. */
+const OPERATION_TRAITS = new Set(
+  (
+    "operation documentation http bodies paginated action apiVersion readonly unstable idempotent examples " +
+    "host unsignedPayload s3UnwrappedXmlOutput policy contentType endpoint access upstreamName tags smokeTests deprecated auth waitable suppress " +
+    "optionalAuth serverStreaming jurisdiction httpChecksumRequired externalDocumentation private streamWhen " +
+    "requestCompression verbatimPayload baseUrl iamAction conditionKeys staticContextParams " +
+    "actionPermissionDescription controlPlane dataPlane clientDiscoveredEndpoint requiredActions httpChecksum " +
+    "clientEndpointDiscovery presignable operationContextParams supportsStreaming graphql restliMethod"
+  ).split(" "),
+);
+
+// ---- Names ------------------------------------------------------------------
+
+// Spelled in `compiler/syntax/parse/token/kinds.blood`, Blood 0.0.19.
+const KEYWORDS = new Set(
+  (
+    "namespace priv fn struct enum const test requires ensures view mut move let if else match loop " +
+    "for recur continue while return break region true false assert fail try provide scope fork " +
+    "all race quote race_ok with_timeout dyn buf simd is as in where from needs fails catch extern " +
+    "service layer bundle default trait impl type linear defer copy errdefer shareable pub prop"
+  ).split(" "),
+);
+
+/** Type names generated code writes bare, or that the package's own files declare. */
+const TAKEN = new Set(
+  (
+    "Vec Option Map Set Result Box Ordering Shared Mutex Atomic NotFound Eq Ord Hash Show Copy Clone " +
+    "Substring Storable Default Discard Portable Shareable Self ApiError Config Credentials String Iterator Rc"
+  ).split(" "),
+);
+
+export const snake = (s: string): string =>
+  s
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
+    .replace(/[^A-Za-z0-9]+/g, "_")
+    .replace(/_+/g, "_")
+    .toLowerCase();
+
+/** `name` as an identifier for a value: `r#` for a keyword, a letter first. */
+export const ident = (name: string): string => {
+  let out = snake(name);
+  if (out.length > 1) out = out.replace(/^_/, "");
+  if (out === "" || out === "_") out = "value";
+  if (/^\d/.test(out)) out = `n${out}`;
+  if (out === "self") return "self_";
+  return KEYWORDS.has(out) ? `r#${out}` : out;
+};
+
+/** The namespace segment of a package or a service. */
+export const segment = (name: string): string => {
+  const out = ident(name).replace(/^r#/, "");
+  return KEYWORDS.has(out) || out === "std" || out === "test" ? `${out}_api` : out;
+};
+
+const pascal = (s: string): string => {
+  const out = s
+    .split(/[^A-Za-z0-9]+/)
+    .filter(Boolean)
+    .map((w) => upperFirst(w.length > 1 && w === w.toUpperCase() ? w.toLowerCase() : w))
+    .join("");
+  if (out === "") return "Empty";
+  return /^[A-Za-z]/.test(out) ? out : `V${out}`;
+};
+
+/** Hands out names, numbering a repeat. */
+class Names {
+  private readonly used = new Set<string>();
+  constructor(taken: Iterable<string> = []) {
+    for (const t of taken) this.used.add(t);
+  }
+  take(name: string): string {
+    let out = name;
+    for (let n = 2; this.used.has(out); n++) out = `${name}${/\d$/.test(name) ? "_" : ""}${n}`;
+    this.used.add(out);
+    return out;
+  }
+}
+
+/** A Blood string literal: `$` interpolates, so it is doubled. */
+export const str = (s: string): string =>
+  json(s)
+    // Whole escapes, so that a regular expression's `\\\\b` is not read as `\\b`.
+    .replace(/\\(?:u00([01][0-9a-f])|(.))/g, (escape, hex?: string, char?: string) =>
+      hex ? `\\x${hex}` : char === "b" ? "\\x08" : char === "f" ? "\\x0c" : escape,
+    )
+    .replaceAll("$", "$$$$");
+
+const doc = (text: string | undefined, indent = ""): string[] => {
+  const line = oneLine(text)?.replaceAll("[[", "[ [");
+  if (!line) return [];
+  const width = 96 - indent.length;
+  const out: string[] = [];
+  let current = "";
+  for (const word of line.split(" ")) {
+    if (current && current.length + word.length + 1 > width) {
+      out.push(current);
+      current = word;
+    } else current = current ? `${current} ${word}` : word;
+  }
+  out.push(current);
+  return out.map((l) => `${indent}/// ${l}`);
+};
+
+const jsonImpl = (name: string, to: string[], from: string[]): string[] => [
+  `impl std.Json for ${name} {`,
+  "    fn to_json(x: Self, mut out: [u8], mut at: u64) {",
+  ...to.map((l) => `        ${l}`),
+  "    }",
+  "    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {",
+  ...from.map((l) => `        ${l}`),
+  "    }",
+  "    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } {",
+  `        std.Json.from_json_at<${name}>(bytes, mut at, 0)?`,
+  "    }",
+  `    fn absent() -> Self fails { std.json.Bad } { fail distilled.missing(${str(name)}) }`,
+  "}",
+  "",
+];
+
+// ---- Errors -----------------------------------------------------------------
+
+const categoryOf = (name: string): string => name.replace(/Error$/, "");
+const isOneOf = (categories: readonly string[]): string =>
+  categories.length === 0
+    ? "false"
+    : `category is ${categories.map((c) => `.${categoryOf(c)}`).join(" | ")}`;
+const categorized = (type: string, body: string): string[] => [
+  `impl distilled.Categorized for ${type} {`,
+  `    fn has(x: Self, category: distilled.Category) -> bool { ${body} }`,
+  "}",
+  "",
+];
+
+const specificity = (m: BloodMatcher): number =>
+  m.rank ?? // A code names one error: nothing is more specific.
+  (m.codeName !== undefined ? 5 : 0) +
+    (m.code !== undefined ? 1 : 0) +
+    (m.status !== undefined ? 1 : 0) +
+    (m.message !== undefined ? 1 : 0) +
+    Object.keys(m.body ?? {}).length +
+    Object.keys(m.headers ?? {}).length;
+
+/** A matcher as a Blood condition on the failure `f`. */
+const condition = (m: BloodMatcher): string => {
+  const text = (
+    want: Exclude<ErrorMatcher["message"], undefined>,
+    is: (s: string) => string,
+    contains: (s: string) => string,
+    matches: (s: string) => string,
+  ): string[] =>
+    typeof want === "string"
+      ? [is(str(want))]
+      : [
+          ...(want.includes !== undefined ? [contains(str(want.includes))] : []),
+          ...(want.matches !== undefined ? [matches(str(want.matches))] : []),
+        ];
+  const parts: string[] = [];
+  if (m.codeName !== undefined) parts.push(`f.code_name(${str(m.codeName)})`);
+  if (m.codeless) parts.push("f.code is .None");
+  if (m.lacks !== undefined) parts.push(`f.lacks_header(${str(m.lacks)})`);
+  if (m.code !== undefined) parts.push(`f.code_is(${m.code})`);
+
+  if (m.status !== undefined) parts.push(`f.status() == ${m.status}`);
+  for (const [pointer, want] of Object.entries(m.body ?? {})) {
+    const at = str(pointer);
+    if (typeof want === "string" || (want !== null && typeof want === "object")) {
+      parts.push(
+        ...text(
+          want,
+          (s) => `f.body_is(${at}, ${s})`,
+          (s) => `f.body_has(${at}, ${s})`,
+          (s) => `f.body_matches(${at}, ${s})`,
+        ),
+      );
+    } else parts.push(`f.scalar_is(${at}, ${str(String(want))})`);
+  }
+  for (const [name, want] of Object.entries(m.headers ?? {})) {
+    const at = str(name);
+    parts.push(
+      ...text(
+        want,
+        (s) => `f.header_is(${at}, ${s})`,
+        (s) => `f.header_has(${at}, ${s})`,
+        (s) => `f.header_matches(${at}, ${s})`,
+      ),
+    );
+  }
+  if (m.message !== undefined) {
+    parts.push(
+      ...text(
+        m.message,
+        (s) => `f.message == ${s}`,
+        (s) => `f.message.contains(${s})`,
+        (s) => `f.message_matches(${s})`,
+      ),
+    );
+  }
+  if (parts.length === 0) refuse("a matcher with no constraint");
+  return parts.join(" && ");
+};
+
+interface Rule {
+  readonly when: string;
+  readonly tier: number;
+  /** The `distilled.Match` it makes. */
+  readonly match: string;
+}
+const rulesOf = (
+  e: Pick<BloodServiceError, "name" | "matchers" | "transient" | "throttling">,
+  id: number,
+): Rule[] =>
+  e.matchers.map((m) => ({
+    when: condition(m),
+    tier: specificity(m),
+    match: `distilled.Match { id: ${id}, name: ${str(e.name)}${e.transient ? ", transient: true" : ""}${e.throttling ? ", throttling: true" : ""} }`,
+  }));
+
+// Ids: 0 is Unknown, the service's errors count from 1, an operation's own from 1000.
+const tiersOf = (errors: readonly BloodServiceError[]): number[] =>
+  [...new Set(errors.flatMap((e) => e.matchers.map(specificity)))].sort((a, b) => b - a);
+
+const file = (namespace: string, lines: readonly string[]): string =>
+  `${[
+    "// AUTO-GENERATED by pnpm generate:blood. Do not edit.",
+    `namespace ${namespace}`,
+    "",
+    ...lines,
+  ]
+    .join("\n")
+    .trimEnd()}\n`;
+
+/** The package's `ApiError`, and which of its errors a failure is. */
+export const generateApiErrors = (
+  root: string,
+  serviceErrors: readonly BloodServiceError[],
+  /** What only looks like one of them. */
+  unknown: readonly BloodMatcher[] = [],
+): string => {
+  const none = {
+    name: "Unknown",
+    matchers: unknown,
+    categories: [],
+    transient: false,
+    throttling: false,
+  };
+  const rules = [...rulesOf(none, 0), ...serviceErrors.flatMap((e, i) => rulesOf(e, i + 1))];
+  const tiers = tiersOf([...serviceErrors, none]);
+  const internal = serviceErrors.findIndex((e) => e.name === "InternalServerError") + 1;
+  // AWS's own name for a front end that answers for a service: a 5xx without a code.
+  const codeless =
+    root === "aws" ? serviceErrors.findIndex((e) => e.name === "InternalError") + 1 : 0;
+  const names = [...serviceErrors.map((e) => e.name), "Unknown"];
+  const arms = [
+    ...serviceErrors.map((e) => `        .${e.name} { .. } => ${isOneOf(e.categories)}`),
+    `        .Unknown { response, .. } => category == .Server && response.status >= 500`,
+  ];
+  return file(root, [
+    "/// Errors any operation can return.",
+    "pub enum ApiError {",
+    ...names.map((name) => `    ${name} { message: str, response: distilled.Response }`),
+    "}",
+    "",
+    "impl distilled.Categorized for ApiError {",
+    "    fn has(x: Self, category: distilled.Category) -> bool { match x {",
+    ...arms,
+    "    } }",
+    "}",
+    "",
+    ...tiers.flatMap((tier) => [
+      `/// The service's errors whose matchers have ${tier} constraint${tier === 1 ? "" : "s"}.`,
+      `pub fn api_match_${tier}(f: distilled.Failure) -> Option<distilled.Match> {`,
+      ...rules
+        .filter((r) => r.tier === tier)
+        .map((r) => `    if ${r.when} { return .Some(${r.match}) }`),
+      "    .None",
+      "}",
+      "",
+    ]),
+    "/// Which of the service's errors a failure is.",
+    "pub fn api_match(f: distilled.Failure) -> distilled.Match {",
+    ...tiers.map((t) => `    if api_match_${t}(f) is .Some(m) { return m.clone() }`),
+    ...(codeless > 0
+      ? [
+          `    if f.status() >= 500 && f.code is .None { return distilled.Match { id: ${codeless}, name: "InternalError", transient: true } }`,
+        ]
+      : [
+          // Any other 5xx is the server's, and worth another try. 501 and 505 say it never can be.
+          '    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "Unknown" } }',
+          internal > 0
+            ? `    if f.status() >= 500 { return distilled.Match { id: ${internal}, name: "InternalServerError", transient: ${serviceErrors[internal - 1].transient} } }`
+            : '    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }',
+        ]),
+    '    distilled.Match { id: 0, name: "Unknown" }',
+    "}",
+    "",
+    "/// The error [[api_match]] numbered `id`.",
+    "pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {",
+    "    let message = f.message.clone()",
+    "    let response = f.response.clone()",
+    "    match id {",
+    ...serviceErrors.map((e, i) => `        ${i + 1} => .${e.name} { message, response }`),
+    "        _ => .Unknown { message, response }",
+    "    }",
+    "}",
+  ]);
+};
+
+// ---- Services ---------------------------------------------------------------
+
+type Binding =
+  | "label"
+  | "query"
+  | "header"
+  | "payload"
+  | "file"
+  | "body"
+  | "host"
+  | "code"
+  | "prefix"
+  | "params";
+
+interface Field {
+  /** Smithy member name. */
+  readonly member: string;
+  readonly name: string;
+  readonly wire: string;
+  readonly target: string;
+  readonly traits: Traits;
+  readonly required: boolean;
+  /** The type inside `Option` or `FieldPatch`. */
+  readonly inner: string;
+  readonly kind: "plain" | "option" | "patch";
+  readonly binding: Binding;
+  readonly doc: string | undefined;
+}
+
+const typeOf = (f: Field): string =>
+  f.kind === "plain"
+    ? f.inner
+    : f.kind === "option"
+      ? `Option<${f.inner}>`
+      : `std.FieldPatch<${f.inner}>`;
+
+type AwsProtocol =
+  | "rpcv2Cbor"
+  | "restJson1"
+  | "awsJson1_0"
+  | "awsJson1_1"
+  | "awsQuery"
+  | "ec2Query"
+  | "restXml";
+
+interface AwsService {
+  readonly protocol: AwsProtocol;
+  readonly signing: string;
+  readonly auth: "sigv4" | "sigv2" | "bearer";
+  readonly sdkId: string;
+  /** Whether its endpoints depend on more of a call than its region. */
+  readonly rules: boolean;
+  readonly version: string;
+  readonly name: string;
+  readonly xmlns: string;
+  /** Whether it was an awsQuery service, whose error codes it still reports when asked. */
+  readonly queryCompatible: boolean;
+}
+
+/** Services that check the signature by the body, streamed or not. */
+const SIGNS_STREAMS = new Set([
+  "Bedrock AgentCore",
+  "Glacier",
+  "SageMaker Runtime",
+  "AppConfig",
+  "ApiGatewayManagementApi",
+  "Bedrock Runtime",
+  "IoT Data Plane",
+  "IoT Wireless",
+  "Lambda",
+]);
+
+const awsService = (shapes: ShapeMap): AwsService | undefined => {
+  const found = Object.entries<any>(shapes).find(([, s]) => s?.type === "service");
+  const traits: Traits = found?.[1].traits ?? {};
+  if (!("aws.api#service" in traits)) return undefined;
+  const protocol = (
+    [
+      "restJson1",
+      "awsJson1_0",
+      "awsJson1_1",
+      "awsQuery",
+      "ec2Query",
+      "restXml",
+      "rpcv2Cbor",
+    ] as const
+  ).find((p) => `aws.protocols#${p}` in traits || `smithy.protocols#${p}` in traits);
+  return {
+    protocol: protocol ?? refuse("the service speaks no protocol this knows"),
+    signing:
+      traits["aws.auth#sigv4"]?.name ??
+      traits["aws.auth#sigv2"]?.name ??
+      traits["aws.api#service"].endpointPrefix,
+    auth: traits["aws.auth#sigv4"]
+      ? "sigv4"
+      : traits["aws.auth#sigv2"]
+        ? "sigv2"
+        : traits["smithy.api#httpBearerAuth"]
+          ? "bearer"
+          : refuse("the service is signed in a way this does not know"),
+    sdkId: traits["aws.api#service"].sdkId,
+    rules: rulesFor(traits) !== undefined,
+    version: found![1].version,
+    name: local(found![0]),
+    xmlns: traits["smithy.api#xmlNamespace"]?.uri ?? "",
+    queryCompatible: "aws.protocols#awsQueryCompatible" in traits,
+  };
+};
+
+/**
+ * A service's address by partition, read from the test cases its model
+ * carries for its endpoint rules: what AWS says each region resolves to.
+ */
+/** A literal as a `std.json.Value`. */
+const jsonValue = (v: unknown): string =>
+  typeof v === "string"
+    ? `.Str { value: ${str(v)} }`
+    : typeof v === "boolean"
+      ? `.Bool { value: ${v} }`
+      : `std.json.Value.parse(${str(JSON.stringify(v))}) ?? .Null`;
+
+/** An endpoint as the service signs and encodes. */
+const wrapped = (aws: AwsService, at: string): string => {
+  // These two check the signature by a hash they are sent.
+  const as =
+    aws.auth !== "sigv4"
+      ? aws.auth
+      : ["S3 Control", "Glacier"].includes(aws.sdkId)
+        ? "hashed"
+        : aws.protocol === "rpcv2Cbor"
+          ? "cbor"
+          : undefined;
+  return as ? `aws.${as}(${at})` : at;
+};
+
+/** A service's endpoint rules, when they read more of a call than its region. */
+const rulesFor = (traits: Traits): string | undefined => {
+  const set = traits["smithy.rules#endpointRuleSet"];
+  const usual = new Set(["Region", "UseDualStack", "UseFIPS", "Endpoint"]);
+  if (!set || Object.keys(set.parameters).every((p) => usual.has(p))) return undefined;
+  const parameters = Object.fromEntries(
+    Object.entries<any>(set.parameters)
+      .filter(([, p]) => p.default !== undefined)
+      .map(([name, p]) => [name, { default: p.default }]),
+  );
+  return JSON.stringify({ parameters, rules: set.rules }, (key, v) =>
+    key === "documentation" || key === "type" ? undefined : v,
+  );
+};
+
+const awsEndpoint = (namespace: string, shapes: ShapeMap, aws: AwsService): string => {
+  const traits: Traits = Object.values<any>(shapes).find((s) => s?.type === "service").traits;
+  const prefix = traits["aws.api#service"].endpointPrefix ?? aws.signing;
+  const partitionOf = (region: string): string =>
+    ["cn-", "us-gov-", "us-iso-", "us-isob-", "us-isof-", "eu-isoe-", "eusc-"].find((p) =>
+      region.startsWith(p),
+    ) ?? "";
+  const votes = new Map<string, Map<string, string[]>>();
+  for (const t of traits["smithy.rules#endpointTests"]?.testCases ?? []) {
+    const params: Record<string, unknown> = t.params ?? {};
+    const url: unknown = t.expect?.endpoint?.url;
+    const region = params.Region;
+    if (
+      typeof url !== "string" ||
+      typeof region !== "string" ||
+      !/^[a-z]+(-[a-z]+)+-\d$/.test(region)
+    )
+      continue;
+    // Only the plain case: a region, and no other choice made.
+    if (Object.entries(params).some(([k, v]) => k !== "Region" && v !== false && v !== undefined))
+      continue;
+    const scheme = t.expect.endpoint.properties?.authSchemes?.[0];
+    const signing: string = scheme?.signingRegion ?? region;
+    const key = JSON.stringify([
+      url.replaceAll(region, "{region}").replace(/\/$/, ""),
+      signing === region ? "{region}" : signing,
+    ]);
+    const partition = votes.get(partitionOf(region)) ?? new Map<string, string[]>();
+    partition.set(key, [...(partition.get(key) ?? []), region]);
+    votes.set(partitionOf(region), partition);
+  }
+  if (!votes.has("")) {
+    votes.set(
+      "",
+      new Map([[JSON.stringify([`https://${prefix}.{region}.amazonaws.com`, "{region}"]), []]]),
+    );
+  }
+  const call = (key: string): string => {
+    const [url, signing] = JSON.parse(key) as [string, string];
+    const at = `aws.endpoint_at(${str(aws.signing)}, ${str(url)}, ${str(signing)})`;
+    return wrapped(aws, at);
+  };
+  // A partition whose only test names one region says it as a template.
+  const lines: string[] = [];
+  for (const [partition, keys] of [...votes].sort(([a], [b]) => b.length - a.length)) {
+    const ranked = [...keys].sort((a, b) => b[1].length - a[1].length);
+    // Regions that differ from the rest of their partition.
+    for (const [key, regions] of ranked.slice(1)) {
+      lines.push(
+        `    if [${regions.map(str).join(", ")}].contains_text(at) { return ${call(key)} }`,
+      );
+    }
+    lines.push(
+      partition
+        ? `    if at.starts_with(${str(partition)}) { return ${call(ranked[0][0])} }`
+        : `    ${call(ranked[0][0])}`,
+    );
+  }
+  const rules = rulesFor(traits);
+  const text = lines.map((l) =>
+    l.replace(/\[([^\]]*)\]\.contains_text\(at\)/, (_, list: string) =>
+      list
+        .split(", ")
+        .map((r) => `at == ${r}`)
+        .join(" || "),
+    ),
+  );
+  return file(namespace, [
+    "/// Where the service is in the caller's region.",
+    "pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } {",
+    ...(text.length > 1 ? ["    let at = aws.current_region()"] : []),
+    ...text,
+    "}",
+    ...(rules
+      ? [
+          "",
+          "/// Where a call goes, by what it names: the service's own rules.",
+          "pub fn endpoint_for(params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput } {",
+          `    ${wrapped(aws, `aws.endpoint_by(${str(aws.signing)}, RULES, params)?`)}`,
+          "}",
+          "",
+          "/// AWS's rules for this service's endpoints.",
+          `priv const RULES: str = ${str(rules)}`,
+        ]
+      : []),
+  ]);
+};
+
+/** The compiler gives up deriving `Eq` for an enum of about a thousand variants. */
+const DERIVE_LIMIT = 400;
+
+/** The cases of a union one function reads. Blood 0.0.19 can't build one that reads 500. */
+const READ_LIMIT = 200;
+
+/** More types than this that all hold each other are a knot. */
+const KNOT_LIMIT = 8;
+
+/** The knot each shape is in: Tarjan's components, those with more than `limit` named types. */
+const knotsOf = (shapes: ShapeMap, limit: number): Map<string, number> => {
+  const index = new Map<string, number>();
+  const low = new Map<string, number>();
+  const stack: string[] = [];
+  const on = new Set<string>();
+  const out = new Map<string, number>();
+  for (const root of Object.keys(shapes)) {
+    if (index.has(root)) continue;
+    const work: Array<{ id: string; deps: string[]; at: number }> = [];
+    const enter = (id: string): void => {
+      index.set(id, index.size);
+      low.set(id, index.get(id)!);
+      stack.push(id);
+      on.add(id);
+      work.push({ id, deps: shapeDeps(shapes[id]).filter((d) => shapes[d]), at: 0 });
+    };
+    enter(root);
+    while (work.length) {
+      const top = work[work.length - 1];
+      if (top.at < top.deps.length) {
+        const next = top.deps[top.at++];
+        if (!index.has(next)) enter(next);
+        else if (on.has(next)) low.set(top.id, Math.min(low.get(top.id)!, index.get(next)!));
+        continue;
+      }
+      work.pop();
+      const above = work[work.length - 1];
+      if (above) low.set(above.id, Math.min(low.get(above.id)!, low.get(top.id)!));
+      if (low.get(top.id) !== index.get(top.id)) continue;
+      const component = stack.splice(stack.indexOf(top.id));
+      for (const id of component) on.delete(id);
+      const types = component.filter((id) => ["structure", "union"].includes(shapes[id].type));
+      if (types.length > limit) for (const id of component) out.set(id, index.get(top.id)!);
+    }
+  }
+  return out;
+};
+
+/** Compile one patched Smithy model into the Blood sources of its service. */
+export const generateBlood = (model: any, target: BloodTarget): BloodService => {
+  const shapes: ShapeMap = model.shapes;
+  const omitted: Omission[] = [];
+  const q = (name: string): string => `${target.root}.${name}`;
+  const serviceTiers = tiersOf(target.serviceErrors);
+  const serviceTraits: Traits =
+    (Object.values(shapes) as any[]).find((s) => s?.type === "service")?.traits ?? {};
+  let aws: AwsService | undefined;
+  /** Why no operation of the service can be generated, if there is a reason. */
+  let blocked: string | undefined = target.blocked;
+  try {
+    aws = awsService(shapes);
+    for (const key of ["host", "tokenExchange", "audienceByHost"]) {
+      if (has(serviceTraits, key))
+        refuse("a data plane on its own host, with its own token audience");
+    }
+  } catch (e) {
+    if (!(e instanceof Unsupported)) throw e;
+    blocked = e.message;
+  }
+  const xml =
+    aws?.protocol === "awsQuery" || aws?.protocol === "ec2Query" || aws?.protocol === "restXml";
+  /** Proto3 JSON leaves out a member that holds its default. */
+  const proto3 = has(model.metadata, "proto3Json");
+  const ownEndpoint: string | undefined = blocked
+    ? undefined
+    : aws
+      ? awsEndpoint(target.namespace, shapes, aws)
+      : target.endpoint;
+
+  // A stream's exceptions arrive as failures, not as events.
+  for (const s of Object.values<any>(shapes)) {
+    if (!aws || s?.type !== "union" || !has(s.traits, "streaming")) continue;
+    s.members = Object.fromEntries(
+      Object.entries<any>(s.members).filter(([, m]) => !has(shapes[m.target]?.traits, "error")),
+    );
+  }
+
+  const all = collectOperations(shapes);
+  const ns = modelNamespace(all, shapes, target.namespace);
+  const io = new Map(all.map((op) => [op.id, ensureNamedIo(shapes, op, ns)] as const));
+
+  // ---- Names of shapes ----
+  const typeNames = new Names(TAKEN);
+  const typeNameOf = new Map<string, string>();
+  const typeName = (id: string): string => {
+    let name = typeNameOf.get(id);
+    if (name === undefined) {
+      const base = local(id).replace(
+        /[^A-Za-z0-9]+(.)?/g,
+        (_, c?: string) => c?.toUpperCase() ?? "",
+      );
+      const upper = upperFirst(base);
+      const full = /^[A-Za-z]/.test(upper) ? upper : `T${upper}`;
+      // Blood takes 128 bytes. The end of a nested name says more than its middle.
+      const legal = full.length > 100 ? `${full.slice(0, 40)}${full.slice(-55)}` : full;
+      name = typeNames.take(TAKEN.has(legal) ? `${legal}Shape` : legal);
+      typeNameOf.set(id, name);
+    }
+    return name;
+  };
+  // Operations' inputs, outputs and errors first, so they keep their plain names.
+  for (const op of all) {
+    const { input, output } = io.get(op.id)!;
+    for (const id of [input, output, ...(op.def.errors ?? []).map((e: any) => e.target)]) {
+      if (shapes[id]) typeName(id);
+    }
+  }
+
+  // ---- Recursion: a type that holds itself directly goes through a box ----
+  const held = (id: string): string[] => {
+    const def = shapes[id];
+    return def?.type === "structure" || def?.type === "union"
+      ? Object.values<any>(def.members ?? {}).map((m) => m.target)
+      : [];
+  };
+  const reachesCache = new Map<string, Set<string>>();
+  const reaches = (from: string): Set<string> => {
+    let seen = reachesCache.get(from);
+    if (seen === undefined) {
+      seen = new Set<string>();
+      const stack = held(from);
+      while (stack.length) {
+        const id = stack.pop()!;
+        if (seen.has(id) || !shapes[id]) continue;
+        seen.add(id);
+        stack.push(...held(id));
+      }
+      reachesCache.set(from, seen);
+    }
+    return seen;
+  };
+  const boxed = (owner: string, id: string): boolean =>
+    (shapes[id]?.type === "structure" || shapes[id]?.type === "union") && reaches(id).has(owner);
+
+  // Blood's checker walks every path through a knot of types that hold each
+  // other, which never ends for a few dozen (a GraphQL filter). Inside a big
+  // knot one type holds another as its JSON.
+  const knots = knotsOf(shapes, KNOT_LIMIT);
+  const knotted = (owner: string, id: string): boolean =>
+    (shapes[id]?.type === "structure" || shapes[id]?.type === "union") &&
+    knots.has(id) &&
+    knots.get(id) === knots.get(owner);
+  /** `type`, which is `id`, as `owner` holds it. */
+  const holding = (owner: string, id: string, type: string): string =>
+    knotted(owner, id)
+      ? `distilled.Encoded<${type}>`
+      : boxed(owner, id)
+        ? `distilled.Boxed<${type}>`
+        : type;
+
+  // ---- Types ----
+  /** Whether a member of this type is a stream of events. */
+  const isEvents = (id: string): boolean =>
+    aws !== undefined && shapes[id]?.type === "union" && has(shapes[id].traits, "streaming");
+  const typeRef = (id: string): string => {
+    switch (id) {
+      case "smithy.api#String":
+        return "str";
+      case "smithy.api#Integer":
+      case "smithy.api#Long":
+      case "smithy.api#Short":
+      case "smithy.api#Byte":
+      case "smithy.api#PrimitiveInteger":
+      case "smithy.api#PrimitiveLong":
+        return "i64";
+      case "smithy.api#Double":
+      case "smithy.api#Float":
+        return "f64";
+      case "smithy.api#Boolean":
+      case "smithy.api#PrimitiveBoolean":
+        return "bool";
+      case "smithy.api#BigInteger":
+      case "smithy.api#BigDecimal":
+        return "std.json.Number";
+      case "smithy.api#Document":
+      case "smithy.api#Unit":
+        return "std.json.Value";
+      case "smithy.api#Timestamp":
+        return aws && !xml ? "f64" : "str";
+      case "smithy.api#Blob":
+        return aws || proto3 || target.grpc ? "distilled.Blob" : "Vec<u8>";
+    }
+    const def = shapes[id];
+    if (isEvents(id)) return `Vec<${typeName(id)}>`;
+    if (def && has(def.traits, "sensitive") && def.type === "string") return "distilled.Secret";
+    const element = (m: any): string => {
+      const type =
+        has(m.traits, "sensitive") && typeRef(m.target) === "str"
+          ? "distilled.Secret"
+          : holding(id, m.target, typeRef(m.target));
+      return has(m.traits, "nullable") ? `Option<${type}>` : type;
+    };
+    switch (def?.type) {
+      case "structure":
+      case "enum":
+      case "union":
+        return typeName(id);
+      case "list":
+      case "set":
+        return `Vec<${element(def.member)}>`;
+      case "map":
+        return `Map<str, ${element(def.value)}>`;
+      case "string":
+        return "str";
+      case "timestamp":
+        return aws && !xml && def.traits?.["smithy.api#timestampFormat"] === undefined
+          ? "f64"
+          : "str";
+      case "integer":
+      case "long":
+      case "short":
+      case "byte":
+      case "intEnum":
+        return "i64";
+      case "double":
+      case "float":
+        return "f64";
+      case "boolean":
+        return "bool";
+      case "document":
+        return "std.json.Value";
+      case "blob":
+        return aws ? "distilled.Blob" : "Vec<u8>";
+      case "bigInteger":
+      case "bigDecimal":
+        return "std.json.Number";
+    }
+    return refuse(`no type for ${local(id)} (${def?.type ?? "missing shape"})`);
+  };
+
+  const inputs = new Set([...io.values()].map((x) => x.input));
+  const fromInputs = reachableFrom(shapes, inputs);
+  const fromOutputs = reachableFrom(
+    shapes,
+    [...io.values()].map((x) => x.output),
+  );
+
+  /** Inputs that other shapes also hold, which need a JSON form of their own. */
+  const nested = new Set<string>();
+  for (const { output } of io.values()) nested.add(output);
+  for (const id of reachableFrom(
+    shapes,
+    [...io.values()].flatMap((x) => [x.input, x.output]),
+  )) {
+    const def = shapes[id];
+    for (const m of [
+      ...Object.values<any>(def.members ?? {}),
+      ...[def.member, def.key, def.value].filter(Boolean),
+    ]) {
+      if (!has(m.traits, "spread")) nested.add(m.target);
+    }
+  }
+
+  const fieldCache = new Map<string, Field[]>();
+  const fieldsOf = (id: string): Field[] => {
+    const cached = fieldCache.get(id);
+    if (cached) return cached;
+    const names = new Names();
+    const out: Field[] = [];
+    const add = (owner: string, member: string, m: any): void => {
+      const traits: Traits = m.traits ?? {};
+      for (const key of Object.keys(traits)) {
+        const name = key.slice(key.indexOf("#") + 1);
+        if (!INERT.has(name) && !HANDLED.has(name)) refuse(`the member trait ${key}`);
+      }
+      if (has(traits, "spread")) {
+        const taken = new Set(Object.keys(shapes[owner].members));
+        for (const [inner, im] of Object.entries<any>(shapes[m.target]?.members ?? {})) {
+          if (!taken.has(inner)) add(m.target, inner, im);
+        }
+        return;
+      }
+      const required = has(traits, "required");
+      const nullable = has(traits, "nullable");
+      const isOutput = !fromInputs.has(owner);
+      const binding: Binding =
+        nested.has(owner) && !inputs.has(owner) && has(traits, "httpQuery")
+          ? // What an output says of a query says nothing.
+            "body"
+          : // An RPC protocol of AWS's sends every member in the body.
+            aws && !aws.protocol.startsWith("rest")
+            ? "body"
+            : has(traits, "httpLabel")
+              ? "label"
+              : has(traits, "httpQuery", "deepQuery")
+                ? "query"
+                : has(traits, "httpPrefixHeaders")
+                  ? "prefix"
+                  : has(traits, "httpQueryParams")
+                    ? "params"
+                    : has(traits, "httpResponseCode")
+                      ? "code"
+                      : has(traits, "hostLabel") && !aws
+                        ? refuse("a label in the host")
+                        : has(traits, "httpHeader")
+                          ? "header"
+                          : has(
+                                traits,
+                                "httpPayload",
+                                "rawResponse",
+                                "envelopePayload",
+                                "binaryResponseBody",
+                              )
+                            ? "payload"
+                            : has(traits, "formDataFile")
+                              ? "file"
+                              : "body";
+      const format = traits["smithy.api#timestampFormat"];
+      const isTime = m.target === "smithy.api#Timestamp" || shapes[m.target]?.type === "timestamp";
+      const natural = typeRef(m.target);
+      const base =
+        isTime && (binding !== "body" || (format !== undefined && format !== "epoch-seconds"))
+          ? "str"
+          : aws && binding === "payload" && natural === "distilled.Blob"
+            ? "Vec<u8>"
+            : natural;
+      const type = has(traits, "console")
+        ? `${target.root}.ConsoleLocation`
+        : has(traits, "sensitive") && base === "str"
+          ? "distilled.Secret"
+          : binding === "file"
+            ? "distilled.File"
+            : holding(owner, m.target, base);
+      const deep = traitOf(traits, "deepQuery");
+      out.push({
+        member,
+        name: names.take(ident(member)),
+        wire:
+          xml && binding === "body"
+            ? aws!.protocol === "ec2Query" && fromInputs.has(owner)
+              ? (traitOf(traits, "ec2QueryName") ??
+                upperFirst(traitOf(traits, "xmlName") ?? member))
+              : `${has(traits, "xmlAttribute") ? "@_" : ""}${traitOf(traits, "xmlName") ?? member}`
+            : typeof deep === "string" && deep
+              ? deep
+              : smithyWireName(
+                  traits,
+                  member,
+                  binding === "label" || binding === "query" || binding === "header"
+                    ? binding
+                    : "other",
+                ),
+        target: m.target,
+        traits,
+        required,
+        inner: type,
+        // Left out, null and a value differ only in what a caller sends; a
+        // reader gets `.None` for both of the first two. A response header can
+        // always be missing.
+        kind:
+          required && !nullable && !(isOutput && (binding === "header" || binding === "code"))
+            ? "plain"
+            : !required && nullable && !isOutput && binding === "body"
+              ? "patch"
+              : "option",
+        binding,
+        doc: traits["smithy.api#documentation"],
+      });
+    };
+    if (!shapes[id]) refuse(`the shape ${local(id)} is missing`);
+    for (const [member, m] of Object.entries<any>(shapes[id].members ?? {})) add(id, member, m);
+    // Two members of one wire name are one field: the first keeps it.
+    const wires = new Set<string>();
+    const kept = out.filter((f) => {
+      if (f.binding !== "body") return true;
+      if (wires.has(f.wire)) return false;
+      wires.add(f.wire);
+      return true;
+    });
+    fieldCache.set(id, kept);
+    return kept;
+  };
+
+  const writeField = (f: Field, value: string): string =>
+    f.kind === "patch"
+      ? `w.field_patch(${str(f.wire)}, ${value})`
+      : f.kind === "option" && !f.required
+        ? `w.field_opt(${str(f.wire)}, ${value})`
+        : `w.field(${str(f.wire)}, ${value})`;
+
+  const hasBytes = (type: string): boolean => type.includes("Vec<u8>") || type === "distilled.File";
+
+  /** The default proto3 leaves out of JSON, as a field initializer. */
+  const zeroOf = (f: Field): string => {
+    if (!has(f.traits, "default")) return "";
+    const zero = traitOf(f.traits, "default");
+    if (f.inner === "str") return ` = ${str(String(zero ?? ""))}`;
+    if (f.inner === "i64") return ` = ${Number(zero ?? 0)}`;
+    if (f.inner === "f64") return ` = ${Number(zero ?? 0).toFixed(1)}`;
+    if (f.inner === "bool") return ` = ${zero === true}`;
+    if (f.inner.startsWith("Vec<")) return " = []";
+    if (f.inner.startsWith("Map<")) return " = Map.new()";
+    if (shapes[f.target]?.type === "enum")
+      return ` = ${f.inner}.from_str(${str(String(zero ?? ""))})`;
+    return "";
+  };
+
+  // ---- XML and form encodings (AWS) ----
+
+  /** How a list or map member is spelled: its item, or its entry, key and value names. */
+  const spelling = (
+    f: Field,
+  ):
+    | { item: string; element: string }
+    | { entry: string; key: string; value: string; element: string }
+    | undefined => {
+    const def = shapes[f.target];
+    const flat = has(f.traits, "xmlFlattened");
+    if (def?.type === "list" || def?.type === "set") {
+      const inner = shapes[def.member.target];
+      if (inner?.type === "list" || inner?.type === "map") refuse("a list of lists in XML");
+      return {
+        item: flat ? "" : (traitOf(def.member.traits, "xmlName") ?? "member"),
+        element: f.inner.replace(/^Vec<(.*)>$/, "$1"),
+      };
+    }
+    if (def?.type === "map") {
+      const inner = shapes[def.value.target];
+      if (inner?.type === "list" || inner?.type === "map") refuse("a map of lists in XML");
+      return {
+        entry: flat ? "" : "entry",
+        key: traitOf(def.key.traits, "xmlName") ?? "key",
+        value: traitOf(def.value.traits, "xmlName") ?? "value",
+        element: f.inner.replace(/^Map<str, (.*)>$/, "$1"),
+      };
+    }
+    return undefined;
+  };
+  const readXml = (f: Field): string => {
+    const w = str(f.wire);
+    const s = spelling(f);
+    if (s === undefined) {
+      return f.kind === "plain"
+        ? `aws.read_need<${f.inner}>(v, ${w})?`
+        : `aws.read_opt<${f.inner}>(v, ${w})?`;
+    }
+    const read =
+      "item" in s
+        ? `aws.read_list<${s.element}>(v, ${w}, ${str(s.item)})?`
+        : `aws.read_map<${s.element}>(v, ${w}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)})?`;
+    return f.kind === "plain" ? `${read} ?? ${"item" in s ? "[]" : "Map.new()"}` : read;
+  };
+  /** Statements that write `value` with `each`. */
+  const given = (f: Field, base: string, each: (value: string) => string): string =>
+    f.kind === "plain"
+      ? each(`${base}.${f.name}`)
+      : `if ${base}.${f.name} is .Some(v) { ${each("v")} }`;
+  const writeXml = (f: Field, base: string): string =>
+    given(f, base, (value) => writeValue(f, value));
+  const writeValue = (f: Field, value: string): string => {
+    const s = spelling(f);
+    const w = str(f.wire);
+    if (s === undefined) return `aws.write<${f.inner}>(mut out, ${w}, ${value})`;
+    return "item" in s
+      ? `aws.write_list<${s.element}>(mut out, ${w}, ${str(s.item)}, ${value})`
+      : `aws.write_map<${s.element}>(mut out, ${w}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)}, ${value})`;
+  };
+  const pushQuery = (f: Field, base: string, prefix: string): string =>
+    given(f, base, (value) => pushValue(f, value, prefix));
+  const pushValue = (f: Field, value: string, prefix: string): string => {
+    const s = spelling(f);
+    const name = prefix === "" ? str(f.wire) : `aws.under(${prefix}, ${str(f.wire)})`;
+    if (s === undefined) return `aws.Query.push<${f.inner}>(${value}, ${name}, mut out)`;
+    const ec2 = aws!.protocol === "ec2Query";
+    return "item" in s
+      ? `aws.push_list<${s.element}>(${value}, ${name}, ${str(ec2 ? "" : s.item)}, ${!ec2}, mut out)`
+      : `aws.push_map<${s.element}>(${value}, ${name}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)}, mut out)`;
+  };
+  /** A type's traits for the service's encoding, in place of JSON. */
+  const xmlImpls = (id: string, fields: readonly Field[]): string[] => {
+    const name = typeName(id);
+    const out: string[] = [];
+    const inBody = fields.filter((f) => f.binding === "body");
+    if (fromInputs.has(id) && nested.has(id)) {
+      out.push(
+        ...(aws!.protocol === "restXml"
+          ? [
+              `impl aws.ToXml for ${name} {`,
+              "    fn write(x: Self, mut out: str) {",
+              // Attributes go in the tag, which whoever writes this type opens.
+              ...inBody
+                .filter((f) => has(f.traits, "xmlAttribute"))
+                .map((f) =>
+                  given(
+                    f,
+                    "x",
+                    (v) => `aws.write_attribute(mut out, ${str(f.wire.slice(2))}, ${text(f, v)})`,
+                  ),
+                )
+                .map((l) => `        ${l}`),
+              ...inBody
+                .filter((f) => !has(f.traits, "xmlAttribute"))
+                .map((f) => `        ${writeXml(f, "x")}`),
+            ]
+          : [
+              `impl aws.Query for ${name} {`,
+              "    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {",
+              ...inBody.map((f) => `        ${pushQuery(f, "x", "name")}`),
+            ]),
+        "    }",
+        "}",
+        "",
+      );
+    }
+    // A type whose body is one member is read as that member.
+    if (fromOutputs.has(id) && !fields.some((f) => f.binding === "payload")) {
+      out.push(
+        `impl aws.FromXml for ${name} {`,
+        "    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {",
+        `        ${name} {`,
+        ...inBody.map((f) => `            ${f.name}: ${readXml(f)},`),
+        "        }",
+        "    }",
+        "}",
+        "",
+      );
+    }
+    return out;
+  };
+  const xmlText = (name: string, write: string, read: string, id: string): string[] => [
+    ...(fromInputs.has(id)
+      ? aws!.protocol === "restXml"
+        ? [`impl aws.ToXml for ${name} { fn write(x: Self, mut out: str) { ${write} } }`, ""]
+        : [
+            `impl aws.Query for ${name} { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }`,
+            "",
+          ]
+      : []),
+    ...(fromOutputs.has(id)
+      ? [
+          `impl aws.FromXml for ${name} { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ${read} } }`,
+          "",
+        ]
+      : []),
+  ];
+
+  const emitStruct = (id: string): string[] => {
+    const name = typeName(id);
+    const def = shapes[id];
+    const fields = fieldsOf(id);
+    const plainInput = inputs.has(id) && !nested.has(id);
+    const open = has(def.traits, "additionalProperties");
+    const extraName = fields.some((f) => f.name === "extra") ? "additional_properties" : "extra";
+    // Blood's JSON derive runs out of compile-time steps on a wide struct.
+    const manual =
+      !plainInput && (open || fields.length > 40 || fields.some((f) => f.kind === "patch"));
+    const lines = [...doc(def.traits?.["smithy.api#documentation"])];
+    const derive = !plainInput && !manual && !xml;
+    if (derive) lines.push("@derive(std.Json)");
+    lines.push(`pub struct ${name} {`);
+    for (const f of fields) {
+      lines.push(...doc(f.doc, "    "));
+      const attrs: string[] = [];
+      // A header is not in the body, but the JSON names of a type must differ.
+      const key =
+        f.binding !== "body" &&
+        fields.some((x) => x !== f && x.binding === "body" && x.wire === f.wire)
+          ? `header:${f.wire}`
+          : f.wire;
+      if (key === "") refuse("a JSON member without a name");
+      if (f.name !== key) attrs.push(`rename: ${str(key)}`);
+      if (f.kind !== "plain" && !(f.required && f.binding === "body"))
+        attrs.push("omit_empty: true");
+      if (derive && attrs.length) lines.push(`    @std.Json(${attrs.join(", ")})`);
+      const initial =
+        proto3 && f.kind === "plain"
+          ? zeroOf(f)
+          : f.kind === "patch"
+            ? " = .Unchanged"
+            : f.kind === "option" && !(f.required && f.binding === "body")
+              ? " = .None"
+              : "";
+      lines.push(`    pub ${f.name}: ${typeOf(f)}${initial}`);
+    }
+    if (open) {
+      lines.push(
+        "    /// The keys the API sends that this type does not declare.",
+        `    pub ${extraName}: Map<str, std.json.Value> = Map.new()`,
+      );
+    }
+    lines.push("}", "");
+    if (xml) return [...lines, ...xmlImpls(id, fields)];
+    if (!manual) return lines;
+    const known = fields.map((f) => str(f.wire)).join(" | ");
+    return [
+      ...lines,
+      ...jsonImpl(
+        name,
+        [
+          "let w = std.json.Writer.new()",
+          "w.object { w =>",
+          ...fields.map((f) => `    ${writeField(f, `x.${f.name}`)}`),
+          ...(open
+            ? [
+                `    for key in x.${extraName}.keys_view() {`,
+                `        if x.${extraName}.get_view(key) is .Some(v) { w.field(key, v) }`,
+                "    }",
+              ]
+            : []),
+          "}",
+          "std.json.put_raw_or_null(mut out, mut at, std.json.Writer.finish(move w))",
+        ],
+        [
+          "let raw = std.json.raw_value_at(bytes, mut at, depth)?",
+          "let c = std.json.Cursor.new(raw)",
+          ...(open
+            ? [
+                "let extra: Map<str, std.json.Value> = Map.new()",
+                "let rest = std.json.Cursor.new(raw)",
+                "while rest.next_field()? is .Some(f) {",
+                "    let key = f.key_str()?",
+                "    match key {",
+                ...(known ? [`        ${known} => {}`] : []),
+                "        _ => { extra.insert(key.clone(), f.value.decode<std.json.Value>()?) }",
+                "    }",
+                "}",
+              ]
+            : []),
+          `${name} {`,
+          ...fields.map((f) => {
+            const wire = str(f.wire);
+            const read =
+              f.kind === "patch"
+                ? `c.patch_field<${f.inner}>(${wire})?`
+                : f.required
+                  ? `c.field(${wire})?.decode<${typeOf(f)}>()?`
+                  : `if c.opt_field(${wire})? is .Some(v) { .Some(v.decode<${f.inner}>()?) } else { .None }`;
+            return `    ${f.name}: ${read},`;
+          }),
+          ...(open ? [`    ${extraName}: extra,`] : []),
+          "}",
+        ],
+      ),
+    ];
+  };
+
+  const enumValues = (id: string): string[] => [
+    ...new Set(
+      Object.entries<any>(shapes[id].members).map(([n, m]) =>
+        String(m.traits?.["smithy.api#enumValue"] ?? n),
+      ),
+    ),
+  ];
+
+  /** An open enum: a value the spec does not list reads as the last variant. */
+  const emitEnum = (id: string): string[] => {
+    const name = typeName(id);
+    const values = enumValues(id);
+    const names = new Names(["Self"]);
+    const variants = values.map((v) => names.take(pascal(v)));
+    const other = names.take(variants.includes("Other") ? "Unlisted" : "Other");
+    return [
+      ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+      ...(values.length > DERIVE_LIMIT ? [] : ["@derive(std.Eq)"]),
+      `pub enum ${name} {`,
+      ...variants.map((v) => `    ${v}`),
+      "    /// A value this SDK does not know.",
+      `    ${other}(str)`,
+      "}",
+      "",
+      ...(values.length > DERIVE_LIMIT
+        ? [
+            `impl std.Eq for ${name} {`,
+            `    fn eq(a: Self, b: Self) -> bool { ${name}.to_str(a) == ${name}.to_str(b) }`,
+            "}",
+            "",
+          ]
+        : []),
+      `pub fn ${name}.to_str(x: ${name}) -> str {`,
+      "    match x {",
+      ...values.map((v, i) => `        .${variants[i]} => ${str(v)}`),
+      `        .${other}(v) => v.clone()`,
+      "    }",
+      "}",
+      "",
+      `pub fn ${name}.from_str(value: str) -> ${name} {`,
+      "    match value {",
+      ...values.map((v, i) => `        ${str(v)} => .${variants[i]}`),
+      `        _ => .${other}(value.clone())`,
+      "    }",
+      "}",
+      "",
+      ...(xml
+        ? xmlText(
+            name,
+            "out.push(distilled.escape_xml(x.to_str()))",
+            `${name}.from_str(aws.FromXml.read<str>(v)?)`,
+            id,
+          )
+        : jsonImpl(
+            name,
+            ["std.Json.to_json<str>(x.to_str(), mut out, mut at)"],
+            [`${name}.from_str(std.Json.from_json_at<str>(bytes, mut at, depth)?)`],
+          )),
+    ];
+  };
+
+  /** Constant members (`type: "delay"`) that tell a union's structures apart. */
+  const discriminators = (id: string): Array<[wire: string, value: string]> =>
+    shapes[id]?.type !== "structure"
+      ? []
+      : fieldsOf(id).flatMap((f) => {
+          if (!f.required || shapes[f.target]?.type !== "enum") return [];
+          const values = enumValues(f.target);
+          return values.length === 1 ? [[f.wire, values[0]] as [string, string]] : [];
+        });
+
+  /** An AWS union: an object with one key, the member it holds. */
+  const emitTagged = (id: string): string[] => {
+    const name = typeName(id);
+    const names = new Names(["Self"]);
+    const cases = Object.entries<any>(shapes[id].members ?? {}).map(([member, m]) => {
+      const base = typeRef(m.target);
+      return {
+        wire: str(traitOf(m.traits, "jsonName") ?? member),
+        variant: names.take(pascal(member)),
+        type: holding(id, m.target, base),
+      };
+    });
+    const other = names.take(cases.some((c) => c.variant === "Other") ? "Unlisted" : "Other");
+    return [
+      ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+      `pub enum ${name} {`,
+      ...cases.map((c) => `    ${c.variant}(${c.type})`),
+      "    /// A case this SDK does not know.",
+      `    ${other}(std.json.Value)`,
+      "}",
+      "",
+      ...jsonImpl(
+        name,
+        [
+          `if x is .${other}(v) { std.Json.to_json<std.json.Value>(v, mut out, mut at); return }`,
+          "let w = std.json.Writer.new()",
+          "w.object { w =>",
+          "    match x {",
+          ...cases.map((c) => `        .${c.variant}(v) => w.field(${c.wire}, v)`),
+          `        .${other}(_) => {}`,
+          "    }",
+          "}",
+          "std.json.put_raw_or_null(mut out, mut at, std.json.Writer.finish(move w))",
+        ],
+        [
+          "let raw = std.json.raw_value_at(bytes, mut at, depth)?",
+          "let c = std.json.Cursor.new(raw)",
+          ...cases.map(
+            (c) =>
+              `if c.opt_field(${c.wire})? is .Some(v) { return .${c.variant}(v.decode<${c.type}>()?) }`,
+          ),
+          `.${other}(c.decode<std.json.Value>()?)`,
+        ],
+      ),
+    ];
+  };
+
+  /** A union of an XML service: an element that holds one child, its case. */
+  const emitXmlUnion = (id: string): string[] => {
+    const name = typeName(id);
+    const names = new Names(["Self"]);
+    const cases = Object.entries<any>(shapes[id].members ?? {}).map(([member, m]) => {
+      const inner = holding(id, m.target, typeRef(m.target));
+      const field: Field = {
+        member,
+        name: "",
+        wire: String(traitOf(m.traits, "xmlName") ?? member),
+        target: m.target,
+        traits: m.traits ?? {},
+        required: false,
+        inner,
+        kind: "option",
+        binding: "body",
+        doc: undefined,
+      };
+      return { variant: names.take(pascal(member)), field };
+    });
+    const other = names.take(cases.some((c) => c.variant === "Other") ? "Unlisted" : "Other");
+    const rest = aws!.protocol === "restXml";
+    return [
+      ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+      `pub enum ${name} {`,
+      ...cases.map((c) => `    ${c.variant}(${c.field.inner})`),
+      "    /// A case this SDK does not know.",
+      `    ${other}(std.json.Value)`,
+      "}",
+      "",
+      ...(fromInputs.has(id)
+        ? [
+            rest ? `impl aws.ToXml for ${name} {` : `impl aws.Query for ${name} {`,
+            rest
+              ? "    fn write(x: Self, mut out: str) { match x {"
+              : "    fn push(x: Self, name: str, mut out: Vec<(str, str)>) { match x {",
+            ...cases.map(
+              (c) =>
+                `        .${c.variant}(v) => ${rest ? writeValue(c.field, "v") : pushValue(c.field, "v", "name")}`,
+            ),
+            `        .${other}(_) => {}`,
+            "    } }",
+            "}",
+            "",
+          ]
+        : []),
+      ...(fromOutputs.has(id)
+        ? [
+            `impl aws.FromXml for ${name} {`,
+            "    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {",
+            ...cases.map(
+              (c) => `        if ${readXml(c.field)} is .Some(x) { return .${c.variant}(x) }`,
+            ),
+            `        .${other}(v.clone())`,
+            "    }",
+            "}",
+            "",
+          ]
+        : []),
+    ];
+  };
+
+  /** What each event of a stream carries in place of a JSON object: headers, or a whole payload. */
+  const eventParts = (
+    target: string,
+  ): { fields: Field[]; headers: Field[]; payload: Field | undefined } => {
+    const fields = fieldsOf(target);
+    return {
+      fields,
+      headers: fields.filter((f) => has(f.traits, "eventHeader")),
+      payload: fields.find((f) => has(f.traits, "eventPayload")),
+    };
+  };
+  const payloadKind = (f: Field): "Bytes" | "Text" | "Json" =>
+    f.inner === "distilled.Blob"
+      ? "Bytes"
+      : f.inner === "str" || f.inner === "distilled.Secret"
+        ? "Text"
+        : "Json";
+
+  /** The message an event of a request's stream is sent as. */
+  const eventMessage = (id: string): string[] => {
+    if (!isEvents(id) || !fromInputs.has(id)) return [];
+    const name = typeName(id);
+    const names = new Names(["Self"]);
+    const cases = Object.entries<any>(shapes[id].members ?? {}).map(([member, m]) => {
+      const { headers, payload } = eventParts(m.target);
+      const variant = names.take(pascal(member));
+      const lines = ["        let headers: Vec<(str, distilled.EventHeader)> = []"];
+      for (const h of headers) {
+        const as = (v: string): string =>
+          h.inner === "bool"
+            ? `.Bool(${v})`
+            : h.inner === "i64"
+              ? `if ${v} >= -2_147_483_648 && ${v} <= 2_147_483_647 { .Int(${v}) } else { .Long(${v}) }`
+              : h.inner === "f64"
+                ? `.Time((${v} * 1000.0).to_i64())`
+                : h.inner === "distilled.Blob"
+                  ? `.Bytes(${v}.bytes.clone())`
+                  : `.Text(${text(h, v)}${h.inner === "str" ? ".clone()" : ""})`;
+        lines.push(`        ${given(h, "v", (v) => `headers.push((${str(h.member)}, ${as(v)}))`)}`);
+      }
+      const kind = payload ? payloadKind(payload) : "Json";
+      const type = {
+        Bytes: "application/octet-stream",
+        Text: "text/plain",
+        Json: "application/json",
+      }[kind];
+      if (payload) {
+        lines.push(
+          "        let payload: Vec<u8> = []",
+          `        ${given(payload, "v", (v) =>
+            kind === "Bytes"
+              ? `payload = ${v}.bytes.clone()`
+              : `payload = std.bytes.of_str(${kind === "Text" ? text(payload, v) : `std.json.encode(${v})`})`,
+          )}`,
+        );
+      } else {
+        lines.push(
+          `        let payload = std.bytes.of_str(${headers.length ? `distilled.without_members(std.json.encode(v), [${headers.map((h) => str(h.wire)).join(", ")}])` : "std.json.encode(v)"})`,
+        );
+      }
+      return [
+        `    .${variant}(v) => {`,
+        ...lines,
+        `        distilled.event_message(${str(member)}, ${str(type)}, headers, move payload)`,
+        "    }",
+      ];
+    });
+    return [
+      "/// The event as the message it is sent as.",
+      `pub fn ${name}.message(x: ${name}) -> distilled.EventMessage { match x {`,
+      ...cases.flat(),
+      `    _ => distilled.event_message("", "application/json", [], [])`,
+      "} }",
+      "",
+    ];
+  };
+
+  /** An untagged union. Decoding tries the narrowest case first. */
+  const emitUnion = (id: string): string[] => {
+    if (xml) return emitXmlUnion(id);
+    if (aws) return [...emitTagged(id), ...eventMessage(id)];
+
+    const name = typeName(id);
+    const names = new Names(["Self"]);
+    const seen = new Set<string>();
+    const cases = Object.values<any>(shapes[id].members ?? {}).flatMap((m) => {
+      const base = typeRef(m.target);
+      // Two cases of one type can't be told apart, and need not be.
+      if (seen.has(base)) return [];
+      seen.add(base);
+      const def = shapes[m.target];
+      const tags = discriminators(m.target);
+      const scalar: Record<string, string> = {
+        str: "Str",
+        bool: "Bool",
+        i64: "Int",
+        f64: "Number",
+        "std.json.Number": "Decimal",
+        "Vec<u8>": "Bytes",
+      };
+      const [variant, rank]: [string, number] =
+        base === "std.json.Value"
+          ? ["Json", 9]
+          : base in scalar
+            ? // A string takes any text, so it comes after the enums.
+              [scalar[base], base === "f64" ? 4.5 : 4]
+            : def?.type === "map"
+              ? ["Map", 8]
+              : def?.type === "list" || def?.type === "set"
+                ? ["List", 5]
+                : def?.type === "structure"
+                  ? [base, tags.length ? 6 : 7]
+                  : [base, 3];
+      return [
+        {
+          type: holding(id, m.target, base),
+          variant: names.take(variant),
+          rank,
+          tags,
+          // An enum takes any string: only its own values count here.
+          values: def?.type === "enum" ? enumValues(m.target) : undefined,
+        },
+      ];
+    });
+    if (cases.length === 0) refuse(`the union ${local(id)} has no cases`);
+    const ordered = [...cases].sort((a, b) => a.rank - b.rank);
+    const lastText = ordered.filter((c) => c.values || c.type === "str").at(-1);
+    const reads = (some: typeof ordered, found: (value: string) => string): string[] =>
+      some.flatMap((c) => {
+        const read = `try { return ${found(`.${c.variant}(std.Json.from_json_at<${c.type}>(bytes, mut at, depth)?)`)} } catch { std.json.Bad { .. } => { at = start } }`;
+        const guards = [
+          ...c.tags.map(([k, v]) => `distilled.field_is(bytes, start, ${str(k)}, ${str(v)})`),
+          ...(c.values && c !== lastText
+            ? [`distilled.text_is(bytes, start, [${c.values.map(str).join(", ")}])`]
+            : []),
+        ];
+        return guards.length ? [`if ${guards.join(" && ")} {`, `    ${read}`, "}"] : [read];
+      });
+    const chunks =
+      ordered.length > READ_LIMIT
+        ? Array.from({ length: Math.ceil(ordered.length / READ_LIMIT) }, (_, i) =>
+            ordered.slice(i * READ_LIMIT, (i + 1) * READ_LIMIT),
+          )
+        : [];
+    return [
+      ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+      `pub enum ${name} {`,
+      ...cases.map((c) => `    ${c.variant}(${c.type})`),
+      "}",
+      "",
+      ...chunks.flatMap((some, i) => [
+        `priv fn ${name}.read_${i + 1}(bytes: [u8], mut at: u64, depth: u64) -> Option<${name}> {`,
+        "    let start = at",
+        ...reads(some, (value) => `.Some(${value})`).map((l) => `    ${l}`),
+        "    .None",
+        "}",
+        "",
+      ]),
+      ...jsonImpl(
+        name,
+        [
+          "match x {",
+          ...cases.map(
+            (c) => `    .${c.variant}(v) => std.Json.to_json<${c.type}>(v, mut out, mut at)`,
+          ),
+          "}",
+        ],
+        [
+          "let start = at",
+          ...(chunks.length
+            ? chunks.map(
+                (_, i) => `if ${name}.read_${i + 1}(bytes, mut at, depth) is .Some(v) { return v }`,
+              )
+            : reads(ordered, (value) => value)),
+          `fail std.json.Bad { at: start, field: .None, expected: ${str(name)}, found: .Other }`,
+        ],
+      ),
+    ];
+  };
+
+  const emitted = new Map<string, string[] | Unsupported>();
+  const emitType = (id: string): string[] | Unsupported => {
+    let lines = emitted.get(id);
+    if (lines === undefined) {
+      try {
+        const type = shapes[id].type;
+        lines =
+          type === "structure"
+            ? emitStruct(id)
+            : type === "enum"
+              ? emitEnum(id)
+              : type === "union"
+                ? emitUnion(id)
+                : (typeRef(id), []);
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+        lines = e;
+      }
+      emitted.set(id, lines);
+    }
+    return lines;
+  };
+
+  // ---- Operations' own errors ----
+  const opErrors = new Map<string, BloodServiceError>();
+  const opError = (id: string): BloodServiceError | undefined => {
+    const cached = opErrors.get(id);
+    if (cached) return cached;
+    const traits: Traits = shapes[id]?.traits ?? {};
+    const status = traits["smithy.api#httpError"];
+    /** An error carved out of another by what its message says. */
+    const synthetic = traitOf(traits, "synthetic") as
+      | { from: string; message: NonNullable<ErrorMatcher["message"]> }
+      | undefined;
+    const matchers: BloodMatcher[] =
+      aws !== undefined
+        ? synthetic
+          ? [
+              {
+                codeName: synthetic.from,
+                message: synthetic.message,
+                rank: typeof synthetic.message === "string" ? 8 : 7,
+              },
+            ]
+          : [
+              { codeName: local(id) },
+              ...[traitOf(traits, "awsQueryError")?.code, traitOf(traits, "error")?.code]
+                .filter((c): c is string => typeof c === "string" && c !== local(id))
+                .map((codeName) => ({ codeName })),
+            ]
+        : (traitOf(traits, "errorMatchers") ?? (typeof status === "number" ? [{ status }] : []));
+    if (matchers.length === 0) return undefined;
+    const categories = errorCategories(traits);
+    const throttling = categories.includes("ThrottlingError");
+    const error: BloodServiceError = {
+      name: typeName(id),
+      matchers,
+      categories,
+      throttling,
+      transient:
+        throttling || categories.some((c) => c === "RetryableError" || c === "NetworkError"),
+    };
+    opErrors.set(id, error);
+    return error;
+  };
+
+  // ---- Operations ----
+
+  const isScalar = (type: string): boolean =>
+    type === "i64" || type === "f64" || type === "bool" || type === "std.json.Number";
+
+  /** A value as text, for a label, a header or a form part. */
+  const text = (f: { readonly target: string; readonly inner: string }, value: string): string => {
+    if (f.inner === "str") return value;
+    if (f.inner === "distilled.Secret") return `"\${${value}.expose()}"`;
+    if (shapes[f.target]?.type === "enum") return `${value}.to_str()`;
+    if (f.inner === "std.json.Number") return `std.json.encode(${value})`;
+    if (target.wire?.digits && f.inner === "bool") return `"\${distilled.digit(${value})}"`;
+    if (isScalar(f.inner)) return `"\${${value}}"`;
+    return refuse(`${local(f.target)} has no text form`);
+  };
+
+  /** `use` on the member's value, when it has one. */
+  const present = (f: Field, use: (value: string) => string[]): string[] =>
+    f.kind === "plain"
+      ? use(`req.${f.name}`)
+      : [
+          `    if req.${f.name} is .${f.kind === "patch" ? "Set" : "Some"}(v) {`,
+          ...use("v").map((l) => `    ${l}`),
+          "    }",
+        ];
+
+  const functions = new Names();
+  /** Operations that hand what arrives to a function. */
+  const callbacks = new Set<string>();
+  /** Those whose callback takes bytes, which are borrowed. */
+  const downloads = new Set<string>();
+  const functionNames = new Map(
+    all.map((op) => {
+      const full = snake(local(op.id));
+      // Blood takes 128 bytes, and `_pages` or `_match` can follow.
+      const raw = full.length > 100 ? `${full.slice(0, 60)}${full.slice(-40)}` : full;
+      return [op.id, functions.take(KEYWORDS.has(raw) ? `${raw}_op` : raw)] as const;
+    }),
+  );
+
+  /** Where a type holds times and bytes, which CBOR tells from numbers and text. */
+  const marked = (id: string): { times: string[]; blobs: string[] } => {
+    const times: string[] = [];
+    const blobs: string[] = [];
+    const walk = (at: string, path: string[], inside: readonly string[]): void => {
+      const def = shapes[at];
+      if (at === "smithy.api#Timestamp" || def?.type === "timestamp") times.push(path.join("/"));
+      else if (at === "smithy.api#Blob" || def?.type === "blob") blobs.push(path.join("/"));
+      // A type that holds itself is marked two levels deep.
+      else if (def && inside.filter((x) => x === at).length < 2) {
+        const next = [...inside, at];
+        if (def.type === "structure" || def.type === "union")
+          for (const [name, m] of Object.entries<any>(def.members ?? {}))
+            walk(m.target, [...path, traitOf(m.traits, "jsonName") ?? name], next);
+        else if (def.member) walk(def.member.target, [...path, "*"], next);
+        else if (def.value) walk(def.value.target, [...path, "*"], next);
+      }
+    };
+    walk(id, [], []);
+    return { times, blobs };
+  };
+
+  const emitOperation = (op: OpEntry): string[] => {
+    const { input, output } = io.get(op.id)!;
+    const name = functionNames.get(op.id)!;
+    const traits: Traits = op.def.traits ?? {};
+    for (const key of Object.keys(traits)) {
+      const known = key.slice(key.indexOf("#") + 1);
+      if (!OPERATION_TRAITS.has(known)) refuse(`the operation trait ${key}`);
+    }
+    const action = traitOf(traits, "action") as
+      | { service: string; version: string; action: string }
+      | undefined;
+    const rpc =
+      action !== undefined ||
+      (aws !== undefined && !["restJson1", "restXml"].includes(aws.protocol));
+    const http: any = rpc
+      ? {
+          method: "POST",
+          uri:
+            aws?.protocol === "rpcv2Cbor" ? `/service/${aws.name}/operation/${local(op.id)}` : "/",
+        }
+      : (traits["smithy.api#http"] ?? refuse("no HTTP binding"));
+    for (const key of Object.keys(http))
+      if (!HTTP_KEYS.has(key)) refuse(`an HTTP binding with ${key}`);
+    const auth = traits["smithy.api#auth"];
+    const anonymous =
+      target.endpointOf?.(local(op.id), String(http.uri), http.server) === undefined &&
+      (target.anonymous === true || (Array.isArray(auth) && auth.length === 0));
+    const special = target.endpointOf?.(local(op.id), String(http.uri), http.server);
+    const at: string | undefined =
+      traitOf(traits, "baseUrl") ?? http.baseUrl ?? model.metadata?.baseUrl;
+    /** What a plain call of an operation that also streams must not ask for. */
+    const streamWhen = traitOf(traits, "streamWhen") as
+      | { input: Record<string, unknown>; items: string }
+      | undefined;
+    const fields = fieldsOf(input);
+    const paginated = traits["smithy.api#paginated"] && {
+      ...serviceTraits["smithy.api#paginated"],
+      ...traits["smithy.api#paginated"],
+    };
+    /** The member that holds the URL of the page to ask for. It is never sent. */
+    const nextLink = fields.find(
+      (f) => f.member === (http.nextLink ?? "nextLink") && f.member === paginated?.inputToken,
+    );
+    const plainName = (f: Field): string => f.name.replace(/^r#/, "");
+    const by = (b: Binding): Field[] =>
+      fields.filter(
+        (f) => f.binding === b && f !== nextLink && !special?.params.includes(plainName(f)),
+      );
+    const labels = by("label");
+    const payload = by("payload")[0];
+    const bodyFields = [...by("body"), ...by("file")];
+    // The payload stands in for the members when it is given (a Kubernetes JSON patch).
+    if (payload && bodyFields.length && payload.kind !== "option")
+      refuse("a required payload beside body members");
+    const contentType: string | undefined = http.contentType;
+    const multipart = contentType === "multipart" || by("file").length > 0;
+    const form = contentType === "form-urlencoded";
+
+    // ---- Path ----
+    const body: string[] = [];
+    const [path, fixedQuery] = String(http.uri).split("?");
+    const parts = path.split(/\{([^}]+)\}/);
+    body.push(`    let target: str = ${str(parts[0])}`);
+    for (let i = 1; i < parts.length; i += 2) {
+      // Smithy's `{key+}` and a URI template's `{+name}` both keep the slashes.
+      const greedy = /^\+|\+$/.test(parts[i]);
+      const label = parts[i].replace(/^\+|\+$/g, "");
+      const f =
+        labels.find((l) => l.member === label || l.wire === label) ??
+        refuse(`no member for the label ${label}`);
+      const push = (value: string): string =>
+        `    distilled.push_${greedy ? "greedy_" : ""}label(mut target, ${str(f.member)}, ${text(f, value)}${f.required ? "" : ", true"})?`;
+      body.push(...present(f, (v) => [push(v)]));
+      if (parts[i + 1]) body.push(`    target.push(${str(parts[i + 1])})`);
+    }
+    if (fixedQuery) body.push(`    target.push(${str(`?${fixedQuery}`)})`);
+
+    // ---- Query ----
+    const restli = has(shapes[op.id]?.traits, "restliMethod") || target.root === "linkedin";
+    for (const f of by("query")) {
+      if (restli) {
+        body.push(
+          ...present(f, (v) => [
+            `    linkedin.push_query(mut target, ${str(f.wire)}, distilled.to_value(${v}))`,
+          ]),
+        );
+        continue;
+      }
+      const def = shapes[f.target];
+      const element = def?.type === "list" || def?.type === "set" ? def.member.target : undefined;
+      const wire = str(f.wire);
+      const push = (value: string): string =>
+        `    distilled.push_query(mut target, ${wire}, ${value})`;
+      const simple = (id: string): boolean => {
+        const type = typeRef(id);
+        if (type === "distilled.Secret") return true;
+        return type === "str" || isScalar(type) || shapes[id]?.type === "enum";
+      };
+      body.push(
+        ...present(f, (value) => {
+          if (element === undefined && (f.inner === "distilled.Secret" || simple(f.target))) {
+            return [push(text(f, value))];
+          }
+          if (target.wire?.jsonQuery && !has(f.traits, "commaDelimited")) {
+            return [push(`std.json.encode(${value})`)];
+          }
+          if (target.wire?.brackets) {
+            return [
+              `    distilled.push_query_value(mut target, ${wire}, distilled.to_value(${value}), .Brackets)`,
+            ];
+          }
+          if (element !== undefined && simple(element)) {
+            // An item that can be null is sent only when it is not.
+            const maybe = has(def.member.traits, "nullable");
+            const each = (use: (item: string) => string): string =>
+              maybe
+                ? `    for item in ${value} { if item is .Some(i) { ${use("i")} } }`
+                : `    for item in ${value} { ${use("item")} }`;
+            const as = (item: string): string =>
+              text({ target: element, inner: typeRef(element) }, item);
+            return has(f.traits, "commaDelimited") || target.wire?.flat
+              ? [
+                  "    let parts: Vec<str> = []",
+                  each(
+                    (item) =>
+                      `parts.push(${as(item)}${typeRef(element) === "str" ? ".clone()" : ""})`,
+                  ),
+                  `    if parts.len() > 0 { distilled.push_query(mut target, ${wire}, std.text.join(parts, ",")) }`,
+                ]
+              : [each((item) => push(as(item)).trim())];
+          }
+          if (target.wire?.flat) return [push(`distilled.flat_text(distilled.to_value(${value}))`)];
+          const base = has(f.traits, "queryParams") ? '""' : wire;
+          const style = has(f.traits, "deepObject") ? ".Brackets" : ".Dotted";
+          return [
+            `    distilled.push_query_value(mut target, ${base}, distilled.to_value(${value}), ${style})`,
+          ];
+        }),
+      );
+    }
+
+    if (http.apiVersion !== undefined) {
+      body.push(
+        `    distilled.push_query(mut target, "api-version", ${str(String(http.apiVersion))})`,
+      );
+    }
+    for (const f of by("params")) {
+      if (f.inner === "Map<str, Vec<str>>") {
+        body.push(
+          ...present(f, (v) => [
+            `    for key in ${v}.keys_view() {`,
+            `        if ${v}.get_view(key) is .Some(values) { for i in 0..values.len() { distilled.push_query(mut target, key, values[i]) } }`,
+            "    }",
+          ]),
+        );
+        continue;
+      }
+      if (f.inner !== "Map<str, str>") refuse(`query parameters of type ${f.inner}`);
+      body.push(
+        ...present(f, (v) => [
+          `    for key in ${v}.keys_view() {`,
+          `        if ${v}.get_view(key) is .Some(value) { distilled.push_query(mut target, key, value) }`,
+          "    }",
+        ]),
+      );
+    }
+
+    // ---- Host ----
+    const hostLines: string[] = [];
+    const prefix: string | undefined = traits["smithy.api#endpoint"]?.hostPrefix;
+    if (prefix) {
+      const pieces = prefix.split(/\{([^}]+)\}/);
+      hostLines.push(`    let prefix: str = ${str(pieces[0])}`);
+      for (let i = 1; i < pieces.length; i += 2) {
+        const f =
+          fields.find((x) => x.member === pieces[i]) ??
+          refuse(`no member for the host label ${pieces[i]}`);
+        hostLines.push(
+          ...present(f, (v) => [
+            `    distilled.check_host_label(${str(f.member)}, ${v})?`,
+            `    prefix.push(${v})`,
+          ]),
+        );
+        if (pieces[i + 1]) hostLines.push(`    prefix.push(${str(pieces[i + 1])})`);
+      }
+      hostLines.push("    distilled.prefix_host(mut to, prefix)");
+    }
+
+    // The whole base URL of an operation served elsewhere, `https://{stream_id}.example.com`.
+    const host: unknown = traitOf(traits, "host");
+    if (typeof host === "string") {
+      const pieces = host.split(/\{([^}]+)\}/);
+      hostLines.push(`    let base: str = ${str(pieces[0])}`);
+      for (let i = 1; i < pieces.length; i += 2) {
+        const f = labels.find((l) => l.wire === pieces[i] || l.member === pieces[i]);
+        if (!f?.required) return refuse(`no required member for the host label ${pieces[i]}`);
+        hostLines.push(
+          `    distilled.check_host_label(${str(f.member)}, req.${f.name})?`,
+          `    base.push(req.${f.name})`,
+          `    base.push(${str(pieces[i + 1])})`,
+        );
+      }
+      hostLines.push("    to.base_url = move base");
+    } else if (host !== undefined) refuse("a host that is not a URL");
+
+    // ---- Headers ----
+    const headerLines: string[] = [];
+    if (action) {
+      headerLines.push(
+        `    headers.push(("X-TC-Action", ${str(action.action)}))`,
+        `    headers.push(("X-TC-Version", ${str(action.version)}))`,
+      );
+    }
+    if (aws?.protocol.startsWith("awsJson")) {
+      headerLines.push(`    headers.push(("X-Amz-Target", ${str(`${aws.name}.${local(op.id)}`)}))`);
+      if (aws.queryCompatible) headerLines.push('    headers.push(("x-amzn-query-mode", "true"))');
+    }
+    if (has(traits, "restliMethod")) {
+      headerLines.push(
+        `    headers.push(("X-RestLi-Method", ${str(String(traitOf(traits, "restliMethod")))}))`,
+      );
+    }
+    for (const f of by("prefix")) {
+      if (f.inner !== "Map<str, str>") refuse(`prefixed headers of type ${f.inner}`);
+      const start = str(String(traitOf(f.traits, "httpPrefixHeaders")));
+      headerLines.push(
+        ...present(f, (v) => [
+          `    for key in ${v}.keys_view() {`,
+          `        if ${v}.get_view(key) is .Some(value) { headers.push(("\${${start.length > 2 ? start : '""'}}$key", "$value")) }`,
+          "    }",
+        ]),
+      );
+    }
+    let random = false;
+    let ownContentType = false;
+    for (const f of by("header")) {
+      const wire = str(f.wire);
+      if (f.wire.toLowerCase() === "content-type") ownContentType = true;
+      const def = shapes[f.target];
+      if (has(f.traits, "idempotencyToken") && f.kind !== "plain" && f.inner === "str") {
+        random = true;
+        headerLines.push(`    headers.push((${wire}, distilled.idempotency_key(req.${f.name})?))`);
+        continue;
+      }
+      headerLines.push(
+        ...present(f, (v) => {
+          if (has(f.traits, "jsonHeader"))
+            return [`    headers.push((${wire}, std.json.encode(${v})))`];
+          if (def?.type === "list" || def?.type === "set") {
+            const inner = typeRef(def.member.target);
+            const item = text({ target: def.member.target, inner }, "item");
+            return [
+              "    let parts: Vec<str> = []",
+              `    for item in ${v} { parts.push(${item}${inner === "str" ? ".clone()" : ""}) }`,
+              `    headers.push((${wire}, std.text.join(parts, "${aws ? ", " : ","}")))`,
+            ];
+          }
+          const own =
+            f.inner === "str" ? ".clone()" : f.inner === "distilled.Secret" ? ".clone()" : "";
+          return [`    headers.push((${wire}, ${text(f, v)}${own}))`];
+        }),
+      );
+    }
+
+    // ---- Body ----
+    const bodyless = ["GET", "HEAD"].includes(http.method);
+    const bodyLines: string[] = [];
+    let bodyExpr = "";
+    const mediaType: string | undefined =
+      http.bodyMediaType ?? (contentType && !multipart && !form ? contentType : undefined);
+    const say = (type: string): void => {
+      if (!ownContentType) headerLines.push(`    headers.push(("Content-Type", ${type}))`);
+    };
+    if (aws?.protocol === "awsQuery" || aws?.protocol === "ec2Query") {
+      say('"application/x-www-form-urlencoded"');
+      bodyLines.push(
+        "    let out: Vec<(str, str)> = []",
+        ...bodyFields.map((f) => `    ${pushQuery(f, "req", "")}`),
+      );
+      bodyExpr = `aws.form(${str(local(op.id))}, ${str(aws.version)}, out)`;
+    } else if (
+      aws?.protocol === "restXml" &&
+      (bodyFields.length || (payload && payload.inner !== "Vec<u8>" && payload.inner !== "str"))
+    ) {
+      say('"application/xml"');
+      const ns = aws.xmlns ? ` xmlns="${aws.xmlns}"` : "";
+      if (payload) {
+        const root =
+          traitOf(payload.traits, "xmlName") ??
+          traitOf(shapes[payload.target].traits, "xmlName") ??
+          local(payload.target);
+        bodyLines.push(
+          '    let out: str = ""',
+          ...present(payload, (v) => [
+            `    out.push(${str(`<${root}${ns}>`)})`,
+            `    aws.ToXml.write<${payload.inner}>(${v}, mut out)`,
+            `    out.push(${str(`</${root}>`)})`,
+          ]),
+        );
+      } else {
+        const root = traitOf(shapes[input].traits, "xmlName") ?? local(input);
+        bodyLines.push(
+          `    let out: str = ${str(`<${root}${ns}>`)}`,
+          ...bodyFields.map((f) => `    ${writeXml(f, "req")}`),
+          `    out.push(${str(`</${root}>`)})`,
+        );
+      }
+      bodyExpr = "http.ClientBody.Text { data: out }";
+    } else if (multipart) {
+      random = true;
+      bodyLines.push("    let form = distilled.Multipart.new()?");
+      for (const f of payload ? refuse("a multipart payload") : bodyFields) {
+        const def = shapes[f.target];
+        bodyLines.push(
+          ...present(f, (v) => {
+            if (f.inner === "distilled.File") return [`    form.push_file(${str(f.wire)}, ${v})`];
+            if (f.inner === "Vec<u8>") {
+              return [
+                `    form.push_file(${str(f.wire)}, distilled.File { name: ${str(f.wire)}, data: ${v}.clone() })`,
+              ];
+            }
+            if (f.inner === "Vec<Vec<u8>>") {
+              return [
+                `    for item in ${v} { form.push_file(${str(f.wire)}, distilled.File { name: ${str(f.wire)}, data: item.clone() }) }`,
+              ];
+            }
+            const simple =
+              f.inner === "str" ||
+              f.inner === "distilled.Secret" ||
+              isScalar(f.inner) ||
+              def?.type === "enum";
+            return [
+              `    form.push(${str(f.wire)}, ${simple ? text(f, v) : `std.json.encode(${v})`})`,
+            ];
+          }),
+        );
+      }
+      bodyLines.push("    let content_type = form.content_type()");
+      headerLines.push('    headers.push(("Content-Type", content_type))');
+      bodyExpr = "distilled.Multipart.finish(move form)";
+    } else if (payload && !bodyFields.length) {
+      const bytes = payload.inner === "Vec<u8>";
+      if (isEvents(payload.target)) {
+        say('"application/vnd.amazon.eventstream"');
+        bodyLines.push(
+          "    let data: Vec<u8> = []",
+          ...present(payload, (v) => [
+            `    for event in ${v} { data.push_bytes(distilled.write_message(event.message())) }`,
+          ]),
+        );
+        bodyExpr = "http.ClientBody.Bytes { data }";
+      } else {
+        if (!bytes && hasBytes(payload.inner)) refuse("bytes inside a JSON payload");
+        if (form) {
+          say('"application/x-www-form-urlencoded"');
+          bodyLines.push(
+            '    let data: str = ""',
+            ...present(payload, (v) => [
+              `    data = distilled.form_body(distilled.to_value(${v}))`,
+            ]),
+          );
+          bodyExpr = "http.ClientBody.Text { data }";
+        } else if (bytes) {
+          if (mediaType) say(str(mediaType));
+          bodyLines.push(
+            "    let data: Vec<u8> = []",
+            ...present(payload, (v) => [`    data = ${v}.clone()`]),
+          );
+          bodyExpr = "http.ClientBody.Bytes { data }";
+        } else {
+          // Text of a declared media type is the body as it is.
+          const verbatim = payload.inner === "str" && http.bodyMediaType !== undefined;
+          if (mediaType) say(str(mediaType));
+          bodyLines.push(
+            '    let data: str = ""',
+            ...present(payload, (v) => [
+              `    data = ${verbatim ? `${v}.clone()` : `std.json.encode(${v})`}`,
+            ]),
+          );
+          const empty =
+            bodyless || verbatim || http.method === "DELETE"
+              ? "http.ClientBody.Empty"
+              : 'http.ClientBody.Json { data: "{}" }';
+          bodyExpr = `if data.len() == 0 { ${empty} } else { http.ClientBody.${verbatim ? "Text" : "Json"} { data } }`;
+        }
+      }
+    } else if (bodyFields.length) {
+      if (bodyFields.some((f) => hasBytes(f.inner))) refuse("bytes inside a JSON body");
+      const tokens = bodyFields
+        .filter(
+          (f) => has(f.traits, "idempotencyToken") && f.kind === "option" && f.inner === "str",
+        )
+        .slice(0, 1);
+      if (tokens.length) {
+        random = true;
+        bodyLines.push(`    let token = distilled.idempotency_key(req.${tokens[0].name})?`);
+      }
+      bodyLines.push(
+        "    let w = std.json.Writer.new()",
+        "    w.object { w =>",
+        ...bodyFields.map((f) =>
+          tokens.includes(f)
+            ? `        w.field_str(${str(f.wire)}, token)`
+            : target.wire?.digits && f.inner === "bool"
+              ? present(f, (v) => [`w.field(${str(f.wire)}, distilled.digit(${v}))`])
+                  .map((l) => `    ${l}`)
+                  .join("\n")
+              : `        ${writeField(f, `req.${f.name}`)}`,
+        ),
+        "    }",
+        "    let data = std.json.Writer.finish(move w)",
+        ...(payload ? present(payload, (v) => [`    data = std.json.encode(${v})`]) : []),
+      );
+      if (form) {
+        say('"application/x-www-form-urlencoded"');
+        bodyExpr = `http.ClientBody.Text { data: distilled.${target.wire?.flat ? "flat_" : ""}form_body(std.json.Value.parse(data) ?? .Null) }`;
+      } else {
+        if (mediaType) say(str(mediaType));
+        bodyExpr =
+          bodyless || http.method === "DELETE"
+            ? 'if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }'
+            : "http.ClientBody.Json { data }";
+      }
+    }
+    // A member that picks the host is still one of the body's to core, which then sends `{}`.
+    const picks = fields.some(
+      (f) => f.binding === "body" && special?.params.includes(plainName(f)),
+    );
+    if (
+      (picks || target.emptyJsonBody?.(local(op.id))) &&
+      bodyExpr === "" &&
+      !bodyless &&
+      http.method !== "DELETE"
+    )
+      bodyExpr = 'http.ClientBody.Json { data: "{}" }';
+    if (aws?.protocol === "rpcv2Cbor") {
+      const unit = [undefined, "smithy.api#Unit"].includes(op.def.input?.target);
+      if (!unit) {
+        const { times, blobs } = marked(input);
+        const types = `distilled.CborTypes { times: [${times.map(str).join(", ")}], blobs: [${blobs.map(str).join(", ")}] }`;
+        bodyExpr = `distilled.cbor_body(${bodyExpr ? "data" : '"{}"'}, ${types})`;
+        headerLines.push('    headers.push(("Content-Type", "application/cbor"))');
+      }
+      headerLines.push('    headers.push(("Smithy-Protocol", "rpc-v2-cbor"))');
+      if (aws.queryCompatible) headerLines.push('    headers.push(("x-amzn-query-mode", "true"))');
+    } else if (rpc && !xml && bodyExpr === "") bodyExpr = 'http.ClientBody.Json { data: "{}" }';
+    if (action)
+      headerLines.push('    headers.push(("Content-Type", "application/json; charset=utf-8"))');
+    if (aws?.protocol.startsWith("awsJson")) {
+      headerLines.push(
+        `    headers.push(("Content-Type", "application/x-amz-json-${aws.protocol === "awsJson1_0" ? "1.0" : "1.1"}"))`,
+      );
+    }
+    const checksum = traitOf(traits, "httpChecksum");
+    if ((checksum || has(traits, "httpChecksumRequired")) && bodyExpr !== "") {
+      const always =
+        has(traits, "httpChecksumRequired") || checksum?.requestChecksumRequired === true;
+      headerLines.push(`    distilled.push_checksum(mut headers, content, ${always})`);
+    }
+    if (typeof http.accept === "string")
+      headerLines.push(`    headers.push(("Accept", ${str(http.accept)}))`);
+    const method = upperFirst(String(http.method).toLowerCase());
+    if (!["Get", "Head", "Post", "Put", "Patch", "Delete", "Options"].includes(method))
+      refuse(`the method ${http.method}`);
+
+    // ---- Output ----
+    const out = fieldsOf(output);
+    const outBody = out.filter((f) => !["header", "code", "prefix"].includes(f.binding));
+    const outHeaders = out.filter((f) => ["header", "code", "prefix"].includes(f.binding));
+    const outPayload =
+      outBody.length === 1 && outBody[0].binding === "payload" ? outBody[0] : undefined;
+    if (!outPayload && outBody.some((f) => f.binding !== "body"))
+      if (!out.some((f) => isEvents(f.target))) refuse("a payload beside response members");
+    const streaming = traitOf(traits, "serverStreaming");
+    const events = out.find((f) => isEvents(f.target));
+    const download = outPayload?.inner === "Vec<u8>";
+    if (!download && !events && outBody.some((f) => hasBytes(f.inner)))
+      refuse("bytes inside a JSON response");
+    const reader: string[] = [];
+    let outType: string;
+    let decode: string;
+    const readHeaders = (into: string): string[] =>
+      outHeaders.map((f) => {
+        if (f.binding === "code") return `    ${into}.${f.name} = .Some(res.status.to_i64())`;
+        if (f.binding === "prefix") {
+          if (f.inner !== "Map<str, str>") refuse(`prefixed headers of type ${f.inner}`);
+          const all = `distilled.prefixed_headers(res, ${str(String(traitOf(f.traits, "httpPrefixHeaders")))})`;
+          return `    ${into}.${f.name} = ${f.kind === "plain" ? all : `.Some(${all})`}`;
+        }
+        const value = `res.header(${str(f.wire)})`;
+        if (f.inner === "str") return `    ${into}.${f.name} = ${value}`;
+        if (f.inner === "i64") return `    ${into}.${f.name} = distilled.header_int(${value})`;
+        if (f.inner === "bool")
+          return `    ${into}.${f.name} = if ${value} is .Some(h) { .Some(h == "true") } else { .None }`;
+        if (shapes[f.target]?.type === "enum") {
+          return `    ${into}.${f.name} = if ${value} is .Some(h) { .Some(${f.inner}.from_str(h)) } else { .None }`;
+        }
+        if (f.inner === "f64") return `    ${into}.${f.name} = distilled.header_float(${value})`;
+        if (f.inner === "distilled.Secret")
+          return `    ${into}.${f.name} = if ${value} is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }`;
+        if (f.inner === "std.json.Value" || shapes[f.target]?.type === "structure")
+          return `    ${into}.${f.name} = if ${value} is .Some(h) { (try std.json.decode<${f.inner}>(h)).ok() } else { .None }`;
+        return refuse(`a response header of type ${f.inner}`);
+      });
+    const steps = aws?.protocol === "awsQuery" ? [`${local(op.id)}Result`] : [];
+    const bodyOf = (type: string): string =>
+      xml && type !== "str"
+        ? has(traits, "s3UnwrappedXmlOutput")
+          ? `aws.xml_unwrapped<${type}>(res, ${str(outBody[0].wire)})`
+          : `aws.xml_body<${type}>(res, [${steps.map(str).join(", ")}])`
+        : type === "str"
+          ? "distilled.text_body(res)"
+          : `distilled.json_body<${type}>(res, mode)`;
+    if (download || events) {
+      outType = "http.ClientHeaders";
+      decode = "";
+    } else if (out.length === 0) {
+      outType = "()";
+      decode = "{ _, _ => .Ok(()) }";
+    } else if (outPayload && outHeaders.length === 0) {
+      outType = typeOf(outPayload);
+      decode = `{ res, mode => ${bodyOf(outType)} }`;
+    } else if (outHeaders.length === 0) {
+      outType = typeName(output);
+      decode = `{ res, mode => ${bodyOf(outType)} }`;
+    } else {
+      outType = typeName(output);
+      const fn = functions.take(`${name}_read`);
+      reader.push(
+        `priv fn ${fn}(res: http.ClientResponse, mode: distilled.Mode) -> Result<${outType}, http.ClientError> {`,
+        ...(outPayload
+          ? [
+              `    let body: Result<${typeOf(outPayload)}, http.ClientError> = ${bodyOf(typeOf(outPayload))}`,
+              `    let value = match move body { .Ok(v) => ${outType} { ${outPayload.name}: v }, .Err(e) => return .Err(e) }`,
+            ]
+          : outBody.length
+            ? [
+                // The headers are not in the body, so strict mode reads the body as open.
+                `    let body: Result<${outType}, http.ClientError> = ${bodyOf(outType)}`,
+                "    let value = match move body { .Ok(v) => v, .Err(e) => return .Err(e) }",
+              ]
+            : [`    let value = ${outType} {}`]),
+        ...readHeaders("value"),
+        "    .Ok(value)",
+        "}",
+        "",
+      );
+      decode = `{ res, mode => ${fn}(res, mode) }`;
+    }
+
+    // ---- Which error a failure is, decided once ----
+    const errorIds: string[] = [];
+    const own: Rule[] = [];
+    for (const { target: id } of (op.def.errors ?? []) as Array<{ target: string }>) {
+      const e = opError(id);
+      if (e === undefined || errorIds.includes(id)) continue;
+      own.push(
+        ...rulesOf(e, 1000 + errorIds.length).map((r) =>
+          target.ownFirst ? { ...r, tier: r.tier + 10 } : r,
+        ),
+      );
+      errorIds.push(id);
+    }
+    if (aws?.protocol === "restJson1") {
+      // AWS sends some failures without a code. The status tells them, when one error has it.
+      const byStatus = new Map<number, Rule[]>();
+      const say = (e: BloodServiceError, id: number, status: unknown): void => {
+        if (typeof status !== "number") return;
+        const [rule] = rulesOf({ ...e, matchers: [{ status, codeless: true, rank: 1 }] }, id);
+        byStatus.set(status, [...(byStatus.get(status) ?? []), rule]);
+      };
+      for (const [i, id] of errorIds.entries())
+        say(opError(id)!, 1000 + i, shapes[id].traits?.["smithy.api#httpError"]);
+      for (const [i, e] of target.serviceErrors.entries()) say(e, i + 1, e.status);
+      own.push(...[...byStatus.values()].flatMap((rules) => (rules.length === 1 ? rules : [])));
+    }
+    const matching: string[] = [];
+    let matchFn = q("api_match");
+    if (own.length) {
+      matchFn = functions.take(`${name}_match`);
+      const last = Math.min(...own.map((r) => r.tier));
+      const tiers = [...new Set([...own.map((r) => r.tier), ...serviceTiers])]
+        .filter((t) => t >= last)
+        .sort((a, b) => b - a);
+      matching.push(`priv fn ${matchFn}(f: distilled.Failure) -> distilled.Match {`);
+      for (const tier of tiers) {
+        for (const r of own.filter((r) => r.tier === tier)) {
+          matching.push(`    if ${r.when} { return ${r.match} }`);
+        }
+        if (serviceTiers.includes(tier) && tier !== last) {
+          matching.push(`    if ${q(`api_match_${tier}`)}(f) is .Some(m) { return m.clone() }`);
+        }
+      }
+      matching.push(`    ${q("api_match")}(f)`, "}", "");
+    }
+
+    // ---- The call ----
+    const telemetry = traitOf(traits, "operation") ?? {};
+    const attributes = [
+      `("url.template", .Str(${str(path)}))`,
+      ...labels
+        .filter((f) => f.inner === "str" && f.kind === "plain")
+        .flatMap((f) =>
+          ((traitOf(f.traits, "attributes") ?? []) as any[])
+            .filter((rule) => !rule.transform && !rule.field)
+            .map((rule) => `(${str(rule.name)}, .Str(req.${f.name}.clone()))`),
+        ),
+    ];
+    const service = serviceTraits["com.distilled.telemetry#service"];
+    const policy = traitOf(traits, "policy");
+    const override = policy
+      ? `, retry: distilled.RetryOverride { ${Object.entries(policy)
+          .map(([k, v]) => `${snake(k)}: .Some(${k === "factor" ? Number(v).toFixed(2) : v})`)
+          .join(", ")} }`
+      : "";
+    const operation = `distilled.Operation { name: ${str(telemetry.name ?? `${upperFirst(target.root)}.${local(op.id)}`)}, method: ${str(telemetry.method ?? `${upperFirst(target.root)}/${local(op.id)}`)}, system: ${str(service?.system ?? target.system)}, attributes: [${attributes.join(", ")}]${override} }`;
+    const hasHeaders = headerLines.length > 0;
+    // AWS and Tencent name none; a download or text can be of any type.
+    const accept: string =
+      aws?.protocol === "rpcv2Cbor"
+        ? "application/cbor"
+        : aws || action
+          ? ""
+          : (http.accept ?? (download || outType === "str" ? "*/*" : "application/json"));
+    const call = [
+      `method: http.Method.${method}`,
+      "target",
+      ...(hasHeaders ? ["headers"] : []),
+      ...(bodyExpr ? ["body: content"] : []),
+      ...(accept === "application/json" ? [] : [`accept: ${str(accept)}`]),
+    ].join(", ");
+    const labelled = labels.length > 0 || hostLines.some((l) => l.includes("check_host_label"));
+    /** The service's own endpoint function, or the package's. */
+    const to = (fn: string): string =>
+      ownEndpoint === undefined ? q(fn) : `${target.namespace}.${fn}`;
+    const hostOf = String(http.server ?? at ?? "").replace(/\/$/, "");
+    /** What the call says of where it goes, for a service with rules of its own. */
+    const says = aws?.rules
+      ? [
+          ...Object.entries<any>(traitOf(traits, "staticContextParams") ?? {}).map(
+            ([p, { value }]) => `    params.push((${str(p)}, ${jsonValue(value)}))`,
+          ),
+          ...fields.flatMap((f) => {
+            const p = traitOf(f.traits, "contextParam")?.name;
+            return p === undefined
+              ? []
+              : present(f, (v) => [
+                  `    params.push((${str(p)}, ${f.inner === "bool" ? `.Bool { value: ${v} }` : f.inner === "str" ? `.Str { value: ${v}.clone() }` : `distilled.to_value(${v})`}))`,
+                ]);
+          }),
+        ]
+      : [];
+    const place = says.length
+      ? `${target.namespace}.endpoint_for(params)?`
+      : special
+        ? `${special.fn}(${special.params
+            .map((p) =>
+              p === "place"
+                ? str(hostOf)
+                : `req.${(fields.find((f) => plainName(f) === p) ?? refuse(`no member ${p} to pick its host`)).name}.clone()`,
+            )
+            .join(", ")})${special.fails.length ? "?" : ""}`
+        : aws
+          ? `${target.namespace}.endpoint()`
+          : http.server !== undefined
+            ? `${to("endpoint_at")}(${str(http.server)})${target.endpointFails?.length ? "?" : ""}`
+            : action
+              ? `${to("endpoint_at")}(${str(action.service)})`
+              : at !== undefined
+                ? `${to("endpoint_at")}(${str(String(at).replace(/\/$/, ""))})${target.endpointFails?.length ? "?" : ""}`
+                : `${to("endpoint")}()${target.endpointFails?.length ? "?" : ""}`;
+    const graphql: BloodGraphQL | undefined = traitOf(traits, "graphql");
+    if (graphql) {
+      outType = graphql.result;
+      decode = `{ res, mode => distilled.json_body<${outType}>(res, mode) }`;
+    }
+    const endpointExpr = "to";
+    /** Whether the body is streamed, so that its signature leaves it out. */
+    const unsigned =
+      aws !== undefined &&
+      (has(traits, "unsignedPayload") ||
+        (payload !== undefined &&
+          has(shapes[payload.target]?.traits, "streaming") &&
+          !SIGNS_STREAMS.has(aws.sdkId)));
+    const placedLabels = labels.filter((f) => has(f.traits, "contextParam") && f.inner === "str");
+    const setup = [
+      ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
+      `    let to = ${anonymous ? `distilled.anonymous(${place})` : place}`,
+      ...(graphql ? [`    to.result_at = ${str(`/data/${graphql.field}`)}`] : []),
+      ...(unsigned ? ["    distilled.leave_body_unsigned(mut to)"] : []),
+      ...hostLines,
+      ...body,
+      ...(says.length && placedLabels.length
+        ? [
+            "    let named: Vec<str> = []",
+            ...placedLabels.flatMap((f) => present(f, (v) => [`    named.push(${v}.clone())`])),
+            "    aws.rules.drop_label(mut target, to, named)",
+          ]
+        : []),
+      ...bodyLines,
+      ...(bodyExpr && !graphql ? [`    let content = ${bodyExpr}`] : []),
+      ...(hasHeaders ? ["    let headers: Vec<(str, str)> = []", ...headerLines] : []),
+      graphql
+        ? `    let call = distilled.graphql.request<${graphql.result}>(${str(graphql.head)}, ${str(graphql.root)}, ${str(graphql.name)}, target, ${bodyExpr ? "data" : '"{}"'})`
+        : `    let call = distilled.Call { ${call} }`,
+      ...(nextLink
+        ? [
+            `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
+          ]
+        : []),
+      `    let op = ${operation}`,
+      ...(graphql?.mutation ? ["    op.retry.max_attempts = .Some(1)"] : []),
+    ];
+    const raise = own.length
+      ? [
+          "        .Failed { failure, found } => match found.id {",
+          ...errorIds.map(
+            (id, i) =>
+              `            ${1000 + i} => fail ${typeName(id)} { message: failure.message.clone(), response: failure.response.clone() }`,
+          ),
+          `            _ => fail ${q("api_error")}(found.id, failure)`,
+          "        }",
+        ]
+      : [`        .Failed { failure, found } => fail ${q("api_error")}(found.id, failure)`];
+
+    const fails = [
+      ...errorIds.map(typeName),
+      q("ApiError"),
+      ...(labelled || nextLink || says.length ? ["distilled.InvalidInput"] : []),
+      "http.ClientError",
+      ...(random ? ["std.os.Errno"] : []),
+      ...(special?.fails ?? target.endpointFails ?? []).filter(
+        (f) => f !== "distilled.InvalidInput" || !(labelled || nextLink || says.length),
+      ),
+    ];
+    const credentials = special ? special.needs.join(", ") : q("Credentials");
+    const effects = (extra: string[] = []): string[] => [
+      `    needs { distilled.Runtime${credentials && `, ${credentials}`} }`,
+      `    fails { ${[...fails, ...extra].join(", ")} } {`,
+    ];
+    const reqType = typeName(input);
+    const about = doc(traits["smithy.api#documentation"]);
+    const read = `{ f => ${matchFn}(f) }`;
+
+    /** How the frames of a stream become its items. */
+    const framingOf = (mediaType: string | undefined): string => {
+      if (mediaType?.includes("ndjson") || (mediaType === undefined && !target.sse))
+        return ".Ndjson";
+      if (mediaType !== undefined && !mediaType.includes("event-stream"))
+        return refuse(`a stream framed as ${mediaType}`);
+      const { done = "[DONE]", last, ignore, error, envelope } = target.sse ?? {};
+      const names = (name: string, list?: readonly string[]): string[] =>
+        list?.length ? [`${name}: [${list.map(str).join(", ")}]`] : [];
+      return `.Sse(distilled.SseOptions { ${[
+        `done: .Some(${str(done)})`,
+        ...names("last", last),
+        ...names("ignore", ignore),
+        ...names("error", error),
+        ...(envelope ? ["envelope: true"] : []),
+      ].join(", ")} })`;
+    };
+
+    if (target.grpc) {
+      const method = target.grpc.methods[http.uri] ?? refuse(`no gRPC method at ${http.uri}`);
+      const ids = [method[0], method[1]].map((m) => target.grpc!.messages.get(m)!);
+      const items = method[2] ? out.find((f) => f.member === "items") : undefined;
+      const type = method[2]
+        ? typeRef(
+            (items && shapes[items.target]?.member?.target) ?? refuse("a stream without items"),
+          )
+        : outType;
+      if (method[2]) callbacks.add(op.id);
+      // An empty message still reads as an object.
+      const decoded = type === "()" ? "std.json.Value" : type;
+      const call = `op, to, target, ${bodyExpr ? "data" : '"{}"'}, ${ids.join(", ")}, ${q("options")}(), ${read}`;
+      return [
+        ...matching,
+        ...about,
+        ...(method[2]
+          ? [
+              "/// Calls `f` with each message as it arrives.",
+              `pub fn ${name}(req: ${reqType}, f: (move ${type}) -> ())`,
+            ]
+          : [`pub fn ${name}(req: ${reqType}) -> ${type}`]),
+        `    needs { distilled.grpc.Runtime${credentials && `, ${credentials}`} }`,
+        `    fails { ${[...fails.filter((f) => f !== "http.ClientError" && f !== "distilled.InvalidInput"), "distilled.InvalidInput"].join(", ")} } {`,
+        `    let to = ${anonymous ? `${q("public_endpoint")}()` : place}`,
+        ...body,
+        ...bodyLines,
+        `    let op = ${operation}`,
+        method[2]
+          ? `    match move distilled.grpc.json_stream<${q("Schema")}, ${decoded}>(${call}, { move item => f(move item) })? {`
+          : `    match move distilled.grpc.json_call<${q("Schema")}, ${decoded}>(${call})? {`,
+        method[2] || type === "()" ? "        .Done(_) => ()" : "        .Done(value) => value",
+        ...raise,
+        "    }",
+        "}",
+        "",
+      ];
+    }
+    if (events) {
+      callbacks.add(op.id);
+      const union = shapes[events.target];
+      const type = typeName(events.target);
+      const payloads = Object.entries<any>(union.members).flatMap(([event, m]) => {
+        const p = eventParts(m.target).payload;
+        if (!p) return [];
+        const kind = xml && payloadKind(p) === "Json" ? "Xml" : payloadKind(p);
+        return [
+          `distilled.EventPayload { event: ${str(event)}, member: ${str(p.wire)}, kind: .${kind} }`,
+        ];
+      });
+      const framing = `.EventStream(distilled.EventStreamOptions { payloads: [${payloads.join(", ")}] })`;
+      const each = xml
+        ? "{ move v => f(try { aws.FromXml.read<" +
+          type +
+          '>(v)? } catch { aws.BadXml { at } => fail distilled.StreamFailed { event: "", data: at } })? }'
+        : "{ move item => f(move item)? }";
+      return [
+        ...matching,
+        ...about,
+        "/// Calls `f` with each event as it arrives, and returns the response's headers. `f` stops the",
+        "/// stream by failing.",
+        `pub fn ${name}(req: ${reqType}, f: (move ${type}) -> () fails E) -> http.ClientHeaders`,
+        ...effects(["distilled.StreamFailed", "E"]),
+        ...setup,
+        `    match move distilled.stream<${xml ? "std.json.Value" : type}>(op, ${endpointExpr}, call, ${read}, ${framing}, ${each})? {`,
+        "        .Done(headers) => headers",
+        ...raise,
+        "    }",
+        "}",
+        "",
+      ];
+    }
+    if (streaming !== undefined) {
+      const items = out.find((f) => f.member === "items") ?? refuse("a stream without items");
+      const def = shapes[items.target];
+      if (def?.type !== "list") refuse("a stream whose items are not a list");
+      const item = typeRef(def.member.target);
+      callbacks.add(op.id);
+      const framing = framingOf(streaming.mediaType);
+      return [
+        ...matching,
+        ...about,
+        "/// Calls `f` with each item as it arrives. `f` stops the stream by failing.",
+        `pub fn ${name}(req: ${reqType}, f: (move ${item}) -> () fails E)`,
+        ...effects(["distilled.StreamFailed", "E"]),
+        ...setup,
+        `    match move distilled.stream<${item}>(op, ${endpointExpr}, call, ${read}, ${framing}, { move item => f(move item)? })? {`,
+        "        .Done(_) => {}",
+        ...raise,
+        "    }",
+        "}",
+        "",
+      ];
+    }
+    if (download) {
+      callbacks.add(op.id);
+      downloads.add(op.id);
+      return [
+        ...matching,
+        ...about,
+        "/// Calls `f` with each chunk of the body as it arrives, and returns the response's headers.",
+        `pub fn ${name}(req: ${reqType}, f: ([u8]) -> () fails E) -> http.ClientHeaders`,
+        ...effects(["E"]),
+        ...setup,
+        `    match move distilled.download(op, ${endpointExpr}, call, ${read}, { chunk => f(chunk)? })? {`,
+        "        .Done(headers) => headers",
+        ...raise,
+        "    }",
+        "}",
+        "",
+      ];
+    }
+
+    const info =
+      typeof paginated?.outputToken === "string" && paginated.outputToken.startsWith("resultInfo.");
+    const linked = paginated?.mode === "link" || info;
+    const fn = (
+      fnName: string,
+      vis: string,
+      type: string,
+      decoding: string,
+      note: string[],
+    ): string[] => [
+      ...note,
+      `${vis} fn ${fnName}${graphql?.generic ? "<T: distilled.graphql.Selection + std.Json>" : ""}(req: ${reqType}) -> ${type}`,
+      ...effects(),
+      ...setup,
+      `    match move distilled.execute(op, ${endpointExpr}, call, ${read}, ${decoding})? {`,
+      "        .Done(value) => value",
+      ...raise,
+      "    }",
+      "}",
+      "",
+    ];
+    const lines = [...matching, ...reader];
+    let fetch = name;
+    if (linked) {
+      fetch = functions.take(`${name}_linked`);
+      const pair = `(${outType}, Option<str>)`;
+      const inner = decode.replace(/^\{ res, mode => | \}$/g, "");
+      const via = functions.take(`${name}_link`);
+      lines.push(
+        `priv fn ${via}(res: http.ClientResponse, mode: distilled.Mode) -> Result<${pair}, http.ClientError> {`,
+        `    let body: Result<${outType}, http.ClientError> = ${inner}`,
+        `    match move body { .Ok(v) => .Ok((v, res.header(${str(info ? "x-distilled-result-info" : "link")}))), .Err(e) => .Err(e) }`,
+        "}",
+        "",
+        ...fn(fetch, "priv", pair, `{ res, mode => ${via}(res, mode) }`, []),
+        ...about,
+        `pub fn ${name}(req: ${reqType}) -> ${outType}`,
+        ...effects(),
+        `    ${fetch}(req)?.0`,
+        "}",
+        "",
+      );
+    } else lines.push(...fn(name, "pub", outType, decode, about));
+    if (streamWhen) {
+      const item = typeRef(streamWhen.items);
+      const ask = Object.entries(streamWhen.input).map(([member, value]) => {
+        const f =
+          fields.find((x) => x.member === member) ?? refuse(`no member ${member} to stream with`);
+        return `    req.${f.name} = ${f.kind === "patch" ? ".Set" : ".Some"}(${JSON.stringify(value)})`;
+      });
+      const at = lines.findIndex((l) => l.startsWith(`    let to = `));
+      // A plain call never asks for the stream its answer can't be read from.
+      lines.splice(
+        at,
+        0,
+        "    let req = req.clone()",
+        ...ask.map((l) => l.replace(/= .*/, l.includes(".Set(") ? "= .Unchanged" : "= .None")),
+      );
+      lines.push(
+        `/// \`${name}\`, streamed: calls \`f\` with each item as it arrives. \`f\` stops the stream by failing.`,
+        `pub fn ${functions.take(`${name}_stream`)}(req: ${reqType}, f: (move ${item}) -> () fails E)`,
+        ...effects(["distilled.StreamFailed", "E"]),
+        "    let req = req.clone()",
+        ...ask,
+        ...setup,
+        `    match move distilled.stream<${item}>(op, ${endpointExpr}, call, ${read}, ${framingOf(undefined)}, { move item => f(move item)? })? {`,
+        "        .Done(_) => {}",
+        ...raise,
+        "    }",
+        "}",
+        "",
+      );
+    }
+    if (graphql?.pages) {
+      const cursor = fields.find((f) => f.wire === "after");
+      if (cursor?.kind === "option" && cursor.inner === "str") {
+        lines.push(
+          `/// Calls \`f\` with every node \`${name}\` lists. \`f\` stops the walk by failing.`,
+          `pub fn ${functions.take(`${name}_nodes`)}<T: distilled.graphql.Selection + std.Json>(req: ${reqType}, f: (move T) -> () fails E)`,
+          ...effects(["E"]),
+          "    let next = req.clone()",
+          "    let seen = distilled.Cursors.new()",
+          "    loop {",
+          `        let page = ${name}<T>(next)?`,
+          "        let after = page.next(mut seen)",
+          "        for node in move page.nodes { f(move node)? }",
+          "        if after is .None { break }",
+          `        next.${cursor.name} = move after`,
+          "    }",
+          "}",
+          "",
+        );
+      }
+    }
+
+    if (!paginated || paginated.mode === "single") return lines;
+    try {
+      lines.push(
+        ...emitPages(op, paginated, {
+          name,
+          fetch,
+          linked,
+          input,
+          output,
+          outType,
+          outPayload,
+          fields,
+          effects,
+        }),
+      );
+    } catch (e) {
+      if (!(e instanceof Unsupported)) throw e;
+      omitted.push({ operation: local(op.id), part: "pages", reason: e.message });
+    }
+    return lines;
+  };
+
+  // ---- Pagination ----
+
+  interface PageOf {
+    readonly name: string;
+    readonly fetch: string;
+    readonly linked: boolean;
+    readonly input: string;
+    readonly output: string;
+    readonly outType: string;
+    readonly outPayload: Field | undefined;
+    readonly fields: readonly Field[];
+    readonly effects: (extra?: string[]) => string[];
+  }
+
+  /** A dotted path into a value of shape `id`, as an `Option` of what is there. */
+  const readPath = (
+    id: string,
+    base: string,
+    at: string,
+    depth = 0,
+  ): { expr: string; target: string; type: string } => {
+    const [head, ...rest] = at.split(".");
+    if (shapes[id]?.type !== "structure") refuse(`${local(id)} has no ${head}`);
+    const f = fieldsOf(id).find((x) => x.member === head) ?? refuse(`${local(id)} has no ${head}`);
+    if (f.inner.startsWith("distilled.")) refuse(`${head} is ${f.inner}`);
+    const here = `${base}.${f.name}`;
+    if (rest.length === 0) {
+      return {
+        expr: f.kind === "plain" ? `.Some(${here}.clone())` : `${here}.clone()`,
+        target: f.target,
+        type: f.inner,
+      };
+    }
+    const bound = `o${depth}`;
+    const inner = readPath(f.target, f.kind === "plain" ? here : bound, rest.join("."), depth + 1);
+    return f.kind === "plain"
+      ? inner
+      : { ...inner, expr: `if ${here} is .Some(${bound}) { ${inner.expr} } else { .None }` };
+  };
+
+  const emitPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
+    const cursor =
+      at.fields.find((f) => f.member === p.inputToken) ??
+      refuse(`it does not take ${p.inputToken}`);
+    if (cursor.kind !== "option") refuse(`${p.inputToken} is not optional`);
+    const mode: string = p.mode ?? "token";
+    const page = "page";
+    const inPayload = (path: string): { expr: string; target: string; type: string } => {
+      const { target: id, kind } = at.outPayload!;
+      if (kind === "plain") return readPath(id, page, path);
+      const found = readPath(id, "whole", path);
+      return { ...found, expr: `if ${page} is .Some(whole) { ${found.expr} } else { .None }` };
+    };
+    const read = (path: string): { expr: string; target: string; type: string } =>
+      path.startsWith("resultInfo.")
+        ? {
+            expr: `distilled.${mode === "page" ? "info_int" : "info_text"}(link, ${str(
+              `/${path.slice("resultInfo.".length).split(".").map(snake).join("/")}`,
+            )})`,
+            target: "smithy.api#String",
+            type: mode === "page" ? "i64" : "str",
+          }
+        : at.outPayload &&
+            at.outType !== typeName(at.output) &&
+            !path.includes(".") &&
+            path === at.outPayload.member
+          ? {
+              expr: at.outPayload.kind === "plain" ? `.Some(${page}.clone())` : `${page}.clone()`,
+              target: at.outPayload.target,
+              type: at.outPayload.inner,
+            }
+          : at.outPayload && at.outType !== typeName(at.output)
+            ? inPayload(path.replace(`${at.outPayload.member}.`, ""))
+            : readPath(at.output, page, path);
+    const items = p.items
+      ? (() => {
+          try {
+            return read(p.items);
+          } catch (e) {
+            if (e instanceof Unsupported) return undefined;
+            throw e;
+          }
+        })()
+      : undefined;
+    const itemList = items && shapes[items.target]?.type === "list" ? items : undefined;
+    const count = itemList ? "listed.len()" : undefined;
+    /** The page's items, typed: what `count` and the item walk read. */
+    const listed: string[] = itemList
+      ? itemList.expr.startsWith(".Some(")
+        ? [`        let listed: ${itemList.type} = ${itemList.expr.slice(6, -1)}`]
+        : [
+            `        let found: Option<${itemList.type}> = ${itemList.expr}`,
+            `        let listed: ${itemList.type} = found ?? []`,
+          ]
+      : [];
+    const needCount = (): string => count ?? refuse("its items can't be counted");
+
+    /** Follow cursors until one is absent, empty or repeated. */
+    const follow = (next: string, type: string): { setup: string[]; after: string[] } => {
+      if (type !== cursor.inner || !(type === "str" || type === "i64"))
+        refuse(`its cursor is ${type}, and it takes ${cursor.inner}`);
+      const seen = (value: string): string =>
+        type === "str" ? value : `if ${value} is .Some(n) { .Some("\${n}") } else { .None }`;
+      return {
+        setup: [
+          "    let seen = distilled.Cursors.new()",
+          `    let _ = seen.follow(${seen(`req.${cursor.name}`)})`,
+        ],
+        after: [
+          `        let cursor: Option<${type}> = ${next}`,
+          `        let more = seen.follow(${seen("cursor")})`,
+        ],
+      };
+    };
+    const hasMore = (path: string): string => {
+      const found = read(path);
+      if (found.type !== "bool") refuse(`${path} is not a boolean`);
+      return found.expr;
+    };
+
+    const plan = ((): { setup: string[]; after: string[] } => {
+      if (target.lastItemCursor && !p.outputToken && p.hasNextPage) {
+        const list = itemList ?? refuse("it has no items");
+        const id = readPath(shapes[list.target].member.target, "last", "id");
+        const f = follow("next_id", id.type);
+        return {
+          setup: f.setup,
+          after: [
+            `        let next_id: Option<${id.type}> = if listed.len() == 0 { .None } else { let last = listed[listed.len() - 1].clone(); ${id.expr} }`,
+            `        let has_more: Option<bool> = ${hasMore(p.hasNextPage)}`,
+            f.after[0],
+            f.after[1].replace("let more = ", "let more = has_more == .Some(true) && "),
+          ],
+        };
+      }
+      switch (mode) {
+        case "page": {
+          if (cursor.inner !== "i64" && cursor.inner !== "f64")
+            refuse(`it pages by a ${cursor.inner}`);
+          const whole = (e: { expr: string; type: string }): string =>
+            e.type === "i64"
+              ? e.expr
+              : e.type === "f64"
+                ? `(${e.expr.startsWith(".Some(") ? e.expr.slice(6, -1) : `(${e.expr} ?? -1.0)`}).to_i64()`
+                : refuse(`its page is a ${e.type}`);
+          const reported = p.outputToken ? read(p.outputToken) : undefined;
+          const start =
+            cursor.inner === "i64"
+              ? `next.${cursor.name} ?? 1`
+              : `(next.${cursor.name} ?? 1.0).to_i64()`;
+          const n =
+            reported === undefined
+              ? ".None"
+              : reported.type === "i64"
+                ? whole(reported)
+                : reported.type === "str"
+                  ? // Text there (a URL) only says that there is a next page.
+                    "said"
+                  : `.Some(${whole(reported)})`;
+          return {
+            // An endpoint can ignore the page it is asked for and repeat one forever.
+            setup: !reported && itemList ? ['    let before: str = ""'] : [],
+            after: [
+              ...(!reported && itemList
+                ? ["        if distilled.repeats(mut before, listed) { break }"]
+                : []),
+              ...(reported?.type === "str"
+                ? [
+                    `        let text: Option<str> = ${reported.expr}`,
+                    "        let said: Option<i64> = if text is .Some(_) { .Some(-1) } else { .None }",
+                  ]
+                : []),
+              `        let reported: Option<i64> = ${n}`,
+              `        let number = distilled.next_page(${start}, reported)`,
+              `        let cursor: Option<${cursor.inner}> = .Some(number${cursor.inner === "f64" ? ".to_f64()" : ""})`,
+              `        let more = ${count ? `${count} > 0` : reported ? "true" : needCount()}${reported ? " && !(reported is .None)" : ""}`,
+            ],
+          };
+        }
+        case "link": {
+          const token = `distilled.next_link_token(link, ${str(cursor.wire)})`;
+          if (cursor.inner === "str") return follow(token, "str");
+          if (cursor.inner === "i64") return follow(`distilled.header_int(${token})`, "i64");
+          return refuse(`it pages by a ${cursor.inner}`);
+        }
+        case "keyset": {
+          const list = itemList ?? refuse("it has no items");
+          const key = readPath(shapes[list.target].member.target, "last", p.outputToken);
+          const f = follow("next_key", key.type);
+          return {
+            setup: f.setup,
+            after: [
+              `        let next_key: Option<${key.type}> = if listed.len() == 0 { .None } else { let last = listed[listed.len() - 1].clone(); ${key.expr} }`,
+              ...f.after,
+            ],
+          };
+        }
+        case "token":
+        case "cursor":
+        case "relay": {
+          const token = read(p.outputToken ?? refuse("it has no output token"));
+          const f = follow(token.expr, token.type);
+          if (mode !== "relay") return f;
+          const path =
+            p.hasNextPage ?? [...p.outputToken.split(".").slice(0, -1), "hasNextPage"].join(".");
+          return {
+            setup: f.setup,
+            after: [
+              f.after[0],
+              `        let has_next: Option<bool> = ${hasMore(path)}`,
+              f.after[1].replace(
+                "let more = ",
+                `let more = has_next == .Some(true) && ${count ? `${count} > 0 && ` : ""}`,
+              ),
+            ],
+          };
+        }
+      }
+      return refuse(`it pages in the mode ${mode}`);
+    })();
+
+    const walk = (suffix: string, summary: string, item: string, each: string[]): string[] => [
+      `/// ${summary} \`f\` stops the walk by failing.`,
+      `pub fn ${functions.take(`${at.name}_${suffix}`)}(req: ${typeName(at.input)}, f: (move ${item}) -> () fails E)`,
+      ...at.effects(["E"]),
+      "    let next = req.clone()",
+      ...plan.setup,
+      "    loop {",
+      at.linked
+        ? `        let (page, link) = ${at.fetch}(next)?`
+        : `        let page = ${at.fetch}(next)?`,
+      ...listed,
+      ...plan.after,
+      ...each,
+      "        if !more { break }",
+      `        next.${cursor.name} = move cursor`,
+      "    }",
+      "}",
+      "",
+    ];
+    const lines = walk("pages", `Calls \`f\` with every page of \`${at.name}\`.`, at.outType, [
+      "        f(move page)?",
+    ]);
+    if (itemList) {
+      const type = itemList.type.replace(/^Vec<(.*)>$/, "$1");
+      lines.push(
+        ...walk("items", `Calls \`f\` with every item \`${at.name}\` lists.`, type, [
+          "        for item in move listed { f(move item)? }",
+        ]),
+      );
+    }
+    return lines;
+  };
+
+  // ---- Samples ----
+  /** A value of a shape: as Effect code takes it, and as its JSON. */
+  const sampleOf = (id: string, member: string, depth = 0): { ts: unknown; wire: unknown } => {
+    const same = (v: unknown) => ({ ts: v, wire: v });
+    const def = shapes[id];
+    if (depth > 3) refuse("too deep");
+    if (def?.type === "enum") return same(enumValues(id)[0]);
+    switch (typeRef(id)) {
+      case "str":
+        return same(`${member} a/b&c`);
+      case "distilled.Secret":
+        return { ts: new SampleSecret(`${member}+s`), wire: `${member}+s` };
+      case "i64":
+        return same(7);
+      case "f64":
+        return same(1.5);
+      case "bool":
+        return same(true);
+      case "std.json.Value":
+        return same({ any: ["thing", 1] });
+    }
+    if (def?.type === "list" || def?.type === "set") {
+      const one = sampleOf(def.member.target, member, depth + 1);
+      return { ts: [one.ts, one.ts], wire: [one.wire, one.wire] };
+    }
+    if (def?.type === "map") {
+      const one = sampleOf(def.value.target, member, depth + 1);
+      return { ts: { "k 1": one.ts }, wire: { "k 1": one.wire } };
+    }
+    if (def?.type === "structure") return sampleStruct(id, depth);
+    return refuse("no sample");
+  };
+  /** A value for a member that picks a host, which made-up text can't. */
+  const placed = (f: Field): { ts: string; wire: string } | undefined => {
+    const role: unknown = traitOf(f.traits, "contextParam")?.name;
+    if (f.inner !== "str" || (typeof role !== "string" && !has(f.traits, "hostLabel")))
+      return undefined;
+    const text = /arn/i.test(String(role))
+      ? `arn:aws:${aws?.signing}:eu-west-1:123456789012:stream/thing`
+      : /AccountId/.test(f.member)
+        ? "123456789012"
+        : "my-thing";
+    return { ts: text, wire: text };
+  };
+  const tsNames = (id: string): Map<string, string> =>
+    new Map(memberBases(shapes[id], target.samples!.memberName).map((m) => [m.name, m.tsName]));
+  const sampleStruct = (id: string, depth: number): { ts: any; wire: any } => {
+    const ts: Record<string, unknown> = {};
+    const wire: Record<string, unknown> = {};
+    const names = tsNames(id);
+    for (const f of fieldsOf(id)) {
+      try {
+        const v = sampleField(f, depth);
+        ts[names.get(f.member)!] = v.ts;
+        wire[f.wire] = v.wire;
+      } catch (e) {
+        if (!(e instanceof Unsupported) || f.required) throw e;
+      }
+    }
+    return { ts, wire };
+  };
+  const sampleField = (f: Field, depth: number): { ts: unknown; wire: unknown } => {
+    if (/Vec<u8>|distilled\.(File|Blob|Boxed|Encoded)/.test(f.inner)) refuse("no sample");
+    if (f.target === "smithy.api#Timestamp" || shapes[f.target]?.type === "timestamp")
+      refuse("no sample");
+    const v = sampleOf(f.target, f.member, depth + 1);
+    return f.inner === "distilled.Secret" && !(v.ts instanceof SampleSecret)
+      ? { ts: new SampleSecret(String(v.ts)), wire: v.wire }
+      : v;
+  };
+  /** A sampled value as Blood source, for the types that have no JSON to decode. */
+  const literalOf = (id: string, wire: any): string => {
+    const def = shapes[id];
+    if (def?.type === "structure") {
+      const parts = fieldsOf(id)
+        .filter((f) => f.wire in wire)
+        .map((f) => {
+          const value =
+            f.inner === "distilled.Secret"
+              ? `distilled.Secret.new(${str(String(wire[f.wire]))})`
+              : literalOf(f.target, wire[f.wire]);
+          return `${f.name}: ${f.kind === "plain" ? value : `.Some(${value})`}`;
+        });
+      return `${target.namespace}.${typeName(id)} { ${parts.join(", ")} }`;
+    }
+    if (def?.type === "enum")
+      return `${target.namespace}.${typeName(id)}.from_str(${str(String(wire))})`;
+    if (def?.type === "list" || def?.type === "set")
+      return `[${(wire as unknown[]).map((v) => literalOf(def.member.target, v)).join(", ")}]`;
+    if (def?.type === "map") return refuse("no sample");
+    if (typeRef(id) === "distilled.Secret") return `distilled.Secret.new(${str(String(wire))})`;
+    if (typeRef(id) === "f64") return String(wire);
+    return typeof wire === "string" ? str(wire) : String(wire);
+  };
+  const sampleCall = (op: OpEntry): BloodSample => {
+    const { input } = io.get(op.id)!;
+    const names = tsNames(input);
+    const values: Record<string, unknown> = {};
+    const literals: string[] = [];
+    const kinds = new Set<string>();
+    const token = op.def.traits?.["smithy.api#paginated"]?.inputToken;
+    const fields = fieldsOf(input);
+    for (const f of fields) {
+      if (f.binding === "payload" && !f.required && fields.some((x) => x.binding === "body"))
+        continue;
+      if (f.member === "nextLink" && token === "nextLink") continue;
+      try {
+        if (has(f.traits, "console")) {
+          literals.push(`${f.name}: .Some(${f.inner}.Remote { console_id: "cd:2" })`);
+          values[names.get(f.member)!] = { _tag: "Remote", consoleId: "cd:2" };
+          continue;
+        }
+        const v = placed(f) ?? sampleField(f, 0);
+        const made = xml ? literalOf(f.target, v.wire) : undefined;
+        values[names.get(f.member)!] = v.ts;
+        const literal =
+          made !== undefined && f.inner !== "str" && f.inner !== "distilled.Secret"
+            ? made
+            : f.inner === "str"
+              ? str(String(v.wire))
+              : f.inner === "distilled.Secret"
+                ? `distilled.Secret.new(${str(String(v.wire))})`
+                : `std.json.decode<${f.inner.replace(/\b(?<![.\w])([A-Z]\w*)\b/g, (n) => (/^(Vec|Map|Option|Set)$/.test(n) ? n : `${target.namespace}.${n}`))}>(${str(JSON.stringify(v.wire))})?`;
+        literals.push(
+          `${f.name}: ${f.kind === "plain" ? literal : f.kind === "patch" ? `.Set(${literal})` : `.Some(${literal})`}`,
+        );
+        kinds.add(`${f.binding}:${f.binding === "body" ? "" : f.inner.replace(/<.*/, "")}`);
+      } catch (e) {
+        if (!(e instanceof Unsupported) || f.required) throw e;
+      }
+    }
+    const http = op.def.traits?.["smithy.api#http"];
+    const callback = callbacks.has(op.id)
+      ? `, { ${downloads.has(op.id) ? "" : "move "}_ => () }`
+      : "";
+    return {
+      operation: local(op.id),
+      call: `${target.namespace}.${functionNames.get(op.id)}(${target.namespace}.${typeName(input)} { ${literals.join(", ")} }${callback})?`,
+      input: values,
+      errors: ((op.def.errors ?? []) as Array<{ target: string }>)
+        .filter(({ target: id }) => opError(id) !== undefined)
+        .map(({ target: id }) => `${target.namespace}.${typeName(id)}`),
+      streams: callbacks.has(op.id),
+      signature: [http?.method, http?.contentType, http?.server, ...[...kinds].sort()].join(" "),
+    };
+  };
+
+  // ---- Assemble ----
+  const operations: string[] = [];
+  const kept: OpEntry[] = [];
+  for (const op of all) {
+    try {
+      const uri = String(op.def.traits?.["smithy.api#http"]?.uri ?? "");
+      const why = target.endpointOf?.(local(op.id), uri, op.def.traits?.["smithy.api#http"]?.server)
+        ? undefined
+        : (blocked ?? target.blockedOperation?.(local(op.id)));
+      if (why !== undefined) refuse(why);
+      const { input, output } = io.get(op.id)!;
+      const items = traitOf(op.def.traits ?? {}, "streamWhen")?.items;
+      for (const id of reachableFrom(shapes, [input, output, ...(items ? [items] : [])])) {
+        const lines = emitType(id);
+        if (lines instanceof Unsupported) throw lines;
+      }
+      operations.push(...emitOperation(op));
+      kept.push(op);
+    } catch (e) {
+      if (!(e instanceof Unsupported)) throw e;
+      omitted.push({ operation: local(op.id), part: "operation", reason: e.message });
+    }
+  }
+  const used = [
+    ...reachableFrom(
+      shapes,
+      kept.flatMap((op) => [
+        io.get(op.id)!.input,
+        io.get(op.id)!.output,
+        ...[traitOf(op.def.traits ?? {}, "streamWhen")?.items].filter((x) => typeof x === "string"),
+      ]),
+    ),
+  ];
+  const types = used
+    .filter((id) => ["structure", "enum", "union"].includes(shapes[id].type))
+    .sort((a, b) => typeName(a).localeCompare(typeName(b)))
+    .flatMap((id) => emitType(id) as string[]);
+  const errorIds = [
+    ...new Set(
+      kept.flatMap((op) => ((op.def.errors ?? []) as any[]).map((e) => e.target as string)),
+    ),
+  ]
+    .filter((id) => opErrors.has(id))
+    .sort((a, b) => typeName(a).localeCompare(typeName(b)));
+  const errors = errorIds
+    .filter((id) => !used.includes(id))
+    .flatMap((id) => [
+      ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+      `pub struct ${typeName(id)} {`,
+      "    pub message: str",
+      "    pub response: distilled.Response",
+      "}",
+      "",
+      ...categorized(typeName(id), isOneOf(opErrors.get(id)!.categories)),
+    ]);
+  const samples: BloodSample[] = [];
+  if (target.samples) {
+    for (const op of kept) {
+      try {
+        samples.push(sampleCall(op));
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+      }
+    }
+  }
+  return {
+    samples,
+    types: file(target.namespace, types),
+    errors: file(target.namespace, errors),
+    operations: file(target.namespace, operations),
+    endpoint: ownEndpoint,
+    emitted: kept.length,
+    omitted,
+  };
+};

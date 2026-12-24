@@ -1,0 +1,36 @@
+/// Clerk's Platform API, called with a Platform token. A Backend key does not open it.
+namespace clerk
+
+pub struct PlatformConfig {
+    /// `CLERK_PLATFORM_API_KEY`
+    pub api_key: distilled.Secret
+    /// `CLERK_PLATFORM_API_URL`: a host, or its `/v1` base URL
+    pub api_base_url: str = "https://api.clerk.com"
+}
+
+pub fn PlatformConfig.from_env() -> PlatformConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    PlatformConfig {
+        api_key: distilled.require_secret("CLERK_PLATFORM_API_KEY")?,
+        api_base_url: distilled.env("CLERK_PLATFORM_API_URL") ?? "https://api.clerk.com",
+    }
+}
+
+/// Where Platform calls read their token.
+pub shareable service PlatformCredentials {
+    fn resolve() -> PlatformConfig
+}
+
+pub layer PlatformCredentials.Of(move config: PlatformConfig): PlatformCredentials {
+    fn resolve() -> PlatformConfig { config.clone() }
+}
+
+/// Serves `ClerkPlatformProtocol`.
+pub fn platform_endpoint() -> distilled.Endpoint needs { PlatformCredentials } {
+    let config = PlatformCredentials.resolve()
+    let base = distilled.trim_slashes(config.api_base_url)
+    distilled.Endpoint {
+        base_url: if base.ends_with("/v1") { base } else { "$base/v1" },
+        headers: [("authorization", "Bearer ${config.api_key.expose()}")],
+        message_at: ["/errors/0/message", "/errors/0/long_message", "/message"], code_at: ["/errors/0/code", "/code"],
+    }
+}

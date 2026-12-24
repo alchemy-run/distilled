@@ -1,0 +1,144 @@
+/// One client span per operation call, around every retry. Nothing is recorded unless the
+/// program provides a `Telemetry` layer that records (`distilled.otel`).
+namespace distilled
+
+@derive(std.Eq)
+pub enum Attr {
+    Str(str)
+    Int(i64)
+    Float(f64)
+    Bool(bool)
+    Strs(Vec<str>)
+}
+
+/// How a request carries the span's trace context.
+@derive(Copy, std.Eq)
+pub enum Propagation {
+    Off
+    /// `traceparent`
+    W3c
+    /// `X-Amzn-Trace-Id`
+    Xray
+}
+
+@derive(Copy, std.Eq)
+pub enum SpanKind { Client, Producer, Consumer }
+
+/// The facts of one operation, as its generated code states them.
+pub struct Operation {
+    /// Span name, such as `Resend.GetEmail`.
+    pub name: str
+    /// `rpc.method`, such as `Resend/GetEmail`.
+    pub method: str
+    /// `rpc.system.name`
+    pub system: str
+    pub kind: SpanKind = .Client
+    pub propagation: Propagation = .W3c
+    /// Fixed attributes, then those read from the input. Never a secret.
+    pub attributes: Vec<(str, Attr)> = []
+    /// Response headers recorded as attributes: header, attribute.
+    pub response_headers: Vec<(str, str)> = []
+    /// Numbers over the retry policy in scope.
+    pub retry: RetryOverride = RetryOverride {}
+}
+
+/// The span of a call in progress; `id` 0 when none is recorded. Without one, `trace_id` and
+/// `span_id` can still name the caller's own span, which requests then carry.
+pub struct Trace {
+    pub id: u64 = 0
+    pub trace_id: str = ""
+    pub span_id: str = ""
+    pub sampled: bool = false
+    /// When the call began, for a layer that times it.
+    pub started_ns: u64 = 0
+}
+
+/// The trace header a request to the service carries.
+pub fn Trace.header(t: Trace, how: Propagation) -> Option<(str, str)> {
+    if t.trace_id.len() != 32 || t.span_id.len() != 16 { return .None }
+    match how {
+        .Off => .None
+        .W3c => .Some(("traceparent", "00-${t.trace_id}-${t.span_id}-${if t.sampled { "01" } else { "00" }}"))
+        .Xray => {
+            let head = t.trace_id[..8]
+            let tail = t.trace_id[8..]
+            .Some(("X-Amzn-Trace-Id", "Root=1-${head}-${tail};Parent=${t.span_id};Sampled=${if t.sampled { "1" } else { "0" }}"))
+        }
+    }
+}
+
+/// The span a W3C `traceparent` names.
+pub fn Trace.parse_w3c(value: str) -> Option<Trace> {
+    let parts = value.split("-")
+    if parts.len() != 4 || parts[0] != "00" || parts[1].len() != 32 || parts[2].len() != 16 || parts[3].len() != 2 { return .None }
+    for i in 1..4 { if !std.enc.is_lower_hex(parts[i]) { return .None } }
+    let flag = std.enc.hex_decode_vec(parts[3]) ?? []
+    .Some(Trace { trace_id: parts[1].clone(), span_id: parts[2].clone(), sampled: flag.len() == 1 && flag[0] % 2 == 1 })
+}
+
+/// The span an X-Ray trace header names, when it has a root and a parent.
+pub fn Trace.parse_xray(value: str) -> Option<Trace> {
+    let t = Trace { sampled: true }
+    for part in value.split(";") {
+        let p = part.trim()
+        if p.starts_with("Root=1-") && p.len() == 40 && p[15..16] == "-" { t.trace_id = "${p[7..15]}${p[16..]}" }
+        if p.starts_with("Parent=") && p.len() == 23 { t.span_id = "${p[7..]}" }
+        if p == "Sampled=0" { t.sampled = false }
+    }
+    if std.enc.is_lower_hex(t.trace_id) && std.enc.is_lower_hex(t.span_id) && t.trace_id.len() == 32 && t.span_id.len() == 16 { .Some(t) } else { .None }
+}
+
+pub shareable service Telemetry {
+    /// The operation is about to be called.
+    fn start(op: Operation) -> Trace
+    /// The call ended: what it recorded, and its error's name if it failed.
+    fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>)
+}
+
+/// Records nothing.
+pub layer Telemetry.Off: Telemetry {
+    fn start(op: Operation) -> Trace { Trace {} }
+    fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>) {}
+}
+
+/// A span name from a template such as `{db.operation.name} {db.namespace}`, or `None` when the
+/// call lacks one of its attributes.
+pub fn span_name(template: str, attributes: [(str, Attr)]) -> Option<str> {
+    let out: str = ""
+    let rest: str = template.clone()
+    loop {
+        let at = rest.find("{") ?? rest.len()
+        if at == rest.len() { break }
+        let close = rest.find_from("}", at) ?? rest.len()
+        if close == rest.len() { break }
+        let key = rest[at + 1..close]
+        let value: Option<str> = .None
+        for a in attributes {
+            if a.0 == key { value = match a.1 { .Str(s) => .Some(s.clone()), .Int(n) => .Some("${n}"), _ => .None } }
+        }
+        let .Some(text) = value else { return .None }
+        out.push(rest[..at])
+        out.push(text)
+        rest = "${rest[close + 1..]}"
+    }
+    out.push(rest)
+    .Some(out)
+}
+
+/// Attributes for requests to hosts ending in `suffix` (with its leading dot).
+pub struct HostRule {
+    pub suffix: str
+    pub attributes: Vec<(str, Attr)> = []
+    /// Gets the host label before the suffix, such as an account id.
+    pub host_label: Option<str> = .None
+}
+
+pub fn HostRule.read(rule: HostRule, host: str, mut out: Vec<(str, Attr)>) {
+    if !host.ends_with(rule.suffix) { return }
+    for a in rule.attributes { out.push(a.clone()) }
+    let .Some(name) = rule.host_label else { return }
+    let before = "${host[..host.len() - rule.suffix.len()]}"
+    let labels = before.split(".")
+    let last = labels[labels.len() - 1]
+    if last != "" { out.push((name.clone(), .Str(last.clone()))) }
+}

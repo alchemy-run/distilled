@@ -1,0 +1,42 @@
+namespace linear_api
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `LINEAR_ACCESS_TOKEN` (OAuth), or `LINEAR_API_KEY`
+    pub token: distilled.Secret
+    /// Whether `token` is an OAuth token, sent as a bearer, and not an API key.
+    pub oauth: bool = false
+    /// `LINEAR_API_URL`
+    pub api_base_url: str = "https://api.linear.app"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let base = distilled.env("LINEAR_API_URL") ?? "https://api.linear.app"
+    if distilled.env("LINEAR_API_KEY") is .Some(key) {
+        return Config { token: distilled.Secret.new(key), api_base_url: base }
+    }
+    Config { token: distilled.require_secret("LINEAR_ACCESS_TOKEN")?, oauth: true, api_base_url: base }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Where requests go. A response with `errors` is a failure, whatever its status.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let token = "${config.token.expose()}"
+    distilled.Endpoint {
+        base_url: config.api_base_url.clone(),
+        headers: [("authorization", if config.oauth { "Bearer $token" } else { token })],
+        message_at: ["/errors/0/message"],
+        code_at: ["/errors/0/extensions/code"],
+        fails_when: .Present("/errors"),
+    }
+}

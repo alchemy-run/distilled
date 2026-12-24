@@ -1,0 +1,110 @@
+/// `distilled.Telemetry` layers that record. Provide one after `distilled.Defaults`, and it
+/// takes the place of `Telemetry.Off`:
+///
+/// ```blood
+/// let spans = otel.SharedBatchProcessor.new(otel.Resource.with_service_name("checkout"))
+/// provide { distilled.otel.Spans(tracer, spans.share(), otel.SpanContext.invalid()) } { ... }
+/// ```
+namespace distilled.otel
+
+priv struct Recording {
+    tracer: otel.Tracer
+    open: Map<u64, otel.Span> = Map.new()
+    next: u64 = 1
+}
+
+priv fn recording_with(move tracer: otel.Tracer) -> std.sync.Shared<std.sync.Mutex<Recording>> {
+    std.sync.Shared.new_mutex(Recording { tracer })
+}
+
+priv fn value_of(a: distilled.Attr) -> otel.AttrValue {
+    match a {
+        .Str(v) => .Str(v.clone())
+        .Int(v) => .Int(v)
+        .Float(v) => .Float(v)
+        .Bool(v) => .Bool(v)
+        .Strs(v) => .StrArray(v.clone())
+    }
+}
+
+priv fn begin(mut r: Recording, op: distilled.Operation, parent: otel.SpanContext, now: u64) -> distilled.Trace {
+    let kind: otel.SpanKind = match op.kind { .Client => .Client, .Producer => .Producer, .Consumer => .Consumer }
+    let span = r.tracer.start_span(op.name, kind, parent, now)
+    let trace = distilled.Trace {
+        trace_id: span.context.trace_id.to_hex(), span_id: span.context.span_id.to_hex(), sampled: span.context.is_sampled(),
+    }
+    if span.is_recording() {
+        span.set_str("rpc.system.name", op.system)
+        span.set_str("rpc.method", op.method)
+        for a in op.attributes { span.set_attribute(a.0, value_of(a.1)) }
+        trace.id = r.next
+        r.open.insert(r.next, move span)
+        r.next += 1
+    }
+    trace
+}
+
+priv fn end(mut r: Recording, trace: distilled.Trace, attributes: [(str, distilled.Attr)], error: Option<str>, now: u64) -> Option<otel.SpanData> {
+    let .Some(span) = r.open.remove(trace.id) else { return .None }
+    for a in attributes { span.set_attribute(a.0, value_of(a.1)) }
+    if error is .Some(name) {
+        span.set_str("error.type", name)
+        span.set_status(.Error, name)
+    }
+    otel.Span.finish(move span, now)
+}
+
+/// One span per call, under `parent`, handed to `spans` when it ends. Requests carry the span's
+/// trace context.
+pub layer Spans(move tracer: otel.Tracer, move spans: otel.SharedBatchProcessor, parent: otel.SpanContext): distilled.Telemetry
+    needs { std.sys.Clock } {
+    let recording: std.sync.Shared<std.sync.Mutex<Recording>> = recording_with(move tracer)
+    defer otel.SharedBatchProcessor.release(move spans)
+    fn start(op: distilled.Operation) -> distilled.Trace {
+        let now = std.sys.Clock.wall().ns.to_u64()
+        std.sync.Shared.with_mutex(recording, { mut r => begin(mut r, op, parent, now) })
+    }
+    fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
+        let now = std.sys.Clock.wall().ns.to_u64()
+        let done = std.sync.Shared.with_mutex(recording, { mut r => end(mut r, trace, attributes, error, now) })
+        if move done is .Some(data) { let _ = spans.on_end(move data) }
+    }
+}
+
+/// The buckets the RPC and HTTP conventions recommend, in seconds.
+pub const DURATION_BUCKETS: [f64; 14] = [0.005, 0.01, 0.025, 0.05, 0.075, 0.1, 0.25, 0.5, 0.75, 1.0, 2.5, 5.0, 7.5, 10.0]
+
+/// The histogram [[Durations]] fills: `rpc_client_call_duration`, by system, method and error.
+pub fn durations() -> metrics.HistogramVec fails { metrics.Error } {
+    metrics.HistogramVec.new(["rpc_system_name", "rpc_method", "error_type"], DURATION_BUCKETS)?
+}
+
+/// Times every call, whether or not the layer it wraps records a span.
+pub layer Durations(move histogram: metrics.HistogramVec): distilled.Telemetry needs { distilled.Telemetry, std.sys.Clock } {
+    defer metrics.HistogramVec.close(move histogram)
+    fn start(op: distilled.Operation) -> distilled.Trace {
+        let trace = distilled.Telemetry.start(op)
+        trace.started_ns = std.sys.Clock.now()
+        trace
+    }
+    fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
+        let seconds = std.u64.saturating_sub(std.sys.Clock.now(), trace.started_ns).to_f64() / 1_000_000_000.0
+        histogram.observe([op.system.clone(), op.method.clone(), error.clone() ?? ""], seconds) ?? ()
+        distilled.Telemetry.finish(trace, op, attributes, error)
+    }
+}
+
+/// Writes a debug log line when a call starts and when it ends: the operation, its attributes
+/// and its error. Never an input, an output, a header or a URL, which can hold secrets.
+pub layer Logs: distilled.Telemetry needs { distilled.Telemetry, std.Log } {
+    fn start(op: distilled.Operation) -> distilled.Trace {
+        std.Log.emit(.Debug, "distilled", .None, "-> ${op.name}", [])
+        distilled.Telemetry.start(op)
+    }
+    fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
+        let line: str = "<- ${op.name} ${error ?? "ok"}"
+        for a in attributes { if a.0 == "http.response.status_code" && a.1 is .Int(n) { line.push(" ${n}") } }
+        std.Log.emit(.Debug, "distilled", .None, line, [])
+        distilled.Telemetry.finish(trace, op, attributes, error)
+    }
+}

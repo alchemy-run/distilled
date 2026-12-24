@@ -7,6 +7,7 @@
   "scripts": {
     "build": "tsrs -b && node scripts/bundle-lib.ts && node scripts/strip-lib-docs.ts",
     "generate": "node scripts/generate-all.ts",
+    "generate:blood": "node --conditions=bun scripts/generate-blood.ts",
     "specs:sync": "git submodule sync && git submodule update --force --init --depth=1",
     "specs:local": "node scripts/specs.ts local",
     "specs:link": "node scripts/specs.ts link",

@@ -1,0 +1,40 @@
+namespace linkedin
+
+/// A value as Rest.li 2.0 spells it in a URL: `List(a,b)`, `(key:value)`.
+/// https://learn.microsoft.com/linkedin/shared/api-guide/concepts/protocol-version
+priv fn push_restli(mut out: str, value: std.json.Value) {
+    match value {
+        .List { items } => {
+            out.push("List(")
+            for i in 0..items.len() {
+                if i > 0 { out.push(",") }
+                push_restli(mut out, items[i])
+            }
+            out.push(")")
+        }
+        .Object { keys, values } => {
+            out.push("(")
+            let first = true
+            for i in 0..keys.len() {
+                if values[i].is_null() { continue }
+                if !first { out.push(",") }
+                first = false
+                std.enc.push_percent(mut out, keys[i], .Component)
+                out.push(":")
+                push_restli(mut out, values[i])
+            }
+            out.push(")")
+        }
+        .Str { value } => std.enc.push_percent(mut out, value, .Component)
+        .Null => {}
+        _ => std.enc.push_percent(mut out, std.json.Value.encode(value), .Component)
+    }
+}
+
+/// Appends `name=value` to a request target, in Rest.li's spelling.
+pub fn push_query(mut target: str, name: str, value: std.json.Value) {
+    target.push(if target.contains("?") { "&" } else { "?" })
+    std.enc.push_percent(mut target, name, .Component)
+    target.push("=")
+    push_restli(mut target, value)
+}

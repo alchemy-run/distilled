@@ -1,0 +1,69 @@
+/// Reading what the user configures. A layer's `Config` is read and checked once, before the
+/// layer is provided, so no call fails for a malformed value.
+namespace distilled
+
+/// A value the caller configures (a credential, an endpoint) is missing or malformed.
+pub struct ConfigError {
+    pub message: str
+    /// The variable, when one is missing.
+    pub key: Option<str> = .None
+}
+
+/// The variable `name`; an empty one counts as unset.
+pub fn env(name: str) -> Option<str> needs { std.sys.Env } {
+    let value = std.sys.Env.var(name) ?? ""
+    if value == "" { .None } else { .Some(value) }
+}
+
+/// The variable `name`, which has to be set.
+pub fn require_env(name: str) -> str needs { std.sys.Env } fails { ConfigError } {
+    let .Some(value) = env(name) else {
+        fail ConfigError { message: "$name environment variable is required", key: .Some(name.clone()) }
+    }
+    value
+}
+
+/// Like `require_env`, for a secret.
+pub fn require_secret(name: str) -> Secret needs { std.sys.Env } fails { ConfigError } { Secret.new(require_env(name)?) }
+
+/// Like `env`, for a secret.
+pub fn secret_env(name: str) -> Option<Secret> needs { std.sys.Env } {
+    if env(name) is .Some(value) { .Some(Secret.new(value.clone())) } else { .None }
+}
+
+/// Whether `value` is one DNS host label, or with `dotted` a name made of them. Any other
+/// character in a host can move a request to another host, and no encoding fixes that.
+pub fn is_host_label(value: str, dotted: bool = false) -> bool {
+    if dotted {
+        for part in value.split(".") { if !is_host_label(part) { return false } }
+        return true
+    }
+    let n = value.len()
+    if n == 0 || n > 63 || value.byte(0) == '-' || value.byte(n - 1) == '-' { return false }
+    for i in 0..n {
+        let b = value.byte(i)
+        if !(std.text.is_ascii_alnum(b) || b == '-') { return false }
+    }
+    true
+}
+
+/// Refuses an input member that can't go into a host name.
+pub fn check_host_label(member: str, value: str, dotted: bool = false) fails { InvalidInput } {
+    if !is_host_label(value, dotted) {
+        fail InvalidInput { member: member.clone(), message: "as a host label it would address another host" }
+    }
+}
+
+/// The origin (`https://host[:port]`) that a configured host or origin names. A user, a path, a
+/// query, another scheme, or a host that is not DNS labels is refused.
+pub fn origin(name: str, value: str) -> str fails { ConfigError } {
+    let text = value.clone()
+    while text.ends_with("/") { text = "${text[..text.len() - 1]}" }
+    let full = if text.contains("://") { text } else { "https://$text" }
+    let refused = ConfigError { message: "$name must be a host such as example.com, or its http:// or https:// origin" }
+    let url: Option<http.Url> = try { .Some(http.parse_url(full)?) } catch { http.BadUrl { .. } => .None }
+    let .Some(u) = url else { fail refused }
+    if full.contains("@") || full.contains("?") || full.contains("#") || u.target != "/" { fail refused }
+    if !u.host.starts_with("[") && !is_host_label(u.host, true) { fail refused }
+    full
+}

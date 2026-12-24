@@ -1,0 +1,57 @@
+/// Verifies webhooks signed the Standard Webhooks way (https://www.standardwebhooks.com), as
+/// Svix, Resend, Daytona and Polar sign them: an HMAC-SHA256 over `{id}.{timestamp}.{body}`, in
+/// a space-separated list of `v1,<base64>`.
+namespace distilled
+
+/// The delivery is unsigned, stale, or signed with another key.
+pub struct WebhookError { pub message: str }
+
+/// Deliveries more than five minutes off the clock are refused.
+pub const WEBHOOK_TOLERANCE_SECONDS: i64 = 300
+
+pub struct SignedHeaders {
+    pub id: str
+    pub timestamp: str
+    pub signature: str
+}
+
+/// The key of a secret: the base64 after `whsec_`, a prefix that is optional.
+pub fn webhook_key(secret: Secret) -> Vec<u8> fails { WebhookError } {
+    let text = secret.expose()
+    let start: u64 = if text.starts_with("whsec_") { 6 } else { 0 }
+    let key = std.enc.base64_decode_vec(text[start..], .Standard) ?? []
+    if key.len() == 0 { fail WebhookError { message: "the webhook secret is not a base64 key" } }
+    key
+}
+
+/// Checks a delivery against `keys`. `tolerance_seconds` 0 skips the clock, to replay a stored
+/// delivery.
+pub fn verify_webhook(body: [u8], headers: SignedHeaders, keys: Vec<Vec<u8>>, tolerance_seconds: i64 = WEBHOOK_TOLERANCE_SECONDS)
+    needs { std.sys.Clock } fails { WebhookError } {
+    if headers.id == "" || headers.timestamp == "" || headers.signature == "" {
+        fail WebhookError { message: "the id, timestamp and signature headers are required" }
+    }
+    let seconds = std.num.parse_i64(headers.timestamp) ?? -1
+    if seconds < 0 || "${seconds}" != headers.timestamp {
+        fail WebhookError { message: "the timestamp header is not a whole number of seconds" }
+    }
+    if tolerance_seconds > 0 {
+        let now = std.sys.Clock.wall().ns / 1_000_000_000
+        let off = if now > seconds { now - seconds } else { seconds - now }
+        if off > tolerance_seconds { fail WebhookError { message: "the delivery is more than ${tolerance_seconds} seconds off the clock" } }
+    }
+    let signed = std.bytes.Bytes.new()
+    signed.push_str("${headers.id}.${headers.timestamp}.")
+    signed.push_bytes(body)
+    // Every key against every signature: no early exit on a match.
+    let valid = false
+    for entry in headers.signature.split(" ") {
+        if !entry.starts_with("v1,") { continue }
+        let given = std.enc.base64_decode_vec(entry[3..], .Standard) ?? []
+        for key in keys {
+            let mac = std.crypto.hmac_sha256(key, signed)
+            if std.crypto.ct_eq(given, mac) { valid = true }
+        }
+    }
+    if !valid { fail WebhookError { message: "no v1 signature matches the secret" } }
+}

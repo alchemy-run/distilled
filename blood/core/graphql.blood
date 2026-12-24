@@ -1,0 +1,254 @@
+/// GraphQL calls whose selection is the struct they decode into.
+///
+/// ```blood
+/// @derive(std.Json, distilled.graphql.Selection)
+/// struct Project { id: str, name: str }
+///
+/// @derive(std.Json, distilled.graphql.Selection)
+/// struct Data {
+///     @distilled.graphql.Selection(args: "(id: $$id)")
+///     project: Project
+/// }
+/// ```
+///
+/// `Data` selects `{ project(id: $id) { id name } }`: a field the program does not declare is
+/// never asked for, and every root it does declare goes in one request.
+namespace distilled.graphql
+
+/// What `@distilled.graphql.Selection(..)` may set on a field.
+pub struct SelectionAttrs {
+    /// The field's arguments as written in the document, parentheses included.
+    pub args: str = ""
+    /// The schema's name for the field, when the struct's is an alias.
+    pub field: str = ""
+}
+
+/// A type that knows its GraphQL selection.
+@deriver(distilled.graphql.derive_selection, attrs: distilled.graphql.SelectionAttrs, uses: [distilled.graphql.put])
+pub trait Selection {
+    /// Appends ` { ... }`, or nothing for a scalar.
+    fn select(mut out: str)
+}
+
+impl Selection for str { fn select(mut out: str) {} }
+impl Selection for bool { fn select(mut out: str) {} }
+impl Selection for i64 { fn select(mut out: str) {} }
+impl Selection for f64 { fn select(mut out: str) {} }
+impl Selection for std.json.Value { fn select(mut out: str) {} }
+impl Selection for distilled.Secret { fn select(mut out: str) {} }
+impl<T: Selection> Selection for Vec<T> { fn select(mut out: str) { Selection.select<T>(mut out) } }
+impl<T: Selection> Selection for Option<T> { fn select(mut out: str) { Selection.select<T>(mut out) } }
+
+/// Appends `text`: what derived code calls.
+pub fn put(mut out: str, text: str) { out.push(text) }
+
+/// Derives `Selection` for a struct: each field by its name, then its own selection.
+@budget(max_steps: 500000)
+pub fn derive_selection(s: std.meta.Schema) -> std.meta.DerivePlan {
+    let info = std.meta.def_info(s, s.target)
+    let fields = match info.shape {
+        std.meta.DefShape.Struct { fields, .. } => fields
+        _ => return std.meta.DerivePlan.Refuse { field: "", reason: "a GraphQL selection is derived for a struct" }
+    }
+    if fields.len() == 0 {
+        return std.meta.DerivePlan.Refuse { field: "", reason: "a GraphQL selection needs at least one field" }
+    }
+    let b = std.meta.builder(s)
+    let stmts: Vec<std.meta.Expr> = []
+    let out = std.meta.param(mut b, 0u32)
+    for i in 0..fields.len() {
+        let f = fields[i]
+        let args: str = ""
+        let field: str = ""
+        for a in f.attrs {
+            if a.key == "args" && a.value is .Str(v) { args = v.clone() }
+            if a.key == "field" && a.value is .Str(v) { field = v.clone() }
+        }
+        let head = if i == 0 { " { " } else { " " }
+        let alias = if field == "" { f.name.clone() } else { "${f.name}: $field" }
+        let text = std.meta.str_lit(mut b, "$head$alias$args")
+        let ty = f.ty
+        stmts.push(quote { distilled.graphql.put(mut $out, $text) })
+        stmts.push(std.meta.trait_call_typed(mut b, s.trait_def, "select", [ty], [std.meta.inout_arg(out)]))
+    }
+    let close = std.meta.str_lit(mut b, " }")
+    stmts.push(quote { distilled.graphql.put(mut $out, $close) })
+    let body = std.meta.block_stmts(mut b, stmts)
+    std.meta.emit(b, [std.meta.ImplFn { name: "select", overflow: std.meta.OverflowMode.Default, body }])
+}
+
+@derive(Copy, std.Eq)
+pub enum Kind { Query, Mutation }
+
+/// A document variable: `$name: type`, and its value.
+pub struct Variable {
+    pub name: str
+    /// The GraphQL type, such as `String!`.
+    pub kind: str
+    pub value: std.json.Value
+}
+
+/// The document that asks for `T`.
+pub fn document<T: Selection>(kind: Kind, name: str, variables: Vec<Variable>) -> str {
+    let out: str = if kind == .Query { "query $name" } else { "mutation $name" }
+    for i in 0..variables.len() {
+        out.push(if i == 0 { "(" } else { ", " })
+        out.push("$$${variables[i].name}: ${variables[i].kind}")
+    }
+    if variables.len() > 0 { out.push(")") }
+    Selection.select<T>(mut out)
+    out
+}
+
+@derive(std.Json)
+priv struct Envelope<T> { data: T }
+
+/// Posts the document for `T` and returns its data. Errors in the response fail the call, and
+/// `read` names them from the first one: its message, and the code in its `extensions`.
+/// A query retries as any call does. A mutation never does: an error can follow a side effect
+/// that already happened.
+pub fn call<T: Selection + std.Json>(service: distilled.Operation, to: distilled.Endpoint, path: str, kind: Kind, name: str, variables: Vec<Variable>, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<T>
+    needs { distilled.Runtime } fails { http.ClientError } {
+    let values = std.json.object()
+    for v in variables { values.push(v.name, v.value.clone()) }
+    let w = std.json.Writer.new()
+    w.object { w =>
+        w.field_str("query", document<T>(kind, name, variables))
+        w.field("variables", values.finish())
+        w.field_str("operationName", name)
+    }
+    let post = distilled.Call { method: .Post, target: path.clone(), body: http.ClientBody.Json { data: std.json.Writer.finish(move w) } }
+    let op = service.clone()
+    op.name = "${service.system}.$name"
+    op.method = "${service.system}/$name"
+    op.attributes.push(("graphql.operation.type", .Str(if kind == .Query { "query" } else { "mutation" })))
+    op.attributes.push(("graphql.operation.name", .Str(name.clone())))
+    if kind == .Mutation { op.retry.max_attempts = .Some(1) }
+    let from = distilled.Endpoint {
+        message_at: ["/errors/0/message"], code_at: ["/errors/0/extensions/code"], fails_when: .Present("/errors"), ..to.clone()
+    }
+    let outcome = distilled.execute(op, from, post, { f => read(f) }, { res, mode => distilled.json_body<Envelope<T>>(res, mode) })?
+    match move outcome {
+        .Done(envelope) => .Done(envelope.data)
+        .Failed { failure, found } => .Failed { failure, found }
+    }
+}
+
+/// Relay's `pageInfo`.
+pub struct PageInfo {
+    pub has_next_page: bool
+    pub end_cursor: Option<str>
+}
+
+/// A Relay connection of `T`. Page through one with [[Connection.next]].
+pub struct Connection<T> {
+    pub nodes: Vec<T>
+    pub page_info: PageInfo
+}
+
+impl<T: Selection> Selection for Connection<T> {
+    fn select(mut out: str) {
+        out.push(" { nodes")
+        Selection.select<T>(mut out)
+        out.push(" pageInfo { hasNextPage endCursor } }")
+    }
+}
+
+impl<T: std.Json> std.Json for Connection<T> {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        let w = std.json.Writer.new()
+        w.object { w =>
+            w.field("nodes", x.nodes)
+            w.field_object("pageInfo") { w =>
+                w.field_bool("hasNextPage", x.page_info.has_next_page)
+                w.field("endCursor", x.page_info.end_cursor)
+            }
+        }
+        std.json.put_raw_or_null(mut out, mut at, std.json.Writer.finish(move w))
+    }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
+        let raw = std.json.raw_value_at(bytes, mut at, depth)?
+        let c = std.json.Cursor.new(raw)
+        let info = c.field("pageInfo")?
+        Connection<T> {
+            nodes: c.field("nodes")?.decode<Vec<T>>()?,
+            page_info: PageInfo { has_next_page: info.field("hasNextPage")?.as_bool()?, end_cursor: info.opt_str("endCursor")? },
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { std.Json.from_json_at<Connection<T>>(bytes, mut at, 0)? }
+    fn absent() -> Self fails { std.json.Bad } { fail distilled.missing("Connection") }
+}
+
+/// The cursor of the page after this one. `hasNextPage` decides, not the cursor: a last page
+/// still carries one. Give `cursors` the same value through a traversal, so a server that
+/// repeats a cursor ends it.
+pub fn Connection.next<T>(c: Connection<T>, mut cursors: distilled.Cursors) -> Option<str> {
+    if c.page_info.has_next_page && c.nodes.len() > 0 && cursors.follow(c.page_info.end_cursor) { c.page_info.end_cursor.clone() } else { .None }
+}
+
+/// The request for one root field, whose selection is `T`: what generated operations send.
+/// `head` is the document up to its first brace, and `variables` is a JSON object.
+pub fn request<T: Selection>(head: str, root: str, name: str, target: str, variables: str) -> distilled.Call {
+    let query: str = "$head { $root"
+    Selection.select<T>(mut query)
+    query.push(" }")
+    let w = std.json.Writer.new()
+    w.object { w =>
+        w.field_str("query", query)
+        w.field("variables", std.json.Value.parse(variables) ?? std.json.object().finish())
+        w.field_str("operationName", name)
+    }
+    distilled.Call { method: .Post, target: target.clone(), body: http.ClientBody.Json { data: std.json.Writer.finish(move w) } }
+}
+
+/// A connection of a schema that pages by edges alone. Its nodes are read out of the edges.
+pub struct Edges<T> {
+    pub nodes: Vec<T>
+    pub page_info: PageInfo
+}
+
+@derive(std.Json)
+priv struct Edge<T> { node: T }
+
+impl<T: Selection> Selection for Edges<T> {
+    fn select(mut out: str) {
+        out.push(" { edges { node")
+        Selection.select<T>(mut out)
+        out.push(" } pageInfo { hasNextPage endCursor } }")
+    }
+}
+
+impl<T: std.Json> std.Json for Edges<T> {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        let text: str = "{\"edges\":["
+        for i in 0..x.nodes.len() {
+            if i > 0 { text.push(",") }
+            text.push("{\"node\":")
+            text.push(std.json.encode(x.nodes[i]))
+            text.push("}")
+        }
+        text.push("],\"pageInfo\":{\"hasNextPage\":${x.page_info.has_next_page},\"endCursor\":")
+        text.push(std.json.encode(x.page_info.end_cursor))
+        text.push("}}")
+        std.json.put_raw_or_null(mut out, mut at, text)
+    }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
+        let raw = std.json.raw_value_at(bytes, mut at, depth)?
+        let c = std.json.Cursor.new(raw)
+        let info = c.field("pageInfo")?
+        let edges = c.field("edges")?.decode<Vec<Edge<T>>>()?
+        let nodes: Vec<T> = []
+        for edge in move edges { nodes.push(edge.node) }
+        Edges<T> {
+            nodes,
+            page_info: PageInfo { has_next_page: info.field("hasNextPage")?.as_bool()?, end_cursor: info.opt_str("endCursor")? },
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { std.Json.from_json_at<Edges<T>>(bytes, mut at, 0)? }
+    fn absent() -> Self fails { std.json.Bad } { fail distilled.missing("Edges") }
+}
+
+/// The cursor of the page after this one, as [[Connection.next]].
+pub fn Edges.next<T>(c: Edges<T>, mut cursors: distilled.Cursors) -> Option<str> {
+    if c.page_info.has_next_page && c.nodes.len() > 0 && cursors.follow(c.page_info.end_cursor) { c.page_info.end_cursor.clone() } else { .None }
+}

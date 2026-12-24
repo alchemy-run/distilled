@@ -1,0 +1,199 @@
+/**
+ * A GraphQL schema as the Smithy model `blood.ts` compiles (dev-time only).
+ *
+ * Each root field is an operation whose input is its arguments. Its output is
+ * a type the caller declares: a GraphQL selection is the struct it decodes
+ * into (`distilled.graphql.Selection`), so object types are not generated.
+ *
+ * An optional member of an `…Update…` input is a `std.FieldPatch`, as
+ * leaving it out and sending `null` differ there. Elsewhere it is an `Option`.
+ */
+
+import type { BloodGraphQL, BloodServiceError } from "./blood.ts";
+import { ERROR_CATEGORIES_TRAIT } from "./generator.ts";
+import type { GraphQLArgument, GraphQLErrorDefinition, GraphQLModel } from "./graphql-client.ts";
+import { upperFirst } from "./naming.ts";
+
+const NS = "distilled.graphql";
+
+const matchersOf = (e: GraphQLErrorDefinition) =>
+  e.matchers.map((m) => ({
+    ...(m.code !== undefined ? { codeName: m.code } : {}),
+    ...(m.message !== undefined
+      ? { message: m.message }
+      : m.messageIncludes !== undefined
+        ? { message: { includes: m.messageIncludes } }
+        : {}),
+  }));
+
+const categoriesOf = (e: GraphQLErrorDefinition): string[] => [
+  ...(e.category ? [`${upperFirst(e.category)}Error`] : []),
+  ...(e.retryable ? ["RetryableError"] : []),
+];
+
+/** The errors every field can return. */
+export const graphqlErrors = (model: GraphQLModel): BloodServiceError[] =>
+  model.globalErrors.map((name) => {
+    const e = model.errors[name];
+    return {
+      name,
+      matchers: matchersOf(e),
+      categories: categoriesOf(e),
+      throttling: e.category === "throttling",
+      transient: e.retryable === true || e.category === "throttling",
+    };
+  });
+
+const SCALARS: Record<string, string> = {
+  string: "smithy.api#String",
+  boolean: "smithy.api#Boolean",
+  number: "smithy.api#Double",
+};
+
+/** `[Team!]!` without its wrappers. */
+const named = (type: string): string => type.replace(/[[\]!]/g, "");
+
+/** `uri` is the path the schema is served at. */
+export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
+  const shapes: Record<string, any> = {};
+  const operations: Array<{ target: string }> = [];
+
+  /** The shape of an input type, made on first use. */
+  const shapeOf = (type: string): string => {
+    const bare = type.replace(/!$/, "");
+    if (bare.startsWith("[")) {
+      const item = bare.slice(1, -1);
+      const id = `${NS}#${bare.replace(/[[\]]/g, "").replaceAll("!", "")}${bare.split("[").length > 2 ? "Lists" : "List"}`;
+      shapes[id] ??= { type: "list", member: { target: shapeOf(item) } };
+      return id;
+    }
+    const def = model.types[bare];
+    if (bare === "Int") return "smithy.api#Integer";
+    if (def?.kind === "ENUM") {
+      const id = `${NS}#${bare}`;
+      shapes[id] ??= {
+        type: "enum",
+        members: Object.fromEntries(
+          (def.enumValues ?? []).map((v) => [
+            v,
+            { target: "smithy.api#Unit", traits: { "smithy.api#enumValue": v } },
+          ]),
+        ),
+      };
+      return id;
+    }
+    if (def?.kind === "INPUT_OBJECT") {
+      const id = `${NS}#${bare}`;
+      if (!shapes[id]) {
+        const shape = { type: "structure", members: {} as Record<string, unknown> };
+        shapes[id] = shape;
+        shape.members = membersOf(def.inputFields ?? {}, /Update/.test(bare));
+      }
+      return id;
+    }
+    return SCALARS[def?.scalar ?? ""] ?? "smithy.api#Document";
+  };
+
+  const membersOf = (
+    args: Record<string, GraphQLArgument>,
+    clearable: boolean,
+  ): Record<string, unknown> =>
+    Object.fromEntries(
+      Object.entries(args).map(([name, arg]) => [
+        name,
+        {
+          target: shapeOf(arg.type),
+          traits: {
+            ...(arg.description ? { "smithy.api#documentation": arg.description } : {}),
+            ...(arg.type.endsWith("!") && arg.defaultValue === undefined
+              ? { "smithy.api#required": {} }
+              : clearable && !arg.type.endsWith("!")
+                ? { [`${NS}#nullable`]: {} }
+                : {}),
+            ...(arg.sensitive ? { "smithy.api#sensitive": {} } : {}),
+          },
+        },
+      ]),
+    );
+
+  /** The Blood type a root field decodes into, and whether the caller names it. */
+  const resultOf = (type: string): Pick<BloodGraphQL, "result" | "generic" | "pages"> => {
+    const nullable = !type.endsWith("!");
+    const bare = type.replace(/!$/, "");
+    const wrap = (inner: string): string => (nullable ? `Option<${inner}>` : inner);
+    if (bare.startsWith("[")) {
+      const item = resultOf(bare.slice(1, -1));
+      return { ...item, result: wrap(`Vec<${item.result}>`), pages: false };
+    }
+    const def = model.types[bare];
+    const fields = def?.fields;
+    if (fields?.pageInfo && (fields.nodes || fields.edges)) {
+      const kind = fields.nodes ? "Connection" : "Edges";
+      return { result: wrap(`distilled.graphql.${kind}<T>`), generic: true, pages: !nullable };
+    }
+    if (fields || def?.kind === "UNION") return { result: wrap("T"), generic: true, pages: false };
+    const scalar =
+      bare === "Int"
+        ? "i64"
+        : def?.kind === "ENUM" || def?.scalar === "string"
+          ? "str"
+          : ({ boolean: "bool", number: "f64" }[def?.scalar ?? ""] ?? "std.json.Value");
+    return { result: wrap(scalar), generic: false, pages: false };
+  };
+
+  const taken = new Set<string>();
+  for (const [root, mutation] of [
+    [model.queryType, false],
+    [model.mutationType, true],
+  ] as const) {
+    for (const [field, def] of Object.entries((root && model.types[root]?.fields) || {})) {
+      let name = upperFirst(field);
+      if (taken.has(name.toLowerCase())) name += "Mutation";
+      taken.add(name.toLowerCase());
+      const args = Object.entries(def.args);
+      const declared = args.map(([arg, a]) => `$${arg}: ${a.type}`).join(", ");
+      const passed = args.map(([arg]) => `${arg}: $${arg}`).join(", ");
+      const input = `${NS}#${name}Args`;
+      shapes[input] = { type: "structure", members: membersOf(def.args, false) };
+      const own = def.errors.filter((e) => !model.globalErrors.includes(e));
+      for (const e of own) {
+        shapes[`${NS}#${e}`] ??= {
+          type: "structure",
+          members: {},
+          traits: {
+            "smithy.api#error": "client",
+            [`${NS}#errorMatchers`]: matchersOf(model.errors[e]),
+            [ERROR_CATEGORIES_TRAIT]: categoriesOf(model.errors[e]),
+          },
+        };
+      }
+      const graphql: BloodGraphQL = {
+        head: `${mutation ? "mutation" : "query"} ${name}${declared ? `(${declared})` : ""}`,
+        root: `${field}${passed ? `(${passed})` : ""}`,
+        name,
+        field,
+        mutation,
+        ...resultOf(def.type),
+      };
+      shapes[`${NS}#${name}`] = {
+        type: "operation",
+        input: { target: input },
+        output: { target: "smithy.api#Unit" },
+        errors: own.map((e) => ({ target: `${NS}#${e}` })),
+        traits: {
+          "smithy.api#http": { method: "POST", uri, code: 200 },
+          "smithy.api#documentation": [
+            def.description ?? "",
+            graphql.generic ? `Selects \`T\` from \`${named(def.type)}\`.` : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
+          [`${NS}#graphql`]: graphql,
+        },
+      };
+      operations.push({ target: `${NS}#${name}` });
+    }
+  }
+  shapes[`${NS}#Service`] = { type: "service", version: "1", operations, traits: {} };
+  return { smithy: "2.0", metadata: {}, shapes };
+};

@@ -1,0 +1,167 @@
+/// The parts of the runtime that need no network.
+namespace distilled.tests
+
+test "backoff grows, is capped, and stops after its retries" {
+    let b = distilled.Backoff {}
+    assert b.delay_ms(0, false, distilled.Hint {}, 0.5) == .Some(25)
+    assert b.delay_ms(1, true, distilled.Hint {}, 0.5) == .Some(1_000)
+    assert b.delay_ms(2, false, distilled.Hint {}, 0.5) is .None
+    assert distilled.Backoff.patient().delay_ms(40, false, distilled.Hint {}, 0.0) == .Some(5_000)
+    assert b.with(distilled.RetryOverride { max_attempts: .Some(1) }).max_retries == .Some(0)
+}
+
+test "a server's hint lengthens the wait, and too long a one stops the retries" {
+    let b = distilled.Backoff {}
+    assert b.delay_ms(0, false, distilled.Hint { at_least_ms: .Some(3_000) }, 0.5) == .Some(3_000)
+    assert b.delay_ms(0, false, distilled.Hint { at_least_ms: .Some(61_000) }, 0.5) is .None
+    assert b.delay_ms(0, false, distilled.Hint { bounded_ms: .Some(60_000) }, 0.5) == .Some(5_025)
+}
+
+test "retry headers" {
+    let now = std.time.parse_rfc3339("2026-12-22T00:00:00Z")?
+    assert distilled.retry_after_ms(" 3 ", now) == .Some(3_000)
+    assert distilled.retry_after_ms("-5", now) is .None
+    assert distilled.retry_after_ms("Tue, 22 Dec 2026 00:00:10 GMT", now) == .Some(10_000)
+    assert distilled.retry_after_ms("Mon, 21 Dec 2026 00:00:00 GMT", now) == .Some(0)
+    assert distilled.rate_limit_ms("limit=100, remaining=0, reset=30") == .Some(30_000)
+    assert distilled.rate_limit_ms("\"default\";r=0;t=30") == .Some(30_000)
+    assert distilled.rate_limit_ms("r=1, t=30") is .None
+}
+
+test "query spellings" {
+    let v = std.json.Value.parse("{\"created\":{\"gte\":1},\"expand\":[\"a\",\"b\"],\"none\":null}")?
+    let dotted: str = "/x"
+    distilled.push_query_value(mut dotted, "", v, .Dotted)
+    assert dotted == "/x?created.gte=1&expand=a&expand=b"
+    assert distilled.form_body(v) == "created%5Bgte%5D=1&expand%5B0%5D=a&expand%5B1%5D=b"
+}
+
+test "a greedy label keeps its slashes and refuses a step up" {
+    let path: str = "/"
+    distilled.push_greedy_label(mut path, "scope", "/subscriptions/a b")?
+    assert path == "/subscriptions/a%20b"
+    let refused: Option<()> = try distilled.push_greedy_label(mut path, "scope", "a/../b")
+    assert refused is .None
+}
+
+test "a multipart body escapes a name that would break its header" {
+    provide { std.sys.Random.Fixed } {
+        let m = distilled.Multipart.new()?
+        m.push_file("file", distilled.File { name: "a\"\r\nX: 1", data: b"hi" })
+        let kind = m.content_type()
+        let .Bytes { data } = distilled.Multipart.finish(move m) else { assert false; return }
+        let text = std.text.from_utf8_lossy(data)
+        assert text.contains("filename=\"a%22%0D%0AX: 1\"")
+        assert text.ends_with("--${kind["multipart/form-data; boundary=".len()..]}--\r\n")
+    }
+}
+
+test "an origin names a host and nothing else" {
+    assert distilled.origin("HOST", "acme.zendesk.com/")? == "https://acme.zendesk.com"
+    assert distilled.origin("HOST", "http://udm.lan:8443")? == "http://udm.lan:8443"
+    for bad in ["https://a.com/x", "https://u@a.com", "a.com?x", "ftp://a.com", "a_b.com", ""] {
+        let refused: Option<str> = try distilled.origin("HOST", bad)
+        assert refused is .None
+    }
+    assert distilled.is_host_label("a-1") && !distilled.is_host_label("a.b") && distilled.is_host_label("a.b", true)
+}
+
+test "link headers and cursors" {
+    let h = "<https://api.x.com/a?page=1>; rel=\"prev\", <https://api.x.com/a?q=1,2&page=3>; rel=\"next last\""
+    assert distilled.next_link_token(.Some(h), "page") == .Some("3")
+    assert distilled.next_link_token(.Some("<https://a.com?page=1>; rel=\"prev\""), "page") is .None
+    let c = distilled.Cursors.new()
+    assert c.follow(.Some("a")) && c.follow(.Some("b"))
+    assert !c.follow(.Some("a")) && !c.follow(.Some("")) && !c.follow(.None)
+    assert distilled.next_page(2, .Some(2)) == 3 && distilled.next_page(2, .Some(7)) == 7
+}
+
+// The example of the Standard Webhooks specification.
+const SECRET: str = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"
+const PAYLOAD: str = "{\"test\": 2432232314}"
+
+fn signed(signature: str) -> distilled.SignedHeaders {
+    distilled.SignedHeaders { id: "msg_p5jXN8AQM9LWM0D4loKWxJek", timestamp: "1614265330", signature: signature.clone() }
+}
+
+test "a webhook passes with its signature, and not with another or at another time" {
+    let keys: Vec<Vec<u8>> = [distilled.webhook_key(distilled.Secret.new(SECRET.clone()))?]
+    let good = "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+    provide { std.sys.Clock.Fixed } {
+        distilled.verify_webhook(PAYLOAD, signed("v1,AAAA $good"), keys, 0)?
+        let changed: Option<()> = try distilled.verify_webhook("{}", signed(good), keys, 0)
+        let stale: Option<()> = try distilled.verify_webhook(PAYLOAD, signed(good), keys)
+        let unsigned: Option<()> = try distilled.verify_webhook(PAYLOAD, signed(""), keys, 0)
+        assert changed is .None && stale is .None && unsigned is .None
+    }
+}
+
+struct MintFailed {}
+
+test "a token is minted once, again when stale, and a failure is not cached" {
+    provide { std.sys.Clock.Fixed } {
+        let cache = distilled.token_cache()
+        defer std.sync.Shared.release_mutex(move cache)
+        let mints: u64 = 0
+        for i in 0..3 {
+            let got = distilled.refreshing<MintFailed>(cache) { =>
+                mints += 1
+                if mints == 1 { .Err(MintFailed {}) } else { .Ok(distilled.Token { secret: distilled.Secret.new("t"), refresh_at_ms: 1_000 }) }
+            }
+            assert got.is_err() == (i == 0)
+        }
+        assert mints == 2
+    }
+}
+
+test "XML reads as values" {
+    let v = distilled.parse_xml("<?xml version=\"1.0\"?><R a=\"1\"><K>x &amp; &#65;</K><K/><!-- c --><T><![CDATA[<b>]]></T></R>")?
+    assert std.json.Value.encode(v) == "{\"R\":{\"@_a\":\"1\",\"K\":[\"x & A\",\"\"],\"T\":\"<b>\"}}"
+    for bad in ["<a><b></a>", "<a/><b/>", "<!DOCTYPE a><a/>", "<a>&nope;</a>", "x<a/>", "<a>"] {
+        let refused: Option<std.json.Value> = try distilled.parse_xml(bad)
+        assert refused is .None
+    }
+    assert distilled.wrap_tag("a", distilled.escape_xml("<&\n"), "u") == "<a xmlns=\"u\">&lt;&amp;&#xA;</a>"
+}
+
+test "trace headers round-trip" {
+    let t = distilled.Trace { id: 1, trace_id: "0af7651916cd43dd8448eb211c80319c", span_id: "b7ad6b7169203331", sampled: true }
+    let .Some(w3c) = t.header(.W3c) else { assert false; return }
+    let .Some(xray) = t.header(.Xray) else { assert false; return }
+    assert w3c.1 == "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+    assert (distilled.Trace.parse_w3c(w3c.1) ?? distilled.Trace {}).trace_id == t.trace_id
+    assert (distilled.Trace.parse_xray(xray.1) ?? distilled.Trace {}).trace_id == t.trace_id
+    assert distilled.Trace {}.header(.W3c) is .None
+    let context = distilled.client_context("", t)
+    assert std.text.from_utf8_lossy(std.enc.base64_decode_vec(context, .Standard)?).contains(w3c.1)
+    assert distilled.client_context(context, t) == context
+}
+
+@derive(std.Json, distilled.graphql.Selection)
+struct Project { id: str, title: Option<str> }
+
+@derive(std.Json, distilled.graphql.Selection)
+struct Data {
+    @distilled.graphql.Selection(args: "(first: $$n)", field: "allProjects")
+    projects: distilled.graphql.Connection<Project>
+    me: str
+}
+
+test "a GraphQL document selects what its struct declares, and errors under a 200 are typed" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let vars: Vec<distilled.graphql.Variable> = [distilled.graphql.Variable { name: "n", kind: "Int!", value: std.json.Value.from_i64(2) }]
+        assert distilled.graphql.document<Data>(.Query, "Q", vars)
+            == "query Q($$n: Int!) { projects: allProjects(first: $$n) { nodes { id title } pageInfo { hasNextPage endCursor } } me }"
+        http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":{\"me\":\"sam\",\"projects\":{\"nodes\":[{\"id\":\"1\",\"title\":null}],\"pageInfo\":{\"hasNextPage\":true,\"endCursor\":\"c\"}}}}")
+        let out = distilled.graphql.call<Data>(op(), to(), "/graphql", .Query, "Q", vars, { f => read(f) })?
+        let .Done(data) = out else { assert false; return }
+        let cursors = distilled.Cursors.new()
+        assert data.projects.nodes[0].id == "1" && data.projects.next(mut cursors) == .Some("c")
+        assert data.projects.next(mut cursors) is .None
+
+        http.ClientStubCtrl.clear_routes()
+        http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":null,\"errors\":[{\"message\":\"no\",\"extensions\":{\"code\":\"FORBIDDEN\"}}]}")
+        let failed = distilled.graphql.call<Data>(op(), to(), "/graphql", .Mutation, "Q", vars, { f => read(f) })?
+        assert failed is .Failed { failure, .. } && failure.message == "no" && failure.code == .Some("FORBIDDEN")
+    }
+}

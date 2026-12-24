@@ -1,0 +1,12 @@
+/// The runtime every distilled Blood SDK shares.
+Package {
+    name: "distilled"
+    version: "0.1.0"
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "cbor", source: .Blood, caps: [] }
+        Dep { name: "regex", source: .Blood, caps: [] }
+        Dep { name: "tls", source: .Blood, caps: [.Fs] }
+        Dep { name: "xml", source: .Blood, caps: [] }
+    ]
+}

@@ -1,0 +1,36 @@
+/// The Toolbox API of one Daytona sandbox.
+namespace daytona_v2
+
+pub struct SandboxConfig {
+    /// `DAYTONA_SANDBOX_ID`
+    pub sandbox_id: str
+    /// `DAYTONA_TOOLBOX_URL`: the id takes the place of `{sandboxId}`, or follows the URL
+    pub base_url: str = "https://api.daytona.com/toolbox"
+}
+
+pub fn SandboxConfig.from_env() -> SandboxConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    let config = SandboxConfig { sandbox_id: distilled.require_env("DAYTONA_SANDBOX_ID")? }
+    if distilled.env("DAYTONA_TOOLBOX_URL") is .Some(url) { config.base_url = url }
+    config
+}
+
+/// The sandbox that toolbox calls go to.
+pub shareable service Sandbox {
+    fn resolve() -> SandboxConfig
+}
+
+pub layer Sandbox.Of(move config: SandboxConfig): Sandbox {
+    fn resolve() -> SandboxConfig { config.clone() }
+}
+
+/// Serves `DaytonaProtocol` at `toolbox`.
+pub fn toolbox_endpoint() -> distilled.Endpoint needs { Credentials, Sandbox } fails { distilled.InvalidInput } {
+    let config = Sandbox.resolve()
+    let part: str = ""
+    distilled.push_label(mut part, "sandbox_id", config.sandbox_id)?
+    let to = endpoint()
+    let slot: str = "{sandboxId}"
+    let base = distilled.trim_slashes(config.base_url)
+    to.base_url = if base.contains(slot) { std.text.replace(base, slot, part) } else { "$base/$part" }
+    to
+}

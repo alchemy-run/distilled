@@ -1,0 +1,19 @@
+namespace distilled.tests
+
+// The worked example of AWS's Signature Version 4 documentation.
+test "SigV4 signs AWS's documented example" {
+    let at = std.time.parse_rfc3339("2015-08-30T12:36:00Z")?
+    let key = distilled.SigV4 { key_id: distilled.Secret.new("AKIDEXAMPLE"), secret: distilled.Secret.new("wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"), aws_region: "us-east-1", signing_name: "iam" }
+    let req = http.ClientRequest.get("https://iam.amazonaws.com/?Action=ListUsers&Version=2010-05-08").with_header("content-type", "application/x-www-form-urlencoded; charset=utf-8")?
+    let out = distilled.signed(move req, .SigV4(key), at)?
+    assert out.headers.get("authorization") == .Some("AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/iam/aws4_request, SignedHeaders=content-type;host;x-amz-date, Signature=5d672d79c15b13162d9279b0855cfba6789a8edb4c82c400e06b5924a6f2b5d7")
+}
+
+// Expected from `packages/tencentcloud/src/signer.ts`, whose own test holds Tencent's example.
+test "TC3 signs as the Effect SDK does" {
+    let at = std.time.parse_rfc3339("2019-02-25T16:44:25Z")?
+    let key = distilled.Tc3 { secret_id: distilled.Secret.new("AKIDEXAMPLE"), secret_key: distilled.Secret.new("SECRETEXAMPLE"), signing_name: "cvm" }
+    let req = http.ClientRequest.post("https://cvm.tencentcloudapi.com/").with_header("content-type", "application/json; charset=utf-8")?.with_header("x-tc-action", "DescribeInstances")?.with_json_body("{\"Limit\":1}")
+    let out = distilled.signed(move req, .Tc3(key), at)?
+    assert out.headers.get("authorization") == .Some("TC3-HMAC-SHA256 Credential=AKIDEXAMPLE/2019-02-25/cvm/tc3_request, SignedHeaders=content-type;host;x-tc-action, Signature=bfccaa6f2c613cb23a89cd7af659c8537218a093b351fb75cc433f3143579aee")
+}

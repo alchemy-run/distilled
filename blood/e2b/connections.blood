@@ -1,0 +1,67 @@
+/// The two APIs of E2B that take no team key: envd inside one sandbox, and one volume's files.
+namespace e2b
+
+/// One sandbox, as creating or connecting to it returns it.
+pub struct SandboxConfig {
+    pub sandbox_id: str
+    /// Its `envd_access_token`.
+    pub access_token: Option<distilled.Secret> = .None
+    /// Its `domain`.
+    pub domain: str = "e2b.app"
+    pub port: u16 = 49983
+    /// The Linux user calls run as when they name none; the template's default user otherwise.
+    pub run_as: Option<str> = .None
+}
+
+/// The sandbox that `envd`, `process` and `filesystem` calls go to.
+pub shareable service SandboxConnection {
+    fn resolve() -> SandboxConfig
+}
+
+pub layer SandboxConnection.Of(move config: SandboxConfig): SandboxConnection {
+    fn resolve() -> SandboxConfig { config.clone() }
+}
+
+/// Serves `EnvdProtocol`.
+pub fn envd_endpoint() -> distilled.Endpoint needs { SandboxConnection } fails { distilled.InvalidInput } {
+    let box = SandboxConnection.resolve()
+    distilled.check_host_label("domain", box.domain, true)?
+    let label = "${box.port}-${box.sandbox_id}"
+    // E2B's own cloud serves every sandbox at one host, and routes by the two headers.
+    let shared = box.domain == "e2b.app"
+    if !shared { distilled.check_host_label("sandbox_id", label)? }
+    let to = distilled.Endpoint {
+        base_url: if shared { "https://sandbox.${box.domain}" } else { "https://$label.${box.domain}" },
+        headers: [("e2b-sandbox-id", box.sandbox_id.clone()), ("e2b-sandbox-port", "${box.port}"), ("connect-protocol-version", "1")],
+        message_at: ["/message", "/error/message", "/error"], code_at: ["/code", "/error/code"],
+        header_is_user: true,
+    }
+    if box.access_token is .Some(token) { distilled.set_header(mut to, "x-access-token", token.expose()) }
+    if box.run_as is .Some(user) { distilled.set_header(mut to, "authorization", distilled.basic_auth(user, "")) }
+    to
+}
+
+/// One volume, as `e2b.volumes.get_volume` returns it.
+pub struct VolumeConfig {
+    pub token: distilled.Secret
+    pub domain: str = "e2b.app"
+}
+
+/// The volume that `volume_content` calls go to.
+pub shareable service VolumeConnection {
+    fn resolve() -> VolumeConfig
+}
+
+pub layer VolumeConnection.Of(move config: VolumeConfig): VolumeConnection {
+    fn resolve() -> VolumeConfig { config.clone() }
+}
+
+/// Serves `VolumeContentProtocol`.
+pub fn volume_endpoint() -> distilled.Endpoint needs { VolumeConnection } fails { distilled.InvalidInput } {
+    let volume = VolumeConnection.resolve()
+    distilled.check_host_label("domain", volume.domain, true)?
+    distilled.Endpoint {
+        base_url: "https://api.${volume.domain}", headers: [("authorization", "Bearer ${volume.token.expose()}")],
+        message_at: ["/message", "/error/message", "/error"], code_at: ["/code", "/error/code"],
+    }
+}

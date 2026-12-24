@@ -1,0 +1,56 @@
+/// What kind of failure an error is, the same for every SDK.
+namespace distilled
+
+@derive(Copy, std.Eq, std.Show)
+pub enum Category {
+    Auth
+    BadRequest
+    Conflict
+    NotFound
+    Quota
+    Server
+    Throttling
+    Network
+    Parse
+    Configuration
+    Timeout
+    Retryable
+    Locked
+    Aborted
+    AlreadyExists
+    DependencyViolation
+}
+
+/// An error that states its categories.
+pub trait Categorized {
+    fn has(x: Self, category: Category) -> bool;
+}
+
+/// Whether the error is worth sending the same call again for.
+pub fn is_transient<T: Categorized>(e: T) -> bool {
+    e.has(.Retryable) || e.has(.Throttling) || e.has(.Network)
+}
+
+pub fn is_throttling<T: Categorized>(e: T) -> bool { e.has(.Throttling) }
+
+impl Categorized for ConfigError {
+    fn has(x: Self, category: Category) -> bool { category == .Configuration }
+}
+
+impl Categorized for InvalidInput {
+    fn has(x: Self, category: Category) -> bool { category == .BadRequest }
+}
+
+impl Categorized for http.ClientError {
+    fn has(x: Self, category: Category) -> bool {
+        match x {
+            .Request { kind, .. } => match kind {
+                .Connect { .. } | .Dns { .. } | .Transport { .. } | .BodyRead { .. } => category == .Network
+                .Timeout { .. } => category == .Network || category == .Timeout
+                .Cancelled => category == .Aborted
+                _ => category == .BadRequest
+            }
+            .Response { .. } => category == .Parse
+        }
+    }
+}

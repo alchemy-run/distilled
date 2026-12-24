@@ -1,0 +1,30 @@
+/// The OpenWhisk API that one Functions namespace serves at its own host.
+namespace digitalocean
+
+pub struct FunctionsConfig {
+    /// The namespace's `api_host`.
+    pub api_host: str
+    /// An access key's id, or the namespace's `uuid`.
+    pub user: str
+    /// An access key's secret, or the namespace's `key`.
+    pub secret: distilled.Secret
+}
+
+/// The namespace that Functions calls go to.
+pub shareable service FunctionsCredentials {
+    fn resolve() -> FunctionsConfig
+}
+
+pub layer FunctionsCredentials.Of(move config: FunctionsConfig): FunctionsCredentials {
+    fn resolve() -> FunctionsConfig { config.clone() }
+}
+
+/// Serves `FunctionsProtocol`.
+pub fn functions_endpoint() -> distilled.Endpoint needs { FunctionsCredentials } {
+    let config = FunctionsCredentials.resolve()
+    distilled.Endpoint {
+        base_url: config.api_host,
+        headers: [("authorization", distilled.basic_auth(config.user, config.secret.expose())), ("content-type", "application/json")],
+        message_at: ["/error"],
+    }
+}

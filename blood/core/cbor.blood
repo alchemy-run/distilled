@@ -1,0 +1,118 @@
+/// CBOR bodies, for AWS's rpcv2Cbor protocol. Types have one encoding, JSON: a body is turned into
+/// JSON when it arrives, and JSON into a body when it leaves.
+namespace distilled
+
+/// The members of a request that JSON can't tell from text and numbers. Each is a path of member
+/// names, where `*` is any item of a list or any value of a map.
+pub struct CborTypes {
+    pub times: Vec<str> = []
+    pub blobs: Vec<str> = []
+}
+
+/// A request body from the JSON of its value.
+pub fn cbor_body(json: str, types: CborTypes) -> http.ClientBody {
+    let e = cbor.Encoder.new()
+    write_cbor(mut e, std.json.Value.parse(json) ?? .Null, "", types)
+    http.ClientBody.Bytes { data: cbor.Encoder.finish(move e) }
+}
+
+priv fn write_cbor(mut e: cbor.Encoder, v: std.json.Value, path: str, types: CborTypes) {
+    match v {
+        .Null => e.null()
+        .Bool { value } => e.bool(value)
+        .Str { value } => {
+            let bytes: Option<Vec<u8>> = if types.blobs.contains(path) { (try std.enc.base64_decode_vec(value, .Standard)).ok() } else { .None }
+            if bytes is .Some(b) { e.bytes(b) } else { e.text(value) }
+        }
+        .List { items } => {
+            e.array(items.len())
+            for i in 0..items.len() { write_cbor(mut e, items[i], under_path(path, "*"), types) }
+        }
+        .Object { keys, values } => {
+            e.map(keys.len())
+            for i in 0..keys.len() {
+                e.text(keys[i])
+                let named = under_path(path, keys[i])
+                write_cbor(mut e, values[i], if holds(types, named) { named } else { under_path(path, "*") }, types)
+            }
+        }
+        _ => {
+            if types.times.contains(path) { e.tag(1) }
+            let text = std.json.Value.encode(v)
+            if (try std.num.parse_i64(text)).ok() is .Some(n) { e.i64(n); return }
+            let n = (try std.num.parse_f64(text)).ok() ?? 0.0
+            // A whole number is one, however it was written.
+            if n == n.to_i64().to_f64() { e.i64(n.to_i64()) } else { e.f64(n) }
+        }
+    }
+}
+
+priv fn under_path(path: str, name: str) -> str { if path == "" { name.clone() } else { "$path/$name" } }
+
+/// Whether a path of `types` is `path`, or goes through it.
+priv fn holds(types: CborTypes, path: str) -> bool {
+    let inside = "$path/"
+    for p in types.times { if p == path || p.starts_with(inside) { return true } }
+    for p in types.blobs { if p == path || p.starts_with(inside) { return true } }
+    false
+}
+
+/// A CBOR body as JSON: bytes are base64, and a time is its epoch seconds.
+pub fn cbor_to_json(body: [u8]) -> Option<str> {
+    if body.len == 0 { return .Some("{}") }
+    let doc = (try cbor.Doc.parse(body)).ok()
+    let .Some(d) = doc else { return .None }
+    let out: str = ""
+    push_cbor(d, d.root(), body, mut out)
+    .Some(out)
+}
+
+priv fn push_cbor(d: cbor.Doc, id: cbor.NodeId, data: [u8], mut out: str) {
+    match d.kind(id) {
+        .Unsigned | .Negative => {
+            if d.as_i64(id) is .Some(n) { out.push("${n}") } else if d.as_u64(id) is .Some(n) { out.push("${n}") } else { out.push("0") }
+        }
+        .Text => out.push(std.json.encode(d.as_str(id, data) ?? ""))
+        .Bytes => {
+            let bytes: Vec<u8> = if d.as_bytes(id, data) is .Some(b) { b.to_vec() } else { [] }
+            out.push(std.json.encode(std.enc.base64_str(bytes, .Standard)))
+        }
+        .Array => {
+            out.push("[")
+            let it = d.array_iter(id)
+            let first = true
+            loop {
+                let .Some(item) = it.next(d) else { break }
+                if !first { out.push(",") }
+                first = false
+                push_cbor(d, item, data, mut out)
+            }
+            out.push("]")
+        }
+        .Map => {
+            out.push("{")
+            let it = d.map_iter(id)
+            let first = true
+            loop {
+                let .Some(pair) = it.next(d) else { break }
+                if !first { out.push(",") }
+                first = false
+                let key: str = if d.kind(pair.0) is .Text { d.as_str(pair.0, data) ?? "" } else {
+                    let text: str = ""
+                    push_cbor(d, pair.0, data, mut text)
+                    text
+                }
+                out.push("${std.json.encode(key)}:")
+                push_cbor(d, pair.1, data, mut out)
+            }
+            out.push("}")
+        }
+        .Tag => if d.tag_child(id) is .Some(inner) { push_cbor(d, inner, data, mut out) } else { out.push("null") }
+        .Bool => out.push(if d.as_bool(id) == .Some(true) { "true" } else { "false" })
+        .Float16 | .Float32 | .Float64 => {
+            let n = d.as_f64(id) ?? 0.0
+            out.push(std.json.encode(n))
+        }
+        _ => out.push("null")
+    }
+}

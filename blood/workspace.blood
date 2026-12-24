@@ -1,0 +1,8 @@
+/// The Blood SDKs: `core` is the shared runtime, every other member is one provider.
+Workspace {
+    members: ["core", "otel", "grpc", "resend"]
+    grants: [
+        Grant { via: ["http", "schedule"], caps: [.Clock] }
+        Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }
+    ]
+}

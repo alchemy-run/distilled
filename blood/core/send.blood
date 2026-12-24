@@ -1,0 +1,101 @@
+/// Sending one HTTP request: redirects that never carry a credential to another origin, and
+/// errors that hold none.
+namespace distilled
+
+/// Redirects followed before the last 3xx is returned as the response.
+pub const MAX_REDIRECTS: u64 = 5
+
+/// The only request headers a redirect to another origin keeps. HTTP clients drop
+/// `Authorization` and `Cookie` there, which would still send an `x-api-key` to the new host.
+priv fn crosses_origins(name: str) -> bool {
+    match std.text.lower(name) {
+        "accept" | "accept-encoding" | "accept-language" | "cache-control" | "content-language"
+        | "content-length" | "content-type" | "if-match" | "if-modified-since" | "if-none-match"
+        | "if-range" | "if-unmodified-since" | "range" | "user-agent" => true
+        _ => false
+    }
+}
+
+/// The request for the next hop, or `None` when the response is not one to follow.
+pub fn next_hop(req: http.ClientRequest, status: u16, location: Option<str>) -> Option<http.ClientRequest> {
+    if status < 300 || status >= 400 || status == 304 { return .None }
+    let .Some(to) = location else { return .None }
+    let hop: Option<(http.Url, http.Url)> = try {
+        let from = http.parse_url(req.url)?
+        let next = http.resolve_location(from, to)?
+        .Some((from, next))
+    } catch { http.BadUrl { .. } => .None, http.FetchError.BadUrl { .. } | http.FetchError.BadRedirect { .. } => .None, _ => .None }
+    let .Some(urls) = hop else { return .None }
+    let to_get = ((status == 301 || status == 302) && req.method is .Post)
+        || (status == 303 && !(req.method is .Get | .Head))
+    let next = http.ClientRequest {
+        method: if to_get { http.Method.Get } else { req.method },
+        url: http.url_text(urls.1),
+        body: if to_get { http.ClientBody.Empty } else { req.body.clone() },
+        timeout: req.timeout,
+        max_response_bytes: req.max_response_bytes,
+    }
+    let same = http.same_origin(urls.0, urls.1)
+    for h in req.headers.entries() {
+        if to_get && std.text.lower(h.name).starts_with("content-") { continue }
+        if same || crosses_origins(h.name) { next.headers.append_bytes(h.name, h.value) ?? () }
+    }
+    .Some(next)
+}
+
+/// `url` without its query, which can hold a signature or a token.
+pub fn without_query(url: str) -> str {
+    let end = url.find("?") ?? url.len()
+    if end == url.len() { url.clone() } else { "${url[..end]}?<REDACTED>" }
+}
+
+priv fn without_credentials(move e: http.ClientError) -> http.ClientError {
+    match move e {
+        .Request { method, url, kind } => http.ClientError.Request { method, url: without_query(url), kind }
+        .Response { method, url, status, headers, body, kind } =>
+            http.ClientError.Response { method, url: without_query(url), status, headers, body, kind }
+    }
+}
+
+/// Opens `req`, following redirects.
+pub fn open(req: http.ClientRequest) -> http.OpenedResponse needs { http.Client } fails { http.ClientError } {
+    let current = req.clone()
+    loop (hops: u64 = 0) {
+        let opened = try { http.Client.open(current)? } catch { e => fail without_credentials(move e) }
+        let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
+        let next: Option<http.ClientRequest> = if hops < MAX_REDIRECTS { next_hop(current, status, headers.get("location")) } else { .None }
+        match move next {
+            .None => break http.OpenedResponse.new(status, move headers, move body)
+            .Some(hop) => {
+                http.Client.close_body_quiet(move body)
+                current = move hop
+                continue(hops + 1)
+            }
+        }
+    }
+}
+
+/// Sends `req` and reads the whole response.
+pub fn send(req: http.ClientRequest) -> http.ClientResponse needs { http.Client } fails { http.ClientError } {
+    let opened = open(req)?
+    try { read_all(move opened, req)? } catch { e => fail without_credentials(move e) }
+}
+
+priv fn read_all(move opened: http.OpenedResponse, req: http.ClientRequest) -> http.ClientResponse needs { http.Client } fails { http.ClientError } {
+    let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
+    defer http.Client.close_body_quiet(move body)
+    let out: Vec<u8> = []
+    loop {
+        let chunk = http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)?
+        let seen = out.len() + chunk.data.len()
+        if seen > req.max_response_bytes {
+            fail http.ClientError.Response {
+                method: req.method, url: req.url.clone(), status, headers, body: [],
+                kind: .BodyTooLarge { seen, max: req.max_response_bytes },
+            }
+        }
+        out.push_bytes(chunk.data)
+        if chunk.done { break }
+    }
+    http.ClientResponse { status, headers, body: out, method: req.method, url: req.url.clone() }
+}

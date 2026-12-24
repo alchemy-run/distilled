@@ -1,0 +1,35 @@
+/// One S2 basin, whose streams are served from its own host.
+namespace s2
+
+pub struct BasinConfig {
+    /// `S2_BASIN`
+    pub basin: str
+    /// `S2_BASIN_ENDPOINT`, where `{basin}` stands for the basin
+    pub base_url: str = "https://{basin}.b.s2.dev/v1"
+}
+
+pub fn BasinConfig.from_env() -> BasinConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    BasinConfig {
+        basin: distilled.require_env("S2_BASIN")?,
+        base_url: distilled.env("S2_BASIN_ENDPOINT") ?? "https://{basin}.b.s2.dev/v1",
+    }
+}
+
+/// The basin that stream and record calls go to.
+pub shareable service Basin {
+    fn resolve() -> BasinConfig
+}
+
+pub layer Basin.Of(move config: BasinConfig): Basin {
+    fn resolve() -> BasinConfig { config.clone() }
+}
+
+/// Serves `S2Protocol` under `/streams`.
+pub fn basin_endpoint() -> distilled.Endpoint needs { Credentials, Basin } fails { distilled.InvalidInput } {
+    let config = Basin.resolve()
+    distilled.check_host_label("basin", config.basin)?
+    let to = endpoint()
+    let slot: str = "{basin}"
+    to.base_url = std.text.replace(config.base_url, slot, config.basin)
+    to
+}

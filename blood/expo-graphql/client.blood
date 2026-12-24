@@ -1,0 +1,37 @@
+namespace expo_graphql
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `EXPO_TOKEN`
+    pub token: distilled.Secret
+    /// `EXPO_API_URL`
+    pub api_base_url: str = "https://api.expo.dev"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config { token: distilled.require_secret("EXPO_TOKEN")?, api_base_url: distilled.env("EXPO_API_URL") ?? "https://api.expo.dev" }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+priv fn trimmed(url: str) -> str { std.text.strip_suffix(url, "/") ?? url.clone() }
+
+/// Where requests go. A response with `errors` is a failure, whatever its status.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint {
+        base_url: trimmed(config.api_base_url),
+        headers: [("authorization", "Bearer ${config.token.expose()}")],
+        message_at: ["/errors/0/message", "/message"],
+        code_at: ["/errors/0/extensions/errorCode", "/errors/0/extensions/code"],
+        fails_when: .Present("/errors"),
+    }
+}
