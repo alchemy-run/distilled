@@ -172,6 +172,7 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
     let status = res.status
     if from.words is .Problem && json is .Some(v) && found is .Some(m) { found = .Some(with_fields_said(m, v)) }
     if from.words is .Named && json is .Some(v) && text_at(v, "/name") is .Some(name) && name != "" && found is .Some(m) && m != name { found = .Some("$name: $m") }
+    if from.words is .Kinded && json is .Some(v) && text_at(v, "/error/kind") is .Some(kind) && found is .Some(m) { found = .Some("$kind: $m") }
     let message: str = match found {
         .Some(m) => m.clone()
         .None => if from.bare_status { "${status}" } else { "HTTP ${status}" }

@@ -224,9 +224,11 @@ pub fn PrivateKey.sign(k: PrivateKey, alg: Alg, message: [u8], salt: [u8]) -> Ve
 
 pub fn base64url(bytes: [u8]) -> str { std.enc.base64_str(bytes, .UrlNoPad) }
 
-/// A signed JWT with `claims`. `header` is what its header has besides `alg` and `typ`.
+/// A signed JWT with `claims`. `header` is what its header has besides `alg`: a `typ` among it takes the usual one's place.
 pub fn sign_jwt(k: PrivateKey, alg: Alg, header: Vec<(str, str)>, claims: std.json.Value, salt: [u8]) -> Secret fails { BadKey } {
-    let head: str = "{\"alg\":\"${alg.name()}\",\"typ\":\"JWT\""
+    let typed = false
+    for h in header { if h.0 == "typ" { typed = true } }
+    let head: str = "{\"alg\":\"${alg.name()}\"${if typed { "" } else { ",\"typ\":\"JWT\"" }}"
     for h in header { head.push(",${std.json.encode(h.0)}:${std.json.encode(h.1)}") }
     head.push("}")
     let signed = "${base64url(std.bytes.of_str(head))}.${base64url(std.bytes.of_str(std.json.Value.encode(claims)))}"

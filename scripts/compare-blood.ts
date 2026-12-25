@@ -15,6 +15,7 @@
  */
 
 import { spawnSync } from "node:child_process";
+import * as crypto from "node:crypto";
 import {
   cpSync,
   existsSync,
@@ -24,6 +25,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 import * as Cause from "effect/Cause";
@@ -43,10 +45,79 @@ const repo = path.resolve(import.meta.dirname, "..");
 /** Calls compared per package: one of a dozen services, then one of each signature. */
 const LIMIT = Number(/--limit=(\d+)/.exec(process.argv.join(" "))?.[1] ?? 24);
 
+/** A throwaway Ed25519 key, in the two forms providers hand one out. */
+function ed25519(): { secret: string; pem: string } {
+  const seed = Buffer.alloc(32, 7);
+  const key = crypto.createPrivateKey({
+    key: Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), seed]),
+    format: "der",
+    type: "pkcs8",
+  });
+  const x = Buffer.from(key.export({ format: "jwk" }).x!, "base64url");
+  return {
+    secret: Buffer.concat([seed, x]).toString("base64"),
+    pem: key.export({ format: "pem", type: "pkcs8" }) as string,
+  };
+}
+
+/** The credentials of an SDK that keeps them elsewhere, or has several. */
+const LAYERS: Record<
+  string,
+  (src: string, env: Record<string, string>) => Promise<Layer.Layer<any, any, any>>
+> = {
+  celld: async (src, env) => (await import(path.join(src, "endpoint.ts"))).of(env.CELLD_URL),
+  expo: async (src) => (await import(path.join(src, "push-credentials.ts"))).PushCredentialsFromEnv,
+  onepassword: async (src) => {
+    const c = await load(src);
+    return Layer.mergeAll(
+      c.ConnectCredentialsFromEnv,
+      c.EventsCredentialsFromEnv,
+      c.PartnershipCredentialsFromEnv,
+      c.OAuthCredentialsFromEnv,
+      c.UsersCredentialsFromEnv,
+    );
+  },
+};
+
 /** The environment of a package whose Blood client is written by hand. */
 const ENV: Record<string, Record<string, string>> = {
   azure: { AZURE_BEARER_TOKEN: "tok_test", AZURE_SUBSCRIPTION_ID: "sub_test" },
   boxd: { BOXD_API_KEY: "bxd_test" },
+  bluesky: { BLUESKY_IDENTIFIER: "me.example.com", BLUESKY_APP_PASSWORD: "pw" },
+  celld: { CELLD_URL: "https://celld.example.com" },
+  coinbase: { CDP_API_KEY_ID: "key-1", CDP_API_KEY_SECRET: ed25519().secret },
+  expo: { EXPO_TOKEN: "expo_test" },
+  kalshi: { KALSHI_API_KEY_ID: "key-1", KALSHI_PRIVATE_KEY: ed25519().pem },
+  onepassword: {
+    OP_CONNECT_TOKEN: "connect",
+    OP_EVENTS_API_TOKEN: "events",
+    OP_PARTNERSHIP_API_TOKEN: "partner",
+    OP_USERS_API_CLIENT_ID: "client",
+    OP_USERS_API_CLIENT_SECRET: "secret",
+  },
+  opensearch: {
+    OPENSEARCH_URL: "https://search.example.com",
+    OPENSEARCH_AWS_SERVICE: "aoss",
+    AWS_REGION: "eu-west-1",
+    AWS_ACCESS_KEY_ID: "AKIDEXAMPLE",
+    AWS_SECRET_ACCESS_KEY: "s",
+  },
+  polymarket: {
+    POLY_ADDRESS: "0x1",
+    CLOB_API_KEY: "clob",
+    CLOB_SECRET: "c2VjcmV0LXNlY3JldA==",
+    CLOB_PASS_PHRASE: "pass",
+    RELAYER_API_KEY: "relayer",
+    RELAYER_API_KEY_ADDRESS: "0x2",
+    POLYMARKET_PROXY: "0x3",
+    POLYMARKET_SECRET: "perps",
+  },
+  "x-ads": {
+    X_ADS_CONSUMER_KEY: "ck",
+    X_ADS_CONSUMER_SECRET: "cs",
+    X_ADS_ACCESS_TOKEN: "at",
+    X_ADS_ACCESS_TOKEN_SECRET: "ats",
+  },
   google: { GOOGLE_ACCESS_TOKEN: "ya29.test" },
   linear: { LINEAR_API_KEY: "lin_test" },
   resend: { RESEND_API_KEY: "re_test" },
@@ -72,6 +143,16 @@ const EXTRA: Record<
 > = {
   // The file a workload identity would read its token from.
   azure: { blood: ["std.sys.Fs.Empty"], effect: async () => Layer.empty as any },
+  onepassword: {
+    blood: [
+      "onepassword.Connect.Of(onepassword.TokenConfig.connect_from_env()?)",
+      "onepassword.Events.Of(onepassword.TokenConfig.events_from_env()?)",
+      "onepassword.Partnership.Of(onepassword.TokenConfig.partnership_from_env()?)",
+      "onepassword.OAuth.Of(onepassword.OAuthConfig.from_env()?)",
+      "onepassword.Users.Client(onepassword.OAuthConfig.from_env()?)",
+    ],
+    effect: async () => Layer.empty as any,
+  },
   mailchimp: {
     blood: [
       'mailchimp.TransactionalCredentials.Of(mailchimp.TransactionalConfig { api_key: distilled.Secret.new("md_test") })',
@@ -188,6 +269,7 @@ interface Sample {
   readonly signature: string;
   readonly fails: boolean;
   readonly output?: unknown;
+  readonly pages?: string;
   readonly errors: readonly string[];
   readonly streams: boolean;
 }
@@ -321,6 +403,24 @@ type End = readonly [name: string, message: string];
 /** Whether the responses are compared, and not the requests: `--responses`. */
 const RESPONSES = process.argv.includes("--responses");
 
+/** The layers a test starts from: the package's credentials, read from `env`. */
+const providing = (
+  pkg: string,
+  name: string,
+  client: string,
+): { readonly config: readonly string[]; readonly layers: string } => {
+  const reads = client.includes("pub fn Config.from_env");
+  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
+  return {
+    config: reads ? [`        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`] : [],
+    layers: [
+      "http.Client.Stub(http.ClientStubConfig.empty())",
+      ...(reads ? [`${name}.Credentials.Of(move config)`] : []),
+      ...(EXTRA[pkg]?.blood ?? []),
+    ].join(", "),
+  };
+};
+
 /** Whether successful bodies are read and written back: `--bodies`. */
 const BODIES = process.argv.includes("--bodies");
 /** What every call is answered with, for the calls that first ask for a token. The last is shown. */
@@ -334,8 +434,13 @@ const TOKENS: Record<string, string> = {
     refresh_token: "rotated",
     api_server: "https://api01.iq.questrade.com/",
   }),
+  bluesky: '{"accessJwt":"a.b.c","refreshJwt":"d.e.f","did":"did:plc:1"}',
+  onepassword: '{"access_token":"a.b.c","expires_in":900}',
   azure: '{"access_token":"a.b.c","refresh_token":"d.e.f"}',
 };
+
+/** The most pages a walk is followed for. */
+const PAGES = 12;
 
 const secrets = (v: any): any =>
   Array.isArray(v)
@@ -352,6 +457,7 @@ const effectSends = async (
   sample: Sample,
   reply?: Reply,
   all?: Sent[],
+  pages = false,
 ): Promise<Sent | End | string> => {
   const module: Record<string, any> = await import(path.join(sdk.modules, sample.module));
   const wanted = sample.operation.toLowerCase().replaceAll("_", "");
@@ -359,9 +465,11 @@ const effectSends = async (
     ([name, v]) => typeof v === "function" && name.toLowerCase().replaceAll("_", "") === wanted,
   )?.[1];
   if (op === undefined) return `no operation ${sample.operation}`;
-  const layers = await import(path.join(sdk.src, "credentials.ts"));
-  const CredentialsFromEnv =
-    sdk.name === "convex" && /deployment|functions/.test(sample.module)
+  const own = LAYERS[sdk.name];
+  const layers = own ? {} : await load(sdk.src);
+  const CredentialsFromEnv = own
+    ? await own(sdk.src, env)
+    : sdk.name === "convex" && /deployment|functions/.test(sample.module)
       ? layers.fromDeployment({ url: "https://otter.convex.cloud", token: Redacted.make("dep") })
       : (layerOf(sdk.name, layers, (name) => env[name]) ??
         layers.CredentialsFromEnv ??
@@ -399,14 +507,17 @@ const effectSends = async (
       all?.push(sent);
       return HttpClientResponse.fromWeb(
         request,
-        new Response(reply?.body ?? TOKENS[all ? "*" : sdk.name] ?? "{}", {
+        new Response((reply?.body || undefined) ?? TOKENS[all ? "*" : sdk.name] ?? "{}", {
           status: reply?.status ?? 200,
           headers: { "content-type": "application/json", ...reply?.headers },
         }),
       );
     }),
   );
-  const made = op(secrets(sample.input));
+  if (pages && typeof op.pages !== "function") return "it has no pages";
+  const made = pages
+    ? Stream.take(op.pages(secrets(sample.input)), PAGES)
+    : op(secrets(sample.input));
   const run = (Stream.isStream(made) ? Stream.runDrain(made as any) : made) as Effect.Effect<
     any,
     any,
@@ -427,7 +538,7 @@ const effectSends = async (
       Effect.timeout("10 seconds"),
     ) as Effect.Effect<any, any>,
   );
-  if (reply) {
+  if (reply && !pages) {
     if (exit._tag === "Success") return ["ok", ""];
     const error: any = Cause.squash(exit.cause);
     // AWS's parser says so of a failure no error stands for.
@@ -447,7 +558,6 @@ const testsOf = (
   /** Whether to show every request, the ones for a token too. */
   all = false,
 ): string => {
-  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
   const answer = TOKENS[all ? "*" : pkg];
   return [
     `namespace ${name}.compare`,
@@ -480,8 +590,8 @@ const testsOf = (
         ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
       ),
       "    provide { std.sys.Env.Fixed(move vars) } {",
-      `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
-      `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
+      ...providing(pkg, name, client).config,
+      `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { ${providing(pkg, name, client).layers}, distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
       "            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(" +
         str(answer ?? "{}") +
         ") }))",
@@ -530,7 +640,6 @@ const bodyTestsOf = (
   env: Record<string, string>,
   samples: readonly Sample[],
 ): string => {
-  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
   return [
     `namespace ${name}.compare`,
     "",
@@ -541,8 +650,8 @@ const bodyTestsOf = (
         ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
       ),
       "    provide { std.sys.Env.Fixed(move vars) } {",
-      `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
-      `        provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Of(distilled.Mode.Strict), std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      ...providing(pkg, name, client).config,
+      `        provide { ${providing(pkg, name, client).layers}, distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Of(distilled.Mode.Strict), std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
       `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(${str(enveloped(client, s.output).sent)}) }))`,
       "            try {",
       `                let got = ${s.call}`,
@@ -565,6 +674,111 @@ const sorted = (v: unknown): string =>
       ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a.localeCompare(b)))
       : x,
   );
+
+/** Walks lists whose every page is the same, in both SDKs, and compares what each asks for. */
+const comparePages = async (
+  sdk: BloodSdk,
+  name: string,
+  env: Record<string, string>,
+  all: readonly Sample[],
+): Promise<boolean> => {
+  const some = all.filter((s) => s.pages !== undefined && s.output !== undefined);
+  const step = Math.max(1, Math.floor(some.length / LIMIT));
+  const samples = some.filter((_, i) => i % step === 0).slice(0, LIMIT);
+  if (samples.length === 0) {
+    console.log(`${sdk.name}: no pages to walk`);
+    return true;
+  }
+  const source = readFileSync(path.join(repo, "blood", sdk.name, "client.blood"), "utf8");
+  const link = '<https://example.com/x?page=2&after=c2&cursor=c2&since=2>; rel="next"';
+  // A list that says its first page is all there is, and one that says there is more.
+  const replies = samples.map((s) =>
+    // Azure's page links are URLs on the server that was asked.
+    enveloped(source, s.output).sent.replaceAll(
+      /"nextLink [^"]*"/g,
+      '"https://management.azure.com/next?skip=2"',
+    ),
+  );
+  uncompiled.clear();
+  const said = runTests(sdk.name, samples, (_, client) => {
+    return [
+      `namespace ${name}.compare`,
+      "",
+      "priv struct Enough {}",
+      ...samples.flatMap((s, i) => [
+        `test ${str(`${i} ${s.operation}`)} {`,
+        "    let vars = std.sys.EnvMap.empty()",
+        ...Object.entries(env).map(
+          ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
+        ),
+        "    provide { std.sys.Env.Fixed(move vars) } {",
+        ...providing(sdk.name, name, client).config,
+        `        provide { ${providing(sdk.name, name, client).layers}, distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+        "            let headers = http.ClientHeaders.new()",
+        `            headers.set("link", ${str(link)}) ?? ()`,
+        `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, headers, body: std.bytes.of_str(${str(replies[i])}) }))`,
+        "            let n: u64 = 0",
+        `            try { ${s.pages}(${s.call.slice(s.call.indexOf("(") + 1, -2)}, { move _ => n += 1; if n >= ${PAGES} { fail Enough {} } })? } catch { _ => {} }`,
+        "            let urls: Vec<str> = []",
+        `            for r in http.ClientStubCtrl.requests() { urls.push("\${r.url} \${match r.body { .Json { data } | .Text { data } => data.clone(), _ => "" }}") }`,
+        `            std.sys.Stdio.eprintln("\\n@@${i} \${std.json.encode(urls)}")`,
+        "        }",
+        "    }",
+        "}",
+        "",
+      ]),
+    ].join("\n");
+  });
+  for (const i of [...uncompiled].slice(0, 5))
+    console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
+  const mine = new Map(
+    [...said.matchAll(/^.*?@@(\d+) (\[.*\])\s*$/gm)].map((m) => [
+      Number(m[1]),
+      JSON.parse(m[2]) as string[],
+    ]),
+  );
+  const lines: string[] = [];
+  const plain = (url: string, body: string): string => {
+    const at = new URL(url);
+    let json = body;
+    try {
+      json = sorted(JSON.parse(body));
+    } catch {}
+    return `${at.pathname}?${[...at.searchParams].map(String).sort().join("&")} ${json}`;
+  };
+  for (const [i, s] of samples.entries()) {
+    const theirs: Sent[] = [];
+    await effectSends(
+      sdk,
+      env,
+      s,
+      { status: 200, body: replies[i], headers: { link } },
+      theirs,
+      true,
+    );
+    const a = (mine.get(i) ?? ["it did not run"]).map((u) => {
+      const at = u.indexOf(" ");
+      return at === -1 || !URL.canParse(u.slice(0, at))
+        ? u
+        : plain(u.slice(0, at), u.slice(at + 1));
+    });
+    const b = theirs.map((t) => plain(t.url, t.body));
+    // The Effect SDK follows a number that never changes for as long as it is asked to.
+    if (b.length === PAGES && a.length < PAGES && a.every((x, n) => x === b[n])) continue;
+    if (JSON.stringify(a) === JSON.stringify(b)) continue;
+    const from = a.findIndex((x, n) => x !== b[n]);
+    lines.push(
+      `  ${s.operation} (${s.module}): blood asked ${a.length} times, effect ${b.length}`,
+      `      blood  ${a[from === -1 ? a.length : from]?.slice(0, 300)}`,
+      `      effect ${b[from === -1 ? a.length : from]?.slice(0, 300)}`,
+    );
+  }
+  console.log(
+    `${sdk.name}: ${samples.length - lines.length / 3} of ${samples.length} walks the same`,
+  );
+  if (lines.length) console.log(lines.join("\n"));
+  return lines.length === 0;
+};
 
 const compareBodies = (
   sdk: BloodSdk,
@@ -643,7 +857,6 @@ const replyTestsOf = (
   samples: readonly Sample[],
   replies: readonly Reply[],
 ): string => {
-  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
   const variants = apiErrors(pkg);
   return [
     `namespace ${name}.compare`,
@@ -672,8 +885,8 @@ const replyTestsOf = (
         ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
       ),
       "    provide { std.sys.Env.Fixed(move vars) } {",
-      `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
-      `        provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      ...providing(pkg, name, client).config,
+      `        provide { ${providing(pkg, name, client).layers}, distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
       "            let all = canned()",
       "            for n in 0..all.len() {",
       "                let headers = http.ClientHeaders.new()",
@@ -743,7 +956,7 @@ const runTests = (
     );
     writeFileSync(path.join(dir, "workspace.blood"), workspace);
     const client = readFileSync(path.join(dir, pkg, "client.blood"), "utf8");
-    if (!client.includes("Config.from_env"))
+    if (!client.includes("_from_env") && !client.includes(".from_env"))
       throw new Error("its client is not built from the environment");
     // The tests print, which is a capability the SDK itself does not have.
     const manifest = path.join(dir, pkg, "package.blood");
@@ -810,8 +1023,7 @@ const bloodSends = (
 
 const IGNORED = new Set(["user-agent", "content-length", "traceparent", "b3"]);
 /** Differs between any two calls: a clock, a nonce, a signature over them. */
-const VARIES =
-  /signature|x-amz-date|x-ms-date|x-tc-timestamp|authorization|idempotency|invocation-id|x-amz-content-sha256/i;
+const VARIES = /idempotency|invocation-id/i;
 
 const bodyOf = (s: Sent): string => {
   const type = s.headers["content-type"] ?? "";
@@ -943,6 +1155,38 @@ const compareReplies = async (
   return lines;
 };
 
+/** What Blood's `std.sys.Random.Fixed` draws: SplitMix64 from 0, the high byte of a word first. */
+const fixedRandom = (into: Uint8Array): Uint8Array => {
+  const mask = (1n << 64n) - 1n;
+  let state = 0n;
+  for (let at = 0; at < into.length; at += 8) {
+    state = (state + 0x9e3779b97f4a7c15n) & mask;
+    let z = state;
+    z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & mask;
+    z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & mask;
+    z ^= z >> 31n;
+    for (let i = 0; i < 8 && at + i < into.length; i++)
+      into[at + i] = Number((z >> BigInt(56 - i * 8)) & 0xffn);
+  }
+  return into;
+};
+crypto.default.randomBytes = ((n: number) =>
+  Buffer.from(fixedRandom(new Uint8Array(n)))) as typeof crypto.randomBytes;
+syncBuiltinESMExports();
+
+// Both SDKs sign at the start of 1970 and draw the same bytes, so that signatures can be compared.
+Date.now = () => 0;
+const RealDate = Date;
+globalThis.Date = class extends RealDate {
+  constructor(...at: any[]) {
+    super(...((at.length ? at : [0]) as [number]));
+  }
+} as DateConstructor;
+globalThis.crypto.getRandomValues = (<T extends ArrayBufferView>(into: T): T => {
+  fixedRandom(new Uint8Array(into.buffer, into.byteOffset, into.byteLength));
+  return into;
+}) as typeof globalThis.crypto.getRandomValues;
+
 let bad = 0;
 for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
   const [pkg, ...services] = arg.split("/");
@@ -1023,6 +1267,10 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
         );
         for (const f of found) console.log(`    ${f}`);
       }
+      continue;
+    }
+    if (process.argv.includes("--pages")) {
+      if (!(await comparePages(sdk, made.name, env, made.samples))) bad++;
       continue;
     }
     if (BODIES) {

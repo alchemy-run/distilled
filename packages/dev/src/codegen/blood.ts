@@ -224,6 +224,8 @@ export interface BloodSample {
   readonly call: string;
   /** The Effect operation's input. A {@link SampleSecret} stands for a `Redacted`. */
   readonly input: Record<string, unknown>;
+  /** The function that walks its pages, when it has one. */
+  readonly pages?: string;
   /** A body it could answer with, when its answer is JSON. */
   readonly output?: unknown;
   /** The operation's own typed errors, by their full names. */
@@ -811,7 +813,10 @@ const awsEndpoint = (namespace: string, shapes: ShapeMap, aws: AwsService): stri
     const signing: string = scheme?.signingRegion ?? region;
     const key = JSON.stringify([
       url.replaceAll(region, "{region}").replace(/\/$/, ""),
-      signing === region ? "{region}" : signing,
+      // A global address says where it is signed for, though that is also the region asked for.
+      signing === region && (url.includes(region) || scheme?.signingRegion === undefined)
+        ? "{region}"
+        : signing,
     ]);
     const partition = votes.get(partitionOf(region)) ?? new Map<string, string[]>();
     partition.set(key, [...(partition.get(key) ?? []), region]);
@@ -831,7 +836,12 @@ const awsEndpoint = (namespace: string, shapes: ShapeMap, aws: AwsService): stri
   // A partition whose only test names one region says it as a template.
   const lines: string[] = [];
   for (const [partition, keys] of [...votes].sort(([a], [b]) => b.length - a.length)) {
-    const ranked = [...keys].sort((a, b) => b[1].length - a[1].length);
+    // The address most regions have; of two as common, the one that names the region.
+    const ranked = [...keys].sort(
+      (a, b) =>
+        b[1].length - a[1].length ||
+        Number(b[0].includes("{region}.")) - Number(a[0].includes("{region}.")),
+    );
     // Regions that differ from the rest of their partition.
     for (const [key, regions] of ranked.slice(1)) {
       lines.push(
@@ -2110,6 +2120,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   };
 
   const functions = new Names();
+  /** The function that walks each operation's pages. */
+  const walks = new Map<string, string>();
   /** Operations that can fail for reasons of their own, before they are sent. */
   const unsure = new Set<string>();
   /** Operations that hand what arrives to a function. */
@@ -3347,6 +3359,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           effects,
         }),
       );
+      const walk = lines.findLast((l) => l.startsWith("/// Calls `f` with every page of"));
+      if (walk) walks.set(op.id, /pub fn (\w+)\(/.exec(lines[lines.lastIndexOf(walk) + 1])![1]);
     } catch (e) {
       if (!(e instanceof Unsupported)) throw e;
       omitted.push({ operation: local(op.id), part: "pages", reason: e.message });
@@ -3587,18 +3601,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return lines;
   };
 
-  const emitPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
-    const typed = [undefined, "slackPaginate", "stripeSearchPaginate", "cloudflarePaginate"];
-    if (!typed.includes(at.strategy) || (at.strategy === "cloudflarePaginate" && p.mode === "page"))
-      return emitPager(op, p, at);
-    // Core's own walks, over the types themselves where they can be.
-    try {
-      return emitTypedPages(op, p, at);
-    } catch (e) {
-      if (!(e instanceof Unsupported) || xml) throw e;
-      return emitPager(op, p, at);
-    }
-  };
+  const emitPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] =>
+    // An XML page has no JSON for the pager to read, so its cursor is read from its type.
+    xml ? emitTypedPages(op, p, at) : emitPager(op, p, at);
 
   const emitTypedPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
     const cursor =
@@ -4001,8 +4006,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         return undefined;
       }
     })();
+    const walk = walks.get(op.id);
     return {
       ...(answer === undefined ? {} : { output: answer }),
+      ...(walk ? { pages: `${target.namespace}.${walk}` } : {}),
       operation: local(op.id),
       call: `${target.namespace}.${functionNames.get(op.id)}(${target.namespace}.${typeName(input)} { ${literals.join(", ")} }${callback})?`,
       input: values,

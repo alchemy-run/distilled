@@ -1,0 +1,105 @@
+/// 1Password's APIs. Each has a credential of its own, so each has a service of its own.
+namespace onepassword
+
+/// A bearer token, and the server that takes it.
+pub struct TokenConfig {
+    pub token: distilled.Secret
+    pub base_url: str
+}
+
+/// A Connect server's token: `OP_CONNECT_TOKEN`, with `OP_CONNECT_API_BASE_URL` or
+/// `OP_CONNECT_HOST`.
+pub fn TokenConfig.connect_from_env() -> TokenConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    let host = distilled.trim_slashes(distilled.env("OP_CONNECT_HOST") ?? "http://localhost:8080")
+    TokenConfig {
+        token: distilled.require_secret("OP_CONNECT_TOKEN")?,
+        base_url: distilled.env("OP_CONNECT_API_BASE_URL") ?? (if std.text.lower(host).ends_with("/v1") { host } else { "$host/v1" }),
+    }
+}
+
+/// An Events API token: `OP_EVENTS_API_TOKEN` and the optional `OP_EVENTS_API_BASE_URL`.
+pub fn TokenConfig.events_from_env() -> TokenConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    TokenConfig { token: distilled.require_secret("OP_EVENTS_API_TOKEN")?, base_url: distilled.env("OP_EVENTS_API_BASE_URL") ?? "https://events.1password.com" }
+}
+
+/// A partner's token: `OP_PARTNERSHIP_API_TOKEN` and the optional `OP_PARTNERSHIP_API_BASE_URL`.
+pub fn TokenConfig.partnership_from_env() -> TokenConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    TokenConfig { token: distilled.require_secret("OP_PARTNERSHIP_API_TOKEN")?, base_url: distilled.env("OP_PARTNERSHIP_API_BASE_URL") ?? "https://billing.1password.com" }
+}
+
+/// An OAuth client of the Users API: `OP_USERS_API_CLIENT_ID`, `OP_USERS_API_CLIENT_SECRET` and
+/// the optional `OP_USERS_API_BASE_URL`.
+pub struct OAuthConfig {
+    pub client_id: str
+    pub client_secret: distilled.Secret
+    pub base_url: str = "https://api.1password.com"
+}
+
+pub fn OAuthConfig.from_env() -> OAuthConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    OAuthConfig {
+        client_id: distilled.require_env("OP_USERS_API_CLIENT_ID")?, client_secret: distilled.require_secret("OP_USERS_API_CLIENT_SECRET")?,
+        base_url: distilled.env("OP_USERS_API_BASE_URL") ?? "https://api.1password.com",
+    }
+}
+
+/// Where Connect calls go.
+pub shareable service Connect { fn resolve() -> TokenConfig }
+pub layer Connect.Of(move config: TokenConfig): Connect { fn resolve() -> TokenConfig { config.clone() } }
+
+/// Where Events calls go.
+pub shareable service Events { fn resolve() -> TokenConfig }
+pub layer Events.Of(move config: TokenConfig): Events { fn resolve() -> TokenConfig { config.clone() } }
+
+/// Where Partnership calls go.
+pub shareable service Partnership { fn resolve() -> TokenConfig }
+pub layer Partnership.Of(move config: TokenConfig): Partnership { fn resolve() -> TokenConfig { config.clone() } }
+
+/// The client the OAuth calls are made as.
+pub shareable service OAuth { fn resolve() -> OAuthConfig }
+pub layer OAuth.Of(move config: OAuthConfig): OAuth { fn resolve() -> OAuthConfig { config.clone() } }
+
+/// Where Users calls read their access token.
+pub shareable service Users { fn resolve() -> TokenConfig fails { distilled.CredentialsError } }
+
+/// One access token, never renewed.
+pub layer Users.Of(move config: TokenConfig): Users { fn resolve() -> TokenConfig { config.clone() } }
+
+/// Tokens for an OAuth client, renewed a minute before they expire.
+pub layer Users.Client(move config: OAuthConfig): Users needs { http.Client, std.sys.Clock } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> TokenConfig fails { distilled.CredentialsError } {
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { client_token(config)? } }) { .Ok(t) => t, .Err(e) => fail e }
+        TokenConfig { token: t.secret.clone(), base_url: config.base_url.clone() }
+    }
+}
+
+priv fn client_token(config: OAuthConfig) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let headers: Vec<(str, str)> = [("authorization", distilled.basic_auth(config.client_id, "${config.client_secret.expose()}"))]
+    let req = distilled.form_request("${distilled.trim_slashes(config.base_url)}/v1/oauth/token", [("grant_type", "client_credentials")], headers)
+    distilled.trade("The 1Password OAuth token request", req, distilled.Trade { lifetime_ms: 900_000 })?
+}
+
+priv fn bearer(config: TokenConfig, move message_at: Vec<str>, move code_at: Vec<str>) -> distilled.Endpoint {
+    distilled.Endpoint { base_url: distilled.trim_slashes(config.base_url), headers: [("authorization", "Bearer ${config.token.expose()}")], message_at, code_at }
+}
+
+/// Serves `ConnectProtocol`.
+pub fn connect_endpoint() -> distilled.Endpoint needs { Connect } { bearer(Connect.resolve(), ["/message", "/error"], ["/code"]) }
+
+/// Serves `EventsProtocol`.
+pub fn events_endpoint() -> distilled.Endpoint needs { Events } { bearer(Events.resolve(), ["/Error/Message"], []) }
+
+/// Serves `UsersProtocol`.
+pub fn users_endpoint() -> distilled.Endpoint needs { Users } fails { distilled.CredentialsError } { bearer(Users.resolve()?, ["/message", "/error"], ["/code"]) }
+
+/// Serves `PartnershipProtocol`.
+pub fn partnership_endpoint() -> distilled.Endpoint needs { Partnership } { bearer(Partnership.resolve(), ["/description", "/error"], ["/error"]) }
+
+/// Serves `OAuthProtocol`.
+pub fn oauth_endpoint() -> distilled.Endpoint needs { OAuth } {
+    let config = OAuth.resolve()
+    distilled.Endpoint {
+        base_url: distilled.trim_slashes(config.base_url), headers: [("authorization", distilled.basic_auth(config.client_id, "${config.client_secret.expose()}"))],
+        message_at: ["/error_description", "/error"], code_at: ["/error"],
+    }
+}

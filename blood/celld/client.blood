@@ -1,0 +1,33 @@
+/// A celld server, which asks for no credentials: whoever reaches it may call it.
+namespace celld
+
+pub struct Config {
+    /// `CELLD_URL`
+    pub url: str
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } { Config { url: distilled.require_env("CELLD_URL")? } }
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    distilled.Endpoint {
+        base_url: distilled.trim_slashes(Credentials.resolve().url), message_at: ["/error/reason", "/message", "/error"], code_at: ["/code"],
+        words: .Kinded,
+    }
+}
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}

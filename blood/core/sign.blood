@@ -6,6 +6,9 @@ pub enum Signer {
     SigV4(SigV4)
     Tc3(Tc3)
     SigV2(SigV2)
+    Header(HeaderSigner)
+    Jwt(JwtSigner)
+    OAuth1(OAuth1)
 }
 
 /// AWS Signature Version 4.
@@ -22,6 +25,16 @@ pub struct SigV4 {
     pub unsigned_payload: bool = false
     /// Whether the body's hash is also sent.
     pub hash_payload: bool = false
+    /// Whether headers that a proxy can change, such as `content-type`, are signed too.
+    pub all_headers: bool = false
+}
+
+/// Whether a header is left out of a signature: what sends the request, or carries it, can change it.
+priv fn is_unsigned(name: str) -> bool {
+    match name {
+        "authorization" | "content-type" | "content-length" | "user-agent" | "presigned-expires" | "expect" | "x-amzn-trace-id" | "range" | "connection" => true
+        _ => false
+    }
 }
 
 /// AWS Signature Version 2, which SimpleDB still takes: the signature is a field of the form.
@@ -60,8 +73,8 @@ priv fn host_header(u: http.Url) -> str {
     if standard { u.host.clone() } else { "${u.host}:${u.port}" }
 }
 
-/// `req` with its signature.
-pub fn signed(move req: http.ClientRequest, signer: Signer, at: std.time.Timestamp) -> http.ClientRequest fails { http.ClientError } {
+/// `req` with its signature. `entropy` is 32 random bytes, for a nonce or a salt.
+pub fn signed(move req: http.ClientRequest, signer: Signer, at: std.time.Timestamp, entropy: [u8]) -> http.ClientRequest fails { http.ClientError } {
     if signer is .None { return req }
     let url = try { http.parse_url(req.url)? } catch {
         http.BadUrl { .. } => fail http.ClientError.Request { method: req.method, url: without_query(req.url), kind: .InvalidUrl { detail: "it can't be signed" } }
@@ -72,6 +85,9 @@ pub fn signed(move req: http.ClientRequest, signer: Signer, at: std.time.Timesta
             .SigV4(k) => sigv4(mut req, url, k, at)?
             .Tc3(k) => tc3(mut req, url, k, at)?
             .SigV2(k) => sigv2(mut req, url, k, at)
+            .Header(k) => header_signed(mut req, url, k, at, entropy)?
+            .Jwt(k) => jwt_signed(mut req, url, k, at, entropy)?
+            .OAuth1(k) => oauth1_signed(mut req, url, k, at, entropy)?
         }
     } catch { err => fail http.ClientError.Request { method: req.method, url: without_query(req.url), kind: .InvalidHeader(err) } }
     req
@@ -80,7 +96,9 @@ pub fn signed(move req: http.ClientRequest, signer: Signer, at: std.time.Timesta
 priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time.Timestamp) fails { http.InvalidHeader } {
     let time = basic_time(at)
     let date = time[..8]
-    let payload: str = if k.unsigned_payload { "UNSIGNED-PAYLOAD" } else { req.headers.get("x-amz-content-sha256") ?? hex_sha256(body_bytes(req.body)) }
+    // S3 takes a request without a body unsigned, and only it does.
+    let bare = k.signing_name == "s3" && !k.hash_payload && req.body is .Empty
+    let payload: str = if k.unsigned_payload || bare { "UNSIGNED-PAYLOAD" } else { req.headers.get("x-amz-content-sha256") ?? hex_sha256(body_bytes(req.body)) }
     req.headers.set("x-amz-date", time)?
     if k.session_token is .Some(t) { req.headers.set("x-amz-security-token", t.expose())? }
     if k.unsigned_payload || k.hash_payload || k.signing_name == "s3" || k.signing_name == "s3express" { req.headers.set("x-amz-content-sha256", payload)? }
@@ -91,9 +109,8 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
     let lines: Vec<(str, str)> = [("host", host_header(url))]
     for h in req.headers.entries() {
         let name = std.text.lower(h.name)
-        if name.starts_with("x-amz-") || name == "content-type" || name == "content-md5" {
-            lines.push((name, std.text.from_utf8_lossy(h.value).trim()))
-        }
+        if name == "host" || (!k.all_headers && is_unsigned(name)) { continue }
+        lines.push((name, single_spaced(std.text.from_utf8_lossy(h.value))))
     }
     lines.sort_by { a, b => a.0.cmp(b.0) }
     let canonical: str = ""
@@ -137,6 +154,20 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
     let k_signing = std.crypto.hmac_sha256(k_service, "aws4_request")
     let signature = std.enc.hex_str(std.crypto.hmac_sha256(k_signing, to_sign))
     req.headers.set("authorization", "AWS4-HMAC-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
+}
+
+/// `value` with each run of spaces as one.
+priv fn single_spaced(value: str) -> str {
+    let out: str = ""
+    let space = false
+    let text = value.trim()
+    for i in 0..text.len() {
+        let blank = text.byte(i) == ' ' || text.byte(i) == '\t'
+        if blank && space { continue }
+        space = blank
+        out.push(if blank { " " } else { text[i..i + 1] })
+    }
+    out
 }
 
 /// The P-256 key SigV4A derives from a credential: NIST SP 800-108's counter mode over HMAC-SHA256,

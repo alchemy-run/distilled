@@ -95,12 +95,12 @@ priv fn query_value(url: str, name: str) -> Option<str> {
 
 /// The cursor of the first page, for a list by numbers: the caller's, or the first there is.
 pub fn Pager.start(mut p: Pager) -> Option<std.json.Value> {
-    if !p.at.is_null() { return .Some(p.at.clone()) }
     let first: i64 = match p.how {
         .Offset | .ShortPage { .. } => 0
         .Number | .TotalPages | .TotalItems | .UntilEmpty | .ResultInfo => 1
-        _ => return .None
+        _ => return if p.at.is_null() { .None } else { .Some(p.at.clone()) }
     }
+    if p.at.is_number() { return .Some(p.at.clone()) }
     p.at = whole_number(first)
     .Some(p.at.clone())
 }

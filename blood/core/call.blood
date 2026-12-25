@@ -100,6 +100,8 @@ pub enum Words {
     Problem
     /// The error's `name` before it: `Invalid_Key: Invalid API key`.
     Named
+    /// The error's `kind` before it: `not_found: no such cell`.
+    Kinded
 }
 
 pub enum Wrap {
@@ -349,7 +351,7 @@ priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bo
     record.set("http.request.method", .Str(http.method_name(req.method)))
     record.set("server.address", .Str(host.clone()))
     loop (n: u64 = 0) {
-        let result = try attempt(op, signed(req.clone(), to.sign, std.sys.Clock.wall())?, to, whole, mut record, read)
+        let result = try attempt(op, signed(req.clone(), to.sign, std.sys.Clock.wall(), entropy_for(to.sign))?, to, whole, mut record, read)
         let Verdict { transient, throttling, name, hint } = judge(result, to)
         if name == "" { Retry.succeeded(host, spent) }
         let wait: Option<u64> = if transient && (throttling || !policy.throttling_only) {
@@ -371,6 +373,11 @@ priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bo
         std.sys.Clock.sleep(std.time.millis(ms.to_i64()))
         continue(n + 1)
     }
+}
+
+/// Randomness for the signatures that need it.
+priv fn entropy_for(signer: Signer) -> Vec<u8> needs { std.sys.Random } {
+    if signer is .Header(_) | .Jwt(_) | .OAuth1(_) { std.sys.Random.bytes(32) ?? [] } else { [] }
 }
 
 priv fn drop_sent(move sent: Sent) needs { http.Client } {

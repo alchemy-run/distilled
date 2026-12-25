@@ -213,6 +213,11 @@ pub fn json_fields(fields: Vec<(str, str)>) -> str {
     out
 }
 
+/// The token a layer last had, stale or not.
+pub fn last_token(cache: std.sync.Shared<std.sync.Mutex<TokenState>>) -> Option<Token> {
+    std.sync.Shared.with_mutex(cache, { mut s => if s.by.get_view("") is .Some(slot) { slot.token.clone() } else { .None } })
+}
+
 /// The refresh token a layer was last given, for a provider that changes it with each use.
 pub fn last_refresh(cache: std.sync.Shared<std.sync.Mutex<TokenState>>) -> Option<Secret> {
     std.sync.Shared.with_mutex(cache, { mut s =>
