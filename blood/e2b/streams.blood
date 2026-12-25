@@ -50,6 +50,7 @@ priv fn envd_stream(method: str, request: str, username: Option<str>, max_messag
         timeout: http.ClientTimeout { connect_ms: 10_000, headers_ms: 300_000, total_ms: 0, idle_ms: 0 },
     }
     let op = distilled.Operation { name: "E2b.$method", method: method.clone(), system: "e2b-api", attributes: [("url.template", .Str("/$method"))] }
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.told(username)), ("request", std.json.Value.parse(request) ?? .Null)], ["envs"], [], []) }
     match move distilled.stream<std.json.Value>(op, to, call, { failure => api_match(failure) }, .Connect, { move message => f(message)? })? {
         .Done(_) => {}
         .Failed { failure, found } => fail api_error(found.id, failure)

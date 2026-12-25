@@ -40,12 +40,15 @@ pub fn upload_files(files: Vec<UploadEntry>) -> Vec<UploadedFile>
     needs { distilled.Runtime, Credentials, Sandbox }
     fails { ApiError, http.ClientError, std.os.Errno } {
     let form = distilled.Multipart.new()?
+    let told: Vec<str> = []
     for i in 0u64..files.len() {
         form.push("files[$i].path", files[i].path)
+        told.push(files[i].path.clone())
         form.push_file("files[$i].file", distilled.File { name: files[i].path.clone(), data: files[i].content.clone() })
     }
     let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-upload", headers: [("Content-Type", form.content_type())], body: distilled.Multipart.finish(move form) }
     let op = distilled.Operation { name: "Daytona.uploadFiles", method: "FileSystem/UploadFiles", system: "daytona-api", attributes: [("url.template", .Str("/files/bulk-upload"))] }
+    if distilled.Telemetry.verbose() { op.tell([("paths", distilled.to_value(told))], [], [], []) }
     match move distilled.execute(op, toolbox_endpoint(), call, { f => api_match(f) }, { res, mode => distilled.json_body<Uploaded>(res, mode) })? {
         .Done(done) => done.files ?? []
         .Failed { failure, found } => fail api_error(found.id, failure)
@@ -61,6 +64,7 @@ pub fn download_files(paths: Vec<str>) -> Downloaded
     fails { ApiError, http.ClientError } {
     let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-download", accept: "", body: .Json { data: std.json.encode(Paths { paths: paths.clone() }) } }
     let op = distilled.Operation { name: "Daytona.downloadFiles", method: "FileSystem/DownloadFiles", system: "daytona-api", attributes: [("url.template", .Str("/files/bulk-download"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, toolbox_endpoint(), call, { f => api_match(f) }, { res, _mode => try downloaded(res) })? {
         .Done(done) => done
         .Failed { failure, found } => fail api_error(found.id, failure)

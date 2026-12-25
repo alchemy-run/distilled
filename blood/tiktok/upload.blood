@@ -35,6 +35,7 @@ pub fn upload_video_chunk(upload_url: str, data: [u8], content_type: str, start:
     let to = distilled.Endpoint { base_url: upload_url.clone(), no_accept: true, message_at: ["/error/message", ""] }
     let call = distilled.Call { method: http.Method.Put, target: "", accept: "", headers: [("Content-Type", content_type.clone()), ("Content-Range", "bytes $start-$end/$total")], body: .Bytes { data: data.to_vec() } }
     let op = distilled.Operation { name: "Tiktok.uploadVideoChunk", method: "Tiktok/UploadVideoChunk", system: "tiktok-api", attributes: [] }
+    if distilled.Telemetry.verbose() { op.tell([("upload_url", distilled.told_secret(true)), ("content_type", .Str(content_type.clone())), ("range", .Str("$start-$end/$total"))], [], [], []) }
     match move distilled.execute(op, to, call, { _ => distilled.Match { id: 0, name: "TiktokUploadError" } }, { res, _mode => .Ok((res.status, res.headers.get("content-range"))) })? {
         .Done(answer) => UploadResult { status: answer.0, complete: answer.0 != 206, content_range: answer.1 }
         .Failed { failure, .. } => {

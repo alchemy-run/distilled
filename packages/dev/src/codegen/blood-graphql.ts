@@ -11,8 +11,14 @@
 
 import type { BloodGraphQL, BloodServiceError } from "./blood.ts";
 import { ERROR_CATEGORIES_TRAIT } from "./generator.ts";
-import type { GraphQLArgument, GraphQLErrorDefinition, GraphQLModel } from "./graphql-client.ts";
+import type {
+  GraphQLArgument,
+  GraphQLErrorDefinition,
+  GraphQLField,
+  GraphQLModel,
+} from "./graphql-client.ts";
 import { upperFirst } from "./naming.ts";
+import { isSensitiveMemberName } from "./openapi.ts";
 import {
   ATTRIBUTES_TRAIT,
   OPERATION_TRAIT,
@@ -167,6 +173,35 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
     return { result: wrap(scalar), generic: false, pages: false };
   };
 
+  /**
+   * The fields a selection of `type` can reach that hold a secret: the ones the schema's patches
+   * mark, and text with the name of one.
+   */
+  const reached = new Map<string, readonly string[]>();
+  const secretsOf = (type: string): readonly string[] => {
+    const known = reached.get(named(type));
+    if (known) return known;
+    const names = new Set<string>();
+    const seen = new Set<string>();
+    const visit = (id: string): void => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      const def = model.types[id];
+      for (const [name, field] of Object.entries(def?.fields ?? {})) {
+        if (isSecret(name, field, id)) names.add(name);
+        else visit(named(field.type));
+      }
+      for (const one of def?.possibleTypes ?? []) visit(one);
+    };
+    visit(named(type));
+    const found = [...names].sort();
+    reached.set(named(type), found);
+    return found;
+  };
+  const isSecret = (name: string, field: GraphQLField, parent: string): boolean =>
+    field.sensitive === true ||
+    (/^(String|ID)$/.test(named(field.type)) && isSensitiveMemberName(name, { parent }));
+
   const taken = new Set<string>();
   for (const [root, mutation] of [
     [model.queryType, false],
@@ -205,6 +240,9 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
         field,
         mutation,
         ...resultOf(def.type),
+        secrets: isSecret(field, def, root!)
+          ? [...new Set([field, ...secretsOf(def.type)])]
+          : secretsOf(def.type),
       };
       shapes[`${NS}#${name}`] = {
         type: "operation",

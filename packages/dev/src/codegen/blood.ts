@@ -287,6 +287,8 @@ export interface BloodGraphQL {
   readonly result: string;
   readonly generic: boolean;
   readonly pages: boolean;
+  /** The fields a selection of it can reach that hold a secret. */
+  readonly secrets: readonly string[];
 }
 
 /** What the target could not express, and why. */
@@ -2424,8 +2426,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       .filter((f) => f.binding === "header")
       .map((f) => `(${str(f.wire)}, ${str(f.wire.toLowerCase())})`);
     const sent = hiddenNames(io.get(op.id)!.input);
-    // A selection can give a secret field another name.
-    const answered = traitOf(op.def.traits ?? {}, "graphql") ? ["*"] : hiddenNames(output);
+    const graphql: BloodGraphQL | undefined = traitOf(op.def.traits ?? {}, "graphql");
+    const answered = graphql?.secrets ?? hiddenNames(output);
     const list = (names: readonly string[]): string => `[${names.join(", ")}]`;
     return [
       `    if distilled.Telemetry.verbose() { op.tell(${list(pairs)}, ${list(sent.map(str))}, ${list(answered.map(str))}, ${list(headers)}) }`,

@@ -36,6 +36,26 @@ fn said(op: distilled.Operation) -> Vec<str> needs { http.Client, http.ClientStu
     }
 }
 
+@derive(std.Json, distilled.graphql.Selection)
+struct Key {
+    id: str
+    @distilled.graphql.Selection(field: "token")
+    mine: str
+}
+
+test "a GraphQL answer is shown without its secrets, whatever the selection calls them" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed, std.sys.Random.Fixed, Shows, distilled.Retry.Off, distilled.Validation.Open } {
+        http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":{\"key\":{\"id\":\"k1\",\"mine\":\"s3cret\"}}}")
+        let call = distilled.graphql.request<Key>("query Key($$id: ID!)", "key(id: $$id)", "Key", "/graphql", "{\"id\":\"k1\"}")
+        let op = distilled.Operation { name: "Demo.key", method: "Demo/key", system: "demo" }
+        op.tell([], [], ["token"], [])
+        let _ = distilled.execute(op, distilled.Endpoint { base_url: "https://api.demo.com" }, call, { _ => distilled.Match { id: 0, name: "E" } }, { r, m => distilled.json_body<std.json.Value>(r, m) })?
+        let last: str = ""
+        for r in http.ClientStubCtrl.requests() { if r.url == "https://log.test/out" && r.body is .Text { data } { last = data.clone() } }
+        assert last == "{\"data\":{\"key\":{\"id\":\"k1\",\"mine\":\"<redacted>\"}}}"
+    }
+}
+
 test "a layer that shows calls gets them without their secrets, and nothing that is not vouched for" {
     provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed, std.sys.Random.Fixed } {
         let op = distilled.Operation { name: "Demo.AddKey", method: "Demo/AddKey", system: "demo" }

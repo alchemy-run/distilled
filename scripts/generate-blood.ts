@@ -276,6 +276,16 @@ const listed = (place: string, ...lists: string[]): string =>
   `words: .Listed { place: ${place}, between: "; ", lists: [${lists.map((l) => `distilled.Listed { ${l} }`).join(", ")}] }`;
 
 const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
+  // `channelAccessTokenEndpoint` of the Effect SDK.
+  line: {
+    homes: {
+      "services/channel_access_token.ts": {
+        field: "channel_access_token_base_url",
+        doc: "Where channel access tokens are issued, `https://api.line.me` by default: `api_base_url` doesn't change it.",
+        usual: "https://api.line.me",
+      },
+    },
+  },
   // Every Cloudflare v4 response wraps its result.
   cloudflare: {
     // An OAuth login is renewed.
@@ -1167,7 +1177,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
         foreign.get(module) ??
         (apart && at.length === 0 ? "its host or headers differ from the client's" : undefined),
       ...(client && apart && at.length > 0
-        ? { endpoint: emitServiceEndpoint(pkg, name, namespace, client, apart) }
+        ? { endpoint: emitServiceEndpoint(pkg, name, namespace, client, apart, module) }
         : {}),
       blockedOperation: (operation) =>
         client?.foreignOperations.get(`${module} ${operationKey(operation)}`),

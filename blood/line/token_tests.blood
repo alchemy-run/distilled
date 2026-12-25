@@ -1,0 +1,12 @@
+namespace line.tests
+
+fn home(move config: line.Config) -> (str, str) {
+    provide { line.Credentials.Of(config) } { (line.endpoint().base_url, line.channel_access_token.endpoint().base_url) }
+}
+
+test "channel access tokens have an address of their own" {
+    let config = line.Config { channel_access_token: distilled.Secret.new("t"), api_base_url: .Some("https://proxy.test") }
+    assert home(config.clone()) == ("https://proxy.test", "https://api.line.me")
+    config.channel_access_token_base_url = .Some("https://tokens.test/")
+    assert home(config).1 == "https://tokens.test"
+}

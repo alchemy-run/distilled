@@ -25,7 +25,7 @@ pub fn access_tokens<T: distilled.graphql.Selection + std.Json>(req: AccessToken
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Connection<T>>("query AccessTokens($$after: String, $$before: String, $$first: Int, $$last: Int, $$type: AccessTokenType)", "accessTokens(after: $$after, before: $$before, first: $$first, last: $$last, type: $$type)", "AccessTokens", target, data)
     let op = described(distilled.Operation { name: "Fly.accessTokens", method: "Fly/accessTokens", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("accessTokens"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -62,7 +62,7 @@ pub fn add_allowed_replay_source_orgs<T: distilled.graphql.Selection + std.Json>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation AddAllowedReplaySourceOrgs($$input: AddAllowedReplaySourceOrgsInput!)", "addAllowedReplaySourceOrgs(input: $$input)", "AddAllowedReplaySourceOrgs", target, data)
     let op = described(distilled.Operation { name: "Fly.addAllowedReplaySourceOrgs", method: "Fly/addAllowedReplaySourceOrgs", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("addAllowedReplaySourceOrgs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -85,7 +85,7 @@ pub fn add_certificate<T: distilled.graphql.Selection + std.Json>(req: AddCertif
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation AddCertificate($$appId: ID!, $$hostname: String!)", "addCertificate(appId: $$appId, hostname: $$hostname)", "AddCertificate", target, data)
     let op = described(distilled.Operation { name: "Fly.addCertificate", method: "Fly/addCertificate", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("addCertificate")), ("fly_io.app_id", .Str(req.app_id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -113,7 +113,7 @@ pub fn add_on<T: distilled.graphql.Selection + std.Json>(req: AddOnArgs) -> Opti
         distilled.set_fact(mut facts, "fly_io.add_on_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Fly.addOn", method: "Fly/addOn", system: "fly-io-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -138,7 +138,7 @@ pub fn add_on_plans<T: distilled.graphql.Selection + std.Json>(req: AddOnPlansAr
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Connection<T>>("query AddOnPlans($$after: String, $$before: String, $$first: Int, $$last: Int, $$type: AddOnType)", "addOnPlans(after: $$after, before: $$before, first: $$first, last: $$last, type: $$type)", "AddOnPlans", target, data)
     let op = described(distilled.Operation { name: "Fly.addOnPlans", method: "Fly/addOnPlans", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("addOnPlans"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -175,7 +175,7 @@ pub fn add_on_provider<T: distilled.graphql.Selection + std.Json>(req: AddOnProv
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query AddOnProvider($$name: String!)", "addOnProvider(name: $$name)", "AddOnProvider", target, data)
     let op = described(distilled.Operation { name: "Fly.addOnProvider", method: "Fly/addOnProvider", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("addOnProvider"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -200,7 +200,7 @@ pub fn add_ons<T: distilled.graphql.Selection + std.Json>(req: AddOnsArgs) -> di
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Connection<T>>("query AddOns($$after: String, $$before: String, $$first: Int, $$last: Int, $$type: AddOnType)", "addOns(after: $$after, before: $$before, first: $$first, last: $$last, type: $$type)", "AddOns", target, data)
     let op = described(distilled.Operation { name: "Fly.addOns", method: "Fly/addOns", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("addOns"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -237,7 +237,7 @@ pub fn add_wire_guard_peer<T: distilled.graphql.Selection + std.Json>(req: AddWi
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation AddWireGuardPeer($$input: AddWireGuardPeerInput!)", "addWireGuardPeer(input: $$input)", "AddWireGuardPeer", target, data)
     let op = described(distilled.Operation { name: "Fly.addWireGuardPeer", method: "Fly/addWireGuardPeer", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("addWireGuardPeer"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["presharedKey"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -259,7 +259,7 @@ pub fn allocate_egress_ip_address<T: distilled.graphql.Selection + std.Json>(req
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation AllocateEgressIpAddress($$input: AllocateEgressIPAddressInput!)", "allocateEgressIpAddress(input: $$input)", "AllocateEgressIpAddress", target, data)
     let op = described(distilled.Operation { name: "Fly.allocateEgressIpAddress", method: "Fly/allocateEgressIpAddress", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("allocateEgressIpAddress"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -281,7 +281,7 @@ pub fn allocate_ip_address<T: distilled.graphql.Selection + std.Json>(req: Alloc
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation AllocateIpAddress($$input: AllocateIPAddressInput!)", "allocateIpAddress(input: $$input)", "AllocateIpAddress", target, data)
     let op = described(distilled.Operation { name: "Fly.allocateIpAddress", method: "Fly/allocateIpAddress", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("allocateIpAddress"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -308,7 +308,7 @@ pub fn app<T: distilled.graphql.Selection + std.Json>(req: AppArgs) -> Option<T>
         distilled.set_fact(mut facts, "fly_io.internal_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Fly.app", method: "Fly/app", system: "fly-io-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -329,7 +329,7 @@ pub fn app_name_available(req: AppNameAvailableArgs) -> bool
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("query AppNameAvailable($$name: String!)", "appNameAvailable(name: $$name)", "AppNameAvailable", target, data)
     let op = described(distilled.Operation { name: "Fly.appNameAvailable", method: "Fly/appNameAvailable", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appNameAvailable"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -361,7 +361,7 @@ pub fn apps<T: distilled.graphql.Selection + std.Json>(req: AppsArgs) -> distill
         distilled.set_fact(mut facts, "fly_io.organization_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Fly.apps", method: "Fly/apps", system: "fly-io-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -398,7 +398,7 @@ pub fn attach_postgres_cluster<T: distilled.graphql.Selection + std.Json>(req: A
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation AttachPostgresCluster($$input: AttachPostgresClusterInput!)", "attachPostgresCluster(input: $$input)", "AttachPostgresCluster", target, data)
     let op = described(distilled.Operation { name: "Fly.attachPostgresCluster", method: "Fly/attachPostgresCluster", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("attachPostgresCluster"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "connectionString", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -420,7 +420,7 @@ pub fn cancel_build<T: distilled.graphql.Selection + std.Json>(req: CancelBuildA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CancelBuild($$buildId: ID!)", "cancelBuild(buildId: $$buildId)", "CancelBuild", target, data)
     let op = described(distilled.Operation { name: "Fly.cancelBuild", method: "Fly/cancelBuild", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("cancelBuild")), ("fly_io.build_id", .Str(req.build_id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -442,7 +442,7 @@ pub fn can_perform_bluegreen_deployment(req: CanPerformBluegreenDeploymentArgs) 
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<bool>("query CanPerformBluegreenDeployment($$name: String!)", "canPerformBluegreenDeployment(name: $$name)", "CanPerformBluegreenDeployment", target, data)
     let op = described(distilled.Operation { name: "Fly.canPerformBluegreenDeployment", method: "Fly/canPerformBluegreenDeployment", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("canPerformBluegreenDeployment"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -463,7 +463,7 @@ pub fn certificate<T: distilled.graphql.Selection + std.Json>(req: CertificateAr
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query Certificate($$id: ID!)", "certificate(id: $$id)", "Certificate", target, data)
     let op = described(distilled.Operation { name: "Fly.certificate", method: "Fly/certificate", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("certificate")), ("fly_io.app_certificate_id", .Str(req.id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -484,7 +484,7 @@ pub fn check_certificate<T: distilled.graphql.Selection + std.Json>(req: CheckCe
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CheckCertificate($$input: CheckCertificateInput!)", "checkCertificate(input: $$input)", "CheckCertificate", target, data)
     let op = described(distilled.Operation { name: "Fly.checkCertificate", method: "Fly/checkCertificate", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("checkCertificate"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -509,7 +509,7 @@ pub fn check_jobs<T: distilled.graphql.Selection + std.Json>(req: CheckJobsArgs)
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Connection<T>>("query CheckJobs($$after: String, $$before: String, $$first: Int, $$last: Int)", "checkJobs(after: $$after, before: $$before, first: $$first, last: $$last)", "CheckJobs", target, data)
     let op = described(distilled.Operation { name: "Fly.checkJobs", method: "Fly/checkJobs", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("checkJobs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["headers", "rawHeaders"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -541,7 +541,7 @@ pub fn check_locations<T: distilled.graphql.Selection + std.Json>(req: CheckLoca
     let target: str = "/graphql"
     let call = distilled.graphql.request<Vec<T>>("query CheckLocations", "checkLocations", "CheckLocations", target, "{}")
     let op = described(distilled.Operation { name: "Fly.checkLocations", method: "Fly/checkLocations", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("checkLocations"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Vec<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -567,7 +567,7 @@ pub fn create_add_on<T: distilled.graphql.Selection + std.Json>(req: CreateAddOn
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateAddOn($$input: CreateAddOnInput!)", "createAddOn(input: $$input)", "CreateAddOn", target, data)
     let op = described(distilled.Operation { name: "Fly.createAddOn", method: "Fly/createAddOn", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createAddOn"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => create_add_on_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -592,7 +592,7 @@ pub fn create_app<T: distilled.graphql.Selection + std.Json>(req: CreateAppArgs)
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateApp($$input: CreateAppInput!)", "createApp(input: $$input)", "CreateApp", target, data)
     let op = described(distilled.Operation { name: "Fly.createApp", method: "Fly/createApp", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createApp"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -614,7 +614,7 @@ pub fn create_build<T: distilled.graphql.Selection + std.Json>(req: CreateBuildA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateBuild($$input: CreateBuildInput!)", "createBuild(input: $$input)", "CreateBuild", target, data)
     let op = described(distilled.Operation { name: "Fly.createBuild", method: "Fly/createBuild", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createBuild"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -636,7 +636,7 @@ pub fn create_check_job<T: distilled.graphql.Selection + std.Json>(req: CreateCh
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateCheckJob($$input: CreateCheckJobInput!)", "createCheckJob(input: $$input)", "CreateCheckJob", target, data)
     let op = described(distilled.Operation { name: "Fly.createCheckJob", method: "Fly/createCheckJob", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createCheckJob"))] })
-    if distilled.Telemetry.verbose() { op.tell([], ["headers"], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], ["headers"], ["headers", "rawHeaders"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -658,7 +658,7 @@ pub fn create_check_job_run<T: distilled.graphql.Selection + std.Json>(req: Crea
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateCheckJobRun($$input: CreateCheckJobRunInput!)", "createCheckJobRun(input: $$input)", "CreateCheckJobRun", target, data)
     let op = described(distilled.Operation { name: "Fly.createCheckJobRun", method: "Fly/createCheckJobRun", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createCheckJobRun"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["headers", "rawHeaders"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -680,7 +680,7 @@ pub fn create_doctor_report<T: distilled.graphql.Selection + std.Json>(req: Crea
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateDoctorReport($$input: CreateDoctorReportInput!)", "createDoctorReport(input: $$input)", "CreateDoctorReport", target, data)
     let op = described(distilled.Operation { name: "Fly.createDoctorReport", method: "Fly/createDoctorReport", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createDoctorReport"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -697,7 +697,7 @@ pub fn create_doctor_url<T: distilled.graphql.Selection + std.Json>(req: CreateD
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("mutation CreateDoctorUrl", "createDoctorUrl", "CreateDoctorUrl", target, "{}")
     let op = described(distilled.Operation { name: "Fly.createDoctorUrl", method: "Fly/createDoctorUrl", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createDoctorUrl"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["putUrl"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -724,7 +724,7 @@ pub fn create_extension_tos_agreement<T: distilled.graphql.Selection + std.Json>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateExtensionTosAgreement($$input: CreateExtensionTosAgreementInput!)", "createExtensionTosAgreement(input: $$input)", "CreateExtensionTosAgreement", target, data)
     let op = described(distilled.Operation { name: "Fly.createExtensionTosAgreement", method: "Fly/createExtensionTosAgreement", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createExtensionTosAgreement"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => create_extension_tos_agreement_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -749,7 +749,7 @@ pub fn create_limited_access_token<T: distilled.graphql.Selection + std.Json>(re
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateLimitedAccessToken($$input: CreateLimitedAccessTokenInput!)", "createLimitedAccessToken(input: $$input)", "CreateLimitedAccessToken", target, data)
     let op = described(distilled.Operation { name: "Fly.createLimitedAccessToken", method: "Fly/createLimitedAccessToken", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createLimitedAccessToken"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -771,7 +771,7 @@ pub fn create_organization<T: distilled.graphql.Selection + std.Json>(req: Creat
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateOrganization($$input: CreateOrganizationInput!)", "createOrganization(input: $$input)", "CreateOrganization", target, data)
     let op = described(distilled.Operation { name: "Fly.createOrganization", method: "Fly/createOrganization", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createOrganization"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -793,7 +793,7 @@ pub fn create_organization_invitation<T: distilled.graphql.Selection + std.Json>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateOrganizationInvitation($$input: CreateOrganizationInvitationInput!)", "createOrganizationInvitation(input: $$input)", "CreateOrganizationInvitation", target, data)
     let op = described(distilled.Operation { name: "Fly.createOrganizationInvitation", method: "Fly/createOrganizationInvitation", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createOrganizationInvitation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -815,7 +815,7 @@ pub fn create_postgres_cluster_database<T: distilled.graphql.Selection + std.Jso
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreatePostgresClusterDatabase($$input: CreatePostgresClusterDatabaseInput!)", "createPostgresClusterDatabase(input: $$input)", "CreatePostgresClusterDatabase", target, data)
     let op = described(distilled.Operation { name: "Fly.createPostgresClusterDatabase", method: "Fly/createPostgresClusterDatabase", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createPostgresClusterDatabase"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -837,7 +837,7 @@ pub fn create_postgres_cluster_user<T: distilled.graphql.Selection + std.Json>(r
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreatePostgresClusterUser($$input: CreatePostgresClusterUserInput!)", "createPostgresClusterUser(input: $$input)", "CreatePostgresClusterUser", target, data)
     let op = described(distilled.Operation { name: "Fly.createPostgresClusterUser", method: "Fly/createPostgresClusterUser", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createPostgresClusterUser"))] })
-    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -859,7 +859,7 @@ pub fn create_release<T: distilled.graphql.Selection + std.Json>(req: CreateRele
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateRelease($$input: CreateReleaseInput!)", "createRelease(input: $$input)", "CreateRelease", target, data)
     let op = described(distilled.Operation { name: "Fly.createRelease", method: "Fly/createRelease", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createRelease"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -881,7 +881,7 @@ pub fn create_template_deployment<T: distilled.graphql.Selection + std.Json>(req
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateTemplateDeployment($$input: CreateTemplateDeploymentInput!)", "createTemplateDeployment(input: $$input)", "CreateTemplateDeployment", target, data)
     let op = described(distilled.Operation { name: "Fly.createTemplateDeployment", method: "Fly/createTemplateDeployment", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createTemplateDeployment"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -903,7 +903,7 @@ pub fn create_third_party_configuration<T: distilled.graphql.Selection + std.Jso
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation CreateThirdPartyConfiguration($$input: CreateThirdPartyConfigurationInput!)", "createThirdPartyConfiguration(input: $$input)", "CreateThirdPartyConfiguration", target, data)
     let op = described(distilled.Operation { name: "Fly.createThirdPartyConfiguration", method: "Fly/createThirdPartyConfiguration", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createThirdPartyConfiguration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -920,7 +920,7 @@ pub fn current_user<T: distilled.graphql.Selection + std.Json>(req: CurrentUserA
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query CurrentUser", "currentUser", "CurrentUser", target, "{}")
     let op = described(distilled.Operation { name: "Fly.currentUser", method: "Fly/currentUser", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("currentUser"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -946,7 +946,7 @@ pub fn delete_add_on<T: distilled.graphql.Selection + std.Json>(req: DeleteAddOn
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteAddOn($$input: DeleteAddOnInput!)", "deleteAddOn(input: $$input)", "DeleteAddOn", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteAddOn", method: "Fly/deleteAddOn", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteAddOn"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => delete_add_on_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -971,7 +971,7 @@ pub fn delete_app<T: distilled.graphql.Selection + std.Json>(req: DeleteAppArgs)
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteApp($$appId: ID!)", "deleteApp(appId: $$appId)", "DeleteApp", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteApp", method: "Fly/deleteApp", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteApp")), ("fly_io.app_id", .Str(req.app_id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -994,7 +994,7 @@ pub fn delete_certificate<T: distilled.graphql.Selection + std.Json>(req: Delete
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteCertificate($$appId: ID!, $$hostname: String!)", "deleteCertificate(appId: $$appId, hostname: $$hostname)", "DeleteCertificate", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteCertificate", method: "Fly/deleteCertificate", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteCertificate")), ("fly_io.app_id", .Str(req.app_id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1016,7 +1016,7 @@ pub fn delete_deployment_source<T: distilled.graphql.Selection + std.Json>(req: 
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteDeploymentSource($$input: DeleteDeploymentSourceInput!)", "deleteDeploymentSource(input: $$input)", "DeleteDeploymentSource", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteDeploymentSource", method: "Fly/deleteDeploymentSource", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteDeploymentSource"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1038,7 +1038,7 @@ pub fn delete_limited_access_token<T: distilled.graphql.Selection + std.Json>(re
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteLimitedAccessToken($$input: DeleteLimitedAccessTokenInput!)", "deleteLimitedAccessToken(input: $$input)", "DeleteLimitedAccessToken", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteLimitedAccessToken", method: "Fly/deleteLimitedAccessToken", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteLimitedAccessToken"))] })
-    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["token"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1060,7 +1060,7 @@ pub fn delete_organization<T: distilled.graphql.Selection + std.Json>(req: Delet
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteOrganization($$input: DeleteOrganizationInput!)", "deleteOrganization(input: $$input)", "DeleteOrganization", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteOrganization", method: "Fly/deleteOrganization", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteOrganization"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1082,7 +1082,7 @@ pub fn delete_organization_invitation<T: distilled.graphql.Selection + std.Json>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteOrganizationInvitation($$input: DeleteOrganizationInvitationInput!)", "deleteOrganizationInvitation(input: $$input)", "DeleteOrganizationInvitation", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteOrganizationInvitation", method: "Fly/deleteOrganizationInvitation", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteOrganizationInvitation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1104,7 +1104,7 @@ pub fn delete_organization_membership<T: distilled.graphql.Selection + std.Json>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteOrganizationMembership($$input: DeleteOrganizationMembershipInput!)", "deleteOrganizationMembership(input: $$input)", "DeleteOrganizationMembership", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteOrganizationMembership", method: "Fly/deleteOrganizationMembership", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteOrganizationMembership"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1126,7 +1126,7 @@ pub fn delete_remote_builder<T: distilled.graphql.Selection + std.Json>(req: Del
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteRemoteBuilder($$input: DeleteRemoteBuilderInput!)", "deleteRemoteBuilder(input: $$input)", "DeleteRemoteBuilder", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteRemoteBuilder", method: "Fly/deleteRemoteBuilder", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteRemoteBuilder"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1148,7 +1148,7 @@ pub fn delete_third_party_configuration<T: distilled.graphql.Selection + std.Jso
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DeleteThirdPartyConfiguration($$input: DeleteThirdPartyConfigurationInput!)", "deleteThirdPartyConfiguration(input: $$input)", "DeleteThirdPartyConfiguration", target, data)
     let op = described(distilled.Operation { name: "Fly.deleteThirdPartyConfiguration", method: "Fly/deleteThirdPartyConfiguration", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteThirdPartyConfiguration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1170,7 +1170,7 @@ pub fn detach_postgres_cluster<T: distilled.graphql.Selection + std.Json>(req: D
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DetachPostgresCluster($$input: DetachPostgresClusterInput!)", "detachPostgresCluster(input: $$input)", "DetachPostgresCluster", target, data)
     let op = described(distilled.Operation { name: "Fly.detachPostgresCluster", method: "Fly/detachPostgresCluster", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("detachPostgresCluster"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1192,7 +1192,7 @@ pub fn dummy_wire_guard_peer<T: distilled.graphql.Selection + std.Json>(req: Dum
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation DummyWireGuardPeer($$input: DummyWireGuardPeerInput!)", "dummyWireGuardPeer(input: $$input)", "DummyWireGuardPeer", target, data)
     let op = described(distilled.Operation { name: "Fly.dummyWireGuardPeer", method: "Fly/dummyWireGuardPeer", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("dummyWireGuardPeer"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privkey"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1214,7 +1214,7 @@ pub fn enable_postgres_consul<T: distilled.graphql.Selection + std.Json>(req: En
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation EnablePostgresConsul($$input: EnablePostgresConsulInput!)", "enablePostgresConsul(input: $$input)", "EnablePostgresConsul", target, data)
     let op = described(distilled.Operation { name: "Fly.enablePostgresConsul", method: "Fly/enablePostgresConsul", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("enablePostgresConsul"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["consulUrl"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1242,7 +1242,7 @@ pub fn ensure_depot_remote_builder<T: distilled.graphql.Selection + std.Json>(re
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation EnsureDepotRemoteBuilder($$input: EnsureDepotRemoteBuilderInput!)", "ensureDepotRemoteBuilder(input: $$input)", "EnsureDepotRemoteBuilder", target, data)
     let op = described(distilled.Operation { name: "Fly.ensureDepotRemoteBuilder", method: "Fly/ensureDepotRemoteBuilder", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("ensureDepotRemoteBuilder"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["buildToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => ensure_depot_remote_builder_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1267,7 +1267,7 @@ pub fn ensure_machine_remote_builder<T: distilled.graphql.Selection + std.Json>(
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation EnsureMachineRemoteBuilder($$input: EnsureMachineRemoteBuilderInput!)", "ensureMachineRemoteBuilder(input: $$input)", "EnsureMachineRemoteBuilder", target, data)
     let op = described(distilled.Operation { name: "Fly.ensureMachineRemoteBuilder", method: "Fly/ensureMachineRemoteBuilder", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("ensureMachineRemoteBuilder"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1289,7 +1289,7 @@ pub fn establish_ssh_key<T: distilled.graphql.Selection + std.Json>(req: Establi
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation EstablishSshKey($$input: EstablishSSHKeyInput!)", "establishSshKey(input: $$input)", "EstablishSshKey", target, data)
     let op = described(distilled.Operation { name: "Fly.establishSshKey", method: "Fly/establishSshKey", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("establishSshKey"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1311,7 +1311,7 @@ pub fn finish_build<T: distilled.graphql.Selection + std.Json>(req: FinishBuildA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation FinishBuild($$input: FinishBuildInput!)", "finishBuild(input: $$input)", "FinishBuild", target, data)
     let op = described(distilled.Operation { name: "Fly.finishBuild", method: "Fly/finishBuild", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("finishBuild"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1328,7 +1328,7 @@ pub fn flaps_authz_check(req: FlapsAuthzCheckArgs) -> bool
     let target: str = "/graphql"
     let call = distilled.graphql.request<bool>("query FlapsAuthzCheck", "flapsAuthzCheck", "FlapsAuthzCheck", target, "{}")
     let op = described(distilled.Operation { name: "Fly.flapsAuthzCheck", method: "Fly/flapsAuthzCheck", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("flapsAuthzCheck"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1344,7 +1344,7 @@ pub fn github_integration<T: distilled.graphql.Selection + std.Json>(req: Github
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query GithubIntegration", "githubIntegration", "GithubIntegration", target, "{}")
     let op = described(distilled.Operation { name: "Fly.githubIntegration", method: "Fly/githubIntegration", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("githubIntegration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1365,7 +1365,7 @@ pub fn grant_postgres_cluster_user_access<T: distilled.graphql.Selection + std.J
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation GrantPostgresClusterUserAccess($$input: GrantPostgresClusterUserAccessInput!)", "grantPostgresClusterUserAccess(input: $$input)", "GrantPostgresClusterUserAccess", target, data)
     let op = described(distilled.Operation { name: "Fly.grantPostgresClusterUserAccess", method: "Fly/grantPostgresClusterUserAccess", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("grantPostgresClusterUserAccess"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1382,7 +1382,7 @@ pub fn heroku_integration<T: distilled.graphql.Selection + std.Json>(req: Heroku
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query HerokuIntegration", "herokuIntegration", "HerokuIntegration", target, "{}")
     let op = described(distilled.Operation { name: "Fly.herokuIntegration", method: "Fly/herokuIntegration", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("herokuIntegration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1403,7 +1403,7 @@ pub fn ip_address<T: distilled.graphql.Selection + std.Json>(req: IpAddressArgs)
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query IpAddress($$id: ID!)", "ipAddress(id: $$id)", "IpAddress", target, data)
     let op = described(distilled.Operation { name: "Fly.ipAddress", method: "Fly/ipAddress", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("ipAddress")), ("fly_io.ip_address_id", .Str(req.id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1424,7 +1424,7 @@ pub fn issue_certificate<T: distilled.graphql.Selection + std.Json>(req: IssueCe
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation IssueCertificate($$input: IssueCertificateInput!)", "issueCertificate(input: $$input)", "IssueCertificate", target, data)
     let op = described(distilled.Operation { name: "Fly.issueCertificate", method: "Fly/issueCertificate", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("issueCertificate"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1447,7 +1447,7 @@ pub fn latest_image_details<T: distilled.graphql.Selection + std.Json>(req: Late
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query LatestImageDetails($$image: String!, $$flyVersion: String)", "latestImageDetails(image: $$image, flyVersion: $$flyVersion)", "LatestImageDetails", target, data)
     let op = described(distilled.Operation { name: "Fly.latestImageDetails", method: "Fly/latestImageDetails", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("latestImageDetails"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1473,7 +1473,7 @@ pub fn latest_image_tag(req: LatestImageTagArgs) -> str
         distilled.set_fact(mut facts, "fly_io.snapshot_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Fly.latestImageTag", method: "Fly/latestImageTag", system: "fly-io-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<str>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1494,7 +1494,7 @@ pub fn log_out<T: distilled.graphql.Selection + std.Json>(req: LogOutArgs) -> Op
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation LogOut($$input: LogOutInput!)", "logOut(input: $$input)", "LogOut", target, data)
     let op = described(distilled.Operation { name: "Fly.logOut", method: "Fly/logOut", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("logOut"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1516,7 +1516,7 @@ pub fn machine<T: distilled.graphql.Selection + std.Json>(req: MachineArgs) -> T
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query Machine($$machineId: String!)", "machine(machineId: $$machineId)", "Machine", target, data)
     let op = described(distilled.Operation { name: "Fly.machine", method: "Fly/machine", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("machine")), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1547,7 +1547,7 @@ pub fn machines<T: distilled.graphql.Selection + std.Json>(req: MachinesArgs) ->
         distilled.set_fact(mut facts, "fly_io.app_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Fly.machines", method: "Fly/machines", system: "fly-io-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1584,7 +1584,7 @@ pub fn move_app<T: distilled.graphql.Selection + std.Json>(req: MoveAppArgs) -> 
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation MoveApp($$input: MoveAppInput!)", "moveApp(input: $$input)", "MoveApp", target, data)
     let op = described(distilled.Operation { name: "Fly.moveApp", method: "Fly/moveApp", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("moveApp"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1606,7 +1606,7 @@ pub fn nearest_region<T: distilled.graphql.Selection + std.Json>(req: NearestReg
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query NearestRegion($$wireguardGateway: Boolean)", "nearestRegion(wireguardGateway: $$wireguardGateway)", "NearestRegion", target, data)
     let op = described(distilled.Operation { name: "Fly.nearestRegion", method: "Fly/nearestRegion", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("nearestRegion"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1633,7 +1633,7 @@ pub fn organization<T: distilled.graphql.Selection + std.Json>(req: Organization
         distilled.set_fact(mut facts, "fly_io.organization_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Fly.organization", method: "Fly/organization", system: "fly-io-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1660,7 +1660,7 @@ pub fn organizations<T: distilled.graphql.Selection + std.Json>(req: Organizatio
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Connection<T>>("query Organizations($$after: String, $$before: String, $$first: Int, $$last: Int, $$withBillingIssuesOnly: Boolean, $$admin: Boolean, $$type: OrganizationType)", "organizations(after: $$after, before: $$before, first: $$first, last: $$last, withBillingIssuesOnly: $$withBillingIssuesOnly, admin: $$admin, type: $$type)", "Organizations", target, data)
     let op = described(distilled.Operation { name: "Fly.organizations", method: "Fly/organizations", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("organizations"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1692,7 +1692,7 @@ pub fn personal_organization<T: distilled.graphql.Selection + std.Json>(req: Per
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query PersonalOrganization", "personalOrganization", "PersonalOrganization", target, "{}")
     let op = described(distilled.Operation { name: "Fly.personalOrganization", method: "Fly/personalOrganization", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("personalOrganization"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1708,7 +1708,7 @@ pub fn platform<T: distilled.graphql.Selection + std.Json>(req: PlatformArgs) ->
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Platform", "platform", "Platform", target, "{}")
     let op = described(distilled.Operation { name: "Fly.platform", method: "Fly/platform", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("platform"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1734,7 +1734,7 @@ pub fn postgres_attachments<T: distilled.graphql.Selection + std.Json>(req: Post
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Connection<T>>("query PostgresAttachments($$after: String, $$before: String, $$first: Int, $$last: Int, $$appName: String, $$postgresAppName: String!)", "postgresAttachments(after: $$after, before: $$before, first: $$first, last: $$last, appName: $$appName, postgresAppName: $$postgresAppName)", "PostgresAttachments", target, data)
     let op = described(distilled.Operation { name: "Fly.postgresAttachments", method: "Fly/postgresAttachments", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("postgresAttachments"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Connection<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1766,7 +1766,7 @@ pub fn products<T: distilled.graphql.Selection + std.Json>(req: ProductsArgs) ->
     let target: str = "/graphql"
     let call = distilled.graphql.request<Vec<T>>("query Products", "products", "Products", target, "{}")
     let op = described(distilled.Operation { name: "Fly.products", method: "Fly/products", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("products"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Vec<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -1787,7 +1787,7 @@ pub fn release_egress_ip_address<T: distilled.graphql.Selection + std.Json>(req:
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation ReleaseEgressIpAddress($$input: ReleaseEgressIPAddressInput!)", "releaseEgressIpAddress(input: $$input)", "ReleaseEgressIpAddress", target, data)
     let op = described(distilled.Operation { name: "Fly.releaseEgressIpAddress", method: "Fly/releaseEgressIpAddress", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("releaseEgressIpAddress"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1809,7 +1809,7 @@ pub fn release_ip_address<T: distilled.graphql.Selection + std.Json>(req: Releas
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation ReleaseIpAddress($$input: ReleaseIPAddressInput!)", "releaseIpAddress(input: $$input)", "ReleaseIpAddress", target, data)
     let op = described(distilled.Operation { name: "Fly.releaseIpAddress", method: "Fly/releaseIpAddress", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("releaseIpAddress"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1831,7 +1831,7 @@ pub fn remove_allowed_replay_source_orgs<T: distilled.graphql.Selection + std.Js
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation RemoveAllowedReplaySourceOrgs($$input: RemoveAllowedReplaySourceOrgsInput!)", "removeAllowedReplaySourceOrgs(input: $$input)", "RemoveAllowedReplaySourceOrgs", target, data)
     let op = described(distilled.Operation { name: "Fly.removeAllowedReplaySourceOrgs", method: "Fly/removeAllowedReplaySourceOrgs", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("removeAllowedReplaySourceOrgs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1853,7 +1853,7 @@ pub fn remove_wire_guard_peer<T: distilled.graphql.Selection + std.Json>(req: Re
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation RemoveWireGuardPeer($$input: RemoveWireGuardPeerInput!)", "removeWireGuardPeer(input: $$input)", "RemoveWireGuardPeer", target, data)
     let op = described(distilled.Operation { name: "Fly.removeWireGuardPeer", method: "Fly/removeWireGuardPeer", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("removeWireGuardPeer"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1875,7 +1875,7 @@ pub fn reset_add_on_password<T: distilled.graphql.Selection + std.Json>(req: Res
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation ResetAddOnPassword($$input: ResetAddOnPasswordInput!)", "resetAddOnPassword(input: $$input)", "ResetAddOnPassword", target, data)
     let op = described(distilled.Operation { name: "Fly.resetAddOnPassword", method: "Fly/resetAddOnPassword", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("resetAddOnPassword"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1897,7 +1897,7 @@ pub fn revoke_postgres_cluster_user_access<T: distilled.graphql.Selection + std.
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation RevokePostgresClusterUserAccess($$input: RevokePostgresClusterUserAccessInput!)", "revokePostgresClusterUserAccess(input: $$input)", "RevokePostgresClusterUserAccess", target, data)
     let op = described(distilled.Operation { name: "Fly.revokePostgresClusterUserAccess", method: "Fly/revokePostgresClusterUserAccess", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("revokePostgresClusterUserAccess"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1919,7 +1919,7 @@ pub fn save_deployment_source<T: distilled.graphql.Selection + std.Json>(req: Sa
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation SaveDeploymentSource($$input: SaveDeploymentSourceInput!)", "saveDeploymentSource(input: $$input)", "SaveDeploymentSource", target, data)
     let op = described(distilled.Operation { name: "Fly.saveDeploymentSource", method: "Fly/saveDeploymentSource", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("saveDeploymentSource"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1941,7 +1941,7 @@ pub fn set_allow_all_cross_network_replays<T: distilled.graphql.Selection + std.
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation SetAllowAllCrossNetworkReplays($$input: SetAllowAllCrossNetworkReplaysInput!)", "setAllowAllCrossNetworkReplays(input: $$input)", "SetAllowAllCrossNetworkReplays", target, data)
     let op = described(distilled.Operation { name: "Fly.setAllowAllCrossNetworkReplays", method: "Fly/setAllowAllCrossNetworkReplays", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("setAllowAllCrossNetworkReplays"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1963,7 +1963,7 @@ pub fn set_secrets<T: distilled.graphql.Selection + std.Json>(req: SetSecretsArg
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation SetSecrets($$input: SetSecretsInput!)", "setSecrets(input: $$input)", "SetSecrets", target, data)
     let op = described(distilled.Operation { name: "Fly.setSecrets", method: "Fly/setSecrets", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("setSecrets"))] })
-    if distilled.Telemetry.verbose() { op.tell([], ["value"], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], ["value"], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -1985,7 +1985,7 @@ pub fn start_build<T: distilled.graphql.Selection + std.Json>(req: StartBuildArg
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation StartBuild($$input: StartBuildInput!)", "startBuild(input: $$input)", "StartBuild", target, data)
     let op = described(distilled.Operation { name: "Fly.startBuild", method: "Fly/startBuild", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("startBuild"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2007,7 +2007,7 @@ pub fn unset_secrets<T: distilled.graphql.Selection + std.Json>(req: UnsetSecret
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation UnsetSecrets($$input: UnsetSecretsInput!)", "unsetSecrets(input: $$input)", "UnsetSecrets", target, data)
     let op = described(distilled.Operation { name: "Fly.unsetSecrets", method: "Fly/unsetSecrets", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("unsetSecrets"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2029,7 +2029,7 @@ pub fn update_add_on<T: distilled.graphql.Selection + std.Json>(req: UpdateAddOn
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation UpdateAddOn($$input: UpdateAddOnInput!)", "updateAddOn(input: $$input)", "UpdateAddOn", target, data)
     let op = described(distilled.Operation { name: "Fly.updateAddOn", method: "Fly/updateAddOn", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateAddOn"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2051,7 +2051,7 @@ pub fn update_organization_membership<T: distilled.graphql.Selection + std.Json>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation UpdateOrganizationMembership($$input: UpdateOrganizationMembershipInput!)", "updateOrganizationMembership(input: $$input)", "UpdateOrganizationMembership", target, data)
     let op = described(distilled.Operation { name: "Fly.updateOrganizationMembership", method: "Fly/updateOrganizationMembership", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateOrganizationMembership"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2073,7 +2073,7 @@ pub fn update_release<T: distilled.graphql.Selection + std.Json>(req: UpdateRele
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation UpdateRelease($$input: UpdateReleaseInput!)", "updateRelease(input: $$input)", "UpdateRelease", target, data)
     let op = described(distilled.Operation { name: "Fly.updateRelease", method: "Fly/updateRelease", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateRelease"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2095,7 +2095,7 @@ pub fn update_remote_builder<T: distilled.graphql.Selection + std.Json>(req: Upd
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation UpdateRemoteBuilder($$input: UpdateRemoteBuilderInput!)", "updateRemoteBuilder(input: $$input)", "UpdateRemoteBuilder", target, data)
     let op = described(distilled.Operation { name: "Fly.updateRemoteBuilder", method: "Fly/updateRemoteBuilder", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateRemoteBuilder"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2117,7 +2117,7 @@ pub fn update_third_party_configuration<T: distilled.graphql.Selection + std.Jso
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation UpdateThirdPartyConfiguration($$input: UpdateThirdPartyConfigurationInput!)", "updateThirdPartyConfiguration(input: $$input)", "UpdateThirdPartyConfiguration", target, data)
     let op = described(distilled.Operation { name: "Fly.updateThirdPartyConfiguration", method: "Fly/updateThirdPartyConfiguration", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateThirdPartyConfiguration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2134,7 +2134,7 @@ pub fn user_only_token(req: UserOnlyTokenArgs) -> bool
     let target: str = "/graphql"
     let call = distilled.graphql.request<bool>("query UserOnlyToken", "userOnlyToken", "UserOnlyToken", target, "{}")
     let op = described(distilled.Operation { name: "Fly.userOnlyToken", method: "Fly/userOnlyToken", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("userOnlyToken"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -2155,7 +2155,7 @@ pub fn validate_config<T: distilled.graphql.Selection + std.Json>(req: ValidateC
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query ValidateConfig($$definition: JSON!)", "validateConfig(definition: $$definition)", "ValidateConfig", target, data)
     let op = described(distilled.Operation { name: "Fly.validateConfig", method: "Fly/validateConfig", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("validateConfig"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -2176,7 +2176,7 @@ pub fn validate_wire_guard_peers<T: distilled.graphql.Selection + std.Json>(req:
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("mutation ValidateWireGuardPeers($$input: ValidateWireGuardPeersInput!)", "validateWireGuardPeers(input: $$input)", "ValidateWireGuardPeers", target, data)
     let op = described(distilled.Operation { name: "Fly.validateWireGuardPeers", method: "Fly/validateWireGuardPeers", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("validateWireGuardPeers"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -2193,7 +2193,7 @@ pub fn viewer<T: distilled.graphql.Selection + std.Json>(req: ViewerArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Viewer", "viewer", "Viewer", target, "{}")
     let op = described(distilled.Operation { name: "Fly.viewer", method: "Fly/viewer", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("viewer"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)
@@ -2214,7 +2214,7 @@ pub fn volume<T: distilled.graphql.Selection + std.Json>(req: VolumeArgs) -> Opt
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query Volume($$id: ID!)", "volume(id: $$id)", "Volume", target, data)
     let op = described(distilled.Operation { name: "Fly.volume", method: "Fly/volume", system: "fly-io-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("volume")), ("fly_io.volume_id", .Str(req.id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["addOnSsoLink", "environment", "extensionSsoLink", "password", "publicUrl", "ssoLink", "token", "tokenHeader", "value"], []) }
     match move distilled.execute(op, to, call, { f => fly_io_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io_graphql.api_error(found.id, failure)

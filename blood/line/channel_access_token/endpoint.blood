@@ -3,7 +3,9 @@ namespace line.channel_access_token
 
 /// Where this service's requests go: it has a host or headers of its own.
 pub fn endpoint() -> distilled.Endpoint needs { line.Credentials } {
+    let config = line.Credentials.resolve()
     let to = line.endpoint()
+    to.base_url = distilled.address(config.channel_access_token_base_url ?? "https://api.line.me", "")
     distilled.remove_header(mut to, "authorization")
     to.message_at = ["/error_description", "/error"]
     to

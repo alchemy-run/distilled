@@ -83,7 +83,7 @@ let issue = linear_api.issue<Issue>(linear_api.IssueArgs { id: "ENG-1" })?
 
 - An operation that takes no credentials, such as a sign-up, still names its SDK's `Credentials`. Without any, provide `okta.Credentials.Of(okta.Config.signed_out("https://acme.okta.com"))`. Such a call never signs in.
 - Debug spans have no source line of the caller. Blood 0.0.19 has no way to ask for it outside its own library.
-- Debug logs show inputs and outputs by their names on the wire. A GraphQL answer, and what a hand-written helper sends, is hidden whole.
+- Debug logs show inputs and outputs by their names on the wire. GraphQL calls and the hand-written helpers show theirs too, where the Effect SDKs show only a GraphQL call's name, and nothing of most helpers. Secrets are hidden in all of them, under any alias a selection gives them.
 - A response is always decoded into its type, so there is no mode that returns a mismatched body unchecked.
 - A GraphQL selection is the struct it decodes into (`distilled.graphql.Selection`), not a lazy query plan. The server, not the compiler, checks that its fields exist.
 - Core modules with no counterpart, because the language or its packages do the job: the schema runtime and bundle-size helpers, the Workers and Node HTTP/2 transports, protobuf and HPACK codecs, base64, hashing and constant-time comparison.

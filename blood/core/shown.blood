@@ -82,7 +82,28 @@ pub fn Operation.sending(op: Operation, call: Call) -> Operation needs { Telemet
         .Text { data } => if is_form(call.headers) { form_value(data) } else { body_value(data, data.len()) }
         .Bytes { data } => .Str("<${data.len()} bytes>")
     }
+    let query = text_at(body, "/query") ?? ""
+    for alias in aliases_of(query, op.hidden_out) { out.hidden_out.push(alias.clone()) }
     out.input = std.json.Value.encode(redacted(beside(op.told, body), op.hidden_in))
+    out
+}
+
+priv fn is_word(b: u8) -> bool { b >= 97 && b <= 122 || b >= 65 && b <= 90 || b >= 48 && b <= 57 || b == 95 }
+
+/// The other names a GraphQL document gives to fields of these: `mine` for `mine: token`.
+priv fn aliases_of(query: str, names: Vec<str>) -> Vec<str> {
+    let out: Vec<str> = []
+    let parts = query.split(":")
+    for i in 1u64..parts.len() {
+        let after = std.bytes.of_str(parts[i].trim())
+        let end = 0u64
+        while end < after.len() && is_word(after[end]) { end += 1 }
+        if end == 0 || !names.contains(parts[i].trim()[..end]) { continue }
+        let before = std.bytes.of_str(parts[i - 1].trim())
+        let start = before.len()
+        while start > 0 && is_word(before[start - 1]) { start -= 1 }
+        if start < before.len() { out.push(parts[i - 1].trim()[start..].clone()) }
+    }
     out
 }
 

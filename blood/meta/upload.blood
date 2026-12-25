@@ -54,8 +54,11 @@ priv fn upload(path: str, id: str, source: VideoSource, host: str) -> Option<str
             .Bytes { data: data.clone() }
         }
     }
+    let told: Vec<(str, std.json.Value)> = [("id", .Str(id.clone()))]
+    for h in headers { told.push((h.0.clone(), .Str(h.1.clone()))) }
     let call = distilled.Call { method: http.Method.Post, target, headers, body }
     let op = distilled.Operation { name: "Meta.upload", method: "Meta/Upload", system: "meta-api", attributes: [("url.template", .Str("/$path/{version}/{id}"))] }
+    if distilled.Telemetry.verbose() { op.tell(told, ["file_url"], [], []) }
     match move distilled.execute(op, to, call, { _ => distilled.Match { id: 0, name: "MetaUploadError" } }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Failed { failure, .. } => fail refusal(failure.status(), std.json.Value.parse(failure.response.body) ?? .Null)
         .Done(answer) => {

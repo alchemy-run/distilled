@@ -82,6 +82,7 @@ pub fn stream_process_logs(id: str, options: FollowOptions, f: (ProcessLogEvent,
     if options.last_event_id is .Some(last) { headers.push(("Last-Event-ID", last.clone())) }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = distilled.Operation { name: "DaytonaV2.streamProcessLogs", method: "Processes/StreamProcessLogs", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/logs"))] }
+    if distilled.Telemetry.verbose() { op.tell([("id", .Str(id.clone())), ("cursor", distilled.told(options.cursor)), ("encoding", distilled.told(options.encoding)), ("Last-Event-ID", distilled.told(options.last_event_id))], [], [], []) }
     let framing = distilled.Framing.Sse(distilled.SseOptions { envelope: true, last: ["eof"] })
     match move distilled.stream<Told>(op, toolbox_endpoint()?, call, { failure => api_match(failure) }, framing, { move e =>
         let event: Option<ProcessLogEvent> = match e.event {
@@ -133,6 +134,7 @@ pub fn watch_files(path: str, recursive: Option<bool>, f: (WatchEvent) -> () fai
     if recursive is .Some(all) { distilled.push_query(mut target, "recursive", "$all") }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = distilled.Operation { name: "DaytonaV2.watchFiles", method: "Files/WatchFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/watch"))] }
+    if distilled.Telemetry.verbose() { op.tell([("path", .Str(path.clone())), ("recursive", distilled.told(recursive))], [], [], []) }
     let framing = distilled.Framing.Sse(distilled.SseOptions { envelope: true, last: ["error"] })
     match move distilled.stream<Told>(op, toolbox_endpoint()?, call, { failure => api_match(failure) }, framing, { move e =>
         match e.event {

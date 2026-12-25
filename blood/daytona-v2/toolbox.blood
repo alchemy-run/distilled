@@ -62,6 +62,7 @@ priv fn mint_for_sandbox(scope: SandboxTokenScope) -> distilled.Token needs { di
     let body = sandboxes.MintSandboxAccessTokenRequest { operations: patch_of(scope.operations), ports: patch_of(scope.ports), ttl_seconds: patch_of(scope.ttl_seconds) }
     let call = distilled.Call { method: http.Method.Post, target, body: .Json { data: std.json.encode(body) } }
     let op = distilled.Operation { name: "DaytonaV2.MintSandboxAccessToken", method: "Sandboxes/MintSandboxAccessToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/access-token"))] }
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", .Str(scope.sandbox_id.clone()))], [], ["access_token"], []) }
     let to = endpoint()?
     let sent = try { distilled.execute(op, to, call, { f => api_match(f) }, { res, _mode => distilled.json_body<sandboxes.SandboxAccessToken>(res, .AdditionalProperties) })? } catch {
         e => fail distilled.CredentialsError { message: "$failed could not be minted: $e" }

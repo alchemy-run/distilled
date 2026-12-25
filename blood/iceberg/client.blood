@@ -78,6 +78,7 @@ pub fn for_warehouse(config: Config, warehouse: str) -> Config
     let target = "/config"
     distilled.push_query(mut target, "warehouse", warehouse)
     let op = distilled.Operation { name: "Iceberg.GetConfig", method: "Iceberg/GetConfig", system: "iceberg-api", attributes: [("url.template", .Str("/config"))] }
+    if distilled.Telemetry.verbose() { op.tell([("warehouse", .Str(warehouse.clone()))], [], ["token", "credential", "s3.access-key-id", "s3.secret-access-key", "s3.session-token"], []) }
     let sent = try { distilled.execute(op, to, distilled.Call { method: http.Method.Get, target }, { f => api_match(f) }, { res, _mode => distilled.json_body<std.json.Value>(res, .AdditionalProperties) })? } catch {
         e => fail distilled.ConfigError { message: "Iceberg catalog config for warehouse $warehouse: $e" }
     }

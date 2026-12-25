@@ -117,6 +117,13 @@ export interface BloodClient {
   readonly unread: readonly string[];
   /** Service modules sent to a host, or with headers, of their own. */
   readonly apart: ReadonlyMap<string, Seen & { readonly tweaks?: readonly Tweak[] }>;
+  /**
+   * Service modules whose address only the program can change, by a field of `Config`: neither the
+   * API's own address nor a variable does.
+   */
+  readonly homes?: Readonly<
+    Record<string, { readonly field: string; readonly doc: string; readonly usual: string }>
+  >;
   /** Why the operations of a service module need a client of their own, by its file. */
   readonly foreign: ReadonlyMap<string, string>;
   /** Why single operations do, by `<module> <operation key>`. */
@@ -1439,8 +1446,10 @@ export const emitServiceEndpoint = (
   namespace: string,
   client: BloodClient,
   own: Seen & { readonly tweaks?: readonly Tweak[] },
+  module: string,
 ): string => {
   const names = namesOf(client, pkg);
+  const home = client.homes?.[module];
   const headers = [
     ...[...own.headers]
       .filter(([name, t]) => !equal(client.seen.headers.get(name), t))
@@ -1449,9 +1458,11 @@ export const emitServiceEndpoint = (
       .filter((name) => !own.headers.has(name))
       .map((name) => `    distilled.remove_header(mut to, ${str(name)})`),
   ];
-  const base = equal(own.base, client.seen.base)
-    ? []
-    : [`    to.base_url = ${exprOf(names, own.base, {}, client.addresses)}`];
+  const base = home
+    ? [`    to.base_url = distilled.address(config.${home.field} ?? ${str(home.usual)}, "")`]
+    : equal(own.base, client.seen.base)
+      ? []
+      : [`    to.base_url = ${exprOf(names, own.base, {}, client.addresses)}`];
   if (!equal([...own.query], [...client.seen.query])) {
     const pairs = [...own.query].map(
       ([name, t]) => `(${str(name)}, distilled.Secret.new(${exprOf(names, t)}))`,
@@ -1646,6 +1657,8 @@ export const emitClient = (pkg: string, namespace: string, probed: BloodClient):
       (e) => `    /// ${told(e)}\n    pub ${names.get(e)}: Option<${typeOf(e)}> = .None`,
     ),
   ];
+  for (const home of Object.values(client.homes ?? {}))
+    fields.push(`    /// ${home.doc}\n    pub ${home.field}: Option<str> = .None`);
   fields.push(
     "    /// Sent with every request: an API's version, an environment, a jurisdiction.\n    pub headers: Vec<(str, str)> = []",
   );

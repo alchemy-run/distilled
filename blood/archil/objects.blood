@@ -74,6 +74,7 @@ pub fn append_object(keys: distilled.S3Keys, bucket: str, key: str, data: Vec<u8
     if content_type is .Some(kind) { headers.push(("Content-Type", kind.clone())) }
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "", body: .Bytes { data: data.clone() } }
     let op = distilled.Operation { name: "Archil.appendObject", method: "Objects/AppendObject", system: "archil-api", attributes: [("url.template", .Str("/{bucket}/{key}?append=true"))] }
+    if distilled.Telemetry.verbose() { op.tell([("bucket", .Str(bucket.clone())), ("key", .Str(key.clone())), ("content_type", distilled.told(content_type))], [], [], []) }
     provide { distilled.Retry.Off } {
         match move distilled.execute(op, to, call, { f => distilled.Match { id: if f.status() == 409 { 1 } else { 0 }, name: "ObjectError" } }, { _, _ => .Ok(()) })? {
             .Done(_) => {}

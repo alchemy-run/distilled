@@ -17,7 +17,7 @@ pub fn access_token<T: distilled.graphql.Selection + std.Json>(req: AccessTokenA
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AccessToken", "accessToken", "AccessToken", target, "{}")
     let op = described(distilled.Operation { name: "Expo.accessToken", method: "Expo/accessToken", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("accessToken"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "token", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -34,7 +34,7 @@ pub fn account<T: distilled.graphql.Selection + std.Json>(req: AccountArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Account", "account", "Account", target, "{}")
     let op = described(distilled.Operation { name: "Expo.account", method: "Expo/account", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("account"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -55,7 +55,7 @@ pub fn account_mutation<T: distilled.graphql.Selection + std.Json>(req: AccountM
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation AccountMutation($$accountName: ID)", "account(accountName: $$accountName)", "AccountMutation", target, data)
     let op = described(distilled.Operation { name: "Expo.account", method: "Expo/account", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("account"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -73,7 +73,7 @@ pub fn account_sso_configuration<T: distilled.graphql.Selection + std.Json>(req:
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AccountSSOConfiguration", "accountSSOConfiguration", "AccountSSOConfiguration", target, "{}")
     let op = described(distilled.Operation { name: "Expo.accountSSOConfiguration", method: "Expo/accountSSOConfiguration", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("accountSSOConfiguration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["clientSecret"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -91,7 +91,7 @@ pub fn account_sso_configuration_public_data<T: distilled.graphql.Selection + st
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AccountSSOConfigurationPublicData", "accountSSOConfigurationPublicData", "AccountSSOConfigurationPublicData", target, "{}")
     let op = described(distilled.Operation { name: "Expo.accountSSOConfigurationPublicData", method: "Expo/accountSSOConfigurationPublicData", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("accountSSOConfigurationPublicData"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -107,7 +107,7 @@ pub fn actor_experiment<T: distilled.graphql.Selection + std.Json>(req: ActorExp
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ActorExperiment", "actorExperiment", "ActorExperiment", target, "{}")
     let op = described(distilled.Operation { name: "Expo.actorExperiment", method: "Expo/actorExperiment", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("actorExperiment"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -124,7 +124,7 @@ pub fn agent_provider_connection<T: distilled.graphql.Selection + std.Json>(req:
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AgentProviderConnection", "agentProviderConnection", "AgentProviderConnection", target, "{}")
     let op = described(distilled.Operation { name: "Expo.agentProviderConnection", method: "Expo/agentProviderConnection", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("agentProviderConnection"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -141,7 +141,7 @@ pub fn agent_runs<T: distilled.graphql.Selection + std.Json>(req: AgentRunsArgs)
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AgentRuns", "agentRuns", "AgentRuns", target, "{}")
     let op = described(distilled.Operation { name: "Expo.agentRuns", method: "Expo/agentRuns", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("agentRuns"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -158,7 +158,7 @@ pub fn android_app_build_credentials<T: distilled.graphql.Selection + std.Json>(
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AndroidAppBuildCredentials", "androidAppBuildCredentials", "AndroidAppBuildCredentials", target, "{}")
     let op = described(distilled.Operation { name: "Expo.androidAppBuildCredentials", method: "Expo/androidAppBuildCredentials", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("androidAppBuildCredentials"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -176,7 +176,7 @@ pub fn android_app_credentials<T: distilled.graphql.Selection + std.Json>(req: A
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AndroidAppCredentials", "androidAppCredentials", "AndroidAppCredentials", target, "{}")
     let op = described(distilled.Operation { name: "Expo.androidAppCredentials", method: "Expo/androidAppCredentials", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("androidAppCredentials"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -193,7 +193,7 @@ pub fn android_fcm<T: distilled.graphql.Selection + std.Json>(req: AndroidFcmArg
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AndroidFcm", "androidFcm", "AndroidFcm", target, "{}")
     let op = described(distilled.Operation { name: "Expo.androidFcm", method: "Expo/androidFcm", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("androidFcm"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -210,7 +210,7 @@ pub fn android_keystore<T: distilled.graphql.Selection + std.Json>(req: AndroidK
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AndroidKeystore", "androidKeystore", "AndroidKeystore", target, "{}")
     let op = described(distilled.Operation { name: "Expo.androidKeystore", method: "Expo/androidKeystore", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("androidKeystore"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -227,7 +227,7 @@ pub fn app<T: distilled.graphql.Selection + std.Json>(req: AppArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query App", "app", "App", target, "{}")
     let op = described(distilled.Operation { name: "Expo.app", method: "Expo/app", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("app"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -248,7 +248,7 @@ pub fn app_by_app_id<T: distilled.graphql.Selection + std.Json>(req: AppByAppIdA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query AppByAppId($$appId: String!)", "appByAppId(appId: $$appId)", "AppByAppId", target, data)
     let op = described(distilled.Operation { name: "Expo.appByAppId", method: "Expo/appByAppId", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appByAppId")), ("expo.app_id", .Str(req.app_id.clone()))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -265,7 +265,7 @@ pub fn apple_app_identifier<T: distilled.graphql.Selection + std.Json>(req: Appl
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppleAppIdentifier", "appleAppIdentifier", "AppleAppIdentifier", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleAppIdentifier", method: "Expo/appleAppIdentifier", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appleAppIdentifier"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -282,7 +282,7 @@ pub fn apple_device<T: distilled.graphql.Selection + std.Json>(req: AppleDeviceA
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppleDevice", "appleDevice", "AppleDevice", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleDevice", method: "Expo/appleDevice", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appleDevice"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -300,7 +300,7 @@ pub fn apple_device_registration_request<T: distilled.graphql.Selection + std.Js
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AppleDeviceRegistrationRequest", "appleDeviceRegistrationRequest", "AppleDeviceRegistrationRequest", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleDeviceRegistrationRequest", method: "Expo/appleDeviceRegistrationRequest", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appleDeviceRegistrationRequest"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -317,7 +317,7 @@ pub fn apple_device_registration_request_mutation<T: distilled.graphql.Selection
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppleDeviceRegistrationRequestMutation", "appleDeviceRegistrationRequest", "AppleDeviceRegistrationRequestMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleDeviceRegistrationRequest", method: "Expo/appleDeviceRegistrationRequest", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appleDeviceRegistrationRequest"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -335,7 +335,7 @@ pub fn apple_device_registration_request_public_data<T: distilled.graphql.Select
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AppleDeviceRegistrationRequestPublicData", "appleDeviceRegistrationRequestPublicData", "AppleDeviceRegistrationRequestPublicData", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleDeviceRegistrationRequestPublicData", method: "Expo/appleDeviceRegistrationRequestPublicData", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appleDeviceRegistrationRequestPublicData"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -352,7 +352,7 @@ pub fn apple_distribution_certificate<T: distilled.graphql.Selection + std.Json>
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("query AppleDistributionCertificate", "appleDistributionCertificate", "AppleDistributionCertificate", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleDistributionCertificate", method: "Expo/appleDistributionCertificate", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appleDistributionCertificate"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -369,7 +369,7 @@ pub fn apple_distribution_certificate_mutation<T: distilled.graphql.Selection + 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppleDistributionCertificateMutation", "appleDistributionCertificate", "AppleDistributionCertificateMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleDistributionCertificate", method: "Expo/appleDistributionCertificate", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appleDistributionCertificate"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -387,7 +387,7 @@ pub fn apple_provisioning_profile<T: distilled.graphql.Selection + std.Json>(req
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("query AppleProvisioningProfile", "appleProvisioningProfile", "AppleProvisioningProfile", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleProvisioningProfile", method: "Expo/appleProvisioningProfile", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appleProvisioningProfile"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -404,7 +404,7 @@ pub fn apple_provisioning_profile_mutation<T: distilled.graphql.Selection + std.
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppleProvisioningProfileMutation", "appleProvisioningProfile", "AppleProvisioningProfileMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleProvisioningProfile", method: "Expo/appleProvisioningProfile", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appleProvisioningProfile"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -421,7 +421,7 @@ pub fn apple_push_key<T: distilled.graphql.Selection + std.Json>(req: ApplePushK
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ApplePushKey", "applePushKey", "ApplePushKey", target, "{}")
     let op = described(distilled.Operation { name: "Expo.applePushKey", method: "Expo/applePushKey", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("applePushKey"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -438,7 +438,7 @@ pub fn apple_team<T: distilled.graphql.Selection + std.Json>(req: AppleTeamArgs)
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AppleTeam", "appleTeam", "AppleTeam", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleTeam", method: "Expo/appleTeam", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appleTeam"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -454,7 +454,7 @@ pub fn apple_team_mutation<T: distilled.graphql.Selection + std.Json>(req: Apple
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppleTeamMutation", "appleTeam", "AppleTeamMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appleTeam", method: "Expo/appleTeam", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appleTeam"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -480,7 +480,7 @@ pub fn app_mutation<T: distilled.graphql.Selection + std.Json>(req: AppMutationA
         distilled.set_fact(mut facts, "expo.app_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Expo.app", method: "Expo/app", system: "expo-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
@@ -498,7 +498,7 @@ pub fn app_store_connect_api_key<T: distilled.graphql.Selection + std.Json>(req:
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AppStoreConnectApiKey", "appStoreConnectApiKey", "AppStoreConnectApiKey", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appStoreConnectApiKey", method: "Expo/appStoreConnectApiKey", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("appStoreConnectApiKey"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -515,7 +515,7 @@ pub fn app_store_connect_api_key_mutation<T: distilled.graphql.Selection + std.J
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppStoreConnectApiKeyMutation", "appStoreConnectApiKey", "AppStoreConnectApiKeyMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appStoreConnectApiKey", method: "Expo/appStoreConnectApiKey", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appStoreConnectApiKey"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -532,7 +532,7 @@ pub fn app_store_connect_app<T: distilled.graphql.Selection + std.Json>(req: App
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppStoreConnectApp", "appStoreConnectApp", "AppStoreConnectApp", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appStoreConnectApp", method: "Expo/appStoreConnectApp", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appStoreConnectApp"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -549,7 +549,7 @@ pub fn app_version<T: distilled.graphql.Selection + std.Json>(req: AppVersionArg
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AppVersion", "appVersion", "AppVersion", target, "{}")
     let op = described(distilled.Operation { name: "Expo.appVersion", method: "Expo/appVersion", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("appVersion"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -566,7 +566,7 @@ pub fn asset<T: distilled.graphql.Selection + std.Json>(req: AssetArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Asset", "asset", "Asset", target, "{}")
     let op = described(distilled.Operation { name: "Expo.asset", method: "Expo/asset", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("asset"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["storageKey"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -582,7 +582,7 @@ pub fn asset_mutation<T: distilled.graphql.Selection + std.Json>(req: AssetMutat
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AssetMutation", "asset", "AssetMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.asset", method: "Expo/asset", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("asset"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -599,7 +599,7 @@ pub fn audit_log<T: distilled.graphql.Selection + std.Json>(req: AuditLogArgs) -
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation AuditLog", "auditLog", "AuditLog", target, "{}")
     let op = described(distilled.Operation { name: "Expo.auditLog", method: "Expo/auditLog", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("auditLog"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -616,7 +616,7 @@ pub fn audit_logs<T: distilled.graphql.Selection + std.Json>(req: AuditLogsArgs)
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query AuditLogs", "auditLogs", "AuditLogs", target, "{}")
     let op = described(distilled.Operation { name: "Expo.auditLogs", method: "Expo/auditLogs", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("auditLogs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -632,7 +632,7 @@ pub fn background_job_receipt<T: distilled.graphql.Selection + std.Json>(req: Ba
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query BackgroundJobReceipt", "backgroundJobReceipt", "BackgroundJobReceipt", target, "{}")
     let op = described(distilled.Operation { name: "Expo.backgroundJobReceipt", method: "Expo/backgroundJobReceipt", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("backgroundJobReceipt"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -648,7 +648,7 @@ pub fn branches<T: distilled.graphql.Selection + std.Json>(req: BranchesArgs) ->
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Branches", "branches", "Branches", target, "{}")
     let op = described(distilled.Operation { name: "Expo.branches", method: "Expo/branches", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("branches"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -673,7 +673,7 @@ pub fn build<T: distilled.graphql.Selection + std.Json>(req: BuildArgs) -> T
         distilled.set_fact(mut facts, "expo.build_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Expo.build", method: "Expo/build", system: "expo-api", attributes: facts })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -691,7 +691,7 @@ pub fn build_annotation<T: distilled.graphql.Selection + std.Json>(req: BuildAnn
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation BuildAnnotation", "buildAnnotation", "BuildAnnotation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.buildAnnotation", method: "Expo/buildAnnotation", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("buildAnnotation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -708,7 +708,7 @@ pub fn build_annotations<T: distilled.graphql.Selection + std.Json>(req: BuildAn
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query BuildAnnotations", "buildAnnotations", "BuildAnnotations", target, "{}")
     let op = described(distilled.Operation { name: "Expo.buildAnnotations", method: "Expo/buildAnnotations", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("buildAnnotations"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -725,7 +725,7 @@ pub fn build_public_data<T: distilled.graphql.Selection + std.Json>(req: BuildPu
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query BuildPublicData", "buildPublicData", "BuildPublicData", target, "{}")
     let op = described(distilled.Operation { name: "Expo.buildPublicData", method: "Expo/buildPublicData", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("buildPublicData"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -741,7 +741,7 @@ pub fn builds<T: distilled.graphql.Selection + std.Json>(req: BuildsArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Builds", "builds", "Builds", target, "{}")
     let op = described(distilled.Operation { name: "Expo.builds", method: "Expo/builds", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("builds"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -757,7 +757,7 @@ pub fn channels<T: distilled.graphql.Selection + std.Json>(req: ChannelsArgs) ->
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Channels", "channels", "Channels", target, "{}")
     let op = described(distilled.Operation { name: "Expo.channels", method: "Expo/channels", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("channels"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -774,7 +774,7 @@ pub fn convex_integration<T: distilled.graphql.Selection + std.Json>(req: Convex
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query ConvexIntegration", "convexIntegration", "ConvexIntegration", target, "{}")
     let op = described(distilled.Operation { name: "Expo.convexIntegration", method: "Expo/convexIntegration", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("convexIntegration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -790,7 +790,7 @@ pub fn convex_project<T: distilled.graphql.Selection + std.Json>(req: ConvexProj
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ConvexProject", "convexProject", "ConvexProject", target, "{}")
     let op = described(distilled.Operation { name: "Expo.convexProject", method: "Expo/convexProject", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("convexProject"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -807,7 +807,7 @@ pub fn convex_team_connection<T: distilled.graphql.Selection + std.Json>(req: Co
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ConvexTeamConnection", "convexTeamConnection", "ConvexTeamConnection", target, "{}")
     let op = described(distilled.Operation { name: "Expo.convexTeamConnection", method: "Expo/convexTeamConnection", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("convexTeamConnection"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -824,7 +824,7 @@ pub fn custom_domain<T: distilled.graphql.Selection + std.Json>(req: CustomDomai
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation CustomDomain", "customDomain", "CustomDomain", target, "{}")
     let op = described(distilled.Operation { name: "Expo.customDomain", method: "Expo/customDomain", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("customDomain"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -841,7 +841,7 @@ pub fn deployments<T: distilled.graphql.Selection + std.Json>(req: DeploymentsAr
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Deployments", "deployments", "Deployments", target, "{}")
     let op = described(distilled.Operation { name: "Expo.deployments", method: "Expo/deployments", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("deployments"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -857,7 +857,7 @@ pub fn deployments_mutation<T: distilled.graphql.Selection + std.Json>(req: Depl
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation DeploymentsMutation", "deployments", "DeploymentsMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.deployments", method: "Expo/deployments", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deployments"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -875,7 +875,7 @@ pub fn dev_domain_name<T: distilled.graphql.Selection + std.Json>(req: DevDomain
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation DevDomainName", "devDomainName", "DevDomainName", target, "{}")
     let op = described(distilled.Operation { name: "Expo.devDomainName", method: "Expo/devDomainName", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("devDomainName"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -893,7 +893,7 @@ pub fn device_run_session<T: distilled.graphql.Selection + std.Json>(req: Device
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation DeviceRunSession", "deviceRunSession", "DeviceRunSession", target, "{}")
     let op = described(distilled.Operation { name: "Expo.deviceRunSession", method: "Expo/deviceRunSession", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deviceRunSession"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -910,7 +910,7 @@ pub fn device_run_session_artifacts<T: distilled.graphql.Selection + std.Json>(r
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query DeviceRunSessionArtifacts", "deviceRunSessionArtifacts", "DeviceRunSessionArtifacts", target, "{}")
     let op = described(distilled.Operation { name: "Expo.deviceRunSessionArtifacts", method: "Expo/deviceRunSessionArtifacts", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("deviceRunSessionArtifacts"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -926,7 +926,7 @@ pub fn device_run_sessions<T: distilled.graphql.Selection + std.Json>(req: Devic
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query DeviceRunSessions", "deviceRunSessions", "DeviceRunSessions", target, "{}")
     let op = described(distilled.Operation { name: "Expo.deviceRunSessions", method: "Expo/deviceRunSessions", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("deviceRunSessions"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -942,7 +942,7 @@ pub fn discord_user<T: distilled.graphql.Selection + std.Json>(req: DiscordUserA
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation DiscordUser", "discordUser", "DiscordUser", target, "{}")
     let op = described(distilled.Operation { name: "Expo.discordUser", method: "Expo/discordUser", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("discordUser"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -960,7 +960,7 @@ pub fn embedded_update<T: distilled.graphql.Selection + std.Json>(req: EmbeddedU
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation EmbeddedUpdate", "embeddedUpdate", "EmbeddedUpdate", target, "{}")
     let op = described(distilled.Operation { name: "Expo.embeddedUpdate", method: "Expo/embeddedUpdate", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("embeddedUpdate"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -977,7 +977,7 @@ pub fn embedded_update_asset<T: distilled.graphql.Selection + std.Json>(req: Emb
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation EmbeddedUpdateAsset", "embeddedUpdateAsset", "EmbeddedUpdateAsset", target, "{}")
     let op = described(distilled.Operation { name: "Expo.embeddedUpdateAsset", method: "Expo/embeddedUpdateAsset", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("embeddedUpdateAsset"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["storageKey"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -994,7 +994,7 @@ pub fn embedded_updates<T: distilled.graphql.Selection + std.Json>(req: Embedded
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query EmbeddedUpdates", "embeddedUpdates", "EmbeddedUpdates", target, "{}")
     let op = described(distilled.Operation { name: "Expo.embeddedUpdates", method: "Expo/embeddedUpdates", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("embeddedUpdates"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1011,7 +1011,7 @@ pub fn environment_secret<T: distilled.graphql.Selection + std.Json>(req: Enviro
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation EnvironmentSecret", "environmentSecret", "EnvironmentSecret", target, "{}")
     let op = described(distilled.Operation { name: "Expo.environmentSecret", method: "Expo/environmentSecret", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("environmentSecret"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1029,7 +1029,7 @@ pub fn environment_variable<T: distilled.graphql.Selection + std.Json>(req: Envi
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation EnvironmentVariable", "environmentVariable", "EnvironmentVariable", target, "{}")
     let op = described(distilled.Operation { name: "Expo.environmentVariable", method: "Expo/environmentVariable", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("environmentVariable"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1047,7 +1047,7 @@ pub fn exit_interview<T: distilled.graphql.Selection + std.Json>(req: ExitInterv
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ExitInterview", "exitInterview", "ExitInterview", target, "{}")
     let op = described(distilled.Operation { name: "Expo.exitInterview", method: "Expo/exitInterview", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("exitInterview"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1065,7 +1065,7 @@ pub fn experimentation<T: distilled.graphql.Selection + std.Json>(req: Experimen
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Experimentation", "experimentation", "Experimentation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.experimentation", method: "Expo/experimentation", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("experimentation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1081,7 +1081,7 @@ pub fn expo_go_build<T: distilled.graphql.Selection + std.Json>(req: ExpoGoBuild
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query ExpoGoBuild", "expoGoBuild", "ExpoGoBuild", target, "{}")
     let op = described(distilled.Operation { name: "Expo.expoGoBuild", method: "Expo/expoGoBuild", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("expoGoBuild"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1097,7 +1097,7 @@ pub fn expo_services_app_notification_registration<T: distilled.graphql.Selectio
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ExpoServicesAppNotificationRegistration", "expoServicesAppNotificationRegistration", "ExpoServicesAppNotificationRegistration", target, "{}")
     let op = described(distilled.Operation { name: "Expo.expoServicesAppNotificationRegistration", method: "Expo/expoServicesAppNotificationRegistration", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("expoServicesAppNotificationRegistration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1114,7 +1114,7 @@ pub fn fingerprint<T: distilled.graphql.Selection + std.Json>(req: FingerprintAr
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation Fingerprint", "fingerprint", "Fingerprint", target, "{}")
     let op = described(distilled.Operation { name: "Expo.fingerprint", method: "Expo/fingerprint", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("fingerprint"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1132,7 +1132,7 @@ pub fn github_app<T: distilled.graphql.Selection + std.Json>(req: GithubAppArgs)
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query GithubApp", "githubApp", "GithubApp", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubApp", method: "Expo/githubApp", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("githubApp"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1148,7 +1148,7 @@ pub fn github_app_installation<T: distilled.graphql.Selection + std.Json>(req: G
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubAppInstallation", "githubAppInstallation", "GithubAppInstallation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubAppInstallation", method: "Expo/githubAppInstallation", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubAppInstallation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1166,7 +1166,7 @@ pub fn github_app_mutation<T: distilled.graphql.Selection + std.Json>(req: Githu
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubAppMutation", "githubApp", "GithubAppMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubApp", method: "Expo/githubApp", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubApp"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1183,7 +1183,7 @@ pub fn github_app_registration<T: distilled.graphql.Selection + std.Json>(req: G
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubAppRegistration", "githubAppRegistration", "GithubAppRegistration", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubAppRegistration", method: "Expo/githubAppRegistration", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubAppRegistration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1200,7 +1200,7 @@ pub fn github_app_registrations<T: distilled.graphql.Selection + std.Json>(req: 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query GithubAppRegistrations", "githubAppRegistrations", "GithubAppRegistrations", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubAppRegistrations", method: "Expo/githubAppRegistrations", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("githubAppRegistrations"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1216,7 +1216,7 @@ pub fn github_build_trigger<T: distilled.graphql.Selection + std.Json>(req: Gith
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubBuildTrigger", "githubBuildTrigger", "GithubBuildTrigger", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubBuildTrigger", method: "Expo/githubBuildTrigger", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubBuildTrigger"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1233,7 +1233,7 @@ pub fn github_job_run_trigger<T: distilled.graphql.Selection + std.Json>(req: Gi
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubJobRunTrigger", "githubJobRunTrigger", "GithubJobRunTrigger", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubJobRunTrigger", method: "Expo/githubJobRunTrigger", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubJobRunTrigger"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1250,7 +1250,7 @@ pub fn github_repository<T: distilled.graphql.Selection + std.Json>(req: GithubR
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubRepository", "githubRepository", "GithubRepository", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubRepository", method: "Expo/githubRepository", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubRepository"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1267,7 +1267,7 @@ pub fn github_repository_settings<T: distilled.graphql.Selection + std.Json>(req
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubRepositorySettings", "githubRepositorySettings", "GithubRepositorySettings", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubRepositorySettings", method: "Expo/githubRepositorySettings", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubRepositorySettings"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1284,7 +1284,7 @@ pub fn github_user<T: distilled.graphql.Selection + std.Json>(req: GithubUserArg
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GithubUser", "githubUser", "GithubUser", target, "{}")
     let op = described(distilled.Operation { name: "Expo.githubUser", method: "Expo/githubUser", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("githubUser"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1302,7 +1302,7 @@ pub fn google_service_account_key<T: distilled.graphql.Selection + std.Json>(req
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query GoogleServiceAccountKey", "googleServiceAccountKey", "GoogleServiceAccountKey", target, "{}")
     let op = described(distilled.Operation { name: "Expo.googleServiceAccountKey", method: "Expo/googleServiceAccountKey", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("googleServiceAccountKey"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1319,7 +1319,7 @@ pub fn google_service_account_key_mutation<T: distilled.graphql.Selection + std.
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation GoogleServiceAccountKeyMutation", "googleServiceAccountKey", "GoogleServiceAccountKeyMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.googleServiceAccountKey", method: "Expo/googleServiceAccountKey", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("googleServiceAccountKey"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1336,7 +1336,7 @@ pub fn invoice<T: distilled.graphql.Selection + std.Json>(req: InvoiceArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Invoice", "invoice", "Invoice", target, "{}")
     let op = described(distilled.Operation { name: "Expo.invoice", method: "Expo/invoice", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("invoice"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1353,7 +1353,7 @@ pub fn ios_app_build_credentials<T: distilled.graphql.Selection + std.Json>(req:
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation IosAppBuildCredentials", "iosAppBuildCredentials", "IosAppBuildCredentials", target, "{}")
     let op = described(distilled.Operation { name: "Expo.iosAppBuildCredentials", method: "Expo/iosAppBuildCredentials", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("iosAppBuildCredentials"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1371,7 +1371,7 @@ pub fn ios_app_credentials<T: distilled.graphql.Selection + std.Json>(req: IosAp
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation IosAppCredentials", "iosAppCredentials", "IosAppCredentials", target, "{}")
     let op = described(distilled.Operation { name: "Expo.iosAppCredentials", method: "Expo/iosAppCredentials", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("iosAppCredentials"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1388,7 +1388,7 @@ pub fn job_run<T: distilled.graphql.Selection + std.Json>(req: JobRunArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query JobRun", "jobRun", "JobRun", target, "{}")
     let op = described(distilled.Operation { name: "Expo.jobRun", method: "Expo/jobRun", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("jobRun"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1404,7 +1404,7 @@ pub fn job_run_mutation<T: distilled.graphql.Selection + std.Json>(req: JobRunMu
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation JobRunMutation", "jobRun", "JobRunMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.jobRun", method: "Expo/jobRun", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("jobRun"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1421,7 +1421,7 @@ pub fn keystore_generation_url<T: distilled.graphql.Selection + std.Json>(req: K
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation KeystoreGenerationUrl", "keystoreGenerationUrl", "KeystoreGenerationUrl", target, "{}")
     let op = described(distilled.Operation { name: "Expo.keystoreGenerationUrl", method: "Expo/keystoreGenerationUrl", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("keystoreGenerationUrl"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1438,7 +1438,7 @@ pub fn log_rocket_organization<T: distilled.graphql.Selection + std.Json>(req: L
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation LogRocketOrganization", "logRocketOrganization", "LogRocketOrganization", target, "{}")
     let op = described(distilled.Operation { name: "Expo.logRocketOrganization", method: "Expo/logRocketOrganization", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("logRocketOrganization"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "replayToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1455,7 +1455,7 @@ pub fn log_rocket_project<T: distilled.graphql.Selection + std.Json>(req: LogRoc
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation LogRocketProject", "logRocketProject", "LogRocketProject", target, "{}")
     let op = described(distilled.Operation { name: "Expo.logRocketProject", method: "Expo/logRocketProject", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("logRocketProject"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1473,7 +1473,7 @@ pub fn me<T: distilled.graphql.Selection + std.Json>(req: MeArgs) -> Option<T>
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("query Me", "me", "Me", target, "{}")
     let op = described(distilled.Operation { name: "Expo.me", method: "Expo/me", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("me"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1490,7 +1490,7 @@ pub fn me_actor<T: distilled.graphql.Selection + std.Json>(req: MeActorArgs) -> 
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("query MeActor", "meActor", "MeActor", target, "{}")
     let op = described(distilled.Operation { name: "Expo.meActor", method: "Expo/meActor", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("meActor"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1506,7 +1506,7 @@ pub fn me_mutation<T: distilled.graphql.Selection + std.Json>(req: MeMutationArg
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation MeMutation", "me", "MeMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.me", method: "Expo/me", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("me"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1524,7 +1524,7 @@ pub fn me_user_actor<T: distilled.graphql.Selection + std.Json>(req: MeUserActor
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("query MeUserActor", "meUserActor", "MeUserActor", target, "{}")
     let op = described(distilled.Operation { name: "Expo.meUserActor", method: "Expo/meUserActor", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("meUserActor"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1540,7 +1540,7 @@ pub fn notification_preference<T: distilled.graphql.Selection + std.Json>(req: N
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation NotificationPreference", "notificationPreference", "NotificationPreference", target, "{}")
     let op = described(distilled.Operation { name: "Expo.notificationPreference", method: "Expo/notificationPreference", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("notificationPreference"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1558,7 +1558,7 @@ pub fn observe_debug_symbols<T: distilled.graphql.Selection + std.Json>(req: Obs
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ObserveDebugSymbols", "observeDebugSymbols", "ObserveDebugSymbols", target, "{}")
     let op = described(distilled.Operation { name: "Expo.observeDebugSymbols", method: "Expo/observeDebugSymbols", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("observeDebugSymbols"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1576,7 +1576,7 @@ pub fn observe_feedback<T: distilled.graphql.Selection + std.Json>(req: ObserveF
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ObserveFeedback", "observeFeedback", "ObserveFeedback", target, "{}")
     let op = described(distilled.Operation { name: "Expo.observeFeedback", method: "Expo/observeFeedback", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("observeFeedback"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1594,7 +1594,7 @@ pub fn observe_store_reviews<T: distilled.graphql.Selection + std.Json>(req: Obs
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation ObserveStoreReviews", "observeStoreReviews", "ObserveStoreReviews", target, "{}")
     let op = described(distilled.Operation { name: "Expo.observeStoreReviews", method: "Expo/observeStoreReviews", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("observeStoreReviews"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1612,7 +1612,7 @@ pub fn posthog_integration<T: distilled.graphql.Selection + std.Json>(req: Posth
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query PosthogIntegration", "posthogIntegration", "PosthogIntegration", target, "{}")
     let op = described(distilled.Operation { name: "Expo.posthogIntegration", method: "Expo/posthogIntegration", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("posthogIntegration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1628,7 +1628,7 @@ pub fn posthog_organization_connection<T: distilled.graphql.Selection + std.Json
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation PosthogOrganizationConnection", "posthogOrganizationConnection", "PosthogOrganizationConnection", target, "{}")
     let op = described(distilled.Operation { name: "Expo.posthogOrganizationConnection", method: "Expo/posthogOrganizationConnection", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("posthogOrganizationConnection"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1645,7 +1645,7 @@ pub fn posthog_project<T: distilled.graphql.Selection + std.Json>(req: PosthogPr
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation PosthogProject", "posthogProject", "PosthogProject", target, "{}")
     let op = described(distilled.Operation { name: "Expo.posthogProject", method: "Expo/posthogProject", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("posthogProject"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1662,7 +1662,7 @@ pub fn realtime_logs<T: distilled.graphql.Selection + std.Json>(req: RealtimeLog
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation RealtimeLogs", "realtimeLogs", "RealtimeLogs", target, "{}")
     let op = described(distilled.Operation { name: "Expo.realtimeLogs", method: "Expo/realtimeLogs", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("realtimeLogs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1679,7 +1679,7 @@ pub fn robot<T: distilled.graphql.Selection + std.Json>(req: RobotArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation Robot", "robot", "Robot", target, "{}")
     let op = described(distilled.Operation { name: "Expo.robot", method: "Expo/robot", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("robot"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1696,7 +1696,7 @@ pub fn runtimes<T: distilled.graphql.Selection + std.Json>(req: RuntimesArgs) ->
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Runtimes", "runtimes", "Runtimes", target, "{}")
     let op = described(distilled.Operation { name: "Expo.runtimes", method: "Expo/runtimes", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("runtimes"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1712,7 +1712,7 @@ pub fn sandbox<T: distilled.graphql.Selection + std.Json>(req: SandboxArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation Sandbox", "sandbox", "Sandbox", target, "{}")
     let op = described(distilled.Operation { name: "Expo.sandbox", method: "Expo/sandbox", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("sandbox"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1729,7 +1729,7 @@ pub fn sandbox_artifacts<T: distilled.graphql.Selection + std.Json>(req: Sandbox
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query SandboxArtifacts", "sandboxArtifacts", "SandboxArtifacts", target, "{}")
     let op = described(distilled.Operation { name: "Expo.sandboxArtifacts", method: "Expo/sandboxArtifacts", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("sandboxArtifacts"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1745,7 +1745,7 @@ pub fn sandboxes<T: distilled.graphql.Selection + std.Json>(req: SandboxesArgs) 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Sandboxes", "sandboxes", "Sandboxes", target, "{}")
     let op = described(distilled.Operation { name: "Expo.sandboxes", method: "Expo/sandboxes", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("sandboxes"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1761,7 +1761,7 @@ pub fn sentry_installation<T: distilled.graphql.Selection + std.Json>(req: Sentr
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation SentryInstallation", "sentryInstallation", "SentryInstallation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.sentryInstallation", method: "Expo/sentryInstallation", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("sentryInstallation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "token", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1778,7 +1778,7 @@ pub fn sentry_project<T: distilled.graphql.Selection + std.Json>(req: SentryProj
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation SentryProject", "sentryProject", "SentryProject", target, "{}")
     let op = described(distilled.Operation { name: "Expo.sentryProject", method: "Expo/sentryProject", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("sentryProject"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1795,7 +1795,7 @@ pub fn snack<T: distilled.graphql.Selection + std.Json>(req: SnackArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Snack", "snack", "Snack", target, "{}")
     let op = described(distilled.Operation { name: "Expo.snack", method: "Expo/snack", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("snack"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1811,7 +1811,7 @@ pub fn snapback_deployments<T: distilled.graphql.Selection + std.Json>(req: Snap
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation SnapbackDeployments", "snapbackDeployments", "SnapbackDeployments", target, "{}")
     let op = described(distilled.Operation { name: "Expo.snapbackDeployments", method: "Expo/snapbackDeployments", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("snapbackDeployments"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1829,7 +1829,7 @@ pub fn statuspage_service<T: distilled.graphql.Selection + std.Json>(req: Status
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query StatuspageService", "statuspageService", "StatuspageService", target, "{}")
     let op = described(distilled.Operation { name: "Expo.statuspageService", method: "Expo/statuspageService", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("statuspageService"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1845,7 +1845,7 @@ pub fn submission<T: distilled.graphql.Selection + std.Json>(req: SubmissionArgs
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation Submission", "submission", "Submission", target, "{}")
     let op = described(distilled.Operation { name: "Expo.submission", method: "Expo/submission", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("submission"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1862,7 +1862,7 @@ pub fn submissions<T: distilled.graphql.Selection + std.Json>(req: SubmissionsAr
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Submissions", "submissions", "Submissions", target, "{}")
     let op = described(distilled.Operation { name: "Expo.submissions", method: "Expo/submissions", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("submissions"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1878,7 +1878,7 @@ pub fn supabase_connection<T: distilled.graphql.Selection + std.Json>(req: Supab
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation SupabaseConnection", "supabaseConnection", "SupabaseConnection", target, "{}")
     let op = described(distilled.Operation { name: "Expo.supabaseConnection", method: "Expo/supabaseConnection", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("supabaseConnection"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1895,7 +1895,7 @@ pub fn supabase_project<T: distilled.graphql.Selection + std.Json>(req: Supabase
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation SupabaseProject", "supabaseProject", "SupabaseProject", target, "{}")
     let op = described(distilled.Operation { name: "Expo.supabaseProject", method: "Expo/supabaseProject", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("supabaseProject"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1912,7 +1912,7 @@ pub fn tunnels<T: distilled.graphql.Selection + std.Json>(req: TunnelsArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation Tunnels", "tunnels", "Tunnels", target, "{}")
     let op = described(distilled.Operation { name: "Expo.tunnels", method: "Expo/tunnels", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("tunnels"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1929,7 +1929,7 @@ pub fn turtle_brownfield_artifacts<T: distilled.graphql.Selection + std.Json>(re
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query TurtleBrownfieldArtifacts", "turtleBrownfieldArtifacts", "TurtleBrownfieldArtifacts", target, "{}")
     let op = described(distilled.Operation { name: "Expo.turtleBrownfieldArtifacts", method: "Expo/turtleBrownfieldArtifacts", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("turtleBrownfieldArtifacts"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -1945,7 +1945,7 @@ pub fn turtle_brownfield_artifacts_mutation<T: distilled.graphql.Selection + std
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation TurtleBrownfieldArtifactsMutation", "turtleBrownfieldArtifacts", "TurtleBrownfieldArtifactsMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.turtleBrownfieldArtifacts", method: "Expo/turtleBrownfieldArtifacts", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("turtleBrownfieldArtifacts"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1962,7 +1962,7 @@ pub fn turtle_ssh_session<T: distilled.graphql.Selection + std.Json>(req: Turtle
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation TurtleSshSession", "turtleSshSession", "TurtleSshSession", target, "{}")
     let op = described(distilled.Operation { name: "Expo.turtleSshSession", method: "Expo/turtleSshSession", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("turtleSshSession"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1979,7 +1979,7 @@ pub fn update<T: distilled.graphql.Selection + std.Json>(req: UpdateArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation Update", "update", "Update", target, "{}")
     let op = described(distilled.Operation { name: "Expo.update", method: "Expo/update", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("update"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -1996,7 +1996,7 @@ pub fn update_branch<T: distilled.graphql.Selection + std.Json>(req: UpdateBranc
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UpdateBranch", "updateBranch", "UpdateBranch", target, "{}")
     let op = described(distilled.Operation { name: "Expo.updateBranch", method: "Expo/updateBranch", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateBranch"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2013,7 +2013,7 @@ pub fn update_channel<T: distilled.graphql.Selection + std.Json>(req: UpdateChan
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UpdateChannel", "updateChannel", "UpdateChannel", target, "{}")
     let op = described(distilled.Operation { name: "Expo.updateChannel", method: "Expo/updateChannel", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateChannel"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2030,7 +2030,7 @@ pub fn updates<T: distilled.graphql.Selection + std.Json>(req: UpdatesArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Updates", "updates", "Updates", target, "{}")
     let op = described(distilled.Operation { name: "Expo.updates", method: "Expo/updates", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("updates"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2052,7 +2052,7 @@ pub fn updates_by_group<T: distilled.graphql.Selection + std.Json>(req: UpdatesB
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query UpdatesByGroup($$group: ID!, $$platform: String)", "updatesByGroup(group: $$group, platform: $$platform)", "UpdatesByGroup", target, data)
     let op = described(distilled.Operation { name: "Expo.updatesByGroup", method: "Expo/updatesByGroup", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("updatesByGroup"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Vec<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2068,7 +2068,7 @@ pub fn upload_session<T: distilled.graphql.Selection + std.Json>(req: UploadSess
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UploadSession", "uploadSession", "UploadSession", target, "{}")
     let op = described(distilled.Operation { name: "Expo.uploadSession", method: "Expo/uploadSession", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("uploadSession"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2085,7 +2085,7 @@ pub fn usage_budget<T: distilled.graphql.Selection + std.Json>(req: UsageBudgetA
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query UsageBudget", "usageBudget", "UsageBudget", target, "{}")
     let op = described(distilled.Operation { name: "Expo.usageBudget", method: "Expo/usageBudget", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("usageBudget"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2101,7 +2101,7 @@ pub fn usage_budget_mutation<T: distilled.graphql.Selection + std.Json>(req: Usa
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UsageBudgetMutation", "usageBudget", "UsageBudgetMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.usageBudget", method: "Expo/usageBudget", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("usageBudget"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2119,7 +2119,7 @@ pub fn user_actor_public_data<T: distilled.graphql.Selection + std.Json>(req: Us
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query UserActorPublicData", "userActorPublicData", "UserActorPublicData", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userActorPublicData", method: "Expo/userActorPublicData", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("userActorPublicData"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2135,7 +2135,7 @@ pub fn user_app_pins<T: distilled.graphql.Selection + std.Json>(req: UserAppPins
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UserAppPins", "userAppPins", "UserAppPins", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userAppPins", method: "Expo/userAppPins", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("userAppPins"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2152,7 +2152,7 @@ pub fn user_audit_log<T: distilled.graphql.Selection + std.Json>(req: UserAuditL
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UserAuditLog", "userAuditLog", "UserAuditLog", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userAuditLog", method: "Expo/userAuditLog", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("userAuditLog"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2169,7 +2169,7 @@ pub fn user_audit_logs<T: distilled.graphql.Selection + std.Json>(req: UserAudit
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query UserAuditLogs", "userAuditLogs", "UserAuditLogs", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userAuditLogs", method: "Expo/userAuditLogs", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("userAuditLogs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2186,7 +2186,7 @@ pub fn user_dashboard_view_pins<T: distilled.graphql.Selection + std.Json>(req: 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UserDashboardViewPins", "userDashboardViewPins", "UserDashboardViewPins", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userDashboardViewPins", method: "Expo/userDashboardViewPins", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("userDashboardViewPins"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2204,7 +2204,7 @@ pub fn user_invitation<T: distilled.graphql.Selection + std.Json>(req: UserInvit
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UserInvitation", "userInvitation", "UserInvitation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userInvitation", method: "Expo/userInvitation", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("userInvitation"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2222,7 +2222,7 @@ pub fn user_invitation_public_data<T: distilled.graphql.Selection + std.Json>(re
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query UserInvitationPublicData", "userInvitationPublicData", "UserInvitationPublicData", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userInvitationPublicData", method: "Expo/userInvitationPublicData", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("userInvitationPublicData"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2238,7 +2238,7 @@ pub fn user_preference<T: distilled.graphql.Selection + std.Json>(req: UserPrefe
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query UserPreference", "userPreference", "UserPreference", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userPreference", method: "Expo/userPreference", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("userPreference"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2254,7 +2254,7 @@ pub fn user_preference_mutation<T: distilled.graphql.Selection + std.Json>(req: 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation UserPreferenceMutation", "userPreference", "UserPreferenceMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.userPreference", method: "Expo/userPreference", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("userPreference"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2271,7 +2271,7 @@ pub fn vexo_account_connection<T: distilled.graphql.Selection + std.Json>(req: V
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation VexoAccountConnection", "vexoAccountConnection", "VexoAccountConnection", target, "{}")
     let op = described(distilled.Operation { name: "Expo.vexoAccountConnection", method: "Expo/vexoAccountConnection", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("vexoAccountConnection"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2288,7 +2288,7 @@ pub fn vexo_app<T: distilled.graphql.Selection + std.Json>(req: VexoAppArgs) -> 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation VexoApp", "vexoApp", "VexoApp", target, "{}")
     let op = described(distilled.Operation { name: "Expo.vexoApp", method: "Expo/vexoApp", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("vexoApp"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2306,7 +2306,7 @@ pub fn vexo_integration<T: distilled.graphql.Selection + std.Json>(req: VexoInte
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query VexoIntegration", "vexoIntegration", "VexoIntegration", target, "{}")
     let op = described(distilled.Operation { name: "Expo.vexoIntegration", method: "Expo/vexoIntegration", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("vexoIntegration"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2323,7 +2323,7 @@ pub fn viewer<T: distilled.graphql.Selection + std.Json>(req: ViewerArgs) -> Opt
     let target: str = "/graphql"
     let call = distilled.graphql.request<Option<T>>("query Viewer", "viewer", "Viewer", target, "{}")
     let op = described(distilled.Operation { name: "Expo.viewer", method: "Expo/viewer", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("viewer"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2339,7 +2339,7 @@ pub fn webhook<T: distilled.graphql.Selection + std.Json>(req: WebhookArgs) -> T
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Webhook", "webhook", "Webhook", target, "{}")
     let op = described(distilled.Operation { name: "Expo.webhook", method: "Expo/webhook", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("webhook"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2355,7 +2355,7 @@ pub fn webhook_mutation<T: distilled.graphql.Selection + std.Json>(req: WebhookM
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WebhookMutation", "webhook", "WebhookMutation", target, "{}")
     let op = described(distilled.Operation { name: "Expo.webhook", method: "Expo/webhook", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("webhook"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2372,7 +2372,7 @@ pub fn website_notifications<T: distilled.graphql.Selection + std.Json>(req: Web
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WebsiteNotifications", "websiteNotifications", "WebsiteNotifications", target, "{}")
     let op = described(distilled.Operation { name: "Expo.websiteNotifications", method: "Expo/websiteNotifications", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("websiteNotifications"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2389,7 +2389,7 @@ pub fn worker_deployment<T: distilled.graphql.Selection + std.Json>(req: WorkerD
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query WorkerDeployment", "workerDeployment", "WorkerDeployment", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workerDeployment", method: "Expo/workerDeployment", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("workerDeployment"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2405,7 +2405,7 @@ pub fn workflow_cache<T: distilled.graphql.Selection + std.Json>(req: WorkflowCa
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowCache", "workflowCache", "WorkflowCache", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowCache", method: "Expo/workflowCache", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowCache"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2422,7 +2422,7 @@ pub fn workflow_device_test_case_result<T: distilled.graphql.Selection + std.Jso
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowDeviceTestCaseResult", "workflowDeviceTestCaseResult", "WorkflowDeviceTestCaseResult", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowDeviceTestCaseResult", method: "Expo/workflowDeviceTestCaseResult", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowDeviceTestCaseResult"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2439,7 +2439,7 @@ pub fn workflow_job_apple_device_registration_request<T: distilled.graphql.Selec
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowJobAppleDeviceRegistrationRequest", "workflowJobAppleDeviceRegistrationRequest", "WorkflowJobAppleDeviceRegistrationRequest", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowJobAppleDeviceRegistrationRequest", method: "Expo/workflowJobAppleDeviceRegistrationRequest", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowJobAppleDeviceRegistrationRequest"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2456,7 +2456,7 @@ pub fn workflow_job_approval<T: distilled.graphql.Selection + std.Json>(req: Wor
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowJobApproval", "workflowJobApproval", "WorkflowJobApproval", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowJobApproval", method: "Expo/workflowJobApproval", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowJobApproval"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2473,7 +2473,7 @@ pub fn workflow_jobs<T: distilled.graphql.Selection + std.Json>(req: WorkflowJob
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query WorkflowJobs", "workflowJobs", "WorkflowJobs", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowJobs", method: "Expo/workflowJobs", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("workflowJobs"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2489,7 +2489,7 @@ pub fn workflow_revision<T: distilled.graphql.Selection + std.Json>(req: Workflo
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowRevision", "workflowRevision", "WorkflowRevision", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowRevision", method: "Expo/workflowRevision", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowRevision"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2506,7 +2506,7 @@ pub fn workflow_revisions<T: distilled.graphql.Selection + std.Json>(req: Workfl
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query WorkflowRevisions", "workflowRevisions", "WorkflowRevisions", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowRevisions", method: "Expo/workflowRevisions", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("workflowRevisions"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2522,7 +2522,7 @@ pub fn workflow_run<T: distilled.graphql.Selection + std.Json>(req: WorkflowRunA
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowRun", "workflowRun", "WorkflowRun", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowRun", method: "Expo/workflowRun", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowRun"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -2539,7 +2539,7 @@ pub fn workflow_runs<T: distilled.graphql.Selection + std.Json>(req: WorkflowRun
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query WorkflowRuns", "workflowRuns", "WorkflowRuns", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowRuns", method: "Expo/workflowRuns", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("workflowRuns"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2555,7 +2555,7 @@ pub fn workflows<T: distilled.graphql.Selection + std.Json>(req: WorkflowsArgs) 
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("query Workflows", "workflows", "Workflows", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflows", method: "Expo/workflows", system: "expo-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("workflows"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo_graphql.api_error(found.id, failure)
@@ -2571,7 +2571,7 @@ pub fn workflows_insights<T: distilled.graphql.Selection + std.Json>(req: Workfl
     let target: str = "/graphql"
     let call = distilled.graphql.request<T>("mutation WorkflowsInsights", "workflowsInsights", "WorkflowsInsights", target, "{}")
     let op = described(distilled.Operation { name: "Expo.workflowsInsights", method: "Expo/workflowsInsights", system: "expo-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("workflowsInsights"))] })
-    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "agentDeviceRemoteSessionToken", "certificatePassword", "certificatePrivateSigningKey", "clientSecret", "egressToken", "keyPassword", "keystorePassword", "posthogProjectToken", "previewToken", "secret", "storageKey", "toolsAuthToken", "value", "webPreviewToken"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => expo_graphql.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
